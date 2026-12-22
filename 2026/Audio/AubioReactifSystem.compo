@@ -34,18 +34,6 @@
             }
           }, 
           => 'Parameter(PositiveInteger) @03e9bf99-52c0-45d0-bc58-f13ba3204e89 {label = "Menu Input", expose = false, value = 99}, 
-          => 'Parameter(ObjectWeakPointer) @8e0ea32b-6836-47c2-a556-14ecf152771f 
-          {
-            label = "Speed Target", 
-            targets = 
-            {
-              => 'ParameterLinkTarget @50956808-4d54-49ac-a921-6dc12cac87f9 
-              {
-                target = {"data", -> @03e9bf99-1ad9-45d0-bc58-84c99cd0ac5e, "target"}
-              }
-            }, 
-            value = {"data", -> @00000000-5ecc-4000-8000-5bf7bb9c0802, "parameters.speed"}
-          }, 
           => 'Parameter(Percentage) @a382bd8c-8fcf-4b77-a3b0-bfc5ad90ac24 
           {
             targets = 
@@ -299,6 +287,7 @@
             }, 
             value = 0.913043478248
           }, 
+          => 'Parameter(PositiveReal) @b2132b96-1599-4aa2-9929-388da6efb473 {label = "Speed", value = 0.881691177468}, 
           => 'Parameter(Trigger) @03e9bf99-5de2-45d0-bc58-b58d40105f9e {label = "EnergyChgtDetector"}, 
           => 'Parameter(Real) @03e9bf99-cb05-45d0-bc58-f472adcef86c 
           {
@@ -1027,8 +1016,7 @@ IN Links:
                     BPM = 156, 
                     lastTimeBpmDetected = 1776809441263., 
                     BpmToLengthFactor = 5, 
-                    linearLoopLength = 1.916666666667, 
-                    restartWithActivation = {"data", -> @03e9bf99-d20a-45d0-bc58-483bee7482a2, "value"}
+                    linearLoopLength = 1.916666666667
                   }, 
                   => 'LinkBank @03e9bf99-4b81-45d0-bc58-402155f77a79 
                   {
@@ -1608,7 +1596,7 @@ IN Links:
                       }, 
                       => @56270786-baeb-4263-90df-9ddbd31955f9 
                       {
-                        target = {"data", -> @03e9bf99-3b16-45d0-bc58-5dc823c30e89, "value"}, 
+                        target = {"data", -> @03e9bf99-276b-45d0-bc58-59cc08dad8ea, "value"}, 
                         key = "Speed Manual"
                       }, 
                       => @db65f50b-a654-4165-be95-351f283f1a47 
@@ -1840,7 +1828,7 @@ IN Links:
                         {
                           => 'ParameterLinkTarget @03e9bf99-1ad9-45d0-bc58-84c99cd0ac5e 
                           {
-                            target = {"data", -> @00000000-5ecc-4000-8000-5bf7bb9c0802, "parameters.speed"}
+                            target = {"data", -> @b2132b96-1599-4aa2-9929-388da6efb473, "value"}
                           }
                         }
                       }
@@ -2235,8 +2223,7 @@ IN Links:
                                             => {name = "state", width = 100}, 
                                             => {name = "RealTimeOfTheMainTimelineTransport->Play", width = 100}, 
                                             => {name = "BPMx5Transport->Play", width = 100}, 
-                                            => {name = "Menu Input", width = 100}, 
-                                            => {name = "Speed Target", width = 100}
+                                            => {name = "Menu Input", width = 100}
                                           }
                                         }, 
                                         expandedRowTargets = {{"data", -> @03e9bf99-27cf-45d0-bc58-62b373cf7745}}
@@ -10533,52 +10520,6 @@ IN Links:
                               }
                             }, 
                             {
-                              key = => 'ObjectWeakPointer {"data", -> @50956808-4d54-49ac-a921-6dc12cac87f9}, 
-                              value = => => 'ItemParametersEditor 
-                              {
-                                widget = 'WeakPointerContextualEditor 
-                                {
-                                  state = 
-                                  {
-                                    {
-                                      key = => 'ObjectWeakPointer {"data", -> @50956808-4d54-49ac-a921-6dc12cac87f9}, 
-                                      value = => => 'ParametersSectionEditor 
-                                      {
-                                        widget = 'ToolsAndContentLayout 
-                                        {
-                                          content = 'TableWidget 
-                                          {
-                                            state = 
-                                            {
-                                              header = => 'TableHeader 
-                                              {
-                                                stretchToFit = true, 
-                                                columns = 
-                                                {
-                                                  => {name = "name", width = 251}, 
-                                                  => {name = "pointerToSources", width = 22}, 
-                                                  => {name = "value", width = 351}
-                                                }
-                                              }, 
-                                              expandedRowTargets = {{"data", -> @50956808-4d54-49ac-a921-6dc12cac87f9}}, 
-                                              rowHeightByTarget = 
-                                              {
-                                                {
-                                                  key = => {"data", -> @50956808-4d54-49ac-a921-6dc12cac87f9}, 
-                                                  value = => 40
-                                                }
-                                              }
-                                            }
-                                          }
-                                        }
-                                      }
-                                    }
-                                  }
-                                }, 
-                                currentSection = {"data", -> @50956808-4d54-49ac-a921-6dc12cac87f9}
-                              }
-                            }, 
-                            {
                               key = => 'ObjectWeakPointer {"data", -> @1f549f04-cae1-4f66-9c5d-d933648f7da2}, 
                               value = => => 'ItemParametersEditor 
                               {
@@ -12756,52 +12697,6 @@ IN Links:
                                   }
                                 }, 
                                 currentSection = {"data", -> @03e9bf99-22f0-45d0-bc58-84e3b213eb7d}
-                              }
-                            }, 
-                            {
-                              key = => 'ObjectWeakPointer {"data", -> @8e0ea32b-6836-47c2-a556-14ecf152771f}, 
-                              value = => => 'ItemParametersEditor 
-                              {
-                                widget = 'WeakPointerContextualEditor 
-                                {
-                                  state = 
-                                  {
-                                    {
-                                      key = => 'ObjectWeakPointer {"data", -> @8e0ea32b-6836-47c2-a556-14ecf152771f}, 
-                                      value = => => 'ParametersSectionEditor 
-                                      {
-                                        widget = 'ToolsAndContentLayout 
-                                        {
-                                          content = 'TableWidget 
-                                          {
-                                            state = 
-                                            {
-                                              header = => 'TableHeader 
-                                              {
-                                                stretchToFit = true, 
-                                                columns = 
-                                                {
-                                                  => {name = "name", width = 477}, 
-                                                  => {name = "pointerToSources", width = 22}, 
-                                                  => {name = "value", width = 576}
-                                                }
-                                              }, 
-                                              expandedRowTargets = {{"data", -> @8e0ea32b-6836-47c2-a556-14ecf152771f}}, 
-                                              rowHeightByTarget = 
-                                              {
-                                                {
-                                                  key = => {"data", -> @8e0ea32b-6836-47c2-a556-14ecf152771f}, 
-                                                  value = => 40
-                                                }
-                                              }
-                                            }
-                                          }
-                                        }
-                                      }
-                                    }
-                                  }
-                                }, 
-                                currentSection = {"data", -> @8e0ea32b-6836-47c2-a556-14ecf152771f}
                               }
                             }, 
                             {
