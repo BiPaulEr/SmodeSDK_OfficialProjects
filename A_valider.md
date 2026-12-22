@@ -1,12 +1,12 @@
 # À valider — 22/12/2026
 
-Deux sujets : **1.** l'énergie Aubio dans `AubioReactifSystem.compo`, **2.** les tests niveau 1. Réponds sous chaque question (une lettre ou un mot suffit).
+Sections 1 à 3 : l'énergie Aubio, les tests niveau 1 et tes réponses sur la carte (tout est réglé). **Section 4 : les décisions de la fin du 22/12** (brique MIDI, règles de passage des valeurs, nettoyage de Subkultur).
 
 ---
 
 ## 1. Énergie : remplacer `AudioEnergyExtractor` par `AubioEnergy`
 
-**Rien n'est appliqué.** Le fichier `2026\Audio\AubioReactifSystem.compo` n'a pas bougé.
+✅ **Appliqué le 22/12** (commit 059eeac), puis complété : bande 30–5000 Hz, CC28 sur les 5 modes, BPMx5 lu sur `AubioBands.barPhase`. Ce qui suit est la proposition d'origine.
 
 Fichiers de la proposition :
 - Rapport détaillé : `C:\Users\PaulE\AppData\Local\Temp\claude\3b3c463b21280e40\39d4fb2a-563b-4121-b897-609ffe9da8af\scratchpad\energie_aubio\rapport.md`
@@ -123,13 +123,61 @@ Aucun fichier de projet n'a été modifié par les tests (vérifié par hash, Su
 | Fréquence d'images | ✅ 24 images/s, y compris Subkultur, qui est à 25 aujourd'hui. |
 | Adresse du PC | ✅ On **garde 192.168.1.200** pour le show. Seule la Topology de Subkultur est à remettre sur cette adresse. |
 | AudioBands | ✅ Va dans `AubioReactifSystem.compo` : tout l'audio à un seul endroit, exposé en paramètres aux parents, puis relié par des liens. |
-| Les 3 2DModifierOrchestrator (Q8) | ✅ Chacun envoie son propre nom, avec un onglet par orchestrateur dans OscSoftware. |
+| Les 3 2DModifierOrchestrator (Q8) | 🔁 Revu le 22/12 au soir : pas de nom réglé à la main (« on garde le défaut »). Le nom viendra du **Numéro** de la brique MIDI (section 4), par exemple « 2D Modifier 2 ». |
 | OscSoftware | ✅ On garde un logiciel à part, organisé par modes. Qu'il dépende des noms envoyés par Smode n'est pas grave pour l'instant. Plus tard : une passe de design en page web servie par OscSoftware, visible sur téléphone et tablette. |
 | Devices DMX | ✅ « Led » devient **« LEDs »**. « Control 2 » est le GrandMA en Art-Net : il pointera sur le device existant **« GrandMaArtNet »**, pas sur un nouveau device. Changement dans Subkultur, que je te montre avant de l'écrire. |
 | Fader CC28 | ✅ Remap 0..127 → 0..1 pour choisir les 5 modes au fader. Le nom du mode s'affiche déjà dans OscSoftware (« Energy State »). |
-| CDP, CS, CBT | ✅ Change Duo Parameter, Change State, Change Bank Trigger. On verra à l'étape 4 s'ils servent encore avec l'orchestrateur AudioBands. |
+| CDP, CS, CBT | ✅ Change Duo Parameter, Change State, Change Bank Trigger. **Toujours utiles** (22/12 au soir) : les déclenchements par probabilité, et les boutons manuels pour changer en direct. |
 | Entrée audio d'AubioAnalyzerDevice | ✅ C'est la même que celle de l'ancien extracteur. |
 | `.gitignore` | ✅ On garde « tous les `*.md` ignorés », plus une exception pour les README des dossiers `tests`. |
 | StreamDiffusionBridge | ⏳ Tes tests manuels, puis la fusion de la branche. |
 
 Il ne reste aucune question ouverte dans cette section.
+
+---
+
+## 4. Décisions de la fin du 22/12
+
+### Règles pour relier les fichiers entre eux
+
+| Règle | Décision |
+|---|---|
+| Une valeur calculée par un fichier référencé (vitesse, énergie, BPM…) | ✅ Le fichier la **publie** comme paramètre exposé, et le parent la relie dans ses liens. Les pointeurs exposés servent **seulement pour les objets** : Laser Output, Line Field, AubioBands. |
+| Une erreur quand il manque quelque chose | ✅ **Obligatoire** (un objet sans lequel la brique ne marche pas) = pointeur, et l'erreur s'il est vide est voulue. **Facultatif**, avec une valeur par défaut qui marche (Numéro, probas) = valeur, sans erreur. |
+| Les liens « morts » | ⚠️ Certains sont voulus, quand c'est le parent qui doit les remplir. On vérifie avant de supprimer. |
+
+### Brique MIDI partagée (remplace les 9 copies du template MIDI)
+
+- ✅ **Un seul fichier, `OrchestratorMidi.compo`**, référencé (et non copié) dans chaque orchestrateur : 2DModifierOrchestrator, Led_160_400_Vertical_Orchestrator…
+- ✅ Chaque instance a un **Numéro**, tapé dans le projet. Le paramètre « Numéro » de l'orchestrateur le transmet à la brique : ce lien est fait une seule fois, dans le fichier de l'orchestrateur.
+- ✅ Un potard **Menu** : la brique ne laisse passer le MIDI que si Menu = Numéro. Les autres instances gardent leurs valeurs. **Numéro 0 = suit toujours tout le MIDI** (réglage par défaut, comme aujourd'hui).
+- ⏳ Essai en cours dans Smode : la porte avec les modificateurs intégrés de Smode, et les liens qui tournent dans une compo imbriquée. Ensuite, une fiche de conception courte à valider.
+
+### Ordre des chantiers du nouveau projet de référence
+
+1. Brique MIDI partagée.
+2. Bus audio : AudioBands dans `AubioReactifSystem.compo`, liens audio qu'on ne refait plus à la main.
+3. Laser : Laser Output et Line Field dans le projet, avec des pointeurs vers les briques.
+4. Rapports OSC : un nom par instance (tiré du Numéro), l'onglet d'OscSoftware qui suit le menu.
+5. Le projet modèle : **un modèle complet** que tu copies pour chaque spectacle, puis tu supprimes ce qui ne sert pas. **À l'intérieur, tout est en références**, pour que les mises à jour arrivent partout. Les réglages propres à un spectacle vivent dans le projet copié, jamais dans les briques.
+
+### Autres décisions
+
+| Sujet | Décision |
+|---|---|
+| MainReferenceProject | ✅ Charge `AubioReactifSystem.compo` (commit fe01452) : vitesse « Energy -> Speed », BPM en Manual. Le tempo est à retaper (156 au lieu de 94). Ses vieilles briques (`Led_16_40_Vertical.compo`, `VideoModifier.2dm`) ne se chargent plus en R15 : on ne les répare pas, le nouveau projet de référence les remplace. |
+| Rapport « Report Speed » | ✅ « Speed Manual » lit maintenant la vraie vitesse manuelle. « BPM  Speed Factor » était juste. OscSoftware ne change pas. |
+| Lecteurs de Bad TV et Glitch Shifter | ✅ Ligne `tempo` vide de R14 supprimée : ils rechargent tes réglages. Tu règles Glitch Shifter toi-même. |
+| Tests niveau 2 (capture d'image), pilote laser, faux DAC | ⏸️ Abandonnés pour l'instant : « ça s'ouvre sans erreur », c'est suffisant. |
+| Commits | ✅ Dès qu'un travail en vaut la peine : commit **et** push, sans demander. Jamais de fusion de branches sans te demander. |
+| OscSoftware | ✅ Onglets dynamiques (un onglet apparaît au premier rapport reçu), commités et poussés. Le miroir web aussi. |
+
+### À faire de ton côté, quand tu as le PC
+
+- Créer le device Art-Net **« LEDs »** (node des Cubes).
+- Réenregistrer Subkultur en R15 : efface les 3 lignes de Topology au format R14.
+- Créer un Laser Output dans Subkultur, si tu veux le laser dans ce show (« Missing Laser Output » n'est pas grave sinon).
+- Retaper le tempo dans MainReferenceProject.
+- Tester StreamDiffusionBridge à la main, puis on fusionne les branches.
+- Ouvrir le port 8765 du pare-feu, si tu utilises le miroir web.
+- Essayer la brique MIDI avec le vrai Pocket, une fois construite.

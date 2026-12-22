@@ -4,6 +4,8 @@ Ce document décrit **le système tel qu'il est aujourd'hui** : le show `Subkult
 
 > ⚠️ **Subkultur est le show le plus récent, mais il est en retard sur les plugins.** Il n'utilise pas AudioBands, et son laser est celui d'avant, alors que le laser peut maintenant prendre la détection de pose. Cette carte décrit Subkultur tel qu'il est. Le système à jour sera un nouveau projet, fait à la fin (section 7, étape 4).
 
+> ✅ **Mise à jour du 22/12 au soir.** Subkultur a été nettoyé : à l'ouverture dans Smode R15, **70 lignes d'erreur sont tombées à 4**. Restent 3 lignes de Topology au format R14, qui partiront au réenregistrement en R15, et « Missing Laser Output ». Le détail est dans la section 6, et les décisions dans [A_valider.md](A_valider.md), section 4. Commits : 059eeac, d728f7e, fe01452, 14fb0d3, et le correctif des lignes `tempo`.
+
 Sources : les graphes Graphify des plugins, d'OrdonnanceurBridge et d'OscSoftware, le code, les fichiers de projet (lus, pas ouverts dans Smode) et la configuration Smode (`%APPDATA%\Smode SDK\configurations\Engine_15_1618.configuration`). Le graphe du SDK était en cours de régénération.
 
 Légende : ✅ branché et actif · ⚠️ incohérent ou à vérifier · ❌ cassé · 🔇 éteint ou muet · 💤 jamais utilisé · ❔ déduit, pas vérifié
@@ -271,12 +273,12 @@ Liens entre plugins : BandsParameterBankBridge lit AubioBands **par nom** de var
 
 ### ❌ Cassé
 
-1. **Laser dans Subkultur** : `Laser2DModifier.2dm` au format R14, aucun Laser Output dans le show, 5 paramètres morts, nom de device « Laser » ≠ « LAser ».
-2. **BPMx5 depuis Aubio** : le lien lit `beatPhaseSlow`, qui n'existe plus dans AubioAnalyzer (`AubioReactifSystem.compo:270`). Si la banque « BPM State » passe sur Aubio, BPMx5 ne bouge plus.
-3. **Vitesse de la timeline** : AudioLinks contient une source qui n'existe plus (@4cf69c4d…) ; elle a pourtant changé 1582 fois, donc elle marchait avant.
-4. **Devices DMX « Led » et « Control 2 »** : utilisés par les Cubes et les barres LED, absents de la configuration.
-5. **Liens MIDI sans cible** : Pocket CC67, MIDI Mix CC22, et la banque « Led16x40 Pocket To RS » de Led_160_400_Vertical_Orchestrator (tous ses liens).
-6. MainReference : le pointeur « High Frequency -> ColorBank » est vide.
+1. **Laser dans Subkultur** : ✅ corrigé le 22/12 (14fb0d3). Le Laser Renderer de `Laser2DModifier.2dm` est au format R15, les 5 paramètres morts sont supprimés, et un paramètre « Laser Output » (pointeur) attend d'être rempli. ⏳ Il reste à créer un Laser Output dans Subkultur, dans Smode (« Missing Laser Output » d'ici là, accepté).
+2. **BPMx5 depuis Aubio** : ✅ corrigé le 22/12 (059eeac). BPMx5 lit `AubioBands.barPhase`, une mesure de 4 temps.
+3. **Vitesse de la timeline** : ✅ corrigé le 22/12 (fe01452, 14fb0d3). `AubioReactifSystem.compo` publie « Speed », et le lien d'AudioLinks la lit. Ce lien est **inactif**, comme avant : l'activer suffit pour que l'audio pilote la timeline.
+4. **Devices DMX** : ✅ « Control 2 » pointe sur « GrandMaArtNet » (d728f7e). ⏳ « Led » s'appelle maintenant « LEDs », et ce device reste à créer dans Smode.
+5. **Liens MIDI sans cible** : Pocket CC67, MIDI Mix CC22, et la banque « Led16x40 Pocket To RS » de Led_160_400_Vertical_Orchestrator (tous ses liens). ⏳ Ils partiront avec la brique MIDI partagée (A_valider.md, section 4).
+6. MainReference : ✅ le pointeur « High Frequency -> ColorBank » a disparu avec le passage à `AubioReactifSystem.compo` (fe01452).
 
 ### 🔍 Vu en ouvrant Subkultur dans Smode R15 (21/12, 23 h 18)
 
@@ -284,15 +286,15 @@ Subkultur a été ouvert tel quel dans Smode 15.1618, puis fermé sans enregistr
 
 | Message du log | Où | Ce que ça veut dire |
 |---|---|---|
-| `Could not find class "AudioEnergyExtractor"` | `AubioReactifSystem.compo` | ❌ **La classe Smode qui calcule l'énergie n'existe pas dans Smode SDK R15.** Elle a pu être retirée, renommée ou être absente de l'édition SDK ❔. En R15, toute la chaîne énergie est donc morte : Energy, détecteur de changement, `/audio/section_change`, ReportEnergy. Piste : la remplacer par AubioEnergy, de notre plugin. |
-| `Unknown variable restartWithActivation in ManualBPMDetector` | `AubioReactifSystem.compo` | ⚠️ Un réglage du tap tempo est perdu, le reste se charge. |
-| `Unknown variable device / generator / uvwrap in LaserGeometryRenderer`, `Laser Renderer Missing Laser Output` | `Laser2DModifier.2dm` | ❌ Confirme le format R14 et l'absence de Laser Output. |
-| `Wrong type: expected string, found weakPointer` + `StandalonePlayer loading failure` ×2 | `2DModifierOrchestrator.2dm`, effet ISF Glitch « Convergence » | ⚠️ **Le 2DModifierOrchestrator se charge bien** : les références de modificateurs marchent. Seul le transport TIME de l'effet Convergence perd son champ `player`. Ce champ était vide de toute façon, et son type a changé en R15. Le message disparaîtra quand on réenregistrera en R15. |
-| `UID Conflict` ×34 sur « Invert », « Shape », « Default Value » | références chargées par le show | ⚠️ Des objets portent le même identifiant. Ce sont probablement les copies du template MIDI ❔. |
-| `Could not find device Led` | Cubes | ❌ Confirme que le device manque. |
-| `Source doesn't have a type`, `Target "<Disconnected>" has no value` | AudioLinks, Energy Midi Links (MusicMeanExtractor, CC 28), Speed → Main Timeline Speed, 5 paramètres de Laser2DModifier | ❌ Liens cassés. |
-| `Topology -> MSI (172.25.0.1) Preferred address not found` | Topology | ⚠️ L'adresse préférée de la machine n'est pas celle du réseau du show (192.168.1.200). |
-| `Project Timebase 25/1 does not match requested frame rate 24/1` | Pipeline | ⚠️ Le projet est réglé à 25 images/s, le moteur en demande 24. |
+| `Could not find class "AudioEnergyExtractor"` | `AubioReactifSystem.compo` | ❌ **La classe Smode qui calcule l'énergie n'existe pas dans Smode SDK R15.** Elle a pu être retirée, renommée ou être absente de l'édition SDK ❔. En R15, toute la chaîne énergie est donc morte : Energy, détecteur de changement, `/audio/section_change`, ReportEnergy. ✅ Remplacée par AubioEnergy le 22/12 (059eeac). |
+| `Unknown variable restartWithActivation in ManualBPMDetector` | `AubioReactifSystem.compo` | ✅ Rien de perdu : la variable a été retirée du plugin le 18/11, parce qu'elle ne servait à rien. Ligne supprimée le 22/12 (fe01452). |
+| `Unknown variable device / generator / uvwrap in LaserGeometryRenderer`, `Laser Renderer Missing Laser Output` | `Laser2DModifier.2dm` | ✅ Format R15 depuis le 22/12 (14fb0d3). « Missing Laser Output » reste tant qu'il n'y a pas de Laser Output dans le show (accepté). |
+| `Wrong type: expected string, found weakPointer` + `StandalonePlayer loading failure` ×2 | `2DModifierOrchestrator.2dm`, lecteurs de Bad TV et Glitch Shifter (banque « Glitch_1 ») | ✅ Corrigé le 22/12. La cause était un champ `tempo` vide, écrit par R14 sous une forme que R15 ne lit plus. R15 remplaçait donc les deux lecteurs par des lecteurs par défaut. Ligne supprimée : ils rechargent tes réglages. |
+| `UID Conflict` ×34 sur « Invert », « Shape », « Default Value » | références chargées par le show | ✅ Corrigé le 22/12 (d728f7e). Les orchestrateurs exposaient Invert et Shape deux fois, comme paramètres de banque et comme outils. « Expose » est décoché sur les outils. |
+| `Could not find device Led` | Cubes | ⏳ Devenu « LEDs » le 22/12 : le device reste à créer dans Smode (ignoré par les tests, car il dépend de la machine). |
+| `Source doesn't have a type`, `Target "<Disconnected>" has no value` | AudioLinks, Energy Midi Links (MusicMeanExtractor, CC 28), Speed → Main Timeline Speed, 5 paramètres de Laser2DModifier | ✅ Tous corrigés le 22/12 : 0 ligne « Disconnected » et 0 « Source doesn't have a type » au dernier test. |
+| `Topology -> MSI (172.25.0.1) Preferred address not found` | Topology | ✅ Remise sur 192.168.1.200 le 22/12. Le message reste tant que le PC n'a pas cette adresse, et 3 lignes R14 partiront au réenregistrement en R15. |
+| `Project Timebase 25/1 does not match requested frame rate 24/1` | Pipeline | ✅ Subkultur passé à 24 images/s le 22/12. |
 | `echoing_void_cubes.mp4 timeout` toutes les 3 s, viewport « Waiting for the engine thread » | **bibliothèque SmodeVideo (V:)**, pas Subkultur | ❌ Smode fabrique la vignette de ce mp4 à chaque ouverture. Le moteur reste bloqué, **quel que soit le projet ouvert**. |
 
 `beatPhaseSlow` n'apparaît pas dans le log : un lien qui vise une variable disparue ne produit pas forcément d'erreur.
@@ -312,9 +314,9 @@ Ignoré, car cela dépend de la machine : MIDI Mix et Pocket non branchés, DAC 
 
 - **Étiquettes MIDI fausses** : « C1C17/18/19 » = en réalité CC6/7/8 ; « CDP C1C27 » pilote CS ; « Modificator C1C30 » pilote Shape.
 - **Un potard pilote 4 Random Systems** (Pocket 6–10, 26–31). C'est voulu, mais à repenser. Le potard servait à choisir un random state et à faire varier la fréquence (énergie et probabilité de fréquence). C'était avant l'orchestrateur et AudioBands.
-- **Trois 2DModifierOrchestrator envoient le même identifiant** « 2D Modifier » : l'onglet RS Video d'OscSoftware mélange les trois.
-- **Deux fichiers audio** qui ont divergé : `AubioReactifSystem.compo` (Subkultur, Aubio) et `AudioReactifSystem.compo` (MainReference, sans Aubio, avec le HighFrequency System).
-- **OscSoftware** : ses identifiants (« Laser RS ») ne correspondent pas à ses noms d'onglets (« RS Laser »), et personne n'envoie `/Smode/ReportGeneral` : le changement d'onglet automatique ne marche jamais.
+- **Trois 2DModifierOrchestrator envoient le même identifiant** « 2D Modifier » : OscSoftware les met dans le même onglet. ⏳ Le nom viendra du Numéro de la brique MIDI.
+- **Deux fichiers audio** qui ont divergé : ✅ depuis le 22/12, MainReferenceProject et Subkultur chargent tous les deux `AubioReactifSystem.compo` (fe01452). `AudioReactifSystem.compo` ne sert plus.
+- **OscSoftware** : ✅ depuis le 22/12, un onglet porte le nom exact de l'identifiant reçu (onglets dynamiques). Personne n'envoie encore `/Smode/ReportGeneral` : le changement d'onglet automatique attend le menu de la brique MIDI.
 - **Ordonnanceur** : son README dit que l'entrée est simulée et qu'il envoie `/audio/*` (faux : il envoie `/cmd`) ; executor par défaut 201 dans l'interface, 101 dans `grandma3_command_preview.py` ; faders 209/210 dans le code, 103/104 dans les tests et un commentaire.
 - **Type** : `BPMParameterBankBridge.bpmPhase` attend un Percentage, `AubioAnalyzerDevice.beatPhase` est un PositiveReal, alors que le README d'AubioAnalyzer dit de les relier ❔ (`AubioBands.beatPhase` est bien un Percentage).
 - **Docs périmées** : README d'EtherDreamLaser (décrit Line Field et effets, passés dans VideoFX), CLAUDE.md d'OscSoftware (un seul onglet RS, threads…).
@@ -332,6 +334,12 @@ Ignoré, car cela dépend de la machine : MIDI Mix et Pocket non branchés, DAC 
 ---
 
 ## 7. Ce qui reste à faire
+
+> 📍 **Où on en est (22/12 au soir).**
+> - Étapes 1 à 3 : faites pour l'essentiel. Subkultur s'ouvre avec 4 lignes d'erreur au lieu de 70, et un seul fichier audio sert partout.
+> - Il reste le **template MIDI**, qui sera remplacé par une brique partagée, et les gestes à faire dans Smode : device « LEDs », Laser Output, réenregistrement en R15.
+> - Étape 4 : découpée en 5 chantiers, dans cet ordre : brique MIDI, bus audio, laser, rapports OSC, projet modèle. Les règles et l'ordre sont dans [A_valider.md](A_valider.md), section 4.
+> - Le texte ci-dessous est le plan d'origine.
 
 Dans l'ordre que tu as donné :
 
