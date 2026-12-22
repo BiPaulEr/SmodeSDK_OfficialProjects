@@ -232,3 +232,19 @@ Il ne reste aucune question ouverte dans cette section.
 15. Montage : un « LaserHub » sur une content map « Laser » avec une petite sortie vidéo active, et les effets Line dans des briques séparées qui pointent vers le Line Field du projet. *(Oui. Pas de laser dans les orchestrateurs.)*
 16. Combien de DAC au maximum ? Une source à la fois ou plusieurs mélangées ? Effets Line hors du cadre Main ? RS Laser revient-il ? *(Je suppose : 1 DAC, une source à la fois, cadre Main, pas de RS Laser.)*
 17. Ajouter à git `2026/Laser/TESTLASER_R15.project` et `people.jpg` (2,5 Mo, ton seul montage laser complet qui marche). *(Oui. Pas le `TESTLASER.project` R14 de 7,9 Mo à la racine.)*
+
+### Tes réponses
+
+| N° | Réponse |
+|---|---|
+| 1 | ✅ Numéro 99 par défaut dans les fichiers. |
+| 2 | ✅ Correction en cours. L'interrupteur « Actif » éteint la copie maître de la compo audio : c'est elle qui envoie le BPM « Manual » et fait la 2ᵉ analyse. |
+| 3, 5, 7, 9, 10, 11 | ✅ Comme recommandé. |
+| 4 | ✅ Le Menu est lu une seule fois, dans le projet. ❓ Quel contrôle : voir la question sur le CC22. |
+| 6 | ✅ Bank Selector de 0 à 1. ❓ Le CC22 devient-il plutôt le potard Menu ? |
+| 8 | ✅ Le noteOff 22 est supprimé, il ne vise plus rien. |
+| 12 | ✅ Fusionné : le master d'OscSoftware est à 7cd7b8b (onglets dynamiques et miroir web). |
+| 13 | ❓ Explication demandée. Tu préfères rester simple. |
+| 15 | ❓ Explication demandée sur le hub. ✅ Pas de laser dans les orchestrateurs : ils gèrent le flux ; le laser prend sa source dans la LED aujourd'hui, dans Human Pose plus tard. |
+| 16 | ✅ Un seul DAC pour l'instant. |
+| 17 | ✅ Au bon endroit, avec un nom cohérent avec les autres projets de test. Le nom reste à valider. |
