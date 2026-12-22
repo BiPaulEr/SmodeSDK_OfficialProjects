@@ -5116,6 +5116,11 @@ Ui RS Report"
           address = {location = "external", file = {path = "2DModifierOrchestrator.2dm"}}, 
           dynamicVariables = 
           {
+            => 'DynamicVariable(PositiveInteger) @e9c48708-ede5-42bd-9169-aa4ac2e527dd 
+            {
+              dynamicVariableSignature = {friendlyName = "Numero"}, 
+              value = 0
+            }, 
             => 'DynamicVariable(Percentage) @00000000-0ac0-4000-8000-0fc5711c925d 
             {
               dynamicVariableSignature = {friendlyName = "BankSelector"}, 
