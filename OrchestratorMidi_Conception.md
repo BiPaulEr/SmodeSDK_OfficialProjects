@@ -1,6 +1,6 @@
 # Fiche de conception : la brique MIDI partagée `OrchestratorMidi.compo`
 
-22/12/2026. À valider avant de construire. Rien n'est construit.
+22/12/2026. Validée le 22/12 avec l'option B pour le rapport OSC (§9). Construction en cours.
 Sources : les analyses du 22/12 (contrat MIDI avec les UUID par orchestrateur, essai de la porte dans Smode, rapports OSC, copies maîtres), et `A_valider.md` §5 (tes réponses).
 
 ## 1. L'idée, en image
@@ -83,7 +83,12 @@ Les fichiers : `2026/2DModifier/2DModifierOrchestrator.2dm`, `2026/2DModifier/2D
   - Pour la Led, Aux 3 garde son Remap 0..127 → 0..500.
   - Aux 4 garde son `MidiToActionModifier` « Led16x40 Color Effect State » : la banque de couleurs reste dans la Led.
 
-**Le rapport OSC** reste dans l'orchestrateur (choix 9) :
+**Le rapport OSC** reste dans chaque fichier d'orchestrateur (option B, choisie le 22/12) :
+- Il garde sa place actuelle, dans la compo embarquée (« RandomSystemMidiLinkTemplate », « OrchestratorMidiLinkTemplate » dans la Led). Cette compo reste : elle porte la rampe BPMx5, les Inter et Rep (choix 3). On n'en retire que le MIDI.
+- Une copie par type d'orchestrateur (4 fichiers), pas par instance : les instances d'un même fichier la partagent et se distinguent par leur Numéro.
+- **Les 13 clés communes sont le contrat**, mêmes noms partout : `Bank Selected`, `Bank State Selected`, `State Parameters`, `CDP`, `CBS`, `CBT`, `Invert`, `Shape`, `Energy -> CDP Proba`, `Energy -> CS Proba`, `Energy -> CBT Proba`, `BPMx5 -> Invert Proba`, `BPMx5 -> Shape Proba`. Plus `Numero`.
+- **Clés custom** : toute entrée en plus dans la liste part dans le même message (la Led : ses 4 clés StackBuffer et couleur). OscSoftware les affiche tout seul (§6).
+- Envoi « si changement » (`send = {condition = "onChange"}`) : un message seulement quand une valeur bouge.
 - « Numéro » écrit le nom : ToString, puis AppendString(« 2D Modifier » ou « Led 16x40 », devant), vers le `label` du ListObjectStateUi.
 - Le fichier enregistre « 2D Modifier 99 » comme nom par défaut, car une copie maître n'applique pas ce lien (`copies_maitres\rapport.md`).
 - Nouvelle clé `"Numero"` (entier).
@@ -113,7 +118,7 @@ Les fichiers : `2026/2DModifier/2DModifierOrchestrator.2dm`, `2026/2DModifier/2D
 ## 6. OscSoftware (master, dans la même passe : c'est un contrat OSC)
 
 1. Rapports RS (`OscController.py:112-121`) : ignorer `Numero == 99` avant de créer un onglet, et retenir Numero → Identifier.
-2. Widgets propres à la Led (`:183`, `:186`) : tester le début du nom (« Led 16x40 »), et non plus le nom exact.
+2. Clés custom (`:182-188`) : plus aucun test sur le nom. Toute clé reçue qui n'a pas de case s'en voit créer une dans la zone spécifique de l'onglet (un nombre dans un afficheur, un texte dans une étiquette). Les 4 clés de la Led, et celles de « Laser RS » ou « Mask Binaire RS », passent par là.
 3. ReportGeneral (`:134-140`, `:294-296`) : `"Menu"` → arrondi → l'onglet de ce Numéro. `"Current RS"` passe par `str()`, pour ne pas planter si un nombre arrive.
 4. « Tab Automatic » coché au démarrage (choix 11).
 5. `Widget\RandomSystemWidgetController.py:14-15` : la nouvelle clé « BPMx5 -> Shape Proba », et les étiquettes des deux afficheurs.
@@ -142,8 +147,15 @@ Dans un projet de test généré dans le scratchpad, lancé par le runner, comme
 5. Commit et push (bibliothèque, OscSoftware), puis `A_valider.md` mis à jour.
 6. T6 avec toi.
 
-## 9. Question pour toi
+## 9. Décisions du 22/12
 
-1. **Les Numéros dans Subkultur.** Avec Menu 1 à 5, on a 5 orchestrateurs au maximum. Au-delà, on ajoute des zones.
+- **Rapport OSC : option B** (§4). Option A, le rapport dans la brique, écartée : la brique ne voit pas les valeurs de l'orchestrateur, il aurait fallu 13 liens par orchestrateur et une 2e liste pour le custom.
+- **LED version bandes** : `2026/Led/Led_160_400_Vertical_BandsOrchestrator.compo`, label « Led_16_40_Vertical_Bands », pont « Bands Bridge ». Elle passe à la brique comme les autres.
+- **2D Modifier bandes** : on en profite pour corriger ses 2 défauts (Invert et Shape visent le pont BPM éteint ; le pointeur « Audio Bands » n'a pas de label), comme dans la LED bandes.
+- Feu vert pour tout construire jusqu'au bout (§8), sans revue de plan intermédiaire.
+
+## 10. Question restante
+
+1. **Les Numéros dans Subkultur.** Sans réponse, les positions de 2025. Avec Menu 1 à 5, on a 5 orchestrateurs au maximum. Au-delà, on ajoute des zones.
    - **Recommandé : les positions de 2025.** 2 = Led, 3 = MainSurfaceOutput (la vidéo), 4 = Mannequin1Output, 5 = Mannequin2Output. La zone 1 reste libre. Le potard tombe au même endroit qu'en 2025 pour la Led et la vidéo.
    - Ou simplement : 1 = Led, 2 = MainSurfaceOutput, 3 = Mannequin1Output, 4 = Mannequin2Output.
