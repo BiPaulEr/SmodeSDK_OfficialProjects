@@ -67,4 +67,4 @@ L'entrée audio de Smode est muette sur ce PC : l'énergie reste à 0, et aubio 
 | OrdonnanceurBridge | `tests/` (branche main) | `python -m pytest` |
 | OscSoftware | `test_orchestrator_reports.py`, `e2e_udp.py`, `startup_check.py` | voir le README du dépôt |
 | Plugins Smode | `tests/SmodeProjectTest.ps1`, et `<plugin>/tests/` pour chaque plugin (branche `feature/e2e-tests`) | `tests/SmodeProjectTest.ps1` ; un seul Smode à la fois |
-| GrandMa3Project | `tests/` (branche `feature/test-loop`) | `tests/README.md` : pilote grandMA3 onPC sur ce PC, sans session réseau |
+| GrandMa3Project | `tests/` (branche main) | `tests/README.md` : pilote grandMA3 onPC sur ce PC, sans session réseau |
