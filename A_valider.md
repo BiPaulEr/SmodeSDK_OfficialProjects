@@ -1,6 +1,6 @@
 # À valider — 22/12/2026
 
-Sections 1 à 3 : l'énergie Aubio, les tests niveau 1 et tes réponses sur la carte (tout est réglé). **Section 4 : les décisions de la fin du 22/12** (brique MIDI, règles de passage des valeurs, nettoyage de Subkultur).
+Sections 1 à 3 : l'énergie Aubio, les tests niveau 1 et tes réponses sur la carte (tout est réglé). **Section 4 : les décisions de la fin du 22/12** (brique MIDI, règles de passage des valeurs, nettoyage de Subkultur). **Section 5 : ce que les tests ont montré, et les 17 choix à faire.**
 
 ---
 
@@ -188,3 +188,47 @@ Il ne reste aucune question ouverte dans cette section.
 - Tester StreamDiffusionBridge à la main, puis on fusionne les branches.
 - Ouvrir le port 8765 du pare-feu, si tu utilises le miroir web.
 - Essayer la brique MIDI avec le vrai Pocket, une fois construite.
+
+## 5. Ce que les tests du 22/12 ont montré, et les choix à faire
+
+### Tests dans Smode (copies maîtres, laser)
+
+- ❌ **Subkultur envoie des rapports en double, aujourd'hui.** La copie maître de chaque fichier référencé envoie son OSC avec **le même nom** que l'instance, mais avec les valeurs du fichier :
+  - le rapport BPM alterne entre « Aubio » (le vrai) et « Manual » à 156 (le fantôme) ;
+  - l'onglet Speed d'OscSoftware affiche à 97 % le fantôme ;
+  - deux analyses aubio tournent en même temps ;
+  - il y a un 4ᵉ « 2D Modifier » et un 2ᵉ « Led 16x40 », avec les probas du fichier.
+- ✅ **Une copie maître n'est dessinée qu'une fois**, au chargement : pas de coût GPU continu. Ses outils, liens et OSC tournent quand même à chaque image.
+- ✅ **Laser : le pointeur Laser Output passe** du projet dans une brique référencée (« Missing Laser Output » disparaît).
+- ⚠️ **Une copie maître écrit aussi ses erreurs.** Tout ce qui signale un pointeur vide (Laser Renderer, futur récepteur audio) doit donc être **éteint dans le fichier**, et allumé par l'instance.
+
+6 lancements de Smode (Subkultur, une sonde de rendu, le laser), aucun fichier suivi modifié.
+
+### Choix à faire (ma recommandation entre parenthèses)
+
+**Général**
+1. Les briques sont **enregistrées éteintes** : Numéro 99 par défaut dans les fichiers (= n'écoute pas le MIDI, n'envoie pas de rapport), au lieu de 0. Tu tapes le Numéro à chaque import ; 0 garde son sens « suit tout », tapé à la main. *(Oui. Sinon chaque fichier suit tout le MIDI en fantôme.)*
+2. Corriger Subkultur tout de suite : un interrupteur « Actif » dans `AubioReactifSystem.compo`, éteint dans le fichier, allumé dans Subkultur et MainReferenceProject. *(Oui : plus de BPM qui alterne, plus de 2ᵉ analyse.)*
+
+**Brique MIDI**
+3. Portée : A = seulement le MIDI ; B = aussi la rampe BPMx5, Inter, Rep. *(A.)*
+4. Le potard Menu : lu une seule fois, dans le projet, puis passé à chaque brique. Quel contrôle ? *(MidiMix CC61, comme en 2025, en 5 zones : Menu 1 à 5. Menu 0 = aucune instance numérotée ne bouge.)*
+5. Les contrôles MidiMix des LED passent aussi par le Menu. *(Oui.)*
+6. CC22 (Bank Selector) devient une sortie 0..1 pour tous les orchestrateurs. *(Oui.)*
+7. Renommer les paramètres croisés : CC9 « Invert » pilote Shape, CC10 « Modificator » pilote Invert, CC27 « CDP » pilote CS. *(Oui. Si un nom sert de clé OSC, OscSoftware suit dans le même commit.)*
+8. Le noteOff 22 sans cible : à quoi servait-il ? *(Sinon je le supprime.)*
+
+**Rapports OSC**
+9. Nom fabriqué dans Smode (« 2D Modifier 2 »), clé `Numero` dans le JSON, et le projet envoie Menu sur `/Smode/ReportGeneral`. *(Oui.)*
+10. Numéro unique dans tout le show, tous types confondus. *(Oui : un seul potard Menu vise un seul orchestrateur.)*
+11. « Tab Automatic » coché au démarrage d'OscSoftware. *(Oui.)*
+12. Fusionner `feature/dynamic-tabs` dans le master d'OscSoftware. *(Oui, au moment de construire.)*
+
+**Bus audio**
+13. AubioBands et l'analyseur sortent de la compo et vont dans le projet (un pointeur ne peut pas viser l'intérieur d'une autre référence). Ensuite : C1 = un nouvel outil `AudioBusReceiver` dans le plugin AubioAnalyzer, un seul pointeur par brique pour tout l'audio ; B = zéro code, un pointeur vers AubioBands et les liens Energy/BPM faits par le parent. *(C1.)*
+14. Subkultur passe au bus tout de suite. *(Non : il garde ses liens ; on le migre après un test complet du nouveau projet de référence.)*
+
+**Laser**
+15. Montage : un « LaserHub » sur une content map « Laser » avec une petite sortie vidéo active, et les effets Line dans des briques séparées qui pointent vers le Line Field du projet. *(Oui. Pas de laser dans les orchestrateurs.)*
+16. Combien de DAC au maximum ? Une source à la fois ou plusieurs mélangées ? Effets Line hors du cadre Main ? RS Laser revient-il ? *(Je suppose : 1 DAC, une source à la fois, cadre Main, pas de RS Laser.)*
+17. Ajouter à git `2026/Laser/TESTLASER_R15.project` et `people.jpg` (2,5 Mo, ton seul montage laser complet qui marche). *(Oui. Pas le `TESTLASER.project` R14 de 7,9 Mo à la racine.)*
