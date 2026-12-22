@@ -238,7 +238,7 @@ Il ne reste aucune question ouverte dans cette section.
 | N° | Réponse |
 |---|---|
 | 1 | ✅ Numéro 99 par défaut dans les fichiers. |
-| 2 | ✅ Correction en cours. L'interrupteur « Actif » éteint la copie maître de la compo audio : c'est elle qui envoie le BPM « Manual » et fait la 2ᵉ analyse. |
+| 2 | ✅ Fait (220e552). L'interrupteur « Actif » éteint la copie maître de la compo audio, qui envoyait le BPM « Manual » et faisait la 2ᵉ analyse. Il est allumé dans Subkultur, MainReferenceProject et Festival (Festival n'est pas suivi par git). Mesuré sur Subkultur : le BPM ne vient plus que d'« Aubio », Speed passe de 24,7 à 0,7 message/s, et il n'y a plus qu'un seul émetteur Energy. **Un projet qui utilise `AubioReactifSystem.compo` doit avoir Actif allumé, sinon son audio reste éteint.** |
 | 3, 5, 7, 9, 10, 11 | ✅ Comme recommandé. |
 | 4 | ✅ Le Menu est lu une seule fois, dans le projet. ❓ Quel contrôle : voir la question sur le CC22. |
 | 6 | ✅ Bank Selector de 0 à 1. ❓ Le CC22 devient-il plutôt le potard Menu ? |
