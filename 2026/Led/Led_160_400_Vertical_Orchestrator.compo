@@ -1073,12 +1073,14 @@ Important Video input To adjust for the Texture in Output
       => 'BPMSlotFunctionInvertModificator @929026cf-3f9f-441c-ad3c-34a6eb192a9a 
       {
         label = "Invert", 
+        expose = false, 
         orchestrator = {"data", -> @b505de54-8044-4829-8a25-71c5ab29c1f7}, 
         bridge = {"data", -> @73664364-5e3c-47ea-abe6-828a1ae6a802}
       }, 
       => 'BPMSlotFunctionShapeModificator @6b638117-903b-4bbe-a63c-44d3ee9d016f 
       {
         label = "Shape", 
+        expose = false, 
         orchestrator = {"data", -> @b505de54-8044-4829-8a25-71c5ab29c1f7}, 
         bridge = {"data", -> @73664364-5e3c-47ea-abe6-828a1ae6a802}
       }

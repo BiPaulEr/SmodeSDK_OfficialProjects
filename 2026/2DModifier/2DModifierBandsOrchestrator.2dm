@@ -261,12 +261,14 @@
       => 'BPMSlotFunctionShapeModificator @a4ae4cdf-855a-4d7a-bfd3-e61f8890bf14 
       {
         label = "Shape", 
+        expose = false, 
         orchestrator = {"data", -> @f21f5353-2931-4b26-b2c2-7dad42819f76}, 
         bridge = {"data", -> @ac4bf30b-9461-4984-ae66-9d81b09c903c}
       }, 
       => 'BPMSlotFunctionInvertModificator @21077a3f-7e11-4f76-9343-2f7bfe7ad5b3 
       {
         label = "Invert", 
+        expose = false, 
         orchestrator = {"data", -> @f21f5353-2931-4b26-b2c2-7dad42819f76}, 
         bridge = {"data", -> @ac4bf30b-9461-4984-ae66-9d81b09c903c}
       }, 
@@ -3983,7 +3985,7 @@ Ui RS Report"
                     intensity = 0.475, 
                     referencer = 
                     {
-                      address = {location = "external", file = {path = "Standard Pack/Modules/2D/Modifiers/Filters/30th movie look.2dm"}}, 
+                      address = {location = "external", file = {path = "30th movie look.2dm"}}, 
                       dynamicVariables = 
                       {
                         => 'DynamicVariable(ActivationState) @b78e665e-e126-42f5-a035-820c33451378 

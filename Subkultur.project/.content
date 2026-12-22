@@ -24,10 +24,10 @@
       {
         => 'SmodeServerHardware @e30eb13f-e2eb-455b-b5a8-e1bfcecc3d86 
         {
-          address = {host = "172.25.0.1", port = 5186, hostName = "MSI"}, 
+          address = {host = "192.168.1.200", port = 5186, hostName = "MSI"}, 
           engineClient = 
           {
-            connectionAddress = {host = "172.25.0.1", port = 5186, hostName = "MSI"}, 
+            connectionAddress = {host = "192.168.1.200", port = 5186, hostName = "MSI"}, 
             information = 
             {
               network = 
@@ -161,7 +161,7 @@
     }, 
     pipeline = 
     {
-      parameters = {defaultTarget = {"data", -> @ae901203-fcf0-4e46-879d-7089655445d9, "rootArea"}, timeBase = {p = 25}}, 
+      parameters = {defaultTarget = {"data", -> @ae901203-fcf0-4e46-879d-7089655445d9, "rootArea"}, timeBase = {p = 24}}, 
       contentMaps = 
       {
         => @ae901203-fcf0-4e46-879d-7089655445d9 
@@ -1155,7 +1155,7 @@
                 label = "BarresLeds", 
                 activation = "activationRequested", 
                 placement = => 'PositionOrientation3dPlacement @e76e17e8-fc7d-45ec-a6f4-8f4ae289a96c {activation = "activationRequested"}, 
-                sendThroughDmx = {value = {factory = "Remote Control", deviceName = "Control 2"}}, 
+                sendThroughDmx = {value = {factory = "Remote Control", deviceName = "GrandMaArtNet"}}, 
                 fixtureTypes = 
                 {
                   => 'StripFixtureType @41a41d45-7c4d-47ea-9de4-c911175a3f20 
@@ -1640,7 +1640,7 @@
               => 'FixtureTypeBank @c3ee9644-a210-4c1d-8285-c65f91b3143e 
               {
                 placement = => 'PositionOrientation3dPlacement @08105bc6-c02c-493e-aeb3-1f5667c56581 void, 
-                sendThroughDmx = {enabled = true, value = {factory = "Remote Control", deviceName = "Led"}}, 
+                sendThroughDmx = {enabled = true, value = {factory = "Remote Control", deviceName = "LEDs"}}, 
                 fixtureTypes = 
                 {
                   => 'StripFixtureType @aa7c9817-dc5f-48e3-9051-050795ee999d 
@@ -10125,14 +10125,6 @@
                       => 'DynamicVariable(Trigger) @4cf69c4d-09b8-40bd-bdc2-98f3d3b0ad10 
                       {
                         dynamicVariableSignature = {friendlyName = "Led 16x40 Color State Bank Apply Random"}
-                      }, 
-                      => 'DynamicVariable(Trigger) @00000000-994c-4000-8000-eccc8c7f0bed 
-                      {
-                        dynamicVariableSignature = {friendlyName = "Invert"}
-                      }, 
-                      => 'DynamicVariable(Trigger) @00000000-7a0e-4000-8000-f2c23b5d3fca 
-                      {
-                        dynamicVariableSignature = {friendlyName = "Shape"}
                       }
                     }
                   }
@@ -10700,14 +10692,6 @@
                             dynamicVariableSignature = {friendlyName = "BPMx5 -> Invert Proba"}, 
                             value = 0.
                           }, 
-                          => 'DynamicVariable(Trigger) @00000000-7a0e-4000-8000-f2c23b5d3fcb 
-                          {
-                            dynamicVariableSignature = {friendlyName = "Shape"}
-                          }, 
-                          => 'DynamicVariable(Trigger) @4cf69c4d-b7e6-40bd-bdc2-fcc6692bddd7 
-                          {
-                            dynamicVariableSignature = {friendlyName = "Invert"}
-                          }, 
                           => 'DynamicVariable(Trigger) @00000000-3263-4000-8000-119c450d331f 
                           {
                             dynamicVariableSignature = {friendlyName = "Orchestrator"}
@@ -10849,14 +10833,6 @@
                             dynamicVariableSignature = {friendlyName = "BPMx5 -> Invert Proba"}, 
                             value = 0.
                           }, 
-                          => 'DynamicVariable(Trigger) @00000000-7a0e-4000-8000-f2c23b5d3fcc 
-                          {
-                            dynamicVariableSignature = {friendlyName = "Shape"}
-                          }, 
-                          => 'DynamicVariable(Trigger) @82c8a6c2-b281-4406-92d6-1d5ece36155c 
-                          {
-                            dynamicVariableSignature = {friendlyName = "Invert"}
-                          }, 
                           => 'DynamicVariable(Trigger) @00000000-3263-4000-8000-119c450d3320 
                           {
                             dynamicVariableSignature = {friendlyName = "Orchestrator"}
@@ -10994,14 +10970,6 @@
                           {
                             dynamicVariableSignature = {friendlyName = "BPMx5 -> Invert Proba"}, 
                             value = 0.
-                          }, 
-                          => 'DynamicVariable(Trigger) @00000000-7a0e-4000-8000-f2c23b5d3fce 
-                          {
-                            dynamicVariableSignature = {friendlyName = "Shape"}
-                          }, 
-                          => 'DynamicVariable(Trigger) @cee3ab5c-a48f-46c8-8d80-fda06a6c360f 
-                          {
-                            dynamicVariableSignature = {friendlyName = "Invert"}
                           }, 
                           => 'DynamicVariable(Trigger) @00000000-3263-4000-8000-119c450d3321 
                           {

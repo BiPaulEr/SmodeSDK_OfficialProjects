@@ -1,0 +1,356 @@
+
+{
+  softwareVersion = 
+  {
+    programName = "Smode Internal", 
+    branchName = "master", 
+    majorVersion = 8, 
+    minorVersion = 3, 
+    buildRevision = 417, 
+    commitHash = "2ed23a667f"
+  }, 
+  content = => 'CompoBasedLayerModifier @c95cf9a49a9f654b 
+  {
+    tools = 
+    {
+      => 'LinkBank @da6026f32f3cf146 
+      {
+        links = 
+        {
+          => @c212c063a46dd14c 
+          {
+            source = => 'ParameterLinkSource @8d167d16a4790882 {target = {"data", -> @83200b28f5e2799a, "glitch"}, numChanges = 5055}, 
+            targets = 
+            {
+              => 'ParameterLinkTarget @4920f849729b432e {target = {"data", -> @53d368319befe64c, "activation"}}, 
+              => 'ParameterLinkTarget @5445b8537f9d6262 
+              {
+                modifiers = 
+                {
+                  => 'InvertLinkModifier @34822ea893617ad5 void
+                }, 
+                target = {"data", -> @f47840de00212abc, "activation"}
+              }
+            }
+          }
+        }
+      }, 
+      => 'ParameterBank @cc8c3e79324b5fca 
+      {
+        parameters = 
+        {
+          => 'Parameter(ActivationState) @47231b4c906c0c63 
+          {
+            label = "Slide", 
+            targets = 
+            {
+              => 'ParameterLinkTarget @b2ac00b4ef4f5e11 {target = {"data", -> @ed0e006e3380c5bd, "activation"}}
+            }
+          }, 
+          => 'Parameter(Percentage) @4fb5f9b7cecb6749 
+          {
+            label = "Slide Scale", 
+            targets = 
+            {
+              => 'ParameterLinkTarget @3c09d5e701c9cc4a 
+              {
+                modifiers = 
+                {
+                  => 'FunctionLinkModifier({input = Percentage, output = Percentage}) @a53825db59c81982 
+                  {
+                    function = => 'KeyframeFunction({input = Percentage, output = Percentage}) @f222444df5de0815 
+                    {
+                      keyframes = 
+                      {
+                        => @1de852b2495b95f1 
+                        {
+                          inputInterpolator = => 'LinearKeyframeInterpolator @5c2b31ffa6e0dd26 void, 
+                          outputInterpolator = => 'LinearKeyframeInterpolator @f2a7d5450bb98b98 void
+                        }, 
+                        => @50be59766154c7f8 
+                        {
+                          position = 1., 
+                          key = 1., 
+                          inputInterpolator = => 'LinearKeyframeInterpolator @40d7b0b8f6c592b3 void, 
+                          outputInterpolator = => 'LinearKeyframeInterpolator @914e578f61d0a0a9 void
+                        }
+                      }
+                    }
+                  }
+                }, 
+                target = {"data", -> @e588ee3966131f3e, "parameters", "maximum"}
+              }
+            }, 
+            value = 0.5
+          }, 
+          => 'Parameter(Percentage) @ab9f974c1592d072 
+          {
+            label = "Slide frequency", 
+            targets = 
+            {
+              => 'ParameterLinkTarget @a97492dfbcf5e17c 
+              {
+                modifiers = 
+                {
+                  => 'FunctionLinkModifier({input = Percentage, output = PositiveReal}) @3ffc50f85a6e1e61 
+                  {
+                    function = => 'KeyframeFunction({input = Percentage, output = PositiveReal}) @b31d070aa7b9f4e7 
+                    {
+                      keyframes = 
+                      {
+                        => @64b03bee4b6b937e 
+                        {
+                          inputInterpolator = => 'LinearKeyframeInterpolator @f9c30014a7652b24 void, 
+                          outputInterpolator = => 'LinearKeyframeInterpolator @bc9b3cd5fd5669f1 void
+                        }, 
+                        => @f84c72d4463a1ff2 
+                        {
+                          position = 1., 
+                          key = 10., 
+                          inputInterpolator = => 'LinearKeyframeInterpolator @9d320e28c9f33534 void, 
+                          outputInterpolator = => 'LinearKeyframeInterpolator @45c5a8b6cb605f11 void
+                        }
+                      }
+                    }
+                  }
+                }, 
+                target = {"data", -> @ab620f8f41ec8398, "frequency"}
+              }
+            }, 
+            value = 0.5
+          }
+        }
+      }
+    }, 
+    compo = 
+    {
+      tools = 
+      {
+        => 'AnimationBank @914bfd066224ffc0 
+        {
+          animations = 
+          {
+            => 'FunctionCue(UnboundedPercentage) @2f1bf2f28d3837b0 
+            {
+              transport = {state = "playing", position = 0.929814260751, length = 5., timeBase = {value = {p = 60}}}, 
+              parameters = {launchMode = "restartWithActivation", out = {value = 5.}, speed = 10., looping = True}, 
+              targets = 
+              {
+                => 'ParameterLinkTarget @d4dd9171d9053e19 {target = {"data", -> @2dcde68e5fe9172e, "style", "outputLuminosity"}}
+              }, 
+              function = => 'ParametricScalarFunction({input = Seconds, output = UnboundedPercentage}) @b22390df58a2baeb 
+              {
+                shape = => 'NoiseFunctionShape @b92e6ce91d5511c2 {transport = {timeBase = {value = {p = 60}}}}, 
+                parameters = {maximum = 10., period = 5., wrapMode = "mirroredRepeat", repetitions = 2}
+              }
+            }, 
+            => 'FunctionCue(VerticalCanvasValue) @b3c8883e4c9f05dc 
+            {
+              transport = {state = "playing", position = 3.89792910196, length = 5., timeBase = {value = {p = 60}}}, 
+              parameters = {launchMode = "restartWithActivation", out = {value = 5.}, speed = 5., looping = True}, 
+              targets = 
+              {
+                => 'ParameterLinkTarget @d1f45c7f1ec07292 {target = {"data", -> @3288c1422aff19ed, "position", "y"}}
+              }, 
+              function = => 'ParametricScalarFunction({input = Seconds, output = VerticalCanvasValue}) @3c17af5973766cfd 
+              {
+                shape = => 'NoiseFunctionShape @e1033869c5a3ef62 
+                {
+                  seed = {value = 5}, 
+                  transport = {timeBase = {value = {p = 60}}}, 
+                  frequency = 1.7, 
+                  contrast = 0.055
+                }, 
+                parameters = {maximum = 1., period = 5.}
+              }
+            }, 
+            => 'FunctionCue(Percentage) @cb35d2c92b0e99f4 
+            {
+              transport = {state = "playing", position = 1.86669164412, length = 5., timeBase = {value = {p = 60}}}, 
+              parameters = {launchMode = "restartWithActivation", out = {value = 5.}, looping = True}, 
+              targets = 
+              {
+                => 'ParameterLinkTarget @dbf93ea26a994e17 {target = {"data", -> @ed0e006e3380c5bd, "intensity"}}
+              }, 
+              function = => 'ParametricScalarFunction({input = Seconds, output = Percentage}) @e588ee3966131f3e 
+              {
+                shape = => 'NoiseFunctionShape @ab620f8f41ec8398 
+                {
+                  seed = {value = 4}, 
+                  transport = {timeBase = {value = {p = 60}}}, 
+                  frequency = 5., 
+                  contrast = 0.392
+                }, 
+                parameters = {maximum = 0.5, period = 5., wrapMode = "clamp"}
+              }
+            }
+          }
+        }
+      }, 
+      rasterizer = #1 {resolution = #1 {width = 1920, height = 1200}}, 
+      modifiers = 
+      {
+        => 'GrayscaleLayerModifier @582bb107ac390702 void
+      }, 
+      currentCamera = {"data", -> @9700cef411056beb}, 
+      cameras = 
+      {
+        => 'AffineCamera @9700cef411056beb 
+        {
+          activation = "inactive", 
+          placement = => 'TargetOrientationDistance3dPlacement @737678989c4a9c11 {activation = "activationRequested", distance = 3.5}, 
+          focusParameters = {distance = 3.5}, 
+          frustum = => 'FieldOfViewPerspectiveFrustum @5fde8deb127d7a19 #1 
+          {
+            activation = "activationRequested", 
+            clippingDistances = {center = 175.0175, size = 349.965, begin = 0.035, end = 350.}, 
+            customAspectRatio = {value = {p = 16, q = 9}}, 
+            horizontal = 1.59685138633
+          }
+        }
+      }, 
+      renderables = 
+      {
+        => 'Layer @86e68c7c2fc2dea9 
+        {
+          generator = => 'GlitchLayerGenerator @83200b28f5e2799a 
+          {
+            frequency = 13.5643242, 
+            periodInFrames = {enabled = False, value = 4}, 
+            color = {alpha = 0.}
+          }, 
+          renderer = => 'SingleLayerRenderer @5a0a92bae52a0e00 
+          {
+            placement = => 'Parametric2dPlacement @53c8a08ddddc0364 
+            {
+              scale = => 'ScaleFactorPlacement2dScale @f701e5a657ef56a9 void
+            }
+          }
+        }, 
+        => 'Layer @f0958b3682b489b2 
+        {
+          generator = => 'ParentInputLayerGenerator @c83b45500746a4af 
+          {
+            modifiers = 
+            {
+              => 'BlurV8LayerModifier @2dcde68e5fe9172e 
+              {
+                algorithm = => 'MultiPassBlurAlgorithm @e19c33637d1e421d 
+                {
+                  passes = 
+                  {
+                    => 'DirectionalBlurAlgorithm @b80fd1e37c5edad6 
+                    {
+                      shape = => 'GaussFunctionShape @11cdd09735f79cef void
+                    }, 
+                    => 'DirectionalBlurAlgorithm @1304f240c01dc3b6 
+                    {
+                      shape = => 'GaussFunctionShape @d01d363ccf8f2370 void, 
+                      direction = 1.57079632679
+                    }
+                  }
+                }, 
+                quality = {pixelType = {value = "hdr16Bits"}}, 
+                style = 
+                {
+                  luminosityThreshold = 0.297, 
+                  aggregator = => 'AverageColorAggregator @7160a8ea03654270 void, 
+                  blendingModeWithInput = "linearDodge", 
+                  outputLuminosity = 3.33145271322
+                }
+              }, 
+              => 'FreezeLayerModifier @53d368319befe64c {label = "Freeze A", quality = {pixelType = "hdr16Bits"}}, 
+              => 'Transform2dLayerModifier @ed0e006e3380c5bd 
+              {
+                intensity = 0., 
+                frame = => 'Parametric2dPlacement @3288c1422aff19ed 
+                {
+                  position = {y = 0.395129440196}, 
+                  scale = => 'ScaleFactorPlacement2dScale @24b01a1010ebbac0 void
+                }
+              }, 
+              => 'FreezeLayerModifier @f47840de00212abc {activation = "inactive", label = "Freeze B", quality = {pixelType = "hdr16Bits"}}, 
+              => 'FeedbackLayerModifier @d6fac29b79c59acf 
+              {
+                preRasterizeQuality = {pixelType = "hdr16Bits"}, 
+                quality = {pixelType = "hdr16Bits"}, 
+                blendingMode = "lighterColor", 
+                feedbackLevel = 0.5
+              }
+            }, 
+            extractor = => 'Parametric2dPlacement @74005c633e7ab4ee 
+            {
+              anchor = {x = 0., y = 0.}, 
+              position = {x = 0., y = 0.}, 
+              scale = => 'SizePlacement2dScale @8a84adb4b0ff7a5e {size = {width = 1., height = 1., ratio = 1.}}
+            }
+          }, 
+          renderer = => 'SingleLayerRenderer @829ae058d81d428d 
+          {
+            placement = => 'Parametric2dPlacement @4aabe1b94fd591e6 
+            {
+              scale = => 'ScaleFactorPlacement2dScale @5fc41fd63c315531 void
+            }
+          }
+        }, 
+        => 'Layer @4f0b1ca5d6dc5771 
+        {
+          generator = => 'NoiseLayerGenerator @30dff31769ca88c2 #1 
+          {
+            gradient = => 'BitoneColorFunction @7da990767a876a40 
+            {
+              beginColor = {red = 0.435294121504, green = 0.435294121504, blue = 0.435294121504}
+            }, 
+            function = => 'PerlinNoiseFunction @55f0fd3965d63663 void, 
+            transport = 
+            {
+              state = "playing", 
+              position = 14869.1447424, 
+              timeBase = {value = {p = 60}}, 
+              player = => @a855d5723e5b816d 
+              {
+                parameters = {launchMode = "restartWithActivation", out = {value = +oo}, speed = 50., looping = True}
+              }
+            }, 
+            octaves = 7
+          }, 
+          renderer = => 'SingleLayerRenderer @b15f29c28edb8c36 
+          {
+            placement = => 'Parametric2dPlacement @45f3c6c6e28cd9e1 
+            {
+              scale = => 'ScaleFactorPlacement2dScale @dcfc7a3b69b91791 void
+            }, 
+            blendingMode = "multiply"
+          }
+        }, 
+        => 'Layer @3672904a3baeea4c 
+        {
+          generator = => 'NoiseLayerGenerator @cc527cdba1eff508 #1 
+          {
+            gradient = => 'BitoneColorFunction @ebc90a1e36b354c8 {midPoint = 0.123, quantize = True, smoothing = 0.377}, 
+            function = => 'PerlinNoiseFunction @170e367428e8590f void, 
+            transport = 
+            {
+              state = "playing", 
+              position = 14869.1447424, 
+              timeBase = {value = {p = 60}}, 
+              player = => @d9594b1fbdf34915 
+              {
+                parameters = {launchMode = "restartWithActivation", out = {value = +oo}, speed = 50., looping = True}
+              }
+            }
+          }, 
+          renderer = => 'SingleLayerRenderer @dd5e5c88ac524c28 
+          {
+            placement = => 'Parametric2dPlacement @d2f6cc9e193fca21 
+            {
+              scale = => 'ScaleFactorPlacement2dScale @7da6748db3eb4d46 void
+            }, 
+            blendingMode = "multiply"
+          }
+        }
+      }
+    }
+  }, 
+  uiState = void
+}
