@@ -267,6 +267,7 @@
             {
               => 'ParameterLinkTarget @48a5f784-7800-4228-a04a-96a1afb1219a 
               {
+                label = "Energy Chgt Detector -> InputEnergy (off in Manual Mode)", 
                 target = {"data", -> @48a5f784-6ade-4228-a04a-14d2730b59bd, "value"}
               }
             }
@@ -322,6 +323,7 @@
             {
               => 'ParameterLinkTarget @d552ab77-bebb-47b8-8521-c86e16a73451 
               {
+                label = "BPMx5 -> N-> Bank (off in Manual Mode)", 
                 target = {"data", -> @48a5f784-db35-4228-a04a-4831314e2dfa, "value"}
               }, 
               => 'ParameterLinkTarget @daf0b22a-13e1-4c22-b88b-b76e49d2e010 
@@ -352,21 +354,6 @@
               {
                 label = "Energy -> CDP Proba", 
                 target = {"data", -> @48a5f784-223b-4228-a04a-6e3b58c75103, "probability"}
-              }, 
-              => 'ParameterLinkTarget @f1a40e2d-1d05-4cb9-8882-b95d5a4e0eec 
-              {
-                label = "-> offset of Energy -> CS Proba, for Sum CDP + CS", 
-                target = {"data", -> @be82e14e-ee57-4c2f-a749-b2537a6ada99, "offset"}
-              }, 
-              => 'ParameterLinkTarget @11419e2b-bdb3-40ab-adba-330d10993cae 
-              {
-                label = "+ Energy -> CS Proba -> Sum CDP + CS", 
-                modifiers = 
-                {
-                  => 'ToRealLinkModifier @c120d0d6-1b46-4150-8682-b95fe071f7c1 void, 
-                  => 'OffsetLinkModifier @f3c6bde1-6508-4182-a95d-ec92ee4f8702 {offset = 0.}
-                }, 
-                target = {"data", -> @43ecbaae-e9a1-45f1-892c-ee21a25b0ef8, "value"}
               }
             }, 
             value = 0.014
@@ -380,21 +367,6 @@
               {
                 label = "Energy -> CS Proba", 
                 target = {"data", -> @48a5f784-5dfe-4228-a04a-06425da3d170, "probability"}
-              }, 
-              => 'ParameterLinkTarget @047d33b8-497c-47c2-a6d2-58086dcc49d5 
-              {
-                label = "-> offset of Energy -> CDP Proba, for Sum CDP + CS", 
-                target = {"data", -> @f3c6bde1-6508-4182-a95d-ec92ee4f8702, "offset"}
-              }, 
-              => 'ParameterLinkTarget @fa8e0308-2679-478a-b01a-de3a1cb8230f 
-              {
-                label = "+ Energy -> CDP Proba -> Sum CDP + CS", 
-                modifiers = 
-                {
-                  => 'ToRealLinkModifier @36ebac12-751b-4b37-89c6-a6ebfee1ea92 void, 
-                  => 'OffsetLinkModifier @be82e14e-ee57-4c2f-a749-b2537a6ada99 {offset = 0.014}
-                }, 
-                target = {"data", -> @43ecbaae-e9a1-45f1-892c-ee21a25b0ef8, "value"}
               }
             }
           }, 
@@ -407,21 +379,6 @@
               {
                 label = "Energy -> CBT Proba", 
                 target = {"data", -> @48a5f784-f816-4228-a04a-cd7e78bbfe47, "probability"}
-              }, 
-              => 'ParameterLinkTarget @a1b82626-4f0f-453e-9f49-d254da6bc93f 
-              {
-                label = "-> offset of Sum CDP + CS, for Sum CDP + CS + CBT", 
-                target = {"data", -> @524bb58a-1493-41cf-bc55-6cee0edf19ec, "offset"}
-              }, 
-              => 'ParameterLinkTarget @c397b200-04b8-4979-9bf9-be98b74a6e35 
-              {
-                label = "+ Sum CDP + CS -> Sum CDP + CS + CBT", 
-                modifiers = 
-                {
-                  => 'ToRealLinkModifier @25b36b92-aa16-431a-af22-92aef60f8cb6 void, 
-                  => 'OffsetLinkModifier @8e2d5f91-2399-4d1b-b08e-68db6fa7b63f {offset = 0.014}
-                }, 
-                target = {"data", -> @90d804b3-f336-4333-b576-1d4c0ab1bf86, "value"}
               }
             }, 
             value = 0.033
@@ -435,21 +392,6 @@
               {
                 label = "BPMx5 -> Invert Proba", 
                 target = {"data", -> @48a5f784-a58d-4228-a04a-36a2d7d6450a, "probability"}
-              }, 
-              => 'ParameterLinkTarget @20bbf384-53bb-4b20-80f1-cf4f683db8bb 
-              {
-                label = "-> offset of Sum CDP + CS + CBT, for Sum CDP + CS + CBT + Invert", 
-                target = {"data", -> @f9b702ad-c904-4f71-b495-b5609a140238, "offset"}
-              }, 
-              => 'ParameterLinkTarget @5c2fa7b3-7083-4daa-bce7-598a22c25244 
-              {
-                label = "+ Sum CDP + CS + CBT -> Sum CDP + CS + CBT + Invert", 
-                modifiers = 
-                {
-                  => 'ToRealLinkModifier @5fbd23c8-c72d-42f3-bed1-36b9644b2ec5 void, 
-                  => 'OffsetLinkModifier @50303291-1688-4e66-ad6c-2cc30074a054 {offset = 0.047}
-                }, 
-                target = {"data", -> @c39ed388-6712-4aba-a16e-66275c575924, "value"}
               }
             }
           }, 
@@ -462,21 +404,73 @@
               {
                 label = "BPMx5 -> Shape Proba", 
                 target = {"data", -> @48a5f784-afee-4228-a04a-0a55b72fb9c9, "probability"}
-              }, 
-              => 'ParameterLinkTarget @fc46e3f3-10f5-4398-8baa-fed960b62ea6 
+              }
+            }
+          }, 
+          => 'Parameter(Boolean) @5f1d65ab-313d-4a0e-86cb-8c02886c16ec 
+          {
+            label = "Manual Mode", 
+            targets = 
+            {
+              => 'ParameterLinkTarget @e6c78a2b-b7b2-4ebe-8b4f-5cb81995d6ee 
               {
-                label = "-> offset of Sum CDP + CS + CBT + Invert, for Proba Sum", 
-                target = {"data", -> @cfc2b538-622d-4f1c-b17f-c1665e60630f, "offset"}
-              }, 
-              => 'ParameterLinkTarget @5e2144eb-26d3-400a-845f-0402cc1ad407 
-              {
-                label = "+ Sum CDP + CS + CBT + Invert -> Proba Sum", 
+                label = "Manual Mode on -> Energy Chgt Detector trigger off", 
                 modifiers = 
                 {
-                  => 'ToRealLinkModifier @c8cc93dd-d37b-410f-8048-30dea8de9b09 void, 
-                  => 'OffsetLinkModifier @ab41c0b7-7e29-4c4e-97a5-4dc828ce9727 {offset = 0.047}
+                  => 'IfEqualLinkCondition @d8e7eff6-8dea-4e91-a90a-b42c6a352b05 {value = => 'Boolean @971b7658-8a0c-4dc3-ba3c-b65e00540976 true}, 
+                  => 'DisableLinkModifier @30bef3ba-6b08-4170-a0a9-3f7cc0c982ee void
                 }, 
-                target = {"data", -> @51527d78-6c5e-49df-978c-796352b2450b, "value"}
+                target = {"data", -> @48a5f784-7800-4228-a04a-96a1afb1219a, "activation"}
+              }, 
+              => 'ParameterLinkTarget @e16610fb-63b5-452c-89a5-eef90f10abc4 
+              {
+                label = "Manual Mode off -> Energy Chgt Detector trigger on", 
+                modifiers = 
+                {
+                  => 'IfEqualLinkCondition @48ef4f56-2dc4-4302-bef3-971ccd648025 {value = => 'Boolean @dcdcd55a-0834-457e-a39b-37d64f5ee114 false}, 
+                  => 'EnableLinkModifier @896fb901-7d70-428c-a95e-64e7d7cd219d void
+                }, 
+                target = {"data", -> @48a5f784-7800-4228-a04a-96a1afb1219a, "activation"}
+              }, 
+              => 'ParameterLinkTarget @545320da-bc96-4acb-96bb-eaa09114795c 
+              {
+                label = "Manual Mode on -> BPMx5 trigger off", 
+                modifiers = 
+                {
+                  => 'IfEqualLinkCondition @0df38e4e-99e5-4a89-9c09-444f76c6acf0 {value = => 'Boolean @38e5653a-c05b-4b5e-bb40-8c4079e73712 true}, 
+                  => 'DisableLinkModifier @e9ea8c9a-1868-4126-a8b6-d73665570990 void
+                }, 
+                target = {"data", -> @d552ab77-bebb-47b8-8521-c86e16a73451, "activation"}
+              }, 
+              => 'ParameterLinkTarget @6e3b504e-80d5-4ab7-b26f-1d3fe2391678 
+              {
+                label = "Manual Mode off -> BPMx5 trigger on", 
+                modifiers = 
+                {
+                  => 'IfEqualLinkCondition @8735eca9-3060-4218-854b-6b605a0af62c {value = => 'Boolean @94da94ba-a6a8-4e7f-9bc9-42de4127c93d false}, 
+                  => 'EnableLinkModifier @f68c1288-eb0d-4269-ba78-db600b3a4814 void
+                }, 
+                target = {"data", -> @d552ab77-bebb-47b8-8521-c86e16a73451, "activation"}
+              }, 
+              => 'ParameterLinkTarget @8e1e6b20-6e04-43e8-9f4c-2c8082a6c6b2 
+              {
+                label = "Manual Mode on -> report Mode Manual", 
+                modifiers = 
+                {
+                  => 'IfEqualLinkCondition @1a545f2d-f694-480b-8d10-dd63556547cc {value = => 'Boolean @11d2b95a-e2a0-4fd0-bfc5-c0513162c400 true}, 
+                  => 'SetConstantLinkModifier @3244effb-b9da-4e24-ab0f-2e911af9e215 {value = => 'String @fd2e9fc7-dc49-43ae-9c71-e5f3aa59b315 "Manual"}
+                }, 
+                target = {"data", -> @98fe9c89-dd61-4492-9fdf-a7fe83d993da, "value"}
+              }, 
+              => 'ParameterLinkTarget @0607ee21-cfaf-47da-b620-38faae57c201 
+              {
+                label = "Manual Mode off -> report Mode Parameters", 
+                modifiers = 
+                {
+                  => 'IfEqualLinkCondition @85c78860-79ea-458c-90ff-882f9d214de7 {value = => 'Boolean @8a4767b8-1fdb-4771-bbf0-bf94788f8d69 false}, 
+                  => 'SetConstantLinkModifier @3e1387e7-12e2-4c0f-bce1-7ac4d9a33980 {value = => 'String @618111c3-c40e-44d5-ae3c-a9a2f5067a11 "Parameters"}
+                }, 
+                target = {"data", -> @98fe9c89-dd61-4492-9fdf-a7fe83d993da, "value"}
               }
             }
           }, 
@@ -4072,104 +4066,6 @@ Ui RS Report"
               label = "Report Mode", 
               parameters = 
               {
-                => 'Parameter(Real) @43ecbaae-e9a1-45f1-892c-ee21a25b0ef8 
-                {
-                  label = "Sum CDP + CS", 
-                  targets = 
-                  {
-                    => 'ParameterLinkTarget @08403540-cfd3-42ca-b883-b9b4db8b9fff 
-                    {
-                      label = "-> offset of Energy -> CBT Proba, for Sum CDP + CS + CBT", 
-                      target = {"data", -> @8e2d5f91-2399-4d1b-b08e-68db6fa7b63f, "offset"}
-                    }, 
-                    => 'ParameterLinkTarget @f407ead0-8242-4919-a755-52444a7300a1 
-                    {
-                      label = "+ Energy -> CBT Proba -> Sum CDP + CS + CBT", 
-                      modifiers = 
-                      {
-                        => 'OffsetLinkModifier @524bb58a-1493-41cf-bc55-6cee0edf19ec {offset = 0.033}
-                      }, 
-                      target = {"data", -> @90d804b3-f336-4333-b576-1d4c0ab1bf86, "value"}
-                    }
-                  }, 
-                  expose = false, 
-                  value = 0.014
-                }, 
-                => 'Parameter(Real) @90d804b3-f336-4333-b576-1d4c0ab1bf86 
-                {
-                  label = "Sum CDP + CS + CBT", 
-                  targets = 
-                  {
-                    => 'ParameterLinkTarget @374117db-31eb-45a7-8bd4-b17bfe03918a 
-                    {
-                      label = "-> offset of BPMx5 -> Invert Proba, for Sum CDP + CS + CBT + Invert", 
-                      target = {"data", -> @50303291-1688-4e66-ad6c-2cc30074a054, "offset"}
-                    }, 
-                    => 'ParameterLinkTarget @4aba499f-577f-4122-8f22-7a1a006cc466 
-                    {
-                      label = "+ BPMx5 -> Invert Proba -> Sum CDP + CS + CBT + Invert", 
-                      modifiers = 
-                      {
-                        => 'OffsetLinkModifier @f9b702ad-c904-4f71-b495-b5609a140238 {offset = 0.}
-                      }, 
-                      target = {"data", -> @c39ed388-6712-4aba-a16e-66275c575924, "value"}
-                    }
-                  }, 
-                  expose = false, 
-                  value = 0.047
-                }, 
-                => 'Parameter(Real) @c39ed388-6712-4aba-a16e-66275c575924 
-                {
-                  label = "Sum CDP + CS + CBT + Invert", 
-                  targets = 
-                  {
-                    => 'ParameterLinkTarget @e892a88b-64f6-4a7b-b27e-07a2cdb17a11 
-                    {
-                      label = "-> offset of BPMx5 -> Shape Proba, for Proba Sum", 
-                      target = {"data", -> @ab41c0b7-7e29-4c4e-97a5-4dc828ce9727, "offset"}
-                    }, 
-                    => 'ParameterLinkTarget @3dda5895-c1b7-4c6b-bee0-ebd093fba9e8 
-                    {
-                      label = "+ BPMx5 -> Shape Proba -> Proba Sum", 
-                      modifiers = 
-                      {
-                        => 'OffsetLinkModifier @cfc2b538-622d-4f1c-b17f-c1665e60630f {offset = 0.}
-                      }, 
-                      target = {"data", -> @51527d78-6c5e-49df-978c-796352b2450b, "value"}
-                    }
-                  }, 
-                  expose = false, 
-                  value = 0.047
-                }, 
-                => 'Parameter(Real) @51527d78-6c5e-49df-978c-796352b2450b 
-                {
-                  label = "Proba Sum", 
-                  targets = 
-                  {
-                    => 'ParameterLinkTarget @1a1eb373-9071-456e-9d8f-ffb72a48a131 
-                    {
-                      label = "Sum <= 0 -> Manual", 
-                      modifiers = 
-                      {
-                        => 'IfLessThanOrEqualLinkCondition @db20599e-4b26-4393-801c-e79737ed7194 {value = => 'Real @1664cfa4-3218-4b1a-9ca2-87e7a9dc04ee 0.}, 
-                        => 'SetConstantLinkModifier @8eb61af3-919b-4c98-af0b-ab2fa78ad66d {value = => 'String @b12ad820-760d-450d-b18a-7eadf14e1aef "Manual"}
-                      }, 
-                      target = {"data", -> @98fe9c89-dd61-4492-9fdf-a7fe83d993da, "value"}
-                    }, 
-                    => 'ParameterLinkTarget @1385dcf7-9efd-4a62-a41e-96510fe00932 
-                    {
-                      label = "Sum > 0 -> Parameters", 
-                      modifiers = 
-                      {
-                        => 'IfGreaterThanLinkCondition @cd6c8227-31a4-4e3d-9560-92603ae49191 {value = => 'Real @0a89540f-1084-4bdd-9575-19343d85f227 0.}, 
-                        => 'SetConstantLinkModifier @f5b90491-8285-4998-9fbd-54560239f384 {value = => 'String @f80a63b2-c78c-49ea-8b7c-67c03570221d "Parameters"}
-                      }, 
-                      target = {"data", -> @98fe9c89-dd61-4492-9fdf-a7fe83d993da, "value"}
-                    }
-                  }, 
-                  expose = false, 
-                  value = 0.047
-                }, 
                 => 'Parameter(String) @98fe9c89-dd61-4492-9fdf-a7fe83d993da 
                 {
                   label = "Mode", 
