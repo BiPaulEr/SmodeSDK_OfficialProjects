@@ -11,6 +11,72 @@
         label = "MainParameters", 
         parameters = 
         {
+          => 'Parameter(PositiveInteger) @4c1b5d21-307f-4a19-b8b8-f4a88bcc5108 
+          {
+            label = "Numero", 
+            targets = 
+            {
+              => 'ParameterLinkTarget @f6e226b2-f4a7-4cb5-b70d-602fc2ce87d4 
+              {
+                label = "Numero -> OrchestratorMidi Numero", 
+                target = {"data", -> @b1f3796a-fd8b-4f29-8718-68153b017061, "value"}
+              }, 
+              => 'ParameterLinkTarget @422ac583-4572-4afe-bf7f-386fa48556ac 
+              {
+                label = "Numero -> OSC report name", 
+                modifiers = 
+                {
+                  => 'ToStringLinkModifier @e603c41a-0e3e-4fd3-b423-73668a9635e7 void, 
+                  => 'AppendStringLinkModifier @3c19e884-6e62-49d9-844d-cef901bceb90 
+                  {
+                    string = "2D Modifier ", 
+                    appendBefore = true
+                  }
+                }, 
+                target = {"data", -> @e4ada7f2-c2f1-483e-a5da-34a7eddc0d04, "label"}
+              }, 
+              => 'ParameterLinkTarget @bc7cd432-bed1-4cbd-86df-e454f163cd00 
+              {
+                label = "Numero != 99 -> OSC report on", 
+                modifiers = 
+                {
+                  => 'IfNotEqualLinkCondition @26a1d0d3-663e-4e7e-9ad5-c5a62cebab96 
+                  {
+                    value = => 'PositiveInteger @88ff2d1d-0a66-48f4-bd17-1ec9ab200ad0 99
+                  }, 
+                  => 'EnableLinkModifier @a3a1f2a7-2ebd-4b33-95d3-2db5c5c6b384 void
+                }, 
+                target = {"data", -> @34796a2d-733b-4aec-9573-91093740308f, "activation"}
+              }, 
+              => 'ParameterLinkTarget @e7153327-deda-4fc3-840e-041bc627f646 
+              {
+                label = "Numero = 99 -> OSC report off", 
+                modifiers = 
+                {
+                  => 'IfEqualLinkCondition @bae8a834-35d3-45ee-9ac1-4e60c20868a5 
+                  {
+                    value = => 'PositiveInteger @2af3119a-b0d1-471c-81cf-c5c0e7a08d52 99
+                  }, 
+                  => 'DisableLinkModifier @49f9134b-1206-457f-abaa-b8d5b234c931 void
+                }, 
+                target = {"data", -> @34796a2d-733b-4aec-9573-91093740308f, "activation"}
+              }
+            }, 
+            value = 99
+          }, 
+          => 'Parameter(Real) @d202b2cd-1403-4dee-a3e9-383ae06dee9c 
+          {
+            label = "Menu", 
+            targets = 
+            {
+              => 'ParameterLinkTarget @8b35a842-6d10-4b7c-b53b-4bf41a4c4f1e 
+              {
+                label = "Menu -> OrchestratorMidi Menu", 
+                target = {"data", -> @beb45b25-97e2-4e26-8b7c-21a78415de5b, "value"}
+              }
+            }, 
+            value = 0.
+          }, 
           => 'Parameter(Percentage) @312124bd-f349-41d2-b4f5-5d0c1f1387a2 
           {
             label = "BankSelector", 
@@ -126,17 +192,6 @@
             }, 
             value = 0.791666666667
           }, 
-          => 'Parameter(ActivationState) @e4ada7f2-aabb-483e-a5da-8b6f02388988 
-          {
-            label = "MidiPocket To RS Activation", 
-            targets = 
-            {
-              => 'ParameterLinkTarget @e4ada7f2-7e8a-483e-a5da-30b649a01aa9 
-              {
-                target = {"data", -> @e4ada7f2-e63e-483e-a5da-be8b5a0a1e6d, "activation"}
-              }
-            }
-          }, 
           => 'Parameter(Percentage) @e4ada7f2-6ee4-483e-a5da-c3390fc9e19b 
           {
             label = "Energy -> CDP Proba", 
@@ -177,35 +232,223 @@
           }, 
           => 'Parameter(Percentage) @e4ada7f2-1a93-483e-a5da-1069b32db264 
           {
-            label = "BPMx5 -> Modificator Proba", 
+            label = "BPMx5 -> Invert Proba", 
             targets = 
             {
               => 'ParameterLinkTarget @e4ada7f2-07bb-483e-a5da-6c67f3e010bf 
               {
-                label = "BPMx5 -> Modificator Proba", 
+                label = "BPMx5 -> Invert Proba", 
                 target = {"data", -> @e4ada7f2-c5be-483e-a5da-5a601c1f3cad, "probability"}
               }
             }
           }, 
           => 'Parameter(Percentage) @e4ada7f2-fa49-483e-a5da-623f843c2e85 
           {
-            label = "BPMx5 -> Invert Proba", 
+            label = "BPMx5 -> Shape Proba", 
             targets = 
             {
               => 'ParameterLinkTarget @e4ada7f2-0757-483e-a5da-fc90f691e0d0 
               {
-                label = "BPMx5 -> Invert Proba", 
+                label = "BPMx5 -> Shape Proba", 
                 target = {"data", -> @e4ada7f2-cfdd-483e-a5da-66977ce6c06e, "probability"}
               }
             }
           }, 
           => 'Parameter(WeakPointer(Tool)) @99868033-92e3-4ff7-af3d-3a0a35c6f80f 
           {
+            label = "Audio Bands", 
             targets = 
             {
               => 'ParameterLinkTarget @588e22fc-5ac4-4bba-9465-2ec7a1604dfe 
               {
                 target = {"data", -> @d1bdb9f0-a281-4549-a763-8fb4fc13f23b, "audioBands"}
+              }
+            }
+          }
+        }
+      }, 
+      => 'LinkBank @74a7897e-c9ab-4231-996e-64c1ac86bb04 
+      {
+        label = "From OrchestratorMidi", 
+        links = 
+        {
+          => @2ece5360-948e-40ab-b292-5491824e52ae 
+          {
+            label = "Energy -> CDP Proba (Pocket CC6)", 
+            source = => 'ParameterLinkSource @164e7619-0116-439d-a14f-67b83d715f8a 
+            {
+              target = {"data", -> @e6e681bf-5587-4061-b559-c2c64b32b7bd, "value"}
+            }, 
+            targets = 
+            {
+              => 'ParameterLinkTarget @28f69f32-ab67-42e6-ba06-e65f44586c15 
+              {
+                target = {"data", -> @e4ada7f2-6ee4-483e-a5da-c3390fc9e19b, "value"}
+              }
+            }
+          }, 
+          => @372960ab-146e-4a9d-879e-0e2c1c792879 
+          {
+            label = "Energy -> CS Proba (Pocket CC7)", 
+            source = => 'ParameterLinkSource @2e6eb2a6-d734-4b41-84c3-5415a741f399 
+            {
+              target = {"data", -> @1334d445-6c8b-4de8-9af3-23764fc8a50f, "value"}
+            }, 
+            targets = 
+            {
+              => 'ParameterLinkTarget @1d35b340-d226-4c72-8f00-ec08916806ac 
+              {
+                target = {"data", -> @e4ada7f2-2431-483e-a5da-35cefe418f1d, "value"}
+              }
+            }
+          }, 
+          => @679c9504-653c-4a4a-8270-f426bc92c99c 
+          {
+            label = "Energy -> CBT Proba (Pocket CC8)", 
+            source = => 'ParameterLinkSource @d5105f06-f0ef-4a9c-b697-e49f04d9c6d7 
+            {
+              target = {"data", -> @6a5c8526-c113-43e8-8ea9-0a9df8519d35, "value"}
+            }, 
+            targets = 
+            {
+              => 'ParameterLinkTarget @2b3a35f5-45e0-4d9f-8295-34bc882bb3d3 
+              {
+                target = {"data", -> @e4ada7f2-da44-483e-a5da-6e9d8fb6496f, "value"}
+              }
+            }
+          }, 
+          => @c36e2daf-fa73-47eb-9e53-09b213ac32f3 
+          {
+            label = "BPMx5 -> Shape Proba (Pocket CC9)", 
+            source = => 'ParameterLinkSource @2d4801af-82b9-47cf-8f96-c55546c5108b 
+            {
+              target = {"data", -> @37b7e162-5d21-42b1-b8ef-aab8ed55a327, "value"}
+            }, 
+            targets = 
+            {
+              => 'ParameterLinkTarget @33785193-4bbb-4435-a83b-ac0a1015cbba 
+              {
+                target = {"data", -> @e4ada7f2-fa49-483e-a5da-623f843c2e85, "value"}
+              }
+            }
+          }, 
+          => @69e87486-1271-475c-bb5b-bad9e1eaba1b 
+          {
+            label = "BPMx5 -> Invert Proba (Pocket CC10)", 
+            source = => 'ParameterLinkSource @3551f1ee-e095-43ae-adcf-3ea50ed98158 
+            {
+              target = {"data", -> @3380644f-1fba-49c3-843a-129e256c0d00, "value"}
+            }, 
+            targets = 
+            {
+              => 'ParameterLinkTarget @48f141e5-4846-4fe9-9902-a0ae54fcbb6f 
+              {
+                target = {"data", -> @e4ada7f2-1a93-483e-a5da-1069b32db264, "value"}
+              }
+            }
+          }, 
+          => @567c9026-477d-46d8-a9d9-5cd5980e1ead 
+          {
+            label = "CDP (Pocket CC26)", 
+            source = => 'ParameterLinkSource @99ee916d-0126-4ab8-a2ca-90b91f751448 
+            {
+              target = {"data", -> @88f5309f-a24f-47e9-bb64-da2da3127b16, "value"}
+            }, 
+            targets = 
+            {
+              => 'ParameterLinkTarget @54ea29ef-0b46-4a48-b009-5aaadd620121 
+              {
+                target = {"data", -> @e4ada7f2-cb84-483e-a5da-6f926d395a87, "value"}
+              }
+            }
+          }, 
+          => @b8ea4527-525b-4faa-bda5-5d3af5972fdc 
+          {
+            label = "CS (Pocket CC27)", 
+            source = => 'ParameterLinkSource @75fa7745-033f-4977-830a-00a109d65957 
+            {
+              target = {"data", -> @e492c0ab-bec0-45b0-af3e-98f687c4ded7, "value"}
+            }, 
+            targets = 
+            {
+              => 'ParameterLinkTarget @e2b14318-947c-4d2d-b2db-1324ec0351d5 
+              {
+                target = {"data", -> @e4ada7f2-39b6-483e-a5da-cf34f553376d, "value"}
+              }
+            }
+          }, 
+          => @9b8674f9-ba18-496a-8eb8-6120bba15279 
+          {
+            label = "CBT (Pocket CC28)", 
+            source = => 'ParameterLinkSource @d6ddeea6-f32f-44eb-85bb-75b6ef24da96 
+            {
+              target = {"data", -> @2d444d31-82bf-465a-a1cb-8416dc13dbd8, "value"}
+            }, 
+            targets = 
+            {
+              => 'ParameterLinkTarget @805bd3bb-5972-40aa-99e2-cfb258a29874 
+              {
+                target = {"data", -> @e4ada7f2-e447-483e-a5da-2082106466bf, "value"}
+              }
+            }
+          }, 
+          => @f2999735-5ad8-473f-853e-afc9ffa9d677 
+          {
+            label = "Invert (Pocket CC29)", 
+            source = => 'ParameterLinkSource @86fb4c20-1778-4a19-a667-81d305563953 
+            {
+              target = {"data", -> @20029e8e-4ecd-4c68-8ac8-041cbda6eb52, "value"}
+            }, 
+            targets = 
+            {
+              => 'ParameterLinkTarget @b29ea4d1-a4c6-4762-a33e-3cf498959c41 
+              {
+                target = {"data", -> @e4ada7f2-8e88-483e-a5da-6f2591c7ed71, "value"}
+              }
+            }
+          }, 
+          => @81953900-c833-44f9-888a-1f5eecec860d 
+          {
+            label = "Shape (Pocket CC30)", 
+            source = => 'ParameterLinkSource @ffcca4f0-24a6-4157-8b3d-faee611f70d0 
+            {
+              target = {"data", -> @a0b72d80-f254-4029-b20f-61539db57147, "value"}
+            }, 
+            targets = 
+            {
+              => 'ParameterLinkTarget @80496a00-4dc2-4a50-8dde-b15b6ed226da 
+              {
+                target = {"data", -> @e4ada7f2-6506-483e-a5da-cfeef2f50e06, "value"}
+              }
+            }
+          }, 
+          => @9a8bfae0-cc6f-4a64-936e-e0d4dc6603e5 
+          {
+            label = "Rep (Pocket CC31)", 
+            source = => 'ParameterLinkSource @372cc2ba-4dba-427c-9ec4-74c3787f8a0b 
+            {
+              target = {"data", -> @0f2817e8-badd-4754-8fef-92acecae5735, "value"}
+            }, 
+            targets = 
+            {
+              => 'ParameterLinkTarget @c2bd90ef-009b-4884-9cce-aa7b1e081948 
+              {
+                target = {"data", -> @e4ada7f2-d4de-483e-a5da-35536dadaf5d, "value"}
+              }
+            }
+          }, 
+          => @c2a3ee22-87e5-40d0-ac00-e6cde0c8880f 
+          {
+            label = "Bank Selector (Pocket CC22)", 
+            source = => 'ParameterLinkSource @8456a26d-f94b-46f0-be31-04b0ee699a67 
+            {
+              target = {"data", -> @32e6d879-32e9-4ea0-a1f9-ae1459414f0f, "value"}
+            }, 
+            targets = 
+            {
+              => 'ParameterLinkTarget @0493393a-1af4-4ecc-8767-ea079adb6715 
+              {
+                target = {"data", -> @312124bd-f349-41d2-b4f5-5d0c1f1387a2, "value"}
               }
             }
           }
@@ -263,14 +506,14 @@
         label = "Shape", 
         expose = false, 
         orchestrator = {"data", -> @f21f5353-2931-4b26-b2c2-7dad42819f76}, 
-        bridge = {"data", -> @ac4bf30b-9461-4984-ae66-9d81b09c903c}
+        bridge = {"data", -> @d1bdb9f0-a281-4549-a763-8fb4fc13f23b}
       }, 
       => 'BPMSlotFunctionInvertModificator @21077a3f-7e11-4f76-9343-2f7bfe7ad5b3 
       {
         label = "Invert", 
         expose = false, 
         orchestrator = {"data", -> @f21f5353-2931-4b26-b2c2-7dad42819f76}, 
-        bridge = {"data", -> @ac4bf30b-9461-4984-ae66-9d81b09c903c}
+        bridge = {"data", -> @d1bdb9f0-a281-4549-a763-8fb4fc13f23b}
       }, 
       => 'VirtualParameterBankOrchestrator @f21f5353-2931-4b26-b2c2-7dad42819f76 
       {
@@ -1749,6 +1992,95 @@
       }, 
       layers = 
       {
+        => 'TextureLayer @ca1e5f15-c8b1-4173-8edd-939d297d31c8 
+        {
+          label = "OrchestratorMidi", 
+          generator = => 'ReferenceTextureGenerator @aaa3f086-49db-47f6-aa4b-4635d537635b 
+          {
+            extractor = => 'Parametric2dPlacement @4939bb20-0920-427a-baa1-18a9c8e08e78 
+            {
+              scale = => 'SizePlacement2dScale @d39c7d2e-85ce-49f7-8982-1be876151e06 {size = {width = 1., height = 1., ratio = 1.}}
+            }, 
+            referencer = 
+            {
+              address = {location = "external", file = {path = "2026/Utility/OrchestratorMidi.compo"}}, 
+              dynamicVariables = 
+              {
+                => 'DynamicVariable(PositiveInteger) @b1f3796a-fd8b-4f29-8718-68153b017061 
+                {
+                  dynamicVariableSignature = {friendlyName = "Numero"}, 
+                  value = 99
+                }, 
+                => 'DynamicVariable(Real) @beb45b25-97e2-4e26-8b7c-21a78415de5b 
+                {
+                  dynamicVariableSignature = {friendlyName = "Menu"}, 
+                  value = 0.
+                }, 
+                => 'DynamicVariable(Percentage) @e6e681bf-5587-4061-b559-c2c64b32b7bd 
+                {
+                  dynamicVariableSignature = {friendlyName = "Energy -> CDP Proba"}, 
+                  value = 0.
+                }, 
+                => 'DynamicVariable(Percentage) @1334d445-6c8b-4de8-9af3-23764fc8a50f 
+                {
+                  dynamicVariableSignature = {friendlyName = "Energy -> CS Proba"}, 
+                  value = 0.
+                }, 
+                => 'DynamicVariable(Percentage) @6a5c8526-c113-43e8-8ea9-0a9df8519d35 
+                {
+                  dynamicVariableSignature = {friendlyName = "Energy -> CBT Proba"}, 
+                  value = 0.
+                }, 
+                => 'DynamicVariable(Percentage) @37b7e162-5d21-42b1-b8ef-aab8ed55a327 
+                {
+                  dynamicVariableSignature = {friendlyName = "BPMx5 -> Shape Proba"}, 
+                  value = 0.
+                }, 
+                => 'DynamicVariable(Percentage) @3380644f-1fba-49c3-843a-129e256c0d00 
+                {
+                  dynamicVariableSignature = {friendlyName = "BPMx5 -> Invert Proba"}, 
+                  value = 0.
+                }, 
+                => 'DynamicVariable(Trigger) @88f5309f-a24f-47e9-bb64-da2da3127b16 
+                {
+                  dynamicVariableSignature = {friendlyName = "CDP"}
+                }, 
+                => 'DynamicVariable(Trigger) @e492c0ab-bec0-45b0-af3e-98f687c4ded7 
+                {
+                  dynamicVariableSignature = {friendlyName = "CS"}
+                }, 
+                => 'DynamicVariable(Trigger) @2d444d31-82bf-465a-a1cb-8416dc13dbd8 
+                {
+                  dynamicVariableSignature = {friendlyName = "CBT"}
+                }, 
+                => 'DynamicVariable(Trigger) @20029e8e-4ecd-4c68-8ac8-041cbda6eb52 
+                {
+                  dynamicVariableSignature = {friendlyName = "Invert"}
+                }, 
+                => 'DynamicVariable(Trigger) @a0b72d80-f254-4029-b20f-61539db57147 
+                {
+                  dynamicVariableSignature = {friendlyName = "Shape"}
+                }, 
+                => 'DynamicVariable(Trigger) @0f2817e8-badd-4754-8fef-92acecae5735 
+                {
+                  dynamicVariableSignature = {friendlyName = "Rep"}
+                }, 
+                => 'DynamicVariable(Percentage) @32e6d879-32e9-4ea0-a1f9-ae1459414f0f 
+                {
+                  dynamicVariableSignature = {friendlyName = "Bank Selector"}, 
+                  value = 0.
+                }
+              }
+            }
+          }, 
+          renderer = => 'SingleTextureRenderer @7f35f017-b88c-4f83-bd5c-463fe79362f4 
+          {
+            placement = => 'Parametric2dPlacement @207adda5-3817-4ae7-9a90-87e395f04699 
+            {
+              scale = => 'ScaleFactorPlacement2dScale @e4ffbd0b-34b9-4ed0-a107-8cb41a1ff498 void
+            }
+          }
+        }, 
         => 'TextureLayer @e39956e2-8303-478d-a871-3e1ee73634f9 
         {
           generator = => 'Compo @e4ada7f2-dd1a-483e-a5da-8ba722a882c2 
@@ -1897,299 +2229,11 @@
                   }
                 }
               }, 
-              => 'LinkBank @e4ada7f2-e63e-483e-a5da-be8b5a0a1e6d 
+              => 'LinkBank @919b7f23-41c5-4278-9fa5-05c7c8f58880 
               {
-                label = "Pocket To RS", 
+                label = "OSC Report", 
                 links = 
                 {
-                  => @e4ada7f2-9d89-483e-a5da-5af2ac1af8e1 
-                  {
-                    label = "BPMx5 -> Invert Proba  C1C9", 
-                    source = => 'SinglePrecisionDeviceLinkSource @e4ada7f2-a225-483e-a5da-5b0049f2da7e 
-                    {
-                      modifiers = 
-                      {
-                        => 'ToPercentageLinkModifier @e4ada7f2-9e92-483e-a5da-66ceb7d42dd7 {maximum = 127.}
-                      }, 
-                      device = {factory = "Remote Control", deviceName = "Pocket Control"}, 
-                      controllerIdentifier = => 'MidiControllerIdentifier @e4ada7f2-0eaf-483e-a5da-14a70130359c 
-                      {
-                        channel = 1, 
-                        controller = 9
-                      }
-                    }, 
-                    targets = 
-                    {
-                      => 'ParameterLinkTarget @e4ada7f2-8e3e-483e-a5da-58608cbb238d 
-                      {
-                        target = {"data", -> @e4ada7f2-fa49-483e-a5da-623f843c2e85, "value"}
-                      }
-                    }
-                  }, 
-                  => @e4ada7f2-1814-483e-a5da-5e8888daf0c4 
-                  {
-                    label = "BPMx5 -> Modificator  C1C10", 
-                    source = => 'SinglePrecisionDeviceLinkSource @e4ada7f2-f0e5-483e-a5da-465bbb110815 
-                    {
-                      modifiers = 
-                      {
-                        => 'ToPercentageLinkModifier @e4ada7f2-9987-483e-a5da-74801f6617f2 {maximum = 127.}
-                      }, 
-                      device = {factory = "Remote Control", deviceName = "Pocket Control"}, 
-                      controllerIdentifier = => 'MidiControllerIdentifier @e4ada7f2-7fed-483e-a5da-6d252ac7551b 
-                      {
-                        channel = 1, 
-                        controller = 10
-                      }
-                    }, 
-                    targets = 
-                    {
-                      => 'ParameterLinkTarget @e4ada7f2-2a1f-483e-a5da-5e001045dcb0 
-                      {
-                        target = {"data", -> @e4ada7f2-1a93-483e-a5da-1069b32db264, "value"}
-                      }
-                    }
-                  }, 
-                  => @e4ada7f2-c5ec-483e-a5da-2cd03056c323 
-                  {
-                    label = "Energy -> CDP Proba C1C17", 
-                    source = => 'SinglePrecisionDeviceLinkSource @e4ada7f2-57be-483e-a5da-1c38cbc31a98 
-                    {
-                      modifiers = 
-                      {
-                        => 'ToPercentageLinkModifier @e4ada7f2-f7e1-483e-a5da-4bbd69aa8af9 {maximum = 127.}
-                      }, 
-                      device = {factory = "Remote Control", deviceName = "Pocket Control"}, 
-                      controllerIdentifier = => 'MidiControllerIdentifier @e4ada7f2-87b0-483e-a5da-e65ed6926a36 
-                      {
-                        channel = 1, 
-                        controller = 6
-                      }
-                    }, 
-                    targets = 
-                    {
-                      => 'ParameterLinkTarget @e4ada7f2-af5d-483e-a5da-3f8dbb7b65ef 
-                      {
-                        target = {"data", -> @e4ada7f2-6ee4-483e-a5da-c3390fc9e19b, "value"}
-                      }
-                    }
-                  }, 
-                  => @e4ada7f2-e909-483e-a5da-a1b909fcbade 
-                  {
-                    label = "Energy -> CS Proba C1C18", 
-                    source = => 'SinglePrecisionDeviceLinkSource @e4ada7f2-a0ab-483e-a5da-b6725c5ca4b7 
-                    {
-                      modifiers = 
-                      {
-                        => 'ToPercentageLinkModifier @e4ada7f2-a05f-483e-a5da-fc8ed391b2fc {maximum = 127.}
-                      }, 
-                      device = {factory = "Remote Control", deviceName = "Pocket Control"}, 
-                      controllerIdentifier = => 'MidiControllerIdentifier @e4ada7f2-e5d3-483e-a5da-aa24251b3f6d 
-                      {
-                        channel = 1, 
-                        controller = 7
-                      }
-                    }, 
-                    targets = 
-                    {
-                      => 'ParameterLinkTarget @e4ada7f2-d74f-483e-a5da-d6be295e2d2a 
-                      {
-                        target = {"data", -> @e4ada7f2-2431-483e-a5da-35cefe418f1d, "value"}
-                      }
-                    }
-                  }, 
-                  => @e4ada7f2-7019-483e-a5da-55c8b9cc89f5 
-                  {
-                    label = "Energy -> CBT Proba C1C19", 
-                    source = => 'SinglePrecisionDeviceLinkSource @e4ada7f2-0fb0-483e-a5da-4df84394e052 
-                    {
-                      modifiers = 
-                      {
-                        => 'ToPercentageLinkModifier @e4ada7f2-d35d-483e-a5da-c49d35efa7fb {maximum = 127.}
-                      }, 
-                      device = {factory = "Remote Control", deviceName = "Pocket Control"}, 
-                      controllerIdentifier = => 'MidiControllerIdentifier @e4ada7f2-2594-483e-a5da-3211bf73f610 
-                      {
-                        channel = 1, 
-                        controller = 8
-                      }
-                    }, 
-                    targets = 
-                    {
-                      => 'ParameterLinkTarget @e4ada7f2-4b3d-483e-a5da-3a6adc31b5d1 
-                      {
-                        target = {"data", -> @e4ada7f2-da44-483e-a5da-6e9d8fb6496f, "value"}
-                      }
-                    }
-                  }, 
-                  => @e4ada7f2-6009-483e-a5da-17f0082887ae 
-                  {
-                    label = "Rep C1C31", 
-                    source = => 'SinglePrecisionDeviceLinkSource @e4ada7f2-761b-483e-a5da-700c1b03d4c7 
-                    {
-                      modifiers = 
-                      {
-                        => 'IfEqualLinkCondition @e4ada7f2-6508-483e-a5da-6546388fe94c 
-                        {
-                          value = => 'PositiveInteger7Bits @e4ada7f2-07a1-483e-a5da-bfe875f3fb3d 127
-                        }, 
-                        => 'TrigLinkModifier @e4ada7f2-f900-483e-a5da-696e251fbf3a void
-                      }, 
-                      device = {factory = "Remote Control", deviceName = "Pocket Control"}, 
-                      controllerIdentifier = => 'MidiControllerIdentifier @e4ada7f2-49fb-483e-a5da-58099517e7c3 
-                      {
-                        channel = 1, 
-                        controller = 31
-                      }
-                    }, 
-                    targets = 
-                    {
-                      => 'ParameterLinkTarget @e4ada7f2-cc4e-483e-a5da-d0fbc147eab8 
-                      {
-                        target = {"data", -> @e4ada7f2-d4de-483e-a5da-35536dadaf5d, "value"}
-                      }
-                    }
-                  }, 
-                  => @e4ada7f2-2202-483e-a5da-ed48a1983b8f 
-                  {
-                    label = "CDP C1C26", 
-                    source = => 'SinglePrecisionDeviceLinkSource @e4ada7f2-b748-483e-a5da-8174d47b63b4 
-                    {
-                      modifiers = 
-                      {
-                        => 'IfEqualLinkCondition @e4ada7f2-fe79-483e-a5da-274eaa458085 
-                        {
-                          value = => 'PositiveInteger7Bits @e4ada7f2-29b7-483e-a5da-f494a90b8d22 127
-                        }, 
-                        => 'TrigLinkModifier @e4ada7f2-16f8-483e-a5da-e73ec136360b void
-                      }, 
-                      device = {factory = "Remote Control", deviceName = "Pocket Control"}, 
-                      controllerIdentifier = => 'MidiControllerIdentifier @e4ada7f2-6a74-483e-a5da-1041a0739260 
-                      {
-                        channel = 1, 
-                        controller = 26
-                      }
-                    }, 
-                    targets = 
-                    {
-                      => 'ParameterLinkTarget @e4ada7f2-cb9a-483e-a5da-6464bf815161 
-                      {
-                        target = {"data", -> @e4ada7f2-cb84-483e-a5da-6f926d395a87, "value"}
-                      }
-                    }
-                  }, 
-                  => @e4ada7f2-aeac-483e-a5da-a6f8df99522c 
-                  {
-                    label = "CDP C1C27", 
-                    source = => 'SinglePrecisionDeviceLinkSource @e4ada7f2-3be6-483e-a5da-cac4aa7a0a17 
-                    {
-                      modifiers = 
-                      {
-                        => 'IfEqualLinkCondition @e4ada7f2-72d7-483e-a5da-6cfed444e926 
-                        {
-                          value = => 'PositiveInteger7Bits @e4ada7f2-a519-483e-a5da-bf24d70ae481 127
-                        }, 
-                        => 'TrigLinkModifier @e4ada7f2-9a56-483e-a5da-ac8ebf375fa8 void
-                      }, 
-                      device = {factory = "Remote Control", deviceName = "Pocket Control"}, 
-                      controllerIdentifier = => 'MidiControllerIdentifier @e4ada7f2-e6da-483e-a5da-5bf1de72fbc3 
-                      {
-                        channel = 1, 
-                        controller = 27
-                      }
-                    }, 
-                    targets = 
-                    {
-                      => 'ParameterLinkTarget @e4ada7f2-4734-483e-a5da-2fd4c18038c2 
-                      {
-                        target = {"data", -> @e4ada7f2-39b6-483e-a5da-cf34f553376d, "value"}
-                      }
-                    }
-                  }, 
-                  => @e4ada7f2-be27-483e-a5da-84325adf3d68 
-                  {
-                    label = "CBT C1C28", 
-                    source = => 'SinglePrecisionDeviceLinkSource @e4ada7f2-2b6d-483e-a5da-e80e2f3c6553 
-                    {
-                      modifiers = 
-                      {
-                        => 'IfEqualLinkCondition @e4ada7f2-625c-483e-a5da-4e3451028662 
-                        {
-                          value = => 'PositiveInteger7Bits @e4ada7f2-b592-483e-a5da-9dee524c8bc5 127
-                        }, 
-                        => 'TrigLinkModifier @e4ada7f2-8add-483e-a5da-8e443a7130ec void
-                      }, 
-                      device = {factory = "Remote Control", deviceName = "Pocket Control"}, 
-                      controllerIdentifier = => 'MidiControllerIdentifier @e4ada7f2-f651-483e-a5da-793b5b349487 
-                      {
-                        channel = 1, 
-                        controller = 28
-                      }
-                    }, 
-                    targets = 
-                    {
-                      => 'ParameterLinkTarget @e4ada7f2-57bf-483e-a5da-0d1e44c65786 
-                      {
-                        target = {"data", -> @e4ada7f2-e447-483e-a5da-2082106466bf, "value"}
-                      }
-                    }
-                  }, 
-                  => @e4ada7f2-ac41-483e-a5da-8f39277a66b8 
-                  {
-                    label = "Invert C1C29", 
-                    source = => 'SinglePrecisionDeviceLinkSource @e4ada7f2-390b-483e-a5da-e30552993e83 
-                    {
-                      modifiers = 
-                      {
-                        => 'IfEqualLinkCondition @e4ada7f2-703a-483e-a5da-453f2ca7ddb2 
-                        {
-                          value = => 'PositiveInteger7Bits @e4ada7f2-a7f4-483e-a5da-96e52fe9d015 127
-                        }, 
-                        => 'TrigLinkModifier @e4ada7f2-98bb-483e-a5da-854f47d46b3c void
-                      }, 
-                      device = {factory = "Remote Control", deviceName = "Pocket Control"}, 
-                      controllerIdentifier = => 'MidiControllerIdentifier @e4ada7f2-e437-483e-a5da-72302691cf57 
-                      {
-                        channel = 1, 
-                        controller = 29
-                      }
-                    }, 
-                    targets = 
-                    {
-                      => 'ParameterLinkTarget @e4ada7f2-45d9-483e-a5da-061539630c56 
-                      {
-                        target = {"data", -> @e4ada7f2-8e88-483e-a5da-6f2591c7ed71, "value"}
-                      }
-                    }
-                  }, 
-                  => @e4ada7f2-dbcc-483e-a5da-36fd0bd02b2b 
-                  {
-                    label = "Modificator C1C30", 
-                    source = => 'SinglePrecisionDeviceLinkSource @e4ada7f2-4e86-483e-a5da-5ac17e337310 
-                    {
-                      modifiers = 
-                      {
-                        => 'IfEqualLinkCondition @e4ada7f2-07b7-483e-a5da-fcfb000d9021 
-                        {
-                          value = => 'PositiveInteger7Bits @e4ada7f2-d079-483e-a5da-2f2103439d86 127
-                        }, 
-                        => 'TrigLinkModifier @e4ada7f2-ef36-483e-a5da-3c8b6b7e26af void
-                      }, 
-                      device = {factory = "Remote Control", deviceName = "Pocket Control"}, 
-                      controllerIdentifier = => 'MidiControllerIdentifier @e4ada7f2-93ba-483e-a5da-cbf40a3b82c4 
-                      {
-                        channel = 1, 
-                        controller = 30
-                      }
-                    }, 
-                    targets = 
-                    {
-                      => 'ParameterLinkTarget @e4ada7f2-3254-483e-a5da-bfd115c941c5 
-                      {
-                        target = {"data", -> @e4ada7f2-6506-483e-a5da-cfeef2f50e06, "value"}
-                      }
-                    }
-                  }, 
                   => @ae082994-df0a-452a-8d34-7de1fa8e678d 
                   {
                     source = => 'ParameterLinkSource @a32e3159-faf5-4d8a-8527-942e345b423d 
@@ -2231,7 +2275,7 @@ Ui RS Report"
               }, 
               => 'ListObjectStateUi @e4ada7f2-c2f1-483e-a5da-34a7eddc0d04 
               {
-                label = "2D Modifier", 
+                label = "2D Modifier 99", 
                 entries = 
                 {
                   => @8deb14f1-90e7-466e-a49e-e82f32a132dd {target = {"data", -> @f21f5353-2931-4b26-b2c2-7dad42819f76, "stateParameters"}}, 
@@ -2283,54 +2327,28 @@ Ui RS Report"
                   => @adb88de6-3f2e-4146-8c26-598dd0ce5970 
                   {
                     target = {"data", -> @e4ada7f2-1a93-483e-a5da-1069b32db264, "value"}, 
-                    key = "BPMx5 -> Modificator Proba"
+                    key = "BPMx5 -> Invert Proba"
                   }, 
                   => @5b8ef74f-c02f-47d9-b754-848fd358ad23 
                   {
                     target = {"data", -> @e4ada7f2-fa49-483e-a5da-623f843c2e85, "value"}, 
-                    key = "BPMx5 -> Invert Proba"
+                    key = "BPMx5 -> Shape Proba"
+                  }, 
+                  => @6f8bf954-5f7d-47f2-aac5-7272d9363d4c 
+                  {
+                    target = {"data", -> @4c1b5d21-307f-4a19-b8b8-f4a88bcc5108, "value"}, 
+                    key = "Numero"
                   }
                 }, 
-                autoUpdate = true, 
-                state = "{ \"Identifier\": \"2D Modifier\",
-\"State Parameters\": \"Custom Blur Intensity(x3), Interlace Mirror.fs Intensity(x1), Glitch Shifter.fs Intensity(x1)\",
-\"Bank State Selected\": \"\",
-\"Bank Selected\": \"Glitch_1\",
-\"CDP\": 0,
-\"CBS\": 0,
-\"CBT\": 0,
-\"Invert\": 0,
-\"Shape\": 0,
-\"Energy -> CDP Proba\": 0.014,
-\"Energy -> CS Proba\": 0.0,
-\"Energy -> CBT Proba\": 0.033,
-\"BPMx5 -> Modificator Proba\": 0.0,
-\"BPMx5 -> Invert Proba\": 0.0
-}
-"
+                autoUpdate = true
               }, 
               => 'OscPacketSender @34796a2d-733b-4aec-9573-91093740308f 
               {
                 label = "OSC_Sender", 
+                activation = "inactive", 
                 device = {factory = "Remote Osc Control", deviceName = "Osc sender"}, 
                 address = "/Smode/ReportRandomSystem", 
                 type = "oscString", 
-                stringValue = "{ \"Identifier\": \"2D Modifier\",
-\"State Parameters\": \"Custom Blur Intensity(x3), Interlace Mirror.fs Intensity(x1), Glitch Shifter.fs Intensity(x1)\",
-\"Bank State Selected\": \"\",
-\"Bank Selected\": \"Glitch_1\",
-\"CDP\": 0,
-\"CBS\": 0,
-\"CBT\": 0,
-\"Invert\": 0,
-\"Shape\": 0,
-\"Energy -> CDP Proba\": 0.014,
-\"Energy -> CS Proba\": 0.0,
-\"Energy -> CBT Proba\": 0.033,
-\"BPMx5 -> Modificator Proba\": 0.0,
-\"BPMx5 -> Invert Proba\": 0.0
-}
-", 
                 send = {condition = "onChange"}
               }
             }, 
