@@ -266,8 +266,9 @@ Il ne reste aucune question ouverte dans cette section.
 
 1. **Mode « Manual »** : aucun interrupteur ne coupe aujourd'hui les déclenchements automatiques. La règle choisie : Mode vaut « Manual » quand les 5 probabilités (CDP, CS, CBT, Invert, Shape) sont à 0, « Parameters » sinon. Avec les valeurs des fichiers, Mode vaut « Parameters ». *(Ça te va, ou tu veux un vrai interrupteur ?)*
 2. **Activation** : « active » quand Menu = Numero, ou quand Numero = 0. Un orchestrateur au Numero 0 envoie donc toujours « active ». Au chargement et à chaque changement de Menu, la valeur peut arriver une image en retard (environ 30 ms).
-3. Fusionner `feature/energy-fader-filter` dans le main de l'Ordonnanceur. *(Oui, après ton essai sur le vrai grandMA.)*
-4. Supprimer la branche `feature/grandma-show-v1` du dépôt GrandMa3Project, créée par erreur (même commit que `feature/test-loop`). *(Oui.)*
+3. ✅ Fusionné et poussé : le main de l'Ordonnanceur contient `feature/energy-fader-filter` et ton onglet Direct, plus le correctif d'un import manquant (406048b).
+4. ✅ Branche `feature/grandma-show-v1` supprimée. `feature/test-loop` est fusionnée dans le main de GrandMa3Project (a633217).
+5. ⏳ Le Mode devient un vrai interrupteur Parameters / Manual (décidé le 22/12 au soir, en construction).
 
 ### À faire de ton côté
 
