@@ -132,7 +132,7 @@
           {
             source = => 'ParameterLinkSource @265b488e-d103-4dc2-b0fd-59bd13f8fecf 
             {
-              target = {"data", -> @438871c4-922a-4286-8912-04a783210eff, "beatPhase"}, 
+              target = {"data", -> @28c7af52-5432-4fa8-bec2-5f9ef16f081c, "beatPhase"}, 
               numChanges = 83431
             }, 
             targets = 
@@ -174,11 +174,9 @@
           => 'Parameter(Angle) @dda4187f-4889-4f16-bec3-db108ebb8045 {label = "ANgle", value = 1.058283627643}
         }
       }, 
-      => 'AubioVjDevice @438871c4-922a-4286-8912-04a783210eff 
+      => 'AubioColor @438871c4-922a-4286-8912-04a783210eff 
       {
-        frameSize = 1024, 
-        hopSize = 256, 
-        numMfccBands = 32, 
+        analyzer = {"data", -> @28c7af52-5432-4fa8-bec2-5f9ef16f081c}, 
         minSaturation = -0.1, 
         maxSaturation = 0.1
       }
@@ -4017,8 +4015,8 @@
                                                 }
                                               }, 
                                               expandedRowTargets = {{"data", -> @438871c4-922a-4286-8912-04a783210eff}}, 
-                                              selectedRowTargets = {{"data", -> @438871c4-922a-4286-8912-04a783210eff, "beatPhase"}}, 
-                                              lastSelectedRowTarget = {"data", -> @438871c4-922a-4286-8912-04a783210eff, "beatPhase"}, 
+                                              selectedRowTargets = {{"data", -> @438871c4-922a-4286-8912-04a783210eff}}, 
+                                              lastSelectedRowTarget = {"data", -> @438871c4-922a-4286-8912-04a783210eff}, 
                                               rowHeightByTarget = 
                                               {
                                                 {

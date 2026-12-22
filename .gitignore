@@ -3,3 +3,7 @@
 **/EtherDreamx64/*
 export/
 *.bin
+
+# Added by update-skills — graphify artifacts, do not commit
+graphify-out/
+.graphifyignore

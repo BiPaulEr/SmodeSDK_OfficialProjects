@@ -179,7 +179,7 @@
                 => 'ExpSmoothModifier @5a65a8a3-e05a-4da2-aa5c-9b761bfa49cd void, 
                 => 'OffsetLinkModifier @3f171d9e-c81e-454e-bd04-2810746f7a29 {offset = -3.49066}
               }, 
-              target = {"data", -> @73233d2c-3051-4620-98af-cad11267295f, "hueShift"}, 
+              target = {"data", -> @e675f453-42d1-49c3-8165-9df44e3a22eb, "hueShift"}, 
               numChanges = 372402
             }, 
             targets = 
@@ -198,7 +198,7 @@
               {
                 => 'ExpSmoothModifier @3e562063-3e09-4220-995d-d4adbb0828ae {alpha = 0.05}
               }, 
-              target = {"data", -> @73233d2c-3051-4620-98af-cad11267295f, "exposure"}, 
+              target = {"data", -> @e675f453-42d1-49c3-8165-9df44e3a22eb, "exposure"}, 
               numChanges = 375917
             }, 
             targets = 
@@ -217,7 +217,7 @@
               {
                 => 'ExpSmoothModifier @8548f580-9f10-4e7a-8a86-0d354a02a41c {alpha = 0.05}
               }, 
-              target = {"data", -> @73233d2c-3051-4620-98af-cad11267295f, "contrast"}, 
+              target = {"data", -> @e675f453-42d1-49c3-8165-9df44e3a22eb, "contrast"}, 
               numChanges = 375917
             }, 
             targets = 
@@ -236,7 +236,7 @@
               {
                 => 'ExpSmoothModifier @a89e78a0-040a-4f96-8466-9e59579ff36b {alpha = 0.05}
               }, 
-              target = {"data", -> @73233d2c-3051-4620-98af-cad11267295f, "saturation"}, 
+              target = {"data", -> @e675f453-42d1-49c3-8165-9df44e3a22eb, "saturation"}, 
               numChanges = 375917
             }, 
             targets = 
@@ -335,11 +335,15 @@
           => 'Parameter(Real) @ee31d1bd-c42d-4d56-b962-d93932a3b468 {label = "Exposure", value = 1.112390055525}
         }
       }, 
-      => 'AubioVjDevice @73233d2c-3051-4620-98af-cad11267295f 
+      => 'AubioAnalyzerDevice @73233d2c-3051-4620-98af-cad11267295f 
       {
         frameSize = 1024, 
         hopSize = 256, 
-        numMfccBands = 20, 
+        numMfccBands = 20
+      }, 
+      => 'AubioColor @e675f453-42d1-49c3-8165-9df44e3a22eb 
+      {
+        analyzer = {"data", -> @73233d2c-3051-4620-98af-cad11267295f}, 
         minSaturation = -0.2, 
         maxSaturation = 0.2
       }
