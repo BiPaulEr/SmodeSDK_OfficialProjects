@@ -10020,6 +10020,16 @@
                     address = {location = "external", file = {path = "2026/Led/Led_160_400_Vertical_Orchestrator.compo"}}, 
                     dynamicVariables = 
                     {
+                      => 'DynamicVariable(PositiveInteger) @319d95f6-d45e-4f10-adfa-b39b170721c2 
+                      {
+                        dynamicVariableSignature = {friendlyName = "Numero"}, 
+                        value = 2
+                      }, 
+                      => 'DynamicVariable(Real) @b8184587-57ec-4581-a5da-ae14c340047d 
+                      {
+                        dynamicVariableSignature = {friendlyName = "Menu"}, 
+                        value = 0.
+                      }, 
                       => 'DynamicVariable(String) @00000000-6ada-4000-8000-7c237c543a81 
                       {
                         dynamicVariableSignature = {friendlyName = "BankSelected"}, 
@@ -10076,11 +10086,6 @@
                         dynamicVariableSignature = {friendlyName = "BPMx5"}, 
                         value = 0.723863840103
                       }, 
-                      => 'DynamicVariable(ActivationState) @00000000-b9df-4000-8000-807758f12b9a 
-                      {
-                        dynamicVariableSignature = {friendlyName = "MidiPocket To RS Activation"}, 
-                        value = "active"
-                      }, 
                       => 'DynamicVariable(Percentage) @00000000-0509-4000-8000-299398f703f0 
                       {
                         dynamicVariableSignature = {friendlyName = "Energy -> CDP Proba"}, 
@@ -10095,11 +10100,6 @@
                       {
                         dynamicVariableSignature = {friendlyName = "Energy -> CBT Proba"}, 
                         value = 0.1
-                      }, 
-                      => 'DynamicVariable(Percentage) @4cf69c4d-4d30-40bd-bdc2-86eda2559b48 
-                      {
-                        dynamicVariableSignature = {friendlyName = "BPMx5 -> Modificator Proba"}, 
-                        value = 0.
                       }, 
                       => 'DynamicVariable(Percentage) @4cf69c4d-628b-40bd-bdc2-8dcaf15d72a4 
                       {
@@ -10170,6 +10170,90 @@
           address = "/audio/section_change", 
           type = "oscInteger", 
           integerValue = 1
+        }, 
+        => 'ParameterBank @81127833-d17e-4c8a-b214-6e87390d0d28 
+        {
+          label = "Menu", 
+          parameters = 
+          {
+            => 'Parameter(Real) @b352ec1e-c41c-4e6e-aa44-8598a93557d1 
+            {
+              label = "Menu", 
+              targets = 
+              {
+                => 'ParameterLinkTarget @58b3133a-f5d4-4720-be4f-ddd7137f1d5b {label = "Menu -> Led 16x40 2 (LED16x400)", target = {"data", -> @b8184587-57ec-4581-a5da-ae14c340047d, "value"}}, 
+                => 'ParameterLinkTarget @a856a2d2-a9d5-45df-aac4-925d4066b363 {label = "Menu -> 2D Modifier 3 (MainSurfaceOutput)", target = {"data", -> @1d77440b-fa38-4234-ba56-473a0e873ba0, "value"}}, 
+                => 'ParameterLinkTarget @da36ef26-e8f5-48c0-bbc7-009e8ac1edca {label = "Menu -> 2D Modifier 4 (Mannequin1Output)", target = {"data", -> @4fa5dc0c-7062-4a49-a7be-3f5c70eb91ae, "value"}}, 
+                => 'ParameterLinkTarget @ecf489f6-9e2c-4899-88a7-ea4b37f1f20c {label = "Menu -> 2D Modifier 5 ([Mannequin2Output)", target = {"data", -> @fd6bdf45-1bf9-4fd8-b3d5-3395406c9eb5, "value"}}
+              }, 
+              value = 0.
+            }, 
+            => 'Parameter(PositiveInteger) @8ef74511-9198-4072-a3f9-776c63359248 {label = "Menu MIDI brut", value = 0}
+          }, 
+          states = 
+          {
+            => @4bea78ae-5681-4481-8975-300f6dd9cf39 {label = "Menu 1", values = {{key = => @b9a5ae93-bd92-4c58-8f26-b6eb344a34ec {"data", -> @b352ec1e-c41c-4e6e-aa44-8598a93557d1}, value = => 'Real @491cd05b-7caa-40d3-9190-99b812cde1d6 1.}}}, 
+            => @283a354f-f996-403d-af9d-beec4ac451cb {label = "Menu 2", values = {{key = => @bb563272-a08e-4a50-8ecd-8e8a0e6aab5e {"data", -> @b352ec1e-c41c-4e6e-aa44-8598a93557d1}, value = => 'Real @1cc82bc3-2c96-4470-ba31-aa7f79c124e8 2.}}}, 
+            => @b7ede919-e8aa-4d80-a5c3-4803dbd62af9 {label = "Menu 3", values = {{key = => @94c5f7b4-ffa2-40f3-bb43-41f40e869c0e {"data", -> @b352ec1e-c41c-4e6e-aa44-8598a93557d1}, value = => 'Real @c5bd7b0c-ccad-4fb4-b22a-b782f1afc461 3.}}}, 
+            => @033e1b5d-35cf-4c45-bc3a-0bebf5d3652f {label = "Menu 4", values = {{key = => @150b148e-8b85-4321-ab09-3a53c66d1c5b {"data", -> @b352ec1e-c41c-4e6e-aa44-8598a93557d1}, value = => 'Real @cd1a0ffa-f1c6-4233-be19-a64a4c862e43 4.}}}, 
+            => @82d2870d-b3ce-4dfd-b545-aba10aa67681 {label = "Menu 5", values = {{key = => @7e01c0b5-58ac-4df0-b534-6a480f8e7680 {"data", -> @b352ec1e-c41c-4e6e-aa44-8598a93557d1}, value = => 'Real @cb74e028-07c5-421a-8f56-c29a35e71f86 5.}}}
+          }
+        }, 
+        => 'LinkBank @ac592116-5ae6-4d46-8069-316fdb58b5b6 
+        {
+          label = "Menu MIDI", 
+          links = 
+          {
+            => @e99de77c-803c-459a-9670-0810ab7bc785 
+            {
+              label = "MenuRs: Pocket program change, channel 1 -> zone 1..5 -> Menu", 
+              source = => 'SinglePrecisionDeviceLinkSource @1032e4b2-4bc5-4ee5-8870-09d4a998febc 
+              {
+                modifiers = 
+                {
+                  => 'MidiToActionModifier @4a565c55-de9a-4588-9b18-3a586389e3ca 
+                  {
+                    label = "Menu", 
+                    midiAction = => 'SelectStateBankMidiAction @5f34a264-a3de-4fb0-9dd5-e596cc391fde {bank = {"data", -> @81127833-d17e-4c8a-b214-6e87390d0d28}}, 
+                    maxMidi = 127
+                  }
+                }, 
+                device = {factory = "Remote Control", deviceName = "Pocket Control"}, 
+                controllerIdentifier = => 'MidiControllerIdentifier @02f97471-1ac1-48bd-975c-ef0ed66fea42 
+                {
+                  kind = "programChange", 
+                  channel = 1
+                }
+              }, 
+              targets = {=> 'ParameterLinkTarget @bb505ac8-0576-49ca-b0e6-cc062f26113f {target = {"data", -> @8ef74511-9198-4072-a3f9-776c63359248, "value"}}}
+            }
+          }
+        }, 
+        => 'ListObjectStateUi @02252cda-e41e-4e5f-b9f4-ccc01b6770b5 
+        {
+          label = "General", 
+          entries = {=> @76014991-0aee-4fe0-b2cb-208440b5463b {target = {"data", -> @b352ec1e-c41c-4e6e-aa44-8598a93557d1, "value"}, key = "Menu"}}, 
+          autoUpdate = true
+        }, 
+        => 'LinkBank @89f998fa-2786-4aff-9047-e6e6b6670149 
+        {
+          label = "General Report", 
+          links = 
+          {
+            => @f716e753-e9b7-49d4-8a41-e409f6a607fc 
+            {
+              source = => 'ParameterLinkSource @d84b6133-a045-4c47-8ff2-4f1ee1b9ad3a {target = {"data", -> @02252cda-e41e-4e5f-b9f4-ccc01b6770b5, "state"}}, 
+              targets = {=> 'ParameterLinkTarget @7f1f9e51-6911-4fb5-a2f0-52d346552882 {target = {"data", -> @0927bfa1-78fd-4175-82d2-af7fe085da39, "stringValue"}}}
+            }
+          }
+        }, 
+        => 'OscPacketSender @0927bfa1-78fd-4175-82d2-af7fe085da39 
+        {
+          label = "ReportGeneral", 
+          device = {factory = "Remote Osc Control", deviceName = "Osc sender"}, 
+          address = "/Smode/ReportGeneral", 
+          type = "oscString", 
+          send = {condition = "onChange"}
         }
       }, 
       mainAnimation = => 'TimelineCue @e37a3b2e-e551-4493-b422-fb01ab7712ce 
@@ -10610,6 +10694,16 @@
                         address = {location = "external", file = {path = "2026/2DModifier/2DModifierOrchestrator.2dm"}}, 
                         dynamicVariables = 
                         {
+                          => 'DynamicVariable(PositiveInteger) @76109585-e3cb-412d-82a0-49942dac2e0d 
+                          {
+                            dynamicVariableSignature = {friendlyName = "Numero"}, 
+                            value = 3
+                          }, 
+                          => 'DynamicVariable(Real) @1d77440b-fa38-4234-ba56-473a0e873ba0 
+                          {
+                            dynamicVariableSignature = {friendlyName = "Menu"}, 
+                            value = 0.
+                          }, 
                           => 'DynamicVariable(Percentage) @4cf69c4d-246a-40bd-bdc2-1fcf94484461 
                           {
                             dynamicVariableSignature = {friendlyName = "BankSelector"}, 
@@ -10649,11 +10743,6 @@
                             dynamicVariableSignature = {friendlyName = "BPMx5"}, 
                             value = 0.723863840103
                           }, 
-                          => 'DynamicVariable(ActivationState) @4cf69c4d-9775-40bd-bdc2-907dbda5fda6 
-                          {
-                            dynamicVariableSignature = {friendlyName = "MidiPocket To RS Activation"}, 
-                            value = "active"
-                          }, 
                           => 'DynamicVariable(Percentage) @00000000-0509-4000-8000-299398f703f1 
                           {
                             dynamicVariableSignature = {friendlyName = "Energy -> CDP Proba"}, 
@@ -10668,11 +10757,6 @@
                           {
                             dynamicVariableSignature = {friendlyName = "Energy -> CBT Proba"}, 
                             value = 0.1
-                          }, 
-                          => 'DynamicVariable(Percentage) @00000000-639a-4000-8000-96e747014d74 
-                          {
-                            dynamicVariableSignature = {friendlyName = "BPMx5 -> Modificator Proba"}, 
-                            value = 0.
                           }, 
                           => 'DynamicVariable(Percentage) @00000000-4c21-4000-8000-9dc01409a498 
                           {
@@ -10751,6 +10835,16 @@
                         address = {location = "external", file = {path = "2026/2DModifier/2DModifierOrchestrator.2dm"}}, 
                         dynamicVariables = 
                         {
+                          => 'DynamicVariable(PositiveInteger) @0bddff0a-c111-44de-9034-ff6cf9bad6ee 
+                          {
+                            dynamicVariableSignature = {friendlyName = "Numero"}, 
+                            value = 4
+                          }, 
+                          => 'DynamicVariable(Real) @4fa5dc0c-7062-4a49-a7be-3f5c70eb91ae 
+                          {
+                            dynamicVariableSignature = {friendlyName = "Menu"}, 
+                            value = 0.
+                          }, 
                           => 'DynamicVariable(Percentage) @82c8a6c2-210d-4406-92d6-fe5733558cea 
                           {
                             dynamicVariableSignature = {friendlyName = "BankSelector"}, 
@@ -10790,11 +10884,6 @@
                             dynamicVariableSignature = {friendlyName = "BPMx5"}, 
                             value = 0.723863840103
                           }, 
-                          => 'DynamicVariable(ActivationState) @82c8a6c2-9212-4406-92d6-71e51ab8352d 
-                          {
-                            dynamicVariableSignature = {friendlyName = "MidiPocket To RS Activation"}, 
-                            value = "active"
-                          }, 
                           => 'DynamicVariable(Percentage) @00000000-0509-4000-8000-299398f703f2 
                           {
                             dynamicVariableSignature = {friendlyName = "Energy -> CDP Proba"}, 
@@ -10809,11 +10898,6 @@
                           {
                             dynamicVariableSignature = {friendlyName = "Energy -> CBT Proba"}, 
                             value = 0.1
-                          }, 
-                          => 'DynamicVariable(Percentage) @00000000-639a-4000-8000-96e747014d75 
-                          {
-                            dynamicVariableSignature = {friendlyName = "BPMx5 -> Modificator Proba"}, 
-                            value = 0.
                           }, 
                           => 'DynamicVariable(Percentage) @00000000-4c21-4000-8000-9dc01409a499 
                           {
@@ -10889,6 +10973,16 @@
                         address = {location = "external", file = {path = "2026/2DModifier/2DModifierOrchestrator.2dm"}}, 
                         dynamicVariables = 
                         {
+                          => 'DynamicVariable(PositiveInteger) @d95d8a7d-2990-47a1-825b-d482e37b9058 
+                          {
+                            dynamicVariableSignature = {friendlyName = "Numero"}, 
+                            value = 5
+                          }, 
+                          => 'DynamicVariable(Real) @fd6bdf45-1bf9-4fd8-b3d5-3395406c9eb5 
+                          {
+                            dynamicVariableSignature = {friendlyName = "Menu"}, 
+                            value = 0.
+                          }, 
                           => 'DynamicVariable(Percentage) @cee3ab5c-3703-46c8-8d80-1ea9970fafb9 
                           {
                             dynamicVariableSignature = {friendlyName = "BankSelector"}, 
@@ -10928,11 +11022,6 @@
                             dynamicVariableSignature = {friendlyName = "BPMx5"}, 
                             value = 0.723863840103
                           }, 
-                          => 'DynamicVariable(ActivationState) @cee3ab5c-841c-46c8-8d80-911bbee2167e 
-                          {
-                            dynamicVariableSignature = {friendlyName = "MidiPocket To RS Activation"}, 
-                            value = "active"
-                          }, 
                           => 'DynamicVariable(Percentage) @00000000-0509-4000-8000-299398f703f3 
                           {
                             dynamicVariableSignature = {friendlyName = "Energy -> CDP Proba"}, 
@@ -10947,11 +11036,6 @@
                           {
                             dynamicVariableSignature = {friendlyName = "Energy -> CBT Proba"}, 
                             value = 0.1
-                          }, 
-                          => 'DynamicVariable(Percentage) @00000000-639a-4000-8000-96e747014d76 
-                          {
-                            dynamicVariableSignature = {friendlyName = "BPMx5 -> Modificator Proba"}, 
-                            value = 0.
                           }, 
                           => 'DynamicVariable(Percentage) @00000000-4c21-4000-8000-9dc01409a49a 
                           {
