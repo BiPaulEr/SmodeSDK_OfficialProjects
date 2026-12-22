@@ -1,0 +1,2371 @@
+
+{
+  softwareVersion = {programName = "Smode SDK", branchName = "master", majorVersion = 15, patch = 1618, commitHash = "12b31ae16a"},
+  content = => 'Project @7dff04ae-8611-48b9-8c79-50fa2273ea38
+  {
+    tools =
+    {
+      => 'GrandmaFixtureConfig @8d103ed3-cc66-4e97-9773-308cdc6b13ab
+      {
+        fixturesCsv = {path = "2026/GrandMa/Subkulture_fixtures.csv"},
+        fixtureTypesJson = {path = "2026/GrandMa/Subkulture_types_fixtures.json"},
+        posMinA = -2.,
+        posMaxA = 2.,
+        posMaxB = 2.,
+        fixtureTypeBank = {"@space", -> @2df810b9-2c59-4859-aa4d-a822f3009a5c},
+        fixturesGroup = {"@space", -> @05b6e6e3-07d4-4edc-9143-1193e6c3f339},
+        contentMap = {"@space", -> @b312ad6f-bbdc-45a2-b977-edf4959d133d},
+        driveDimmerChannel = false
+      }
+    },
+    pipeline = #2
+    {
+      parameters = {defaultTarget = {"@space", -> @b312ad6f-bbdc-45a2-b977-edf4959d133d, "rootArea"}, timeBase = {p = 24}},
+      contentMaps =
+      {
+        => @b312ad6f-bbdc-45a2-b977-edf4959d133d
+        {
+          label = "Main",
+          rasterizer = {resolution = #1 {preset = "twoK", width = 2048, height = 1080}},
+          rootArea =
+          {
+            resolution = #1 {width = 2048, height = 1080},
+            placement = => 'Parametric2dPlacement @1291f006-309d-47ed-84e3-2dbdc910c201
+            {
+              scale = => 'SizePlacement2dScale @3db18a28-ec9f-4fbf-99d9-320e71ef5e7a {size = {width = 1., height = 1., ratio = 1.}}
+            }
+          },
+          modifiers =
+          {
+            => 'Transform2dTextureModifier @bc2e9ff5-a72f-4600-8c00-15082b265442
+            {
+              activation = "inactive",
+              frame = => 'Perspective2dPlacement @ea190b2a-5806-4a9d-8c31-406deea3d685 {activation = "activationRequested"}
+            }
+          },
+          signalMonitor =
+          {
+            testPattern = => 'TestPatternTextureGenerator @611575c2-d673-43d6-98ae-013eaca91679 #1
+            {
+              resolution = #1 {width = 2048, height = 1080},
+              tilesResolution = {value = {width = 32., height = 32., ratio = 1.}},
+              resolutionText = {enabled = true},
+              horizontalBar = {enabled = true},
+              verticalBar = {enabled = true}
+            }
+          }
+        },
+        => @19de2ded-a0e2-4045-8153-bbc7ced5669f
+        {
+          label = "LedV",
+          rasterizer = {resolution = #1 {preset = "custom", width = 16, height = 40}, alphaLayer = false},
+          rootArea =
+          {
+            resolution = #1 {width = 16, height = 40},
+            placement = => 'Parametric2dPlacement @60900772-923c-4e5d-8392-4f05f5c7b9aa
+            {
+              scale = => 'SizePlacement2dScale @88c9da8a-afe6-43f6-9673-0839e1e48557 {size = {width = 1., height = 1., ratio = 1.}}
+            },
+            areas =
+            {
+              => @bd6679c0-9c13-47a3-9b19-16cd450f0864
+              {
+                label = "VL1",
+                resolution = #1 {width = 1, height = 40},
+                placement = => 'Parametric2dPlacement @20552f5f-4b22-40a4-9a15-a311eb5af9f9
+                {
+                  position = {x = 0.031996488571},
+                  scale = => 'SizePlacement2dScale @42850da8-f837-4d93-8499-e3afa18d58b8
+                  {
+                    size = {width = 0.063992977142, height = 1., ratio = 0.063992977142}
+                  }
+                }
+              },
+              => @172a4012-72a9-48a4-80d7-6560fbbe9381
+              {
+                label = "VL2",
+                resolution = #1 {width = 1, height = 40},
+                placement = => 'Parametric2dPlacement @d910ddd7-6215-4679-a38a-59aa51cfa14e
+                {
+                  position = {x = 0.094872072339},
+                  scale = => 'SizePlacement2dScale @0a57af35-b9b8-4635-90b8-fe223c116549
+                  {
+                    size = {width = 0.063992977142, height = 1., ratio = 0.063992977142}
+                  }
+                }
+              },
+              => @c360b3b7-1251-410b-abee-35210c56a92d
+              {
+                label = "VL3",
+                resolution = #1 {width = 1, height = 40},
+                placement = => 'Parametric2dPlacement @de3a5db5-154e-4512-9209-3d26ac512b01
+                {
+                  position = {x = 0.159775897861},
+                  scale = => 'SizePlacement2dScale @56e0a246-663f-423b-8a0f-42834e0751d7
+                  {
+                    size = {width = 0.063992977142, height = 1., ratio = 0.063992977142}
+                  }
+                }
+              },
+              => @118cc43e-44e1-4856-957d-728ce2d28da8
+              {
+                label = "VL4",
+                resolution = #1 {width = 1, height = 40},
+                placement = => 'Parametric2dPlacement @4e3d4d0f-51dd-4d5c-9d94-6658d2511c38
+                {
+                  position = {x = 0.22265149653},
+                  scale = => 'SizePlacement2dScale @8951d454-e14e-439a-b62e-96933309cdb1
+                  {
+                    size = {width = 0.063992977142, height = 1., ratio = 0.063992977142}
+                  }
+                }
+              },
+              => @29e821a4-c748-43e3-9ba1-621582283d15
+              {
+                label = "VL5",
+                resolution = #1 {width = 1, height = 40},
+                placement = => 'Parametric2dPlacement @9f22ce0a-dc7a-4283-9604-c3b667be9998
+                {
+                  position = {x = 0.281470566988},
+                  scale = => 'SizePlacement2dScale @07dbf924-a604-4457-861e-02ec39235bc0
+                  {
+                    size = {width = 0.063992977142, height = 1., ratio = 0.063992977142}
+                  }
+                }
+              },
+              => @3f98e0ee-c2f7-423f-aee1-33ea6e883110
+              {
+                label = "VL6",
+                resolution = #1 {width = 1, height = 40},
+                placement = => 'Parametric2dPlacement @825f8542-13bd-488e-93fd-f07ccb8409d6
+                {
+                  position = {x = 0.342317909002},
+                  scale = => 'SizePlacement2dScale @4111329a-6126-4fdd-9093-11ed0e9f654f
+                  {
+                    size = {width = 0.063992977142, height = 1., ratio = 0.063992977142}
+                  }
+                }
+              },
+              => @a9ec0806-705f-4a16-9622-bd795fec898f
+              {
+                label = "VL7",
+                resolution = #1 {width = 1, height = 40},
+                placement = => 'Parametric2dPlacement @1fb7f628-0037-4c0d-92dd-34d68744d3c0
+                {
+                  position = {x = 0.407221764326},
+                  scale = => 'SizePlacement2dScale @2f429ce5-9ff3-478f-8c1b-0c3e1c07724e
+                  {
+                    size = {width = 0.063992977142, height = 1., ratio = 0.063992977142}
+                  }
+                }
+              },
+              => @7f0fad3b-5482-409f-8204-1769b705fbf3
+              {
+                label = "VL8",
+                resolution = #1 {width = 1, height = 40},
+                placement = => 'Parametric2dPlacement @9c842b6a-8b52-4b4f-99d7-b4035596dfde
+                {
+                  position = {x = 0.47212561965},
+                  scale = => 'SizePlacement2dScale @4794ab91-faba-47b5-b3aa-1107119fe69f
+                  {
+                    size = {width = 0.063992977142, height = 1., ratio = 0.063992977142}
+                  }
+                }
+              },
+              => @3534ccae-8aa6-4235-aee7-af97425375be
+              {
+                label = "CUBE12",
+                resolution = #1 {width = 17, height = 40},
+                placement = => 'Parametric2dPlacement @616a43de-f841-4d26-bddb-f0caed7852ce
+                {
+                  position = {x = 0.499966561794, y = 0.500222861767},
+                  scale = => 'SizePlacement2dScale @e1fab9d7-8c7e-434f-9dfb-d3d12c4a3698
+                  {
+                    size = {width = 1.037150025368, height = 1.003463387489, ratio = 1.033570370677}
+                  }
+                },
+                areas =
+                {
+                  => @9be3cecb-8c49-4c68-a8c2-4d4244ef7feb
+                  {
+                    label = "C1-F.1",
+                    resolution = #1 {width = 1, height = 20},
+                    placement = => 'Parametric2dPlacement @3f64c50c-beea-4c97-bcd5-8c0f7e21b8aa
+                    {
+                      position = {x = 0.114949755371, y = 0.750801980495},
+                      scale = => 'SizePlacement2dScale @fcd26dad-fcd2-4f1e-b64e-172fbea01ca0
+                      {
+                        size = {width = 0.061738844961, height = 0.498021900654, linked = false, ratio = 0.123968132486}
+                      },
+                      rotation = -0.126231521368
+                    }
+                  },
+                  => @a11d459a-2f97-4d87-9999-9e3fa46d6753
+                  {
+                    label = "C1-F.2",
+                    resolution = #1 {width = 1, height = 20},
+                    placement = => 'Parametric2dPlacement @dae720b2-cf03-4d21-9c7a-4beeca84ebca
+                    {
+                      position = {x = 0.59249407053, y = 0.750801980495},
+                      scale = => 'SizePlacement2dScale @ee1b8cc4-7035-4a27-aba1-a9d3a61a59e3
+                      {
+                        size = {width = 0.061738844961, height = 0.498021900654, linked = false, ratio = 0.123968132486}
+                      },
+                      rotation = -0.126231521368
+                    }
+                  },
+                  => @20012170-d418-47af-a5b7-501ac9c1ffef
+                  {
+                    label = "C2-F.1",
+                    resolution = #1 {width = 1, height = 20},
+                    placement = => 'Parametric2dPlacement @a92cd2de-d802-4b08-be85-b0a9b4e9a806
+                    {
+                      position = {x = 0.104063853621, y = 0.252891093493},
+                      scale = => 'SizePlacement2dScale @63243e53-03e2-47c4-87cc-0424e9e6ed7c
+                      {
+                        size = {width = 0.061738844961, height = 0.498021900654, linked = false, ratio = 0.123968132486}
+                      },
+                      rotation = 0.126231521368
+                    }
+                  },
+                  => @40041e00-1c82-4d9e-b4b3-1bfbf8449560
+                  {
+                    label = "C2-F.2",
+                    resolution = #1 {width = 1, height = 20},
+                    placement = => 'Parametric2dPlacement @8523e065-b387-4f0e-94d4-3eded5b48ad0
+                    {
+                      position = {x = 0.58811378479, y = 0.250066459179},
+                      scale = => 'SizePlacement2dScale @4d455c71-15f6-463e-934e-570fcce695f7
+                      {
+                        size = {width = 0.061738844961, height = 0.498021900654, linked = false, ratio = 0.123968132486}
+                      },
+                      rotation = 0.126231521368
+                    }
+                  },
+                  => @c76330af-a23c-4b27-a7f5-2fa9a117511f
+                  {
+                    label = "C3-F.1",
+                    resolution = #1 {width = 1, height = 20},
+                    placement = => 'Parametric2dPlacement @83333218-bd91-41b7-b03e-dca7e2dcaa37
+                    {
+                      position = {x = 0.414839833975, y = 0.24883466959},
+                      scale = => 'SizePlacement2dScale @819d7ca7-b461-48cc-b217-54ef2904acec
+                      {
+                        size = {width = 0.061738844961, height = 0.498021900654, linked = false, ratio = 0.123968132486}
+                      },
+                      rotation = -0.126231521368
+                    }
+                  },
+                  => @fe8b2b79-bada-4947-8b52-30ed2a30363b
+                  {
+                    label = "C3-F.2",
+                    resolution = #1 {width = 1, height = 20},
+                    placement = => 'Parametric2dPlacement @d8f33418-f3d4-4711-9804-f92283868a29
+                    {
+                      position = {x = 0.88147342205, y = 0.24883466959},
+                      scale = => 'SizePlacement2dScale @025b413f-8a9a-421e-a648-a7dd06839eb9
+                      {
+                        size = {width = 0.061738844961, height = 0.498021900654, linked = false, ratio = 0.123968132486}
+                      },
+                      rotation = -0.126231521368
+                    }
+                  },
+                  => @d3005630-e149-4837-a8fa-361a6661b877
+                  {
+                    label = "C4-F.1",
+                    resolution = #1 {width = 1, height = 20},
+                    placement = => 'Parametric2dPlacement @443baac5-3689-4eeb-ade2-b33b56cef8ec
+                    {
+                      position = {x = 0.414254486561, y = 0.748915076256},
+                      scale = => 'SizePlacement2dScale @c52f4fbe-8d19-421f-9478-10d822a608bf
+                      {
+                        size = {width = 0.061738844961, height = 0.498021900654, linked = false, ratio = 0.123968132486}
+                      },
+                      rotation = 0.126231521368
+                    }
+                  },
+                  => @f9341c68-966b-4ea1-88be-ab134da98f1d
+                  {
+                    label = "C4-F.2",
+                    resolution = #1 {width = 1, height = 20},
+                    placement = => 'Parametric2dPlacement @ac859f8f-f706-4832-8be1-b2488b97ef45
+                    {
+                      position = {x = 0.895936131477, y = 0.748915076256},
+                      scale = => 'SizePlacement2dScale @5e6279db-e09e-4d5a-a531-9f4782fe3a4a
+                      {
+                        size = {width = 0.061738844961, height = 0.498021900654, linked = false, ratio = 0.123968132486}
+                      },
+                      rotation = 0.126231521368
+                    }
+                  },
+                  => @b9fad67e-4ba9-47c3-acf4-5ccbfb8a99a2
+                  {
+                    label = "C5-B.1",
+                    resolution = #1 {width = 1, height = 20},
+                    placement = => 'Parametric2dPlacement @ad83c3fb-db19-40bb-9dfc-a10cce9244cb
+                    {
+                      position = {x = 0.169379487634, y = 0.748551726341},
+                      scale = => 'SizePlacement2dScale @500c48e1-fc14-4a78-996a-8d845ec8e9d7
+                      {
+                        size = {width = 0.061738844961, height = 0.498021900654, linked = false, ratio = 0.123968132486}
+                      },
+                      rotation = -0.126231521368
+                    }
+                  },
+                  => @8049e97a-781b-4120-8349-7471d0246cca
+                  {
+                    label = "C5-B.2",
+                    resolution = #1 {width = 1, height = 20},
+                    placement = => 'Parametric2dPlacement @ae9c8563-107d-42d5-871c-5cf140a980bd
+                    {
+                      position = {x = 0.646845757961, y = 0.748551726341},
+                      scale = => 'SizePlacement2dScale @51423286-a6ec-431f-b526-3b4519a2105c
+                      {
+                        size = {width = 0.061738844961, height = 0.498021900654, linked = false, ratio = 0.123968132486}
+                      },
+                      rotation = -0.126231521368
+                    }
+                  },
+                  => @d92a4aa2-b410-493c-8efb-c8d60b21fbac
+                  {
+                    label = "C6-B.1",
+                    resolution = #1 {width = 1, height = 20},
+                    placement = => 'Parametric2dPlacement @8d64b3ad-d957-4b6b-8cb0-5ec1b14b69dc
+                    {
+                      position = {x = 0.169379487634, y = 0.252891093493},
+                      scale = => 'SizePlacement2dScale @70293815-5351-42c1-a8fb-46b52a2d551f
+                      {
+                        size = {width = 0.061738844961, height = 0.498021900654, linked = false, ratio = 0.123968132486}
+                      },
+                      rotation = 0.126231521368
+                    }
+                  },
+                  => @99f86c8d-f845-4ed9-913d-d1a6e9d40f2b
+                  {
+                    label = "C6-B.2",
+                    resolution = #1 {width = 1, height = 20},
+                    placement = => 'Parametric2dPlacement @21358ee6-1acc-4407-bb2c-ce17958a3855
+                    {
+                      position = {x = 0.642548561096, y = 0.25289106369},
+                      scale = => 'SizePlacement2dScale @e61541b6-b528-414c-836e-5359652b0ed7
+                      {
+                        size = {width = 0.061738844961, height = 0.498021900654, linked = false, ratio = 0.123968132486}
+                      },
+                      rotation = 0.126231521368
+                    }
+                  },
+                  => @7e94f5ab-08e2-4ad3-aeec-b544377054cf
+                  {
+                    label = "C7-B.1",
+                    resolution = #1 {width = 1, height = 20},
+                    placement = => 'Parametric2dPlacement @6d21f4cd-a185-4c8e-a8ea-37f7523d2a54
+                    {
+                      position = {x = 0.35385748744, y = 0.250626087189},
+                      scale = => 'SizePlacement2dScale @0bb662a8-c979-4b06-9b94-3cfc46f57327
+                      {
+                        size = {width = 0.061738844961, height = 0.498021900654, linked = false, ratio = 0.123968132486}
+                      },
+                      rotation = -0.126231521368
+                    }
+                  },
+                  => @8742ced2-3099-44e2-b5b5-b9340106bb05
+                  {
+                    label = "C7-B.2",
+                    resolution = #1 {width = 1, height = 20},
+                    placement = => 'Parametric2dPlacement @b9d179e0-6c0f-44f5-b813-0c4237730edf
+                    {
+                      position = {x = 0.82659804821, y = 0.250626087189},
+                      scale = => 'SizePlacement2dScale @0326324d-fb69-4ffb-ba18-90c78092b4d4
+                      {
+                        size = {width = 0.061738844961, height = 0.498021900654, linked = false, ratio = 0.123968132486}
+                      },
+                      rotation = -0.126231521368
+                    }
+                  },
+                  => @da711448-96c8-4a19-a4b2-d2bc815a47c5
+                  {
+                    label = "C8-B.1",
+                    resolution = #1 {width = 1, height = 20},
+                    placement = => 'Parametric2dPlacement @2d75c25d-01ea-4639-bc6a-47a73bc8996b
+                    {
+                      position = {x = 0.36116707325, y = 0.751165390015},
+                      scale = => 'SizePlacement2dScale @72470add-aefb-42ae-9515-36644039d142
+                      {
+                        size = {width = 0.061738844961, height = 0.498021900654, linked = false, ratio = 0.123968132486}
+                      },
+                      rotation = 0.126231521368
+                    }
+                  },
+                  => @29606598-f235-42b7-b5d2-8dee81d57930
+                  {
+                    label = "C8-B.2",
+                    resolution = #1 {width = 1, height = 20},
+                    placement = => 'Parametric2dPlacement @f320cd57-6d14-475b-b49a-ae908fb5262c
+                    {
+                      position = {x = 0.825550913811, y = 0.751165390015},
+                      scale = => 'SizePlacement2dScale @2adf559a-11cb-4288-8a50-12dc582c18c9
+                      {
+                        size = {width = 0.061738844961, height = 0.498021900654, linked = false, ratio = 0.123968132486}
+                      },
+                      rotation = 0.126231521368
+                    }
+                  }
+                }
+              }
+            }
+          },
+          signalMonitor =
+          {
+            testPattern = => 'TestPatternTextureGenerator @1e2feb89-414c-443c-9027-c4d1c386bbc4 #1
+            {
+              resolution = #1 {width = 16, height = 40},
+              tilesResolution = {value = {width = 4., height = 4., ratio = 1.}},
+              resolutionText = {enabled = true},
+              horizontalBar = {enabled = true},
+              verticalBar = {enabled = true}
+            }
+          }
+        },
+        => @afdbe9d2-7ebd-4e05-901f-c6f43d061f79
+        {
+          label = "Cube",
+          rasterizer = {resolution = #1 {preset = "custom", width = 48, height = 20}, alphaLayer = false},
+          rootArea =
+          {
+            resolution = #1 {width = 48, height = 20},
+            placement = => 'Parametric2dPlacement @af5e490b-dfba-4afa-a940-776cb540cce4
+            {
+              scale = => 'SizePlacement2dScale @c71a5b11-805d-406a-99d6-d73b2778507c {size = {width = 1., height = 1., ratio = 1.}}
+            },
+            areas =
+            {
+              => @335082dc-8ad6-41c4-a5fe-3a1848e772ba
+              {
+                label = "Cube1",
+                resolution = #1 {width = 24, height = 20},
+                placement = => 'Parametric2dPlacement @e9901243-175a-4163-a31a-7b190d8509db
+                {
+                  position = {x = 0.25},
+                  scale = => 'SizePlacement2dScale @3e036333-9b0a-4817-b91c-85fda0a59518
+                  {
+                    size = {width = 0.5, height = 1., linked = false, ratio = 0.5}
+                  }
+                },
+                areas =
+                {
+                  => @88c780f6-907f-4669-8ba9-55f3e4096150
+                  {
+                    label = "C1",
+                    resolution = #1 {width = 1, height = 20},
+                    placement = => 'Parametric2dPlacement @e8e5b461-7589-482b-9a70-2cfa93ea5c4e
+                    {
+                      position = {x = 0.50072503, y = 0.97846508},
+                      scale = => 'SizePlacement2dScale @0067dba8-5898-4008-aa17-b9af5b569643
+                      {
+                        size = {width = 0.04, height = 1., linked = false, ratio = 0.04}
+                      },
+                      rotation = -1.570796132088,
+                      horizontalFlip = true,
+                      verticalFlip = true
+                    }
+                  },
+                  => @ec148cb4-8e73-4a47-aa90-a8f0d66b829e
+                  {
+                    label = "C2",
+                    resolution = #1 {width = 1, height = 20},
+                    placement = => 'Parametric2dPlacement @2298bdb1-c85f-4d46-9037-15c8fcaf4a5a
+                    {
+                      position = {x = 0.01945038},
+                      scale = => 'SizePlacement2dScale @0c6e5973-286b-4f29-8999-18a76ec15d38
+                      {
+                        size = {width = 0.04, height = 1., linked = false, ratio = 0.04}
+                      }
+                    }
+                  },
+                  => @5c47577b-3f12-468e-b2ff-d03d4eac98d6
+                  {
+                    label = "C3",
+                    resolution = #1 {width = 1, height = 20},
+                    placement = => 'Parametric2dPlacement @a2a7ae1f-3ac7-452c-8df8-440407295e42
+                    {
+                      position = {x = 0.50372503, y = 0.02553484},
+                      scale = => 'SizePlacement2dScale @9403560d-97da-438d-9d64-3c25fbb230bb
+                      {
+                        size = {width = 0.04, height = 1., linked = false, ratio = 0.04}
+                      },
+                      rotation = -1.570796132088,
+                      horizontalFlip = true,
+                      verticalFlip = true
+                    }
+                  },
+                  => @b74f3410-5463-452d-9c43-4723dde138d8
+                  {
+                    label = "C4",
+                    resolution = #1 {width = 1, height = 20},
+                    placement = => 'Parametric2dPlacement @39c97ab1-bb3e-480f-a39c-c4b2afbf5310
+                    {
+                      position = {x = 0.97454953},
+                      scale = => 'SizePlacement2dScale @cc5d375a-43bb-4a66-a9a4-13ca59758f83
+                      {
+                        size = {width = 0.04, height = 1., linked = false, ratio = 0.04}
+                      }
+                    }
+                  },
+                  => @f0dfb4a5-d8a0-44df-bfd6-3116e1ea24c4
+                  {
+                    label = "C5",
+                    resolution = #1 {width = 1, height = 20},
+                    placement = => 'Parametric2dPlacement @e585552f-ac95-4ab5-92c9-357d34accd78
+                    {
+                      position = {x = 0.50272503, y = 0.92660479},
+                      scale = => 'SizePlacement2dScale @2be893f4-56b3-4574-9617-2adf654d479a
+                      {
+                        size = {width = 0.04, height = 1., linked = false, ratio = 0.04}
+                      },
+                      rotation = -1.570796132088,
+                      horizontalFlip = true,
+                      verticalFlip = true
+                    }
+                  },
+                  => @1724925f-fb31-4da0-8630-43d70a6be26c
+                  {
+                    label = "C6",
+                    resolution = #1 {width = 1, height = 20},
+                    placement = => 'Parametric2dPlacement @c02823ec-60bd-4dce-b327-01337eb9d1c8
+                    {
+                      position = {x = 0.06625954},
+                      scale = => 'SizePlacement2dScale @03b27030-e7f5-44f3-8dab-b96dd708f3a0
+                      {
+                        size = {width = 0.04, height = 1., linked = false, ratio = 0.04}
+                      }
+                    }
+                  },
+                  => @d3f21dcc-2be8-4b46-b5fa-6dd891fde85c
+                  {
+                    label = "C7",
+                    resolution = #1 {width = 1, height = 20},
+                    placement = => 'Parametric2dPlacement @cd613e30-d8f1-4adf-91b7-584a2265b1f5
+                    {
+                      position = {x = 0.505725026131, y = 0.07240034},
+                      scale = => 'SizePlacement2dScale @f3b37f32-8702-46c4-8155-d7ef28dd37eb
+                      {
+                        size = {width = 0.04, height = 1., linked = false, ratio = 0.04}
+                      },
+                      rotation = -1.570796132088,
+                      horizontalFlip = true,
+                      verticalFlip = true
+                    }
+                  },
+                  => @6fea51ca-4fae-4cf5-8e33-dd7092947d94
+                  {
+                    label = "C8",
+                    resolution = #1 {width = 1, height = 20},
+                    placement = => 'Parametric2dPlacement @11f10c60-a992-4b68-ab7f-ec926c931d1a
+                    {
+                      position = {x = 0.94037398},
+                      scale = => 'SizePlacement2dScale @2c354a1b-b150-478d-9cfd-717d1e39a54c
+                      {
+                        size = {width = 0.04, height = 1., linked = false, ratio = 0.04}
+                      }
+                    }
+                  }
+                }
+              },
+              => @cb320db8-26fb-4e56-a563-2a15c23105d9
+              {
+                label = "Cube2",
+                resolution = #1 {width = 24, height = 20},
+                placement = => 'Parametric2dPlacement @f86668c1-6d05-4818-9450-085b63a029a5
+                {
+                  position = {x = 0.75},
+                  scale = => 'SizePlacement2dScale @8ae63ab1-aa31-4156-a055-af1c252a66d8
+                  {
+                    size = {width = 0.5, height = 1., linked = false, ratio = 0.5}
+                  }
+                },
+                areas =
+                {
+                  => @eb8ac8ce-8a24-4e6b-b313-8131c541013d
+                  {
+                    label = "C1",
+                    resolution = #1 {width = 1, height = 20},
+                    placement = => 'Parametric2dPlacement @90e32e82-3945-4353-8cde-ce75921ebce6
+                    {
+                      position = {x = 0.50072503, y = 0.97846508},
+                      scale = => 'SizePlacement2dScale @3eefe734-4d84-4990-abdd-b098e4bc6e82
+                      {
+                        size = {width = 0.04, height = 1., linked = false, ratio = 0.04}
+                      },
+                      rotation = -1.570796132088,
+                      horizontalFlip = true,
+                      verticalFlip = true
+                    }
+                  },
+                  => @cfa6cf3e-53e6-4093-9b87-872d336b1a45
+                  {
+                    label = "C2",
+                    resolution = #1 {width = 1, height = 20},
+                    placement = => 'Parametric2dPlacement @f3c64af7-75a8-4294-82cd-789a380208a9
+                    {
+                      position = {x = 0.01945038},
+                      scale = => 'SizePlacement2dScale @d50e0097-8b71-49cd-ad39-eb43ad9cedde
+                      {
+                        size = {width = 0.04, height = 1., linked = false, ratio = 0.04}
+                      }
+                    }
+                  },
+                  => @f18dd1ee-d77c-46c0-884f-3dd6415af341
+                  {
+                    label = "C3",
+                    resolution = #1 {width = 1, height = 20},
+                    placement = => 'Parametric2dPlacement @f772f8ea-63f6-46e0-ba38-9b09f0d3fa5c
+                    {
+                      position = {x = 0.50372503, y = 0.02553484},
+                      scale = => 'SizePlacement2dScale @297a21d7-6bc7-4bf5-9638-0ed6fcf7f49d
+                      {
+                        size = {width = 0.04, height = 1., linked = false, ratio = 0.04}
+                      },
+                      rotation = -1.570796132088,
+                      horizontalFlip = true,
+                      verticalFlip = true
+                    }
+                  },
+                  => @a745ba6d-eaee-419b-ba6c-ac4ae82d2fef
+                  {
+                    label = "C4",
+                    resolution = #1 {width = 1, height = 20},
+                    placement = => 'Parametric2dPlacement @9c25b2db-f6ba-4673-823e-96d038e9de81
+                    {
+                      position = {x = 0.97454953},
+                      scale = => 'SizePlacement2dScale @6153af71-cb69-45c1-82a3-05d521480046
+                      {
+                        size = {width = 0.04, height = 1., linked = false, ratio = 0.04}
+                      }
+                    }
+                  },
+                  => @1959b9ef-58d0-4674-b34d-e73d60c290d0
+                  {
+                    label = "C5",
+                    resolution = #1 {width = 1, height = 20},
+                    placement = => 'Parametric2dPlacement @3099fdf5-ab99-454a-a901-e35cd47d380d
+                    {
+                      position = {x = 0.50272503, y = 0.92660479},
+                      scale = => 'SizePlacement2dScale @4227de21-3023-480c-8bd3-f5e06bc15385
+                      {
+                        size = {width = 0.04, height = 1., linked = false, ratio = 0.04}
+                      },
+                      rotation = -1.570796132088,
+                      horizontalFlip = true,
+                      verticalFlip = true
+                    }
+                  },
+                  => @3c593e7f-3b51-4375-b933-3f742b2935f2
+                  {
+                    label = "C6",
+                    resolution = #1 {width = 1, height = 20},
+                    placement = => 'Parametric2dPlacement @f78047cf-d788-47cc-9ded-54fdc69806ea
+                    {
+                      position = {x = 0.06625954},
+                      scale = => 'SizePlacement2dScale @eaf5c033-a5cd-45e7-9cf3-d1797e0750ea
+                      {
+                        size = {width = 0.04, height = 1., linked = false, ratio = 0.04}
+                      }
+                    }
+                  },
+                  => @35bf992d-c9e9-4616-a12e-7696a6cecc1b
+                  {
+                    label = "C7",
+                    resolution = #1 {width = 1, height = 20},
+                    placement = => 'Parametric2dPlacement @0994940e-8245-4cc8-9f7a-7dafb43adc4f
+                    {
+                      position = {x = 0.505725026131, y = 0.07240034},
+                      scale = => 'SizePlacement2dScale @243bd888-fc22-42d2-a649-c1b0c6b5a1c6
+                      {
+                        size = {width = 0.04, height = 1., linked = false, ratio = 0.04}
+                      },
+                      rotation = -1.570796132088,
+                      horizontalFlip = true,
+                      verticalFlip = true
+                    }
+                  },
+                  => @a36cf2b9-8f6d-4aaa-b2b3-d2229af865df
+                  {
+                    label = "C8",
+                    resolution = #1 {width = 1, height = 20},
+                    placement = => 'Parametric2dPlacement @5fac971a-8018-4844-933f-3b0a22f7d343
+                    {
+                      position = {x = 0.94037398},
+                      scale = => 'SizePlacement2dScale @6e671698-1e83-4596-b646-9fabf59cd100
+                      {
+                        size = {width = 0.04, height = 1., linked = false, ratio = 0.04}
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          signalMonitor =
+          {
+            testPattern = => 'TestPatternTextureGenerator @6d3fad4c-4027-4546-a7e1-25a42d206ada #1
+            {
+              resolution = #1 {width = 48, height = 20},
+              tilesResolution = {value = {width = 4., height = 4., ratio = 1.}},
+              resolutionText = {enabled = true},
+              horizontalBar = {enabled = true},
+              verticalBar = {enabled = true}
+            }
+          }
+        }
+      },
+      processors =
+      {
+        => @63db01fc-aa7c-414b-b01d-bf291abb8ba3
+        {
+          label = "VideoOutput1",
+          rasterizer = #1 {resolution = #1 {preset = "fourK", width = 4096, height = 2160}},
+          defaultCamera =
+          {
+            placement = => 'TargetOrientationDistance3dPlacement @96605d95-9d7c-44f6-9d5c-482557450e65
+            {
+              orientation = {x = -0.314159274, y = 0.314159274},
+              distance = 3.5
+            },
+            focusParameters = {distance = 3.5},
+            frustum = => 'FieldOfViewPerspectiveFrustum @736a947a-843f-4da7-b1ee-daffcc3d5506 #2
+            {
+              clippingDistances = {center = 175.0175, size = 349.965, begin = 0.035, end = 350.},
+              customAspectRatio = {value = {p = 256, q = 135}},
+              horizontal = 1.047197551197,
+              vertical = 0.591090769653
+            }
+          },
+          layers =
+          {
+            => 'TextureLayer @b67d153d-399d-4b3c-b4df-c9a57a946602
+            {
+              generator = => 'PipelineTextureGenerator @d765194f-6cc1-4eaf-9814-37224dc232a6
+              {
+                extractor = -> @00000000-0000-0000-0000-000000000000,
+                source = {"@space", -> @b312ad6f-bbdc-45a2-b977-edf4959d133d, "rootArea"}
+              },
+              renderer = => 'SingleTextureRenderer @25ef2114-ba6e-436c-aed4-b1f0e9c3deee
+              {
+                placement = => 'Parametric2dPlacement @99d026a7-762a-4ba5-ac5d-f2c7fcad3888
+                {
+                  anchor = {x = 0., y = 0.},
+                  position = {x = 0.},
+                  scale = => 'ScaleFactorPlacement2dScale @32864238-87ec-4e86-ab39-20349eba8775 void
+                }
+              }
+            }
+          },
+          signalMonitor =
+          {
+            testPattern = => 'TestPatternTextureGenerator @2aa3300b-2b71-4343-a20d-672b15ad9a9d #1
+            {
+              resolution = #1 {width = 4096, height = 2160},
+              tilesResolution = {value = {width = 64., height = 64., ratio = 1.}},
+              resolutionText = {enabled = true},
+              horizontalBar = {enabled = true},
+              verticalBar = {enabled = true}
+            }
+          }
+        }
+      },
+      stage = #1
+      {
+        tools =
+        {
+          => 'LaserOutput @32e9c069-82ce-49de-ba77-25a3d454f36d
+          {
+            label = "Laser Output 1",
+            device = {factory = "Remote Laser", deviceName = "LAser"},
+            videoProjector = {"@space", -> @4ded5faa-9ae0-41b9-869a-8a20b05c4a59},
+            surface = {"@space", -> @312218d0-d87a-4bff-912f-f4bfafd03fb9}
+          },
+          => 'LaserField @18b8a008-f9f5-4771-ad75-c843406797b6 {label = "Line Field"}
+        },
+        elements =
+        {
+          => 'Surface @312218d0-d87a-4bff-912f-f4bfafd03fb9
+          {
+            label = "MainSurface",
+            placement = => 'PositionOrientation3dPlacement @f48fe7d3-1997-48f3-adb9-24d87e0b6723
+            {
+              position = {y = 0.75},
+              orientation = {x = 1.570796326795}
+            },
+            source = {"@space", -> @b312ad6f-bbdc-45a2-b977-edf4959d133d, "rootArea"},
+            processor =
+            {
+              rasterizer = #1 {resolution = #1 {preset = "hd1080", width = 1920, height = 1080}},
+              defaultCamera =
+              {
+                placement = => 'TargetOrientationDistance3dPlacement @d810c3f6-b829-42a8-8f03-6fbefcef9215
+                {
+                  orientation = {x = -0.314159274, y = 0.314159274},
+                  distance = 3.5
+                },
+                focusParameters = {distance = 3.5},
+                frustum = => 'FieldOfViewPerspectiveFrustum @e69bae29-f652-4008-b7b4-000bd1c51f86 #2
+                {
+                  clippingDistances = {center = 175.0175, size = 349.965, begin = 0.035, end = 350.},
+                  customAspectRatio = {value = {p = 16, q = 9}},
+                  horizontal = 1.047197551197,
+                  vertical = 0.628028762787
+                }
+              },
+              signalMonitor =
+              {
+                testPattern = => 'TestPatternTextureGenerator @69dd6493-1778-4b95-83b9-6d91aba018ea #1
+                {
+                  resolution = #1 {width = 1920, height = 1080},
+                  resolutionText = {enabled = true},
+                  horizontalBar = {enabled = true},
+                  verticalBar = {enabled = true}
+                }
+              }
+            },
+            geometry = => 'PlaneGeometryGenerator @6db076bd-5980-4a17-acde-ec51972ab68b #1
+            {
+              size = {width = 2.7, height = 1.51875, ratio = 1.777777777778},
+              precision = {x = 2, y = 2}
+            },
+            renderer = => 'PBRSurfaceGeometryRenderer @5d5f576c-deb8-4c4c-bb29-7d0b0e5e18ba #1
+            {
+              placement = => 'PositionOrientationSize3dPlacement @9c7d498a-8f76-4c87-9642-74036988f668 void,
+              albedo = => 'Uniform3dColorizer @adb55556-00e6-4305-86b4-6f015c03151c void,
+              metallic = => 'Uniform3dColorizer @b3df44a4-7467-437a-8b63-e0efb62ac1fe
+              {
+                color = {red = 0., green = 0., blue = 0., value = 0.}
+              },
+              roughness = => 'Uniform3dColorizer @78255d68-0792-4986-bb96-8a437d5c8dfc
+              {
+                color = {red = 0., green = 0., blue = 0., value = 0.}
+              },
+              normal = => 'Uniform3dColorizer @94d8cd47-718e-4baf-9442-f362f919cb32
+              {
+                color = {red = 0.5, green = 0.5, hue = 0.666666686535, saturation = 0.5}
+              },
+              emissive = => 'Uniform3dColorizer @81f9c1f6-6c0f-4459-b79b-17aeefba91fc
+              {
+                color = {red = 0., green = 0., blue = 0., value = 0., alpha = 0.}
+              },
+              occlusion = => 'Uniform3dColorizer @8f8b2b83-022b-4320-a161-5022409a8a78 void
+            }
+          },
+          => 'VideoProjector @4ded5faa-9ae0-41b9-869a-8a20b05c4a59
+          {
+            label = "Laser Projector",
+            placement = => 'PositionOrientation3dPlacement @449fd49b-1284-4ea1-a6da-a3653e67026c
+            {
+              position = {y = 0.75, z = 3.},
+              orientation = {order = "zxy"}
+            },
+            optics = #2
+            {
+              customAspectRatio = {value = {p = 16, q = 9}},
+              horizontal = 0.849539013408,
+              vertical = 0.498272068791,
+              throwRatio = 1.105447594046
+            }
+          },
+          => 'GroupStageElement @eef20845-0af5-48d2-a101-3eefd733230a #1
+          {
+            label = "LedVertical",
+            activation = "inactive",
+            placement = => 'PositionOrientationSize3dPlacement @f6f62c28-e927-4b48-af62-e63a1a5356b5 {activation = "activationRequested"},
+            elements =
+            {
+              => 'FixtureTypeBank @e8c7a01d-6881-4fda-88b7-cc6b99c61aa8
+              {
+                label = "BarresLeds",
+                activation = "activationRequested",
+                placement = => 'PositionOrientation3dPlacement @128137ea-c090-4c84-b8ec-ae24b89b02f9 {activation = "activationRequested"},
+                sendThroughDmx = {value = {factory = "Remote Control", deviceName = "GrandMaArtNet"}},
+                fixtureTypes =
+                {
+                  => 'StripFixtureType @1391f9b9-dbc7-49b0-921b-28004e6f5a94
+                  {
+                    label = "L1",
+                    activation = "activationRequested",
+                    colorContent = {"@space", -> @bd6679c0-9c13-47a3-9b19-16cd450f0864},
+                    orientation = "vertical",
+                    numberOfLeds = 40
+                  },
+                  => 'StripFixtureType @f5bb9188-b805-49e9-890b-20bb257e8454
+                  {
+                    label = "L2",
+                    activation = "activationRequested",
+                    colorContent = {"@space", -> @172a4012-72a9-48a4-80d7-6560fbbe9381},
+                    orientation = "vertical",
+                    numberOfLeds = 40
+                  },
+                  => 'StripFixtureType @1126d71a-5aec-468f-91db-6acf6c2f5ecc
+                  {
+                    label = "L3",
+                    activation = "activationRequested",
+                    colorContent = {"@space", -> @c360b3b7-1251-410b-abee-35210c56a92d},
+                    orientation = "vertical",
+                    numberOfLeds = 40
+                  },
+                  => 'StripFixtureType @8660194d-0f93-4b05-8977-8fb7091489cd
+                  {
+                    label = "L4",
+                    activation = "activationRequested",
+                    colorContent = {"@space", -> @118cc43e-44e1-4856-957d-728ce2d28da8},
+                    orientation = "vertical",
+                    numberOfLeds = 40
+                  },
+                  => 'StripFixtureType @e54e1ad1-f4cf-4336-a41e-9e8dc89b69d3
+                  {
+                    label = "L5",
+                    activation = "activationRequested",
+                    colorContent = {"@space", -> @29e821a4-c748-43e3-9ba1-621582283d15},
+                    orientation = "vertical",
+                    numberOfLeds = 40
+                  },
+                  => 'StripFixtureType @1157c8b3-bfaf-4e2f-b7ad-c0aee5dd6001
+                  {
+                    label = "L6",
+                    activation = "activationRequested",
+                    colorContent = {"@space", -> @3f98e0ee-c2f7-423f-aee1-33ea6e883110},
+                    orientation = "vertical",
+                    numberOfLeds = 40
+                  },
+                  => 'StripFixtureType @4c867062-2d9b-4ebf-b497-553cb0894f5a
+                  {
+                    label = "L7",
+                    activation = "activationRequested",
+                    colorContent = {"@space", -> @a9ec0806-705f-4a16-9622-bd795fec898f},
+                    orientation = "vertical",
+                    numberOfLeds = 40
+                  },
+                  => 'StripFixtureType @1d3b993f-7949-4eab-bf1a-355e526eb523
+                  {
+                    label = "L8",
+                    activation = "activationRequested",
+                    colorContent = {"@space", -> @7f0fad3b-5482-409f-8204-1769b705fbf3},
+                    orientation = "vertical",
+                    numberOfLeds = 40
+                  }
+                }
+              },
+              => 'GroupStageElement @fdc1786b-ddbd-458f-a156-c4df12bccdcb #1
+              {
+                label = "LedVerticalLeft",
+                activation = "activationRequested",
+                placement = => 'PositionOrientationSize3dPlacement @f72f2bb8-3586-4ca7-ba0b-85188296f5ea
+                {
+                  activation = "activationRequested",
+                  position = {x = 2.65}
+                },
+                elements =
+                {
+                  => 'SingleFixture @cd447e35-b8b6-48fe-842e-3d437204e52d
+                  {
+                    activation = "activationRequested",
+                    placement = => 'PositionOrientation3dPlacement @e90c0722-d4a7-4958-b2fe-7205132ba600
+                    {
+                      activation = "activationRequested",
+                      position = {x = -6., y = 0.95}
+                    },
+                    type = {"@space", -> @1391f9b9-dbc7-49b0-921b-28004e6f5a94}
+                  },
+                  => 'SingleFixture @524550a4-65a2-4e8a-ba45-48f21b3c137b
+                  {
+                    activation = "activationRequested",
+                    placement = => 'PositionOrientation3dPlacement @e5446dd4-552b-42f6-be3e-dc0a1ef2a4f0
+                    {
+                      activation = "activationRequested",
+                      position = {x = -5.5, y = 0.95}
+                    },
+                    type = {"@space", -> @f5bb9188-b805-49e9-890b-20bb257e8454},
+                    dmxAddress = {value = {channel = 120}}
+                  },
+                  => 'SingleFixture @d037cdff-7c24-4d49-a9d4-95dd81355c53
+                  {
+                    activation = "activationRequested",
+                    placement = => 'PositionOrientation3dPlacement @0b7ef083-da27-4078-ad98-14d5dac504e5
+                    {
+                      activation = "activationRequested",
+                      position = {x = -5., y = 0.95}
+                    },
+                    type = {"@space", -> @1126d71a-5aec-468f-91db-6acf6c2f5ecc},
+                    dmxAddress = {value = {channel = 240}}
+                  },
+                  => 'SingleFixture @f81f5c80-239d-4599-b98d-dc84f59dc887
+                  {
+                    activation = "activationRequested",
+                    placement = => 'PositionOrientation3dPlacement @3c35612e-4a8d-45d8-9d29-6588571ceeee
+                    {
+                      activation = "activationRequested",
+                      position = {x = -4.5, y = 0.95}
+                    },
+                    type = {"@space", -> @8660194d-0f93-4b05-8977-8fb7091489cd},
+                    dmxAddress = {value = {channel = 360}}
+                  }
+                }
+              },
+              => 'GroupStageElement @8d88348a-7eed-4d14-b06d-3fef701966a0 #1
+              {
+                label = "LedVerticalRight",
+                activation = "activationRequested",
+                placement = => 'PositionOrientationSize3dPlacement @78e51061-7311-48a3-82ce-6f447ed4d57b
+                {
+                  activation = "activationRequested",
+                  position = {x = 7.98}
+                },
+                elements =
+                {
+                  => 'SingleFixture @be40f38e-4a94-4554-bdbb-37b8d4e4db03
+                  {
+                    activation = "activationRequested",
+                    placement = => 'PositionOrientation3dPlacement @a5f09e63-45dd-487d-a81a-a40a2b0b8c12
+                    {
+                      activation = "activationRequested",
+                      position = {x = -6., y = 0.95}
+                    },
+                    type = {"@space", -> @e54e1ad1-f4cf-4336-a41e-9e8dc89b69d3},
+                    dmxAddress = {value = {universe = 1}}
+                  },
+                  => 'SingleFixture @9f9f80d0-e730-4b28-922f-02f350e9e079
+                  {
+                    activation = "activationRequested",
+                    placement = => 'PositionOrientation3dPlacement @12cb2f3f-c47a-4dc9-ad9b-4f22d8a50636
+                    {
+                      activation = "activationRequested",
+                      position = {x = -5.5, y = 0.95}
+                    },
+                    type = {"@space", -> @1157c8b3-bfaf-4e2f-b7ad-c0aee5dd6001},
+                    dmxAddress = {value = {channel = 120, universe = 1}}
+                  },
+                  => 'SingleFixture @452fac9a-c850-420a-a5b6-99ecefe6f675
+                  {
+                    activation = "activationRequested",
+                    placement = => 'PositionOrientation3dPlacement @fca7cb5f-bf05-48fa-b187-8d5fd739543b
+                    {
+                      activation = "activationRequested",
+                      position = {x = -5., y = 0.95}
+                    },
+                    type = {"@space", -> @4c867062-2d9b-4ebf-b497-553cb0894f5a},
+                    dmxAddress = {value = {channel = 240, universe = 1}}
+                  },
+                  => 'SingleFixture @f0a3a668-61e1-480d-99db-30aff8a10e70
+                  {
+                    activation = "activationRequested",
+                    placement = => 'PositionOrientation3dPlacement @449c4ca2-3685-456b-89c8-0c4de9367ed9
+                    {
+                      activation = "activationRequested",
+                      position = {x = -4.5, y = 0.95}
+                    },
+                    type = {"@space", -> @1d3b993f-7949-4eab-bf1a-355e526eb523},
+                    dmxAddress = {value = {channel = 360, universe = 1}}
+                  }
+                }
+              }
+            }
+          },
+          => 'GroupStageElement @906704c3-65d6-4b6e-86e3-db95d4350b28 #1
+          {
+            label = "Cubes",
+            placement = => 'PositionOrientationSize3dPlacement @c7495df9-237c-4540-a99b-f22d86cec133 void,
+            elements =
+            {
+              => 'FixtureTypeBank @427005f6-ca2e-4611-bbce-c85d2c1ffacc
+              {
+                placement = => 'PositionOrientation3dPlacement @c381e88f-38c0-48fd-8712-b8bc076f3787 void,
+                sendThroughDmx = {enabled = true, value = {factory = "Remote Control", deviceName = "LEDs"}},
+                fixtureTypes =
+                {
+                  => 'StripFixtureType @effe76e0-68b1-43c9-8454-6026d5a7eb2e
+                  {
+                    label = "C1-F1",
+                    colorContent = {"@space", -> @88c780f6-907f-4669-8ba9-55f3e4096150},
+                    orientation = "vertical",
+                    numberOfLeds = 20,
+                    pitch = 50.
+                  },
+                  => 'StripFixtureType @9439c746-d8dd-42ef-8af0-78b051158de5
+                  {
+                    label = "C2-F1",
+                    colorContent = {"@space", -> @ec148cb4-8e73-4a47-aa90-a8f0d66b829e},
+                    orientation = "vertical",
+                    numberOfLeds = 20,
+                    pitch = 50.,
+                    invertDmxOrder = true
+                  },
+                  => 'StripFixtureType @0e5c9beb-cd26-4ea8-9437-35d4ec1b2724
+                  {
+                    label = "C3-F1",
+                    colorContent = {"@space", -> @5c47577b-3f12-468e-b2ff-d03d4eac98d6},
+                    orientation = "vertical",
+                    numberOfLeds = 20,
+                    pitch = 50.,
+                    invertDmxOrder = true
+                  },
+                  => 'StripFixtureType @ee52bdb6-d102-4a15-99ed-17e3cc0e95ee
+                  {
+                    label = "C4-F1",
+                    colorContent = {"@space", -> @b74f3410-5463-452d-9c43-4723dde138d8},
+                    orientation = "vertical",
+                    numberOfLeds = 20,
+                    pitch = 50.
+                  },
+                  => 'StripFixtureType @0ee3bdcb-625d-4dd2-9c14-f82708c0e4a2
+                  {
+                    label = "C5-B1",
+                    colorContent = {"@space", -> @f0dfb4a5-d8a0-44df-bfd6-3116e1ea24c4},
+                    orientation = "vertical",
+                    numberOfLeds = 20,
+                    pitch = 50.
+                  },
+                  => 'StripFixtureType @89c08e1c-69a3-4e9a-8c03-54be5a6d1efc
+                  {
+                    label = "C6-B1",
+                    colorContent = {"@space", -> @1724925f-fb31-4da0-8630-43d70a6be26c},
+                    orientation = "vertical",
+                    numberOfLeds = 20,
+                    pitch = 50.,
+                    invertDmxOrder = true
+                  },
+                  => 'StripFixtureType @f463b337-d20b-4d59-9b61-0487c89da11b
+                  {
+                    label = "C7-B1",
+                    colorContent = {"@space", -> @d3f21dcc-2be8-4b46-b5fa-6dd891fde85c},
+                    orientation = "vertical",
+                    numberOfLeds = 20,
+                    pitch = 50.,
+                    invertDmxOrder = true
+                  },
+                  => 'StripFixtureType @ca357568-e293-4bf1-937c-99611d775b7c
+                  {
+                    label = "C8-B1",
+                    colorContent = {"@space", -> @6fea51ca-4fae-4cf5-8e33-dd7092947d94},
+                    orientation = "vertical",
+                    numberOfLeds = 20,
+                    pitch = 50.
+                  },
+                  => 'StripFixtureType @5eda92d8-64ac-4db9-9707-107e855c3844
+                  {
+                    label = "C1-F2",
+                    colorContent = {"@space", -> @eb8ac8ce-8a24-4e6b-b313-8131c541013d},
+                    orientation = "vertical",
+                    numberOfLeds = 20,
+                    pitch = 50.,
+                    invertDmxOrder = true
+                  },
+                  => 'StripFixtureType @282ee0bc-04a1-4de4-8806-aa81e65150b5
+                  {
+                    label = "C2-F2",
+                    colorContent = {"@space", -> @cfa6cf3e-53e6-4093-9b87-872d336b1a45},
+                    orientation = "vertical",
+                    numberOfLeds = 20,
+                    pitch = 50.,
+                    invertDmxOrder = true
+                  },
+                  => 'StripFixtureType @cc88ebd1-d0a0-49f5-8ced-509a0b27b4c9
+                  {
+                    label = "C3-F2",
+                    colorContent = {"@space", -> @f18dd1ee-d77c-46c0-884f-3dd6415af341},
+                    orientation = "vertical",
+                    numberOfLeds = 20,
+                    pitch = 50.,
+                    invertDmxOrder = true
+                  },
+                  => 'StripFixtureType @c91752a3-3d58-4cab-b01b-a9880a3efb80
+                  {
+                    label = "C4-F2",
+                    colorContent = {"@space", -> @a745ba6d-eaee-419b-ba6c-ac4ae82d2fef},
+                    orientation = "vertical",
+                    numberOfLeds = 20,
+                    pitch = 50.
+                  },
+                  => 'StripFixtureType @e7b128fd-0f90-449c-b819-b75085ad0c99
+                  {
+                    label = "C5-B2",
+                    colorContent = {"@space", -> @1959b9ef-58d0-4674-b34d-e73d60c290d0},
+                    orientation = "vertical",
+                    numberOfLeds = 20,
+                    pitch = 50.
+                  },
+                  => 'StripFixtureType @50806f01-7a1d-456c-b62c-228e40df7c9a
+                  {
+                    label = "C6-B2",
+                    colorContent = {"@space", -> @3c593e7f-3b51-4375-b933-3f742b2935f2},
+                    orientation = "vertical",
+                    numberOfLeds = 20,
+                    pitch = 50.,
+                    invertDmxOrder = true
+                  },
+                  => 'StripFixtureType @15c0cdd5-9836-404c-b6fb-b6edbc85e5de
+                  {
+                    label = "C7-B2",
+                    colorContent = {"@space", -> @35bf992d-c9e9-4616-a12e-7696a6cecc1b},
+                    orientation = "vertical",
+                    numberOfLeds = 20,
+                    pitch = 50.,
+                    invertDmxOrder = true
+                  },
+                  => 'StripFixtureType @56c11669-a4ba-4161-9309-0287a6ea2981
+                  {
+                    label = "C8-B2",
+                    colorContent = {"@space", -> @a36cf2b9-8f6d-4aaa-b2b3-d2229af865df},
+                    orientation = "vertical",
+                    numberOfLeds = 20,
+                    pitch = 50.
+                  }
+                }
+              },
+              => 'GroupStageElement @ed9140c0-5108-4deb-a710-b0e79f5904a6 #1
+              {
+                label = "Cubes",
+                placement = => 'PositionOrientationSize3dPlacement @59a78b13-7315-4969-b7cc-ba58713b831b {position = {z = 2.}},
+                elements =
+                {
+                  => 'GroupStageElement @109ada70-932d-4488-a059-9249586ac6e6 #1
+                  {
+                    label = "Cube1",
+                    placement = => 'PositionOrientationSize3dPlacement @fad32caf-e595-43cb-87bf-aaea891e53cb void,
+                    elements =
+                    {
+                      => 'GroupStageElement @8e65e4cf-d0a4-40da-bf11-dc91b6a3ce92 #1
+                      {
+                        label = "Front",
+                        placement = => 'PositionOrientationSize3dPlacement @6a8ac4ba-0580-4975-ad2f-89d94a2f20aa void,
+                        elements =
+                        {
+                          => 'SingleFixture @03621f97-bf4c-4645-91be-34eb1e39ef8e
+                          {
+                            placement = => 'PositionOrientation3dPlacement @99901c04-7549-4bc3-94c5-6c9a9cc9af4e
+                            {
+                              position = {y = -0.5},
+                              orientation = {z = 1.570796326795}
+                            },
+                            type = {"@space", -> @effe76e0-68b1-43c9-8454-6026d5a7eb2e},
+                            dmxAddress = {enabled = true}
+                          },
+                          => 'SingleFixture @5b177a38-a96d-4b2c-b80b-25d9b02d3504
+                          {
+                            placement = => 'PositionOrientation3dPlacement @179030da-9891-4052-8ebc-c1ba943863a5 {position = {x = -0.5}},
+                            type = {"@space", -> @9439c746-d8dd-42ef-8af0-78b051158de5},
+                            dmxAddress = {enabled = true, value = {channel = 60}}
+                          },
+                          => 'SingleFixture @3495d62a-8ea3-4f2e-80b3-80113ed1e0eb
+                          {
+                            placement = => 'PositionOrientation3dPlacement @0c250a03-e023-433d-b64e-433ff7c882f4
+                            {
+                              position = {y = 0.5},
+                              orientation = {z = 1.570796326795}
+                            },
+                            type = {"@space", -> @0e5c9beb-cd26-4ea8-9437-35d4ec1b2724},
+                            dmxAddress = {enabled = true, value = {channel = 120}}
+                          },
+                          => 'SingleFixture @03f20791-0bd4-4091-942f-ab55fe909103
+                          {
+                            placement = => 'PositionOrientation3dPlacement @c09f025e-e38d-42a7-85f5-e71b98f6a644 {position = {x = 0.5}},
+                            type = {"@space", -> @ee52bdb6-d102-4a15-99ed-17e3cc0e95ee},
+                            dmxAddress = {enabled = true, value = {channel = 180}}
+                          }
+                        }
+                      },
+                      => 'GroupStageElement @baaad651-1227-432f-9e18-27478d1bc13a #1
+                      {
+                        label = "Back",
+                        placement = => 'PositionOrientationSize3dPlacement @a2b249ab-4712-4faa-bead-3bed00fdfeae
+                        {
+                          position = {z = -0.1},
+                          size = {x = 0.69, y = 0.69, z = 0.69}
+                        },
+                        elements =
+                        {
+                          => 'SingleFixture @c10faa40-03ba-43db-b3f7-ba8e0445d656
+                          {
+                            placement = => 'PositionOrientation3dPlacement @16d8e80e-9cc9-40d3-ac13-9c1966ad51fd
+                            {
+                              position = {y = -0.5},
+                              orientation = {z = 1.570796326795}
+                            },
+                            type = {"@space", -> @0ee3bdcb-625d-4dd2-9c14-f82708c0e4a2},
+                            dmxAddress = {enabled = true, value = {channel = 240}}
+                          },
+                          => 'SingleFixture @6697f21e-c05a-42a3-8f4c-8db65c706106
+                          {
+                            placement = => 'PositionOrientation3dPlacement @77cab1f9-5e42-43e0-a8a6-217585f049fe {position = {x = -0.5}},
+                            type = {"@space", -> @89c08e1c-69a3-4e9a-8c03-54be5a6d1efc},
+                            dmxAddress = {enabled = true, value = {channel = 300}}
+                          },
+                          => 'SingleFixture @d85328b6-be77-4448-a8b0-9a933dcdb856
+                          {
+                            placement = => 'PositionOrientation3dPlacement @087ee17b-880e-480b-a06a-985a0a452b53
+                            {
+                              position = {y = 0.5},
+                              orientation = {z = 1.570796326795}
+                            },
+                            type = {"@space", -> @f463b337-d20b-4d59-9b61-0487c89da11b},
+                            dmxAddress = {enabled = true, value = {channel = 360}}
+                          },
+                          => 'SingleFixture @c79d4440-0821-4b65-b8fe-2f4be91553a9
+                          {
+                            placement = => 'PositionOrientation3dPlacement @6e1fb6ad-cee9-44fd-b25a-9a5bf6a07500 {position = {x = 0.5}},
+                            type = {"@space", -> @ca357568-e293-4bf1-937c-99611d775b7c},
+                            dmxAddress = {enabled = true, value = {channel = 420}}
+                          }
+                        }
+                      }
+                    }
+                  },
+                  => 'GroupStageElement @973082d6-09b4-45d2-99bc-1d97e0f3a7ef #1
+                  {
+                    label = "Cube2",
+                    placement = => 'PositionOrientationSize3dPlacement @04673b75-7ff2-4341-810d-2e304bcb6b22 {position = {x = 1.64}},
+                    elements =
+                    {
+                      => 'GroupStageElement @97f2a702-2366-4676-947f-81435add92d1 #1
+                      {
+                        label = "Front",
+                        placement = => 'PositionOrientationSize3dPlacement @2b6c5763-7c0b-43ee-8264-d159d53dde5e void,
+                        elements =
+                        {
+                          => 'SingleFixture @62397bc7-0176-4741-bab9-f87ff5059285
+                          {
+                            placement = => 'PositionOrientation3dPlacement @156eab79-e9b1-41f4-bca5-f87b447c999d
+                            {
+                              position = {y = -0.5},
+                              orientation = {z = 1.570796326795}
+                            },
+                            type = {"@space", -> @5eda92d8-64ac-4db9-9707-107e855c3844},
+                            dmxAddress = {enabled = true, value = {universe = 5}}
+                          },
+                          => 'SingleFixture @36beb903-e8d4-44ee-9c66-eed297f7634b
+                          {
+                            placement = => 'PositionOrientation3dPlacement @b9559250-d09d-4a6c-874e-263fb4345622 {position = {x = -0.5}},
+                            type = {"@space", -> @282ee0bc-04a1-4de4-8806-aa81e65150b5},
+                            dmxAddress = {enabled = true, value = {channel = 60, universe = 5}}
+                          },
+                          => 'SingleFixture @88534206-fc4a-447e-8498-72c67c081bb7
+                          {
+                            placement = => 'PositionOrientation3dPlacement @1f327a74-86b0-49dc-8234-5a9d8045432f
+                            {
+                              position = {y = 0.5},
+                              orientation = {z = 1.570796326795}
+                            },
+                            type = {"@space", -> @cc88ebd1-d0a0-49f5-8ced-509a0b27b4c9},
+                            dmxAddress = {enabled = true, value = {channel = 120, universe = 5}}
+                          },
+                          => 'SingleFixture @c725bd97-9e28-4761-88fe-a5d73716e7ea
+                          {
+                            placement = => 'PositionOrientation3dPlacement @ceea590b-0537-4b76-b85c-1b333ebebe3e {position = {x = 0.5}},
+                            type = {"@space", -> @c91752a3-3d58-4cab-b01b-a9880a3efb80},
+                            dmxAddress = {enabled = true, value = {channel = 180, universe = 5}}
+                          }
+                        }
+                      },
+                      => 'GroupStageElement @464a8296-d67e-4ecf-a9b5-76d757aa5ae1 #1
+                      {
+                        label = "Back",
+                        placement = => 'PositionOrientationSize3dPlacement @2b28fef0-2b9c-414e-a5ac-06d864c2f2e3
+                        {
+                          position = {z = -0.1},
+                          size = {x = 0.69, y = 0.69, z = 0.69}
+                        },
+                        elements =
+                        {
+                          => 'SingleFixture @a310a849-b797-4b28-a4c3-71cfae7fba11
+                          {
+                            placement = => 'PositionOrientation3dPlacement @65b675cd-0492-44f5-b9b2-1c95055455e8
+                            {
+                              position = {y = -0.5},
+                              orientation = {z = 1.570796326795}
+                            },
+                            type = {"@space", -> @e7b128fd-0f90-449c-b819-b75085ad0c99},
+                            dmxAddress = {enabled = true, value = {channel = 240, universe = 5}}
+                          },
+                          => 'SingleFixture @8ba56d34-2445-4ecf-b4ec-f2ede4cd6075
+                          {
+                            placement = => 'PositionOrientation3dPlacement @02c8261b-740c-4a65-89be-4b4bd9ee50e2 {position = {x = -0.5}},
+                            type = {"@space", -> @50806f01-7a1d-456c-b62c-228e40df7c9a},
+                            dmxAddress = {enabled = true, value = {channel = 300, universe = 5}}
+                          },
+                          => 'SingleFixture @477e4a80-be9f-4a63-a15c-1c0ba3340d96
+                          {
+                            placement = => 'PositionOrientation3dPlacement @56befa39-5e3c-436c-815a-c400d7547080
+                            {
+                              position = {y = 0.5},
+                              orientation = {z = 1.570796326795}
+                            },
+                            type = {"@space", -> @15c0cdd5-9836-404c-b6fb-b6edbc85e5de},
+                            dmxAddress = {enabled = true, value = {channel = 360, universe = 5}}
+                          },
+                          => 'SingleFixture @70d07eba-b73b-4062-a4d4-ad86235a63d5
+                          {
+                            placement = => 'PositionOrientation3dPlacement @0cbbeab0-bc9a-4e0c-8ec2-361582f2e770 {position = {x = 0.5}},
+                            type = {"@space", -> @56c11669-a4ba-4161-9309-0287a6ea2981},
+                            dmxAddress = {enabled = true, value = {channel = 420, universe = 5}}
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          => 'GroupStageElement @05b6e6e3-07d4-4edc-9143-1193e6c3f339 #1
+          {
+            label = "GrandMaFixturesGroup",
+            placement = => 'PositionOrientationSize3dPlacement @8181e84d-99a7-4924-950d-40ddc2557035 void,
+            elements =
+            {
+              => 'SingleFixture @c7af3626-f949-4568-9eb0-e066de26e655
+              {
+                label = "LMW710 1",
+                placement = => 'PositionOrientation3dPlacement @2fd2f792-53c6-47eb-8a82-66954e896a65 {position = {x = -2., y = -1.}},
+                type = {"@space", -> @c96fa758-02b0-47f8-86fa-adb10a248cff},
+                dmxAddress = {enabled = true, value = {channel = 6, universe = 1}},
+                uvCoordinates = {enabled = true}
+              },
+              => 'SingleFixture @8f332483-bfe4-440e-a0fc-47fa3f8b1baa
+              {
+                label = "RMW710 3",
+                placement = => 'PositionOrientation3dPlacement @e539d34d-20d1-4b7d-aa0c-b6f5717f5eed {position = {x = 2., y = -1.}},
+                type = {"@space", -> @c96fa758-02b0-47f8-86fa-adb10a248cff},
+                dmxAddress = {enabled = true, value = {channel = 20, universe = 1}},
+                uvCoordinates = {enabled = true, value = {x = 0.999000012875}}
+              },
+              => 'SingleFixture @bc937d7e-064d-4a2f-b232-80c3e1df6f91
+              {
+                label = "MS60 1",
+                placement = => 'PositionOrientation3dPlacement @f9bddea5-d129-42e4-ae80-fa489b0bca16 {position = {x = -2., y = 1., z = 2.}},
+                type = {"@space", -> @139f7110-60c7-4494-ad19-2da3c82ad589},
+                dmxAddress = {enabled = true, value = {channel = 34, universe = 1}},
+                uvCoordinates = {enabled = true, value = {y = 0.999000012875}}
+              },
+              => 'SingleFixture @3ed43ab3-3e3b-4290-a2b7-3a66a4401dab
+              {
+                label = "MS60 6",
+                placement = => 'PositionOrientation3dPlacement @5d698c8b-4448-4030-b3c6-68b114ed2049 {position = {x = 2., y = 1., z = 2.}},
+                type = {"@space", -> @139f7110-60c7-4494-ad19-2da3c82ad589},
+                dmxAddress = {enabled = true, value = {channel = 47, universe = 1}},
+                uvCoordinates = {enabled = true, value = {x = 0.999000012875, y = 0.999000012875}}
+              },
+              => 'SingleFixture @852571d4-bf9e-495c-bfad-326153461eb3
+              {
+                label = "BLZStrobe 1",
+                placement = => 'PositionOrientation3dPlacement @e5920673-7530-4db7-9d43-d1ffecd1345e void,
+                type = {"@space", -> @34c8d03a-b7d9-465c-9da7-7d913d90fd27},
+                dmxAddress = {enabled = true, value = {channel = 55, universe = 1}},
+                uvCoordinates = {enabled = true, value = {x = 0.5}}
+              }
+            }
+          },
+          => 'FixtureTypeBank @2df810b9-2c59-4859-aa4d-a822f3009a5c
+          {
+            label = "GrandMaFixturesBank",
+            placement = => 'PositionOrientation3dPlacement @6653c3b7-8fa0-4fa2-a47e-c1543b6bd0a4 void,
+            sendThroughDmx = {value = {factory = "Remote Control", deviceName = "GrandMaArtNet"}},
+            fixtureTypes =
+            {
+              => 'LedFixtureType @34c8d03a-b7d9-465c-9da7-7d913d90fd27
+              {
+                label = "BLZSTROBE",
+                colorContent = {"@space", -> @b312ad6f-bbdc-45a2-b977-edf4959d133d, "rootArea"}
+              },
+              => 'LedFixtureType @c96fa758-02b0-47f8-86fa-adb10a248cff
+              {
+                label = "MINIWASH710",
+                colorContent = {"@space", -> @b312ad6f-bbdc-45a2-b977-edf4959d133d, "rootArea"}
+              },
+              => 'LedFixtureType @139f7110-60c7-4494-ad19-2da3c82ad589
+              {
+                label = "MS60",
+                colorContent = {"@space", -> @b312ad6f-bbdc-45a2-b977-edf4959d133d, "rootArea"}
+              }
+            }
+          }
+        }
+      },
+      outputs =
+      {
+        => @9d19ee45-032b-4328-8bb5-7b5cd3e89d32
+        {
+          source = {"@space", -> @b312ad6f-bbdc-45a2-b977-edf4959d133d, "rootArea"},
+          outputDevice = {factory = "Remote Video Output", deviceName = "GrandMaFixtureMapper"}
+        },
+        => @759aaeee-4311-42a4-b20a-b3059b33d947
+        {
+          source = {"@space", -> @63db01fc-aa7c-414b-b01d-bf291abb8ba3, "rasterizer"},
+          outputDevice = {factory = "Remote Video Output", deviceName = "MainVideoOutput"}
+        }
+      }
+    },
+    masterScene =
+    {
+      tools =
+      {
+        => 'DescriptionTool @407dbb94-fe14-4171-9a64-b870935ac8d9
+        {
+          label = "Lis-moi",
+          documentation = "Projet modèle du show (ProjetModele_Conception.md, validée le 22/12/2026).
+Toutes les briques sont en référence : une correction de brique arrive dans tous les spectacles. Les réglages d'un spectacle vivent dans sa copie, jamais dans les briques.
+
+Pour un nouveau spectacle :
+1. Copie le dossier ProjetModele.project à la racine de la bibliothèque, sous le nom du spectacle.
+2. Supprime ce qui ne sert pas. Pour un orchestrateur supprimé, retire aussi ses 3 cibles dans « AudioLinks » et sa cible dans la banque « Menu ».
+3. Mets tes vidéos dans « MainSurfaceShared ».
+4. Règle la résolution de Main, les fichiers de fixtures du lieu (GrandmaFixtureConfig) et la calibration du laser (Laser Projector).
+5. Règle les probas de chaque orchestrateur dans le projet, jamais dans la brique.
+6. Vérifie : Numeros uniques de 1 à 5, jamais 99 ; « Actif » allumé sur Audio et Laser.
+7. Lance le test niveau 1 sur la copie. Joue.
+
+Orchestrateurs : Led 16x40 n°2 et 2D Modifier n°3 allumés. Led 16x40 Bands n°1 et 2D Modifier Bands n°4 éteints, déjà reliés (audio, Menu, Audio Bands) : garde une version de chaque.
+
+Changer le contrôle du Menu, un seul endroit : banque de liens « Menu MIDI » -> son unique lien -> Source.
+1. Device : « Pocket Control » ou « MidiMix ».
+2. Contrôleur : type, canal, numéro. Contrôles libres le 22/12 : Pocket CC 11 à 13, 17 à 19, 24, 25, ou MidiMix CC61. Un contrôle déjà pris piloterait aussi sa brique.
+3. Tourne-le : « Menu MIDI brut » suit de 0 à 127, et « Menu » passe de 1 à 5. Il faut un potard ou un fader : un bouton ne donne que Menu 1 et Menu 5.
+
+Sortie GrandMaFixtureMapper : dans les devices de Smode, son « Fixture Config » doit viser le GrandmaFixtureConfig de ce projet."
+        },
+        => 'AubioAnalyzerDevice @47158a7e-4ba4-4898-a917-2a051e3b25e5
+        {
+          label = "Aubio Analyzer",
+          frameSize = 1024,
+          hopSize = 256,
+          numMfccBands = 20
+        },
+        => 'AubioBands @92484194-aef4-459c-bb2b-92c3c87868fa
+        {
+          label = "Aubio Bands",
+          analyzer = {"@space", -> @47158a7e-4ba4-4898-a917-2a051e3b25e5}
+        },
+        => 'LinkBank @92e38012-b3f2-413d-bed0-3c49c8b0da28
+        {
+          label = "AudioLinks",
+          links =
+          {
+            => @fd983df5-5c90-4c22-96b1-b132bf246424
+            {
+              label = "EnergyChgtDetector -> 4 orchestrators + /audio/section_change",
+              source = => 'ParameterLinkSource @5ec127b3-a4bc-4977-8c02-5364f13b7619 {target = {"@space", -> @9927a8fd-76ee-49aa-8eb0-ff74670f2134, "value"}},
+              targets =
+              {
+                => 'ParameterLinkTarget @81ee476c-8839-4110-9727-d740fad13805 {label = "-> Led 16x40 2 (LED16x400)", target = {"@space", -> @400839a9-25fa-47dd-8771-48a52af4c782, "value"}},
+                => 'ParameterLinkTarget @2226ff43-9012-4ea1-b89c-1ccfafef1ac1 {label = "-> Led 16x40 Bands 1 (LED16x400, off)", target = {"@space", -> @c42dddc2-2f41-47cd-9cdd-ee9ce8247487, "value"}},
+                => 'ParameterLinkTarget @9ea4f0bb-ba5b-49cd-b06f-217a693e6d5d {label = "-> 2D Modifier 3 (MainSurfaceOutput)", target = {"@space", -> @fa85459d-1966-43bb-8fcd-69020cd3aee8, "value"}},
+                => 'ParameterLinkTarget @b6f3d08a-4406-447f-ae6a-c89a8bb3835b {label = "-> 2D Modifier Bands 4 (MainSurfaceOutput, off)", target = {"@space", -> @11180cd9-42fe-4ca9-b44f-efe11b604336, "value"}},
+                => 'ParameterLinkTarget @a41aafac-86c0-4bfe-923b-3beaa1d3ff82 {label = "-> /audio/section_change", target = {"@space", -> @7d2186d3-e323-4e54-b711-5c02f44d7e40, "send", "trig"}}
+              }
+            },
+            => @cb517e6a-12a3-454b-9aeb-22a514185d06
+            {
+              label = "Energy -> 4 orchestrators + /audio/energy",
+              source = => 'ParameterLinkSource @d69871bc-a4ab-4eec-b7a6-437bd9c2b0cf {target = {"@space", -> @6e9d7077-dca1-484f-82f0-1b582c61cbec, "value"}},
+              targets =
+              {
+                => 'ParameterLinkTarget @e66743dc-5e3c-4d96-9721-c6e50597ebc1 {label = "-> Led 16x40 2 (LED16x400)", target = {"@space", -> @ceb52fc3-b5d4-4e45-bc96-9920d8fe4338, "value"}},
+                => 'ParameterLinkTarget @334c76b8-e42b-4627-b84d-a68248a3ff76 {label = "-> Led 16x40 Bands 1 (LED16x400, off)", target = {"@space", -> @e61baceb-dd90-485b-be5d-933d991ba3ce, "value"}},
+                => 'ParameterLinkTarget @73c2f6f0-6ce9-4732-bc37-7da0e48e1b4d {label = "-> 2D Modifier 3 (MainSurfaceOutput)", target = {"@space", -> @e9a1a258-8b62-4cba-9dfe-36f1acf424d9, "value"}},
+                => 'ParameterLinkTarget @7b6eb806-cc54-4333-b056-ddb0f1da2b29 {label = "-> 2D Modifier Bands 4 (MainSurfaceOutput, off)", target = {"@space", -> @d73ecd63-d064-4cf9-929c-03b0b9cf3dde, "value"}},
+                => 'ParameterLinkTarget @68457e41-41ad-4e67-b9ee-f8dbff876918 {label = "-> /audio/energy", target = {"@space", -> @45547d9d-0b9e-4d4d-82a4-c12e779409b9, "realValue"}}
+              }
+            },
+            => @883062fa-bf2d-488b-821e-a0e2338c9127
+            {
+              label = "BPMx5 -> 4 orchestrators",
+              source = => 'ParameterLinkSource @e0463f9f-83a8-4a4e-a176-a3cac53482ec {target = {"@space", -> @9da7fdf2-675b-44b3-938f-cc237cb10028, "value"}},
+              targets =
+              {
+                => 'ParameterLinkTarget @940a3aeb-cbd5-4a31-8293-d779e1f86d03 {label = "-> Led 16x40 2 (LED16x400)", target = {"@space", -> @5a11494f-0a45-4e8c-acf3-eeea95a8303b, "value"}},
+                => 'ParameterLinkTarget @01a38311-755d-4871-bce5-d2c6d9e46a51 {label = "-> Led 16x40 Bands 1 (LED16x400, off)", target = {"@space", -> @b22cc347-4ca2-4b41-b5e4-c4bb30942540, "value"}},
+                => 'ParameterLinkTarget @8a70103f-0168-4969-a45f-419cb0fb4bc8 {label = "-> 2D Modifier 3 (MainSurfaceOutput)", target = {"@space", -> @8332ac33-4d7a-456d-9265-bcd71ebb3ef7, "value"}},
+                => 'ParameterLinkTarget @50c80450-bf32-4ef2-be72-5a5ee31ef8fb {label = "-> 2D Modifier Bands 4 (MainSurfaceOutput, off)", target = {"@space", -> @a521dadd-8b03-4e7c-86cd-35fff885ce63, "value"}}
+              }
+            },
+            => @48525e8a-8d27-47d7-be69-2199926c8264
+            {
+              label = "BPM -> /audio/bpm",
+              source = => 'ParameterLinkSource @f08b5652-8ac3-4bbd-a953-e9e8868f8154 {target = {"@space", -> @8492c7b5-f40f-4922-ad42-1259d18da490, "value"}},
+              targets =
+              {
+                => 'ParameterLinkTarget @94c05053-a145-46e6-9a4f-17b66886663a {label = "-> /audio/bpm", target = {"@space", -> @e4b06ce6-0741-47a8-bce4-2c8218072e8c, "integerValue"}}
+              }
+            },
+            => @21858664-4d49-4fce-b3d8-7fd74ec9521c
+            {
+              label = "Speed -> main timeline speed (off, as in Subkultur)",
+              activation = "inactive",
+              source = => 'ParameterLinkSource @23ec7597-9615-432e-b1b5-ff55819e0387 {target = {"@space", -> @f97c4298-fa01-408b-85c3-28968ccc6ff2, "value"}},
+              targets =
+              {
+                => 'ParameterLinkTarget @027586da-a2fc-406b-80b3-d0c629b87baf {label = "-> main timeline speed", target = {"@space", -> @a95b3b44-bc73-4ca7-ac96-edfafe99958f, "parameters", "speed"}}
+              }
+            }
+          }
+        },
+        => 'SharedElement(TextureGenerator) @c9546b43-9f9d-4129-8a44-9ebe89d9bf02
+        {
+          label = "MainSurfaceShared",
+          expose = false,
+          content = => 'Compo @6bbe026b-5e4d-4c25-8947-aa9290df617b
+          {
+            rasterizer = #1 {resolution = #1 {preset = "twoK", width = 2048, height = 1080}},
+            defaultCamera =
+            {
+              placement = => 'TargetOrientationDistance3dPlacement @9733ef95-bea7-4879-993f-d24d82a1c54c
+              {
+                orientation = {x = -0.785398185253, y = 0.785398185253},
+                distance = 20.
+              },
+              focusParameters = {distance = 20.},
+              frustum = => 'FieldOfViewPerspectiveFrustum @7afb6462-db8a-4021-8156-9570cc2534b4 #2
+              {
+                clippingDistances = {center = 1000.1, size = 1999.8, begin = 0.2, end = 2000.},
+                customAspectRatio = {value = {p = 256, q = 135}},
+                vertical = 0.992226484603
+              }
+            }
+          }
+        },
+        => 'SharedElement(TextureGenerator) @678a5aa3-3b6f-4507-8c5f-e8f8dc3bf364
+        {
+          label = "LED16x400",
+          expose = false,
+          content = => 'Compo @a8b3b3de-efbf-4a3d-8813-fcaa66f292ed
+          {
+            rasterizer = #1 {resolution = #1 {width = 160, height = 400}},
+            defaultCamera =
+            {
+              placement = => 'TargetOrientationDistance3dPlacement @ba0ff0b7-ea17-4c4e-912e-2bea2614e7e7
+              {
+                orientation = {x = -0.314159274101, y = 0.314159274101},
+                distance = 3.5
+              },
+              focusParameters = {distance = 3.5},
+              frustum = => 'FieldOfViewPerspectiveFrustum @1402f91c-ece9-48ed-a3bb-a436d0cd14a1 #2
+              {
+                clippingDistances = {center = 175.0175, size = 349.965, begin = 0.035, end = 350.},
+                customAspectRatio = {value = {p = 2, q = 5}},
+                vertical = 2.398382143318
+              }
+            },
+            layers =
+            {
+              => 'TextureLayer @04b15253-ab6f-47d5-8042-6a0ce5346059
+              {
+                label = "Led 16x40 - Numero 2 (Led_160_400_Vertical_Orchestrator)",
+                generator = => 'ReferenceTextureGenerator @170c4b00-ecd7-4663-9729-7db8e6145787
+                {
+                  extractor = => 'Parametric2dPlacement @44d50172-6227-4051-813b-c6bad8a9f8f4
+                  {
+                    scale = => 'SizePlacement2dScale @c812fed7-cbc0-481c-859f-039076e099f9 {size = {width = 1., height = 1., ratio = 1.}}
+                  },
+                  referencer =
+                  {
+                    address = {location = "external", file = {path = "2026/Led/Led_160_400_Vertical_Orchestrator.compo"}},
+                    dynamicVariables =
+                    {
+                      => 'DynamicVariable(PositiveInteger) @da2d6582-bfd6-4e7f-a2c6-31335f64e0d2 {dynamicVariableSignature = {friendlyName = "Numero"}, value = 2},
+                      => 'DynamicVariable(Real) @6372099a-5627-422c-84c5-475d7b3e5daa {dynamicVariableSignature = {friendlyName = "Menu"}, value = 0.},
+                      => 'DynamicVariable(Trigger) @400839a9-25fa-47dd-8771-48a52af4c782 {dynamicVariableSignature = {friendlyName = "Energy Chgt Detector"}},
+                      => 'DynamicVariable(Percentage) @ceb52fc3-b5d4-4e45-bc96-9920d8fe4338 {dynamicVariableSignature = {friendlyName = "Energy"}},
+                      => 'DynamicVariable(Percentage) @5a11494f-0a45-4e8c-acf3-eeea95a8303b {dynamicVariableSignature = {friendlyName = "BPMx5"}},
+                      => 'DynamicVariable(Percentage) @7bd55800-1dd3-4048-8db4-255d74c6224f {dynamicVariableSignature = {friendlyName = "Energy -> CDP Proba"}, value = 0.5},
+                      => 'DynamicVariable(Percentage) @25f46356-6a4a-4ead-a50a-bf6e5ac04ca4 {dynamicVariableSignature = {friendlyName = "Energy -> CS Proba"}, value = 0.2},
+                      => 'DynamicVariable(Percentage) @d065c0e7-2c0d-4a30-beb8-9fff04a65e39 {dynamicVariableSignature = {friendlyName = "Energy -> CBT Proba"}, value = 0.1},
+                      => 'DynamicVariable(Boolean) @208ad9ff-db9e-49be-9e25-e8a0429ea21f {dynamicVariableSignature = {friendlyName = "Manual Mode"}, value = false}
+                    }
+                  }
+                },
+                renderer = => 'SingleTextureRenderer @f31aeb00-4982-4407-8941-965096ee86ef
+                {
+                  blendingMode = "multiply",
+                  placement = => 'Parametric2dPlacement @f065df4a-4207-458a-a9b4-8c0eff6b0446
+                  {
+                    scale = => 'ScaleFactorPlacement2dScale @6bb685a0-bd51-4b39-898a-fb138387a1e7 void
+                  }
+                }
+              },
+              => 'TextureLayer @55fdc401-6efa-483b-860f-923db0fa6216
+              {
+                label = "Led 16x40 Bands - Numero 1, off (Led_160_400_Vertical_BandsOrchestrator)",
+                activation = "inactive",
+                generator = => 'ReferenceTextureGenerator @3728aab9-7c5d-40be-a9f9-fa5bc6e95218
+                {
+                  extractor = => 'Parametric2dPlacement @f3085db8-7dca-4a54-9462-0a8bb728b7f9
+                  {
+                    scale = => 'SizePlacement2dScale @6cd4d5b3-b757-4183-a6e3-3812f8b3e021 {size = {width = 1., height = 1., ratio = 1.}}
+                  },
+                  referencer =
+                  {
+                    address = {location = "external", file = {path = "2026/Led/Led_160_400_Vertical_BandsOrchestrator.compo"}},
+                    dynamicVariables =
+                    {
+                      => 'DynamicVariable(PositiveInteger) @34c590e7-2124-4447-907f-37d417647fa2 {dynamicVariableSignature = {friendlyName = "Numero"}, value = 1},
+                      => 'DynamicVariable(Real) @baec1fcf-3aae-45ed-a64c-679bf76d8381 {dynamicVariableSignature = {friendlyName = "Menu"}, value = 0.},
+                      => 'DynamicVariable(Trigger) @c42dddc2-2f41-47cd-9cdd-ee9ce8247487 {dynamicVariableSignature = {friendlyName = "Energy Chgt Detector"}},
+                      => 'DynamicVariable(Percentage) @e61baceb-dd90-485b-be5d-933d991ba3ce {dynamicVariableSignature = {friendlyName = "Energy"}},
+                      => 'DynamicVariable(Percentage) @b22cc347-4ca2-4b41-b5e4-c4bb30942540 {dynamicVariableSignature = {friendlyName = "BPMx5"}},
+                      => 'DynamicVariable(Percentage) @27dccbb0-40d3-458c-9a6f-936506b0da21 {dynamicVariableSignature = {friendlyName = "Energy -> CDP Proba"}, value = 0.5},
+                      => 'DynamicVariable(Percentage) @1954f128-f3c1-41a4-8652-fc977ad35305 {dynamicVariableSignature = {friendlyName = "Energy -> CS Proba"}, value = 0.2},
+                      => 'DynamicVariable(Percentage) @2ffbbd51-b937-4988-a650-23ba662d6088 {dynamicVariableSignature = {friendlyName = "Energy -> CBT Proba"}, value = 0.1},
+                      => 'DynamicVariable(Boolean) @6d7cd4ed-16d3-4266-80c4-58b4d598c859 {dynamicVariableSignature = {friendlyName = "Manual Mode"}, value = false},
+                      => 'DynamicVariable(WeakPointer(Tool)) @0d05f982-feeb-4948-b46e-d6dd9ca4f36e {dynamicVariableSignature = {friendlyName = "Audio Bands"}, value = {"@space", -> @92484194-aef4-459c-bb2b-92c3c87868fa}}
+                    }
+                  }
+                },
+                renderer = => 'SingleTextureRenderer @6c0046f4-88d4-461a-b7e1-03558cb25244
+                {
+                  blendingMode = "multiply",
+                  placement = => 'Parametric2dPlacement @a6ce9740-f233-4692-8c0a-78d058c17f6b
+                  {
+                    scale = => 'ScaleFactorPlacement2dScale @bc098fd8-1a69-46d4-ad10-e6b8f837a7d6 void
+                  }
+                }
+              }
+            }
+          }
+        },
+        => 'SharedElement(TextureGenerator) @7139bed1-9cf9-4bc1-a31e-1292f6d0ac1d
+        {
+          label = "Image Laser",
+          expose = false,
+          content = => 'Compo @764a44e3-26ee-4eac-8dbd-3dc98b53c16b
+          {
+            modifiers =
+            {
+              => 'MaskTextureModifier @546e197b-63c3-417c-b290-4d18a9bb6dcb
+              {
+                masks =
+                {
+                  => 'TextureLayerTextureMask @1f2e490c-db0f-4126-ab82-ed5c7da5ad52
+                  {
+                    preset = {libraryName = "Default", presetName = "Compo Mask"},
+                    resolution = #1 {width = 2048, height = 1080},
+                    generator = => 'Compo @11774618-4e34-4a77-ae70-24edb7ee1a9a
+                    {
+                      rasterizer = #1 {resolution = #1 {width = 2048, height = 1080}},
+                      defaultCamera =
+                      {
+                        placement = => 'TargetOrientationDistance3dPlacement @c78fec45-9a9e-494c-b1a9-a658de0f39a7
+                        {
+                          orientation = {x = -0.785398185253, y = 0.785398185253},
+                          distance = 20.
+                        },
+                        focusParameters = {distance = 20.},
+                        frustum = => 'FieldOfViewPerspectiveFrustum @803468b6-b610-49f7-b927-0f4eb8b333a8 #2
+                        {
+                          clippingDistances = {center = 1000.1, size = 1999.8, begin = 0.2, end = 2000.},
+                          customAspectRatio = {value = {p = 256, q = 135}},
+                          vertical = 0.992226484603
+                        }
+                      },
+                      layers =
+                      {
+                        => 'TextureLayer @8d8e3b13-e83b-4ab1-ac15-3076cdc98666
+                        {
+                          generator = => 'ReferenceTextureGenerator @8afd2973-f863-4958-8e75-f4ba60d6c766
+                          {
+                            extractor = => 'Parametric2dPlacement @9b29b54b-e587-4d21-9f8c-e97adb34fa8d
+                            {
+                              scale = => 'SizePlacement2dScale @4c78c7ab-4fd2-4206-b42f-22bae20cea4a
+                              {
+                                size = {width = 1., height = 1., ratio = 1.}
+                              }
+                            },
+                            referencer =
+                            {
+                              shared = true,
+                              address = {elementPointer = {"@space", -> @678a5aa3-3b6f-4507-8c5f-e8f8dc3bf364, "content"}}
+                            }
+                          },
+                          renderer = => 'SingleTextureRenderer @8e903fd9-3433-460c-a1e4-06a660a7a7b7
+                          {
+                            blendingMode = "multiply",
+                            placement = => 'Parametric2dPlacement @106ee2ab-101e-45eb-a607-b61550332cb8
+                            {
+                              scale = => 'ScaleFactorPlacement2dScale @a2cf179f-66e4-4927-97d2-59adb0c12c60
+                              {
+                                scaleFactor = {width = 1.6, height = 0.6395, linked = false, ratio = 2.501954652072}
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    colorSelector = => 'ChannelColorSelector @be6521cc-3e24-44e3-baf0-27bc08d6af57
+                    {
+                      function = => 'ColorLevelFunction @baeb41a5-e65a-4149-80e2-a20a1bd7ce73 void
+                    },
+                    placement = => 'Parametric2dPlacement @afbd67f9-6196-49cf-a198-8ad9f06c144a
+                    {
+                      scale = => 'SizePlacement2dScale @8c09786b-766b-4e3c-889c-baffd1f559af {size = {width = 1., height = 1., ratio = 1.}}
+                    }
+                  }
+                }
+              }
+            },
+            rasterizer = #1 {resolution = #1 {width = 2048, height = 1080}},
+            defaultCamera =
+            {
+              placement = => 'TargetOrientationDistance3dPlacement @0297c0d6-9aff-456c-86ad-0327d0b93207
+              {
+                orientation = {x = -0.785398185253, y = 0.785398185253},
+                distance = 20.
+              },
+              focusParameters = {distance = 20.},
+              frustum = => 'FieldOfViewPerspectiveFrustum @bc377f13-502e-4056-82d1-5cd3bb8c1409 #2
+              {
+                clippingDistances = {center = 1000.1, size = 1999.8, begin = 0.2, end = 2000.},
+                customAspectRatio = {value = {p = 256, q = 135}},
+                vertical = 0.992226484603
+              }
+            },
+            layers =
+            {
+              => 'TextureLayer @40008e26-1722-4bbe-851e-07ea8646422c
+              {
+                generator = => 'ReferenceTextureGenerator @3f4ed95a-aaf3-4c2f-9cb2-84f8b6febc3a
+                {
+                  modifiers =
+                  {
+                    => 'HueSaturationLuminanceTextureModifier @3cbb5615-352c-4f80-8731-16f03579c67e
+                    {
+                      preset = {libraryName = "Advanced Presets", presetName = "Saturation ++"},
+                      saturation = 0.3
+                    }
+                  },
+                  extractor = => 'Parametric2dPlacement @b2221a58-008a-45a6-8464-7159c324c985
+                  {
+                    scale = => 'SizePlacement2dScale @e1018cc5-920f-4663-b57d-6f2ec4e199a1 {size = {width = 1., height = 1., ratio = 1.}}
+                  },
+                  referencer = {shared = true, address = {elementPointer = {"@space", -> @c9546b43-9f9d-4129-8a44-9ebe89d9bf02, "content"}}}
+                },
+                renderer = => 'SingleTextureRenderer @8cda80a3-4b45-4123-917f-6494e8c2d219
+                {
+                  placement = => 'Parametric2dPlacement @8262cdc5-56b2-43e4-ac4c-277b5481e736
+                  {
+                    scale = => 'ScaleFactorPlacement2dScale @382f21e4-a57b-4700-b8ec-2d3446752b5c
+                    {
+                      scaleFactor = {width = 0.1248, height = 0.2364, linked = false, ratio = 0.527918781726}
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        => 'OscPacketSender @45547d9d-0b9e-4d4d-82a4-c12e779409b9
+        {
+          label = "GrandMaOSCSenderEnergy",
+          device = {factory = "Remote Osc Control", deviceName = "OscGrandMa"},
+          address = "/audio/energy",
+          type = "oscReal",
+          send = {condition = "onChange"}
+        },
+        => 'OscPacketSender @e4b06ce6-0741-47a8-bce4-2c8218072e8c
+        {
+          label = "GrandMaOSCSenderBPM",
+          device = {factory = "Remote Osc Control", deviceName = "OscGrandMa"},
+          address = "/audio/bpm",
+          type = "oscInteger",
+          send = {condition = "onChange"}
+        },
+        => 'OscPacketSender @7d2186d3-e323-4e54-b711-5c02f44d7e40
+        {
+          label = "GrandMaOSCSenderSectioChange",
+          device = {factory = "Remote Osc Control", deviceName = "OscGrandMa"},
+          address = "/audio/section_change",
+          type = "oscInteger"
+        },
+        => 'ParameterBank @e49df6bb-803a-4506-9136-bf628758ff4d
+        {
+          label = "Menu",
+          parameters =
+          {
+            => 'Parameter(Real) @b8a61715-6831-45a8-8551-98c0a1326797
+            {
+              label = "Menu",
+              targets =
+              {
+                => 'ParameterLinkTarget @d5bc9f74-6b6c-423a-add7-63fa8d86850e {label = "Menu -> Led 16x40 2 (LED16x400)", target = {"@space", -> @6372099a-5627-422c-84c5-475d7b3e5daa, "value"}},
+                => 'ParameterLinkTarget @fec08e90-1e5f-4037-bdba-19ebabf100b0 {label = "Menu -> Led 16x40 Bands 1 (LED16x400, off)", target = {"@space", -> @baec1fcf-3aae-45ed-a64c-679bf76d8381, "value"}},
+                => 'ParameterLinkTarget @2dd5ad98-475c-41b1-af3e-f55c43ecf2b9 {label = "Menu -> 2D Modifier 3 (MainSurfaceOutput)", target = {"@space", -> @b444090f-cb14-457d-8e1c-61527ace7783, "value"}},
+                => 'ParameterLinkTarget @36d71c3f-c953-4f5e-8c34-6fdfdb9be515 {label = "Menu -> 2D Modifier Bands 4 (MainSurfaceOutput, off)", target = {"@space", -> @ddcc33fe-1652-43bd-a4ee-ff8dad433669, "value"}}
+              },
+              value = 0.
+            },
+            => 'Parameter(PositiveInteger) @7eba0352-0d58-4a58-8842-c19ac1fbe94c {label = "Menu MIDI brut", value = 0}
+          },
+          states =
+          {
+            => @7281c9e4-ab30-4794-9fb0-975f63c47f8a {label = "Menu 1", values = {{key = => @7f7a6583-8200-42ec-ae94-e3864b53d283 {"@space", -> @b8a61715-6831-45a8-8551-98c0a1326797}, value = => 'Real @9b2a1bb0-1dbc-47ac-a4a1-1177e7b33734 1.}}},
+            => @262d9d55-1b17-4754-baac-3fa2da97a917 {label = "Menu 2", values = {{key = => @b3cfb710-e7c7-499c-9d17-3f5b62e8c79c {"@space", -> @b8a61715-6831-45a8-8551-98c0a1326797}, value = => 'Real @41f2b2f3-854f-439d-aac8-99d73381d8ef 2.}}},
+            => @ef65f0f8-e350-435f-be40-d9f36aa68fdb {label = "Menu 3", values = {{key = => @de724287-49e1-43b0-8966-31d2fdf7f3a1 {"@space", -> @b8a61715-6831-45a8-8551-98c0a1326797}, value = => 'Real @cf696e8f-e51f-4eba-a237-b1967e12f154 3.}}},
+            => @c9e901e1-36f1-48ec-a9bd-00a88b77bab0 {label = "Menu 4", values = {{key = => @dc6da46e-564b-4be9-9fa1-6a0cc2793ab2 {"@space", -> @b8a61715-6831-45a8-8551-98c0a1326797}, value = => 'Real @c1fd9e00-0231-4cea-9a54-fec67c68d11c 4.}}},
+            => @58cd091b-a843-4823-bab2-4193fd2cf1a3 {label = "Menu 5", values = {{key = => @b573f61a-f7fb-4221-a299-d75eed02121d {"@space", -> @b8a61715-6831-45a8-8551-98c0a1326797}, value = => 'Real @a01d9d30-8a60-40cf-8e72-c596447d1660 5.}}}
+          }
+        },
+        => 'LinkBank @e7792a6f-c285-4f1a-8cc3-e66870b44e18
+        {
+          label = "Menu MIDI",
+          links =
+          {
+            => @820d311a-3a82-4b36-99cb-517bd7a6965b
+            {
+              label = "Menu: Pocket Control CC 11, channel 1 -> zone 1..5 -> Menu (the only place to change the Menu control)",
+              source = => 'SinglePrecisionDeviceLinkSource @3f10c021-b4cd-4e8e-8534-d94e4649dea5
+              {
+                modifiers =
+                {
+                  => 'MidiToActionModifier @419def82-2154-4354-a5f9-672969617062
+                  {
+                    label = "Menu",
+                    midiAction = => 'SelectStateBankMidiAction @a14962f5-8f93-4205-a860-32b831ffdffe {bank = {"@space", -> @e49df6bb-803a-4506-9136-bf628758ff4d}},
+                    maxMidi = 127
+                  }
+                },
+                device = {factory = "Remote Control", deviceName = "Pocket Control"},
+                controllerIdentifier = => 'MidiControllerIdentifier @0ef54306-f5c7-4033-a74b-7fb69936ee94
+                {
+                  channel = 1,
+                  controller = 11
+                }
+              },
+              targets = {=> 'ParameterLinkTarget @8265c978-9be6-49db-959e-3e5388644451 {target = {"@space", -> @7eba0352-0d58-4a58-8842-c19ac1fbe94c, "value"}}}
+            }
+          }
+        },
+        => 'ListObjectStateUi @9b810e76-6ec9-4286-a3ca-828dd5f4b3b2
+        {
+          label = "General",
+          entries = {=> @d5ae305b-83ac-4b7e-b596-41d21b5c56d3 {target = {"@space", -> @b8a61715-6831-45a8-8551-98c0a1326797, "value"}, key = "Menu"}},
+          autoUpdate = true
+        },
+        => 'LinkBank @b386d25c-b387-42ad-aa49-26f05f221dfc
+        {
+          label = "General Report",
+          links =
+          {
+            => @63a522e3-5ecf-415d-b331-824728333e0e
+            {
+              source = => 'ParameterLinkSource @73a26890-363f-49c2-a3bc-6601947678f5 {target = {"@space", -> @9b810e76-6ec9-4286-a3ca-828dd5f4b3b2, "state"}},
+              targets = {=> 'ParameterLinkTarget @fbb41d14-4255-4a33-a374-75e120087497 {target = {"@space", -> @ad45f23d-3b1a-41df-987f-d2803bab6c39, "stringValue"}}}
+            }
+          }
+        },
+        => 'OscPacketSender @ad45f23d-3b1a-41df-987f-d2803bab6c39
+        {
+          label = "ReportGeneral",
+          device = {factory = "Remote Osc Control", deviceName = "Osc sender"},
+          address = "/Smode/ReportGeneral",
+          type = "oscString",
+          send = {condition = "onChange"}
+        }
+      },
+      mainAnimation = => 'TimelineCue @a95b3b44-bc73-4ca7-ac96-edfafe99958f
+      {
+        transport = {timeBase = {enabled = true, value = {p = 24}}},
+        timeCode = {clock = {factory = "Remote Clock"}}
+      },
+      layers =
+      {
+        => 'TextureLayer @452959cf-69ee-4c3b-b224-2639261b5841
+        {
+          label = "Audio",
+          generator = => 'ReferenceTextureGenerator @4e48b720-b207-4b39-baea-e92e47a066e3
+          {
+            extractor = => 'Parametric2dPlacement @7fae9d40-36e2-404e-bdc7-922e445ddd25
+            {
+              scale = => 'SizePlacement2dScale @3ddd9859-7875-473f-9958-80fb5e209080 {size = {width = 1., height = 1., ratio = 1.}}
+            },
+            referencer =
+            {
+              address = {location = "external", file = {path = "2026/Audio/AubioReactifSystem.compo"}},
+              dynamicVariables =
+              {
+                => 'DynamicVariable(Percentage) @c2485eaa-9b11-4332-ad18-be2f56a10d9b {dynamicVariableSignature = {friendlyName = "VideoSpeedState Current State Index"}, value = 1.},
+                => 'DynamicVariable(Percentage) @949eba96-e141-4d02-bd3c-aa1f2e635d0d {dynamicVariableSignature = {friendlyName = "BPM State Current State Index"}, value = 1.},
+                => 'DynamicVariable(Percentage) @6e9d7077-dca1-484f-82f0-1b582c61cbec {dynamicVariableSignature = {friendlyName = "Energy"}},
+                => 'DynamicVariable(Percentage) @9da7fdf2-675b-44b3-938f-cc237cb10028 {dynamicVariableSignature = {friendlyName = "BPMx5"}},
+                => 'DynamicVariable(PositiveReal) @f97c4298-fa01-408b-85c3-28968ccc6ff2 {dynamicVariableSignature = {friendlyName = "Speed"}},
+                => 'DynamicVariable(Trigger) @9927a8fd-76ee-49aa-8eb0-ff74670f2134 {dynamicVariableSignature = {friendlyName = "EnergyChgtDetector"}},
+                => 'DynamicVariable(Real) @8492c7b5-f40f-4922-ad42-1259d18da490 {dynamicVariableSignature = {friendlyName = "BPM "}},
+                => 'DynamicVariable(PositiveReal) @264103c5-88e6-4e06-b37c-2ee5b1b536f9 {dynamicVariableSignature = {friendlyName = "Standard Deviation Factor"}, value = 3.},
+                => 'DynamicVariable(ActivationState) @874a9033-5375-4bd2-8102-a2410ee3b911 {dynamicVariableSignature = {friendlyName = "Actif"}, value = "active"},
+                => 'DynamicVariable(WeakPointer(AubioAnalyzerDevice)) @c2eba580-a522-4eb3-a293-c61eb0aae07c {dynamicVariableSignature = {friendlyName = "Analyzer"}, value = {"@space", -> @47158a7e-4ba4-4898-a917-2a051e3b25e5}},
+                => 'DynamicVariable(ObjectWeakPointer) @36930452-e439-476d-bd26-770acfdc3a81 {dynamicVariableSignature = {friendlyName = "Analyzer BPM"}, value = {"@space", -> @47158a7e-4ba4-4898-a917-2a051e3b25e5, "bpm"}},
+                => 'DynamicVariable(ObjectWeakPointer) @7afbf358-7e65-4242-9f5f-48b450bbd9b0 {dynamicVariableSignature = {friendlyName = "Audio Bands Bar Phase"}, value = {"@space", -> @92484194-aef4-459c-bb2b-92c3c87868fa, "barPhase"}}
+              }
+            }
+          },
+          renderer = => 'SingleTextureRenderer @e3231fe9-20bf-4361-9e4f-ed4c547d9b70
+          {
+            placement = => 'Parametric2dPlacement @399b6c99-41a7-4b5f-b2c6-fbd023deb6a8
+            {
+              scale = => 'ScaleFactorPlacement2dScale @d43b1dd5-89f0-4848-a2a0-929b16890d91 void
+            },
+            target = {"@space", -> @b312ad6f-bbdc-45a2-b977-edf4959d133d, "rootArea"}
+          }
+        },
+        => 'TextureLayer @c1e6415a-95f2-4e55-8fa6-961145f21e94
+        {
+          label = "LedVertical",
+          generator = => 'Compo @7ceb5fb4-e8ac-4bff-9f55-c5fc20572aeb
+          {
+            rasterizer = #1 {resolution = #1 {preset = "custom", width = 160, height = 400}},
+            defaultCamera =
+            {
+              placement = => 'TargetOrientationDistance3dPlacement @defd5670-2a66-4259-bb79-8e9ba03a1915
+              {
+                orientation = {x = -0.785398185253, y = 0.785398185253},
+                distance = 20.
+              },
+              focusParameters = {distance = 20.},
+              frustum = => 'FieldOfViewPerspectiveFrustum @68d52eb6-18ed-46c3-9300-1b63856558b2 #2
+              {
+                clippingDistances = {center = 1000.1, size = 1999.8, begin = 0.2, end = 2000.},
+                customAspectRatio = {value = {p = 2, q = 5}},
+                vertical = 2.398382143318
+              }
+            },
+            layers =
+            {
+              => 'TextureLayer @b11379a2-0ff4-4f65-84d7-59889213147b
+              {
+                generator = => 'ReferenceTextureGenerator @340e8462-eb2c-49d4-8f07-8f6c26a89353
+                {
+                  modifiers =
+                  {
+                    => 'MaskTextureModifier @92b75630-53db-4391-88e2-896a5358bf46
+                    {
+                      masks =
+                      {
+                        => 'TextureLayerTextureMask @5bf3f74d-cacc-4ec8-802f-c22a4a7347fa
+                        {
+                          preset = {libraryName = "Default", presetName = "Compo Mask"},
+                          resolution = #1 {width = 2048, height = 1080},
+                          generator = => 'Compo @909ff497-6a8a-43ef-a880-4790be6c6fe9
+                          {
+                            rasterizer = #1 {resolution = #1 {width = 2048, height = 1080}},
+                            defaultCamera =
+                            {
+                              placement = => 'TargetOrientationDistance3dPlacement @9c546496-be47-4c7a-8460-56bfb6aafae5
+                              {
+                                orientation = {x = -0.314159274, y = 0.314159274},
+                                distance = 3.5
+                              },
+                              focusParameters = {distance = 3.5},
+                              frustum = => 'FieldOfViewPerspectiveFrustum @de1bf0cd-8afc-4bee-a426-4c9ffade312d #2
+                              {
+                                clippingDistances = {center = 175.0175, size = 349.965, begin = 0.035, end = 350.},
+                                customAspectRatio = {value = {p = 256, q = 135}},
+                                horizontal = 1.047197551197,
+                                vertical = 0.591090769652
+                              }
+                            },
+                            layers =
+                            {
+                              => 'TextureLayer @6816de06-0a04-4f48-921b-18a91ab1c42f
+                              {
+                                generator = => 'ReferenceTextureGenerator @cb06718c-063f-42b6-bc5c-483d420a4323
+                                {
+                                  extractor = => 'Parametric2dPlacement @bd1296cd-e1b4-4960-b8e7-df9b992149e8
+                                  {
+                                    scale = => 'SizePlacement2dScale @730b19ec-2b99-4f07-b3f0-b94c4e2a89f5
+                                    {
+                                      size = {width = 1., height = 1., ratio = 1.}
+                                    }
+                                  },
+                                  referencer =
+                                  {
+                                    shared = true,
+                                    address = {elementPointer = {"@space", -> @678a5aa3-3b6f-4507-8c5f-e8f8dc3bf364, "content"}}
+                                  }
+                                },
+                                renderer = => 'SingleTextureRenderer @cadff918-c41a-46d9-82fa-4d7a28d2e08e
+                                {
+                                  blendingMode = "multiply",
+                                  placement = => 'Parametric2dPlacement @202cc828-4c71-4095-bcc9-9ae80f0c8a89
+                                  {
+                                    scale = => 'ScaleFactorPlacement2dScale @2c400b95-34e4-4e75-82a9-5d35d5d8575d
+                                    {
+                                      scaleFactor = {width = 12.604, height = 2.697, linked = false, ratio = 4.67334074898}
+                                    }
+                                  }
+                                }
+                              },
+                              => 'TextureLayer @4a77814e-a614-4e5b-b78d-9952a3ee54d4
+                              {
+                                activation = "inactive",
+                                generator = => 'UniformTextureGenerator @2a04ff67-050d-458c-b146-99bda826e5f1
+                                {
+                                  activation = "activationRequested",
+                                  resolution = #1 {width = 2048, height = 1080},
+                                  color = {red = 1., green = 1., blue = 1., value = 1.}
+                                },
+                                renderer = => 'SingleTextureRenderer @707c70b4-8a97-49d8-800e-67ed8c9cf440
+                                {
+                                  activation = "activationRequested",
+                                  placement = => 'Parametric2dPlacement @aa2ca1af-6a10-4b75-a77f-6cbdcc22af58
+                                  {
+                                    activation = "activationRequested",
+                                    scale = => 'ScaleFactorPlacement2dScale @5b616e42-8b9d-43d4-ab00-b570f93ee7cc void
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          colorSelector = => 'ChannelColorSelector @1a2b8f1f-f1fd-42a2-9755-d4c13a902931
+                          {
+                            function = => 'ColorLevelFunction @f9ef954e-6aab-4b78-aec1-754ca57d041e void
+                          },
+                          placement = => 'Parametric2dPlacement @4c41d9c0-f075-44fe-aacc-110e4f73fd94
+                          {
+                            scale = => 'SizePlacement2dScale @de518343-e63e-43d6-9a0d-bc7807d11b6b
+                            {
+                              size = {width = 1., height = 1., ratio = 1.}
+                            }
+                          }
+                        }
+                      }
+                    },
+                    => 'HueSaturationLuminanceTextureModifier @7e0ab2ed-31b1-427e-9766-99cc6ed5d1bf
+                    {
+                      preset = {libraryName = "Advanced Presets", presetName = "Saturation +"},
+                      saturation = 0.07
+                    }
+                  },
+                  extractor = => 'Parametric2dPlacement @65b184f7-6ed3-430b-a746-ebebcd7e80a2
+                  {
+                    scale = => 'SizePlacement2dScale @4be03db0-dc25-44bd-b940-67edfe175330 {size = {width = 1., height = 1., ratio = 1.}}
+                  },
+                  referencer = {shared = true, address = {elementPointer = {"@space", -> @c9546b43-9f9d-4129-8a44-9ebe89d9bf02, "content"}}}
+                },
+                renderer = => 'SingleTextureRenderer @cf39efd7-0e2a-4641-8b83-da502fcf9616
+                {
+                  placement = => 'Parametric2dPlacement @642a357c-7329-42f4-91fb-fcc798b8da9f
+                  {
+                    scale = => 'ScaleFactorPlacement2dScale @bcfbb050-acab-4a6b-869d-4bd8b3fa7aa7
+                    {
+                      scaleFactor = {width = 0.079, height = 0.37, linked = false, ratio = 0.213513513514}
+                    }
+                  }
+                }
+              }
+            }
+          },
+          renderer = => 'GroupTextureRenderer @f0e642f4-3328-4d08-8ded-3c9691eb79fa
+          {
+            placement = => 'Parametric2dPlacement @a6f38e3e-767f-4953-945b-523821464b6d
+            {
+              scale = => 'ScaleFactorPlacement2dScale @d87064fc-83da-4265-a24c-4b62591550ff void
+            },
+            renderers =
+            {
+              => 'SingleTextureRenderer @45cda949-5a45-4d23-919c-d4cc4c5ec38d
+              {
+                placement = => 'Parametric2dPlacement @0289eb06-a2a8-46b4-8581-f255133bb4c2
+                {
+                  scale = => 'ScaleFactorPlacement2dScale @c9b8056f-ef67-49e9-9682-40ef0f683985
+                  {
+                    scaleFactor = {width = 0.1, height = 0.1, ratio = 1.}
+                  }
+                },
+                target = {"@space", -> @19de2ded-a0e2-4045-8153-bbc7ced5669f, "rootArea"}
+              },
+              => 'SingleTextureRenderer @6eb8f85f-1e10-453b-87e2-1846460a02ec
+              {
+                placement = => 'Parametric2dPlacement @dbeef77a-dcd6-4029-b805-87f07e465b19
+                {
+                  scale = => 'ScaleFactorPlacement2dScale @6ae70ff2-504b-40b5-889f-5e9aa6af9b40
+                  {
+                    scaleFactor = {width = 0.301, height = 0.05, linked = false, ratio = 6.02}
+                  }
+                },
+                target = {"@space", -> @afdbe9d2-7ebd-4e05-901f-c6f43d061f79, "rootArea"}
+              }
+            }
+          }
+        },
+        => 'TextureLayer @2c0dacc3-9025-4697-8cce-d50db3f2b9a2
+        {
+          label = "MainSurfaceOutput",
+          generator = => 'Compo @9031d495-39eb-43b0-9dbb-2fb1af4cdfb5
+          {
+            rasterizer = #1 {resolution = #1 {width = 2048, height = 1080}},
+            defaultCamera =
+            {
+              placement = => 'TargetOrientationDistance3dPlacement @16e3e380-47e1-438b-91ea-041814d4954e
+              {
+                orientation = {x = -0.785398185253, y = 0.785398185253},
+                distance = 20.
+              },
+              focusParameters = {distance = 20.},
+              frustum = => 'FieldOfViewPerspectiveFrustum @a63e0c32-f938-47b0-b96c-c27ac2d532fa #2
+              {
+                clippingDistances = {center = 1000.1, size = 1999.8, begin = 0.2, end = 2000.},
+                customAspectRatio = {value = {p = 256, q = 135}},
+                vertical = 0.992226484603
+              }
+            },
+            layers =
+            {
+              => 'TextureLayer @a8ef8120-914c-45d1-80c5-b52f330c29c0
+              {
+                generator = => 'ReferenceTextureGenerator @53e0472c-6c19-4787-8ed0-1edfe2608a62
+                {
+                  modifiers =
+                  {
+                    => 'ReferenceTextureModifier @d25c8062-0522-4a0f-8617-0c370115a71d
+                    {
+                      label = "2D Modifier - Numero 3 (2DModifierOrchestrator)",
+                      referencer =
+                      {
+                        address = {location = "external", file = {path = "2026/2DModifier/2DModifierOrchestrator.2dm"}},
+                        dynamicVariables =
+                        {
+                          => 'DynamicVariable(PositiveInteger) @38636231-9d89-4a6d-927c-3a5b4e287100 {dynamicVariableSignature = {friendlyName = "Numero"}, value = 3},
+                          => 'DynamicVariable(Real) @b444090f-cb14-457d-8e1c-61527ace7783 {dynamicVariableSignature = {friendlyName = "Menu"}, value = 0.},
+                          => 'DynamicVariable(Trigger) @fa85459d-1966-43bb-8fcd-69020cd3aee8 {dynamicVariableSignature = {friendlyName = "Energy Chgt Detector"}},
+                          => 'DynamicVariable(Percentage) @e9a1a258-8b62-4cba-9dfe-36f1acf424d9 {dynamicVariableSignature = {friendlyName = "Energy"}},
+                          => 'DynamicVariable(Percentage) @8332ac33-4d7a-456d-9265-bcd71ebb3ef7 {dynamicVariableSignature = {friendlyName = "BPMx5"}},
+                          => 'DynamicVariable(Percentage) @47b963b4-3979-4287-be38-915f15a61486 {dynamicVariableSignature = {friendlyName = "Energy -> CDP Proba"}, value = 0.5},
+                          => 'DynamicVariable(Percentage) @dc791848-fc28-4e97-a02a-c240ae41bc78 {dynamicVariableSignature = {friendlyName = "Energy -> CS Proba"}, value = 0.2},
+                          => 'DynamicVariable(Percentage) @b80100ca-99e4-4e94-84e2-0d0d57508c39 {dynamicVariableSignature = {friendlyName = "Energy -> CBT Proba"}, value = 0.1},
+                          => 'DynamicVariable(Boolean) @1f24df03-05eb-4165-a118-446184b7d15b {dynamicVariableSignature = {friendlyName = "Manual Mode"}, value = false}
+                        }
+                      }
+                    },
+                    => 'ReferenceTextureModifier @1d07d20c-23b2-4ad1-98d6-83c054700723
+                    {
+                      label = "2D Modifier Bands - Numero 4, off (2DModifierBandsOrchestrator)",
+                      activation = "inactive",
+                      referencer =
+                      {
+                        address = {location = "external", file = {path = "2026/2DModifier/2DModifierBandsOrchestrator.2dm"}},
+                        dynamicVariables =
+                        {
+                          => 'DynamicVariable(PositiveInteger) @24adef7d-c51d-4956-a60b-483d4035d97c {dynamicVariableSignature = {friendlyName = "Numero"}, value = 4},
+                          => 'DynamicVariable(Real) @ddcc33fe-1652-43bd-a4ee-ff8dad433669 {dynamicVariableSignature = {friendlyName = "Menu"}, value = 0.},
+                          => 'DynamicVariable(Trigger) @11180cd9-42fe-4ca9-b44f-efe11b604336 {dynamicVariableSignature = {friendlyName = "Energy Chgt Detector"}},
+                          => 'DynamicVariable(Percentage) @d73ecd63-d064-4cf9-929c-03b0b9cf3dde {dynamicVariableSignature = {friendlyName = "Energy"}},
+                          => 'DynamicVariable(Percentage) @a521dadd-8b03-4e7c-86cd-35fff885ce63 {dynamicVariableSignature = {friendlyName = "BPMx5"}},
+                          => 'DynamicVariable(Percentage) @58d51a05-0a80-4a90-92f2-33a4ae634acc {dynamicVariableSignature = {friendlyName = "Energy -> CDP Proba"}, value = 0.5},
+                          => 'DynamicVariable(Percentage) @ffaff116-b994-4614-9781-85b813cedb3b {dynamicVariableSignature = {friendlyName = "Energy -> CS Proba"}, value = 0.2},
+                          => 'DynamicVariable(Percentage) @3fbb550a-5128-48d7-8ccb-e4bf1a6bf371 {dynamicVariableSignature = {friendlyName = "Energy -> CBT Proba"}, value = 0.1},
+                          => 'DynamicVariable(Boolean) @5c9c1898-0cbd-4f93-8795-a22044f34f87 {dynamicVariableSignature = {friendlyName = "Manual Mode"}, value = false},
+                          => 'DynamicVariable(WeakPointer(Tool)) @ecfeba26-2397-4884-940c-a1a807fac177 {dynamicVariableSignature = {friendlyName = "Audio Bands"}, value = {"@space", -> @92484194-aef4-459c-bb2b-92c3c87868fa}}
+                        }
+                      }
+                    }
+                  },
+                  extractor = => 'Parametric2dPlacement @b85544ca-ef07-46b9-9f3f-23f3663a4f3a
+                  {
+                    scale = => 'SizePlacement2dScale @18074ae5-3df7-45a2-b0f9-2f03a36cbfa7 {size = {width = 1., height = 1., ratio = 1.}}
+                  },
+                  referencer = {shared = true, address = {elementPointer = {"@space", -> @c9546b43-9f9d-4129-8a44-9ebe89d9bf02, "content"}}}
+                },
+                renderer = => 'SingleTextureRenderer @0209da6c-460c-4339-942d-a6d0adfd295b
+                {
+                  placement = => 'Parametric2dPlacement @f57dd6ab-5263-4c8a-a360-8ec683e6a37a
+                  {
+                    scale = => 'ScaleFactorPlacement2dScale @ec5f80dd-5a34-4e04-9cb9-eea1f2dc18c6 void
+                  }
+                }
+              }
+            }
+          },
+          renderer = => 'SingleTextureRenderer @b962ba01-a425-48db-8a7e-0f4bcdb64aa5
+          {
+            placement = => 'Parametric2dPlacement @ed5f40d0-9b2d-437d-a03a-fa3ad7e42f6a
+            {
+              scale = => 'ScaleFactorPlacement2dScale @17508f8c-67b8-42f8-8565-7cb4ded18ce5 void
+            },
+            target = {"@space", -> @b312ad6f-bbdc-45a2-b977-edf4959d133d, "rootArea"}
+          }
+        },
+        => 'TextureLayer @44c5b476-3fe3-4d03-87fc-816ac16e2284
+        {
+          label = "Laser",
+          generator = => 'ReferenceTextureGenerator @2e47dc0e-959f-4a51-8cfe-5cd12d5db79b
+          {
+            extractor = => 'Parametric2dPlacement @57e54acc-62f5-480c-8fdf-8e1a060cea63
+            {
+              scale = => 'SizePlacement2dScale @c7038069-84c8-4999-a116-7d8fcf23cae8 {size = {width = 1., height = 1., ratio = 1.}}
+            },
+            referencer =
+            {
+              address = {location = "external", file = {path = "2026/Laser/LaserBrique.compo"}},
+              dynamicVariables =
+              {
+                => 'DynamicVariable(ActivationState) @5d39f1b8-e9b2-406a-b442-a8cc7acd7a45
+                {
+                  dynamicVariableSignature = {friendlyName = "Actif"},
+                  value = "active"
+                },
+                => 'DynamicVariable(ActivationState) @cf80f751-48b7-4541-b46f-3293621d1733
+                {
+                  dynamicVariableSignature = {friendlyName = "Source LED"},
+                  value = "active"
+                },
+                => 'DynamicVariable(ActivationState) @a17a4340-f9c0-4fef-ba1b-1bf13879399b
+                {
+                  dynamicVariableSignature = {friendlyName = "Source Pose"},
+                  value = "inactive"
+                },
+                => 'DynamicVariable(ActivationState) @66fec086-df22-4650-9cb4-71a55349da48
+                {
+                  dynamicVariableSignature = {friendlyName = "Voir les lignes"},
+                  value = "inactive"
+                },
+                => 'DynamicVariable(LaserGeometryType) @062ebc92-cebb-498a-a76d-b5ef1baf02cf
+                {
+                  dynamicVariableSignature = {friendlyName = "Points ou lignes"},
+                  value = "lines"
+                },
+                => 'DynamicVariable(Boolean) @ae4ecf4b-2ad9-440a-b36e-bf511d95389b
+                {
+                  dynamicVariableSignature = {friendlyName = "Masque alpha"},
+                  value = true
+                },
+                => 'DynamicVariable(OwnedPointer(TextureGenerator)) @322578eb-eb39-4d06-8986-f3a6948b82b1
+                {
+                  dynamicVariableSignature = {friendlyName = "Image LED"},
+                  value = => 'ReferenceTextureGenerator @b8378d82-91cb-4386-b112-cfd037b5dbac
+                  {
+                    extractor = => 'Parametric2dPlacement @3bb42d9d-6653-4daf-b8d9-431f18610c9f
+                    {
+                      scale = => 'SizePlacement2dScale @cdaaac43-936a-440c-acc6-6a576518093d {size = {width = 1., height = 1., ratio = 1.}}
+                    },
+                    referencer = {shared = true, address = {elementPointer = {"@space", -> @7139bed1-9cf9-4bc1-a31e-1292f6d0ac1d, "content"}}}
+                  }
+                },
+                => 'DynamicVariable(WeakPointer(LaserOutput)) @86143e14-72d8-47af-908e-f562a70f268f
+                {
+                  dynamicVariableSignature = {friendlyName = "Laser Output"},
+                  value = {"@space", -> @32e9c069-82ce-49de-ba77-25a3d454f36d}
+                },
+                => 'DynamicVariable(WeakPointer(LaserField)) @07e30f11-0562-4748-943e-c25a70536e9b
+                {
+                  dynamicVariableSignature = {friendlyName = "Line Field"},
+                  value = {"@space", -> @18b8a008-f9f5-4771-ad75-c843406797b6}
+                }
+              }
+            }
+          },
+          renderer = => 'SingleTextureRenderer @14fe7ebc-b34d-4c74-afc6-ee6fa8e33c94
+          {
+            placement = => 'Parametric2dPlacement @c234472f-5b58-496a-ad61-1a3e80c6bcbd
+            {
+              scale = => 'ScaleFactorPlacement2dScale @7fe9da20-0712-4b2f-b0ab-1c2e174e3f4b void
+            },
+            target = {"@space", -> @b312ad6f-bbdc-45a2-b977-edf4959d133d, "rootArea"}
+          }
+        }
+      }
+    }
+  },
+  uiState = void
+}
