@@ -39,6 +39,9 @@ L'entrée audio de Smode est muette sur ce PC : l'énergie reste à 0, et aubio 
 
 - [ ] Envoie une vraie musique dans l'entrée audio de Smode. L'énergie (AubioEnergy) bouge, et le BPM suit la musique.
 - [ ] `/audio/energy`, `/audio/bpm` et `/audio/section_change` arrivent dans l'Ordonnanceur, et ses états changent avec la musique.
+- [ ] `/audio/energy` vient maintenant du 2e AubioEnergy, « Energy Ordonnanceur », en mode smooth. Les visuels gardent l'énergie rapide (ultra pulse). Le fader DIMMER (1.209) doit bouger plus calmement que les visuels. Pour régler, 2 endroits :
+  - dans Smode, le paramètre exposé « Energy Ordonnanceur Mode » (0 à 0,25 = smooth, 0,25 à 0,5 = uv meter) ;
+  - dans l'Ordonnanceur, le champ « ENERGY SMOOTHING τ (S) », pour un lissage en plus.
 - [ ] Plus tard, avec un morceau de référence plus simple : est-ce qu'on voit le bon état au bon moment ?
 
 ### 5. Laser avec le vrai DAC
