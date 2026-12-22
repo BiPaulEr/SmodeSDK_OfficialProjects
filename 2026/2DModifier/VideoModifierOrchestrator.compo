@@ -273,6 +273,7 @@
           => 'BPMSlotFunctionShapeModificator @13202a81-635b-4f8f-9fe6-20a6367f84f9 
           {
             label = "Shape", 
+            expose = false, 
             activation = "activationRequested", 
             orchestrator = {"data", -> @4591350d-cf30-49d3-92f7-bb14fc6ea49b}, 
             bridge = {"data", -> @1bc59555-7260-4b71-8e53-5b380e73abd1}
@@ -280,6 +281,7 @@
           => 'BPMSlotFunctionInvertModificator @96891c61-9810-4d83-b376-e9c24095ee5e 
           {
             label = "Invert", 
+            expose = false, 
             activation = "activationRequested", 
             orchestrator = {"data", -> @4591350d-cf30-49d3-92f7-bb14fc6ea49b}, 
             bridge = {"data", -> @1bc59555-7260-4b71-8e53-5b380e73abd1}
