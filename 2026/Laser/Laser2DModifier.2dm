@@ -54,64 +54,16 @@
             }, 
             value = "lines"
           }, 
-          => 'Parameter(Boolean) @7e0c75cb-5b6c-42c2-a4ee-1cfe992d47cf 
+          => 'Parameter(WeakPointer(LaserOutput)) @58f1eab2-d40c-41bd-be84-3c99adceb078 
           {
-            label = "Unwrap", 
+            label = "Laser Output", 
             targets = 
             {
-              => 'ParameterLinkTarget @0e4f80fe-d28b-4548-aed0-c159f8f6fbf5 
+              => 'ParameterLinkTarget @12ff592f-7796-4ed7-b5ff-b049798b73ca 
               {
-                target = {"data", -> @107e2dc3-632b-4a48-9507-dcd859de32b1, "uvwrap"}
-              }
-            }, 
-            value = true
-          }, 
-          => 'Parameter(Position3d) @e24b59a4-39c3-495f-800a-a4b174833a80 
-          {
-            label = "BottomRight", 
-            targets = 
-            {
-              => 'ParameterLinkTarget @52bf2a4e-b397-4944-8333-ef672365ba30 
-              {
-                target = {"data", -> @107e2dc3-632b-4a48-9507-dcd859de32b1, "point1"}
+                target = {"data", -> @107e2dc3-632b-4a48-9507-dcd859de32b1, "laserOutput"}
               }
             }
-          }, 
-          => 'Parameter(Position3d) @fda34437-73d8-4910-b8bc-d0ac1b2961df 
-          {
-            label = "BottomLeft", 
-            targets = 
-            {
-              => 'ParameterLinkTarget @684c175e-4188-406c-9692-185c1e69aec4 
-              {
-                target = {"data", -> @107e2dc3-632b-4a48-9507-dcd859de32b1, "point2"}
-              }
-            }, 
-            value = {x = 1.}
-          }, 
-          => 'Parameter(Position3d) @c9399c2c-f19b-40bd-b36f-5b624f92af2a 
-          {
-            label = "LeftUp", 
-            targets = 
-            {
-              => 'ParameterLinkTarget @bfd1d8eb-b850-4e99-b043-0debe1c80102 
-              {
-                target = {"data", -> @107e2dc3-632b-4a48-9507-dcd859de32b1, "point3"}
-              }
-            }, 
-            value = {x = 1., y = 1.}
-          }, 
-          => 'Parameter(Position3d) @dbe256ab-e06b-46d5-9827-a4fc08eb20a2 
-          {
-            label = "LeftRight", 
-            targets = 
-            {
-              => 'ParameterLinkTarget @90c7af24-1561-4e32-a733-38a56b6e9157 
-              {
-                target = {"data", -> @107e2dc3-632b-4a48-9507-dcd859de32b1, "point4"}
-              }
-            }, 
-            value = {y = 1.}
           }, 
           => 'Parameter(Boolean) @aa9a82fd-8d9a-430d-8fd2-f3ff51f3baa0 
           {
@@ -222,15 +174,7 @@
                 {
                   activation = "activationRequested"
                 }, 
-                device = {factory = "Remote Laser", deviceName = "Laser"}, 
-                geometryType = "lines", 
-                generator = => 'UniformTextureGenerator @ed397161-8133-4f31-beca-4f4edd8a9481 
-                {
-                  activation = "activationRequested", 
-                  resolution = #1 {width = 256, height = 256}, 
-                  color = {red = 1., green = 1., blue = 1., value = 1.}
-                }, 
-                uvwrap = true
+                geometryType = "lines"
               }
             }
           }

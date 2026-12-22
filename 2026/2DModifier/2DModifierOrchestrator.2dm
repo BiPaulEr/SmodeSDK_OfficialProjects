@@ -3500,8 +3500,7 @@ Ui RS Report"
                           state = "ready", 
                           position = 0., 
                           length = +oo, 
-                          timeBase = {enabled = false, value = {p = 50, q = 1}}, 
-                          player = -> @00000000-0000-0000-0000-000000000000
+                          timeBase = {enabled = false, value = {p = 50, q = 1}}
                         }
                       }, 
                       => 'DynamicVariable(Percentage) @ba3755a6-440c-4889-92b2-cd8a2f5150f1 

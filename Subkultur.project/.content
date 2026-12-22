@@ -2165,15 +2165,18 @@
             }, 
             => @c147f75e-f734-4517-89c3-8a1f28aa479c 
             {
+              activation = "inactive", 
               source = => 'ParameterLinkSource @72c26f0a-2696-4377-9b2d-f22e4cb2ed5b 
               {
-                target = {"data", -> @4cf69c4d-bbc9-40bd-bdc2-959b8c97cda9, "value"}, 
+                activation = "activationRequested", 
+                target = {"data", -> @00000000-9563-4000-8000-859169c31b95, "value"}, 
                 numChanges = 1582
               }, 
               targets = 
               {
                 => 'ParameterLinkTarget @82437c28-f5c9-4e28-b526-4990b2bb0432 
                 {
+                  activation = "activationRequested", 
                   target = {"data", -> @e37a3b2e-e551-4493-b422-fb01ab7712ce, "parameters.speed"}
                 }
               }
@@ -10141,27 +10144,6 @@
             }
           }
         }, 
-        => 'ParameterBank @b7ac0e17-cd99-4e5c-b3cc-efec7698aba8 
-        {
-          label = "Speed", 
-          parameters = 
-          {
-            => 'Parameter(PositiveReal) @d27539b9-64cc-464e-8dd8-32b39de60740 
-            {
-              label = "Speed", 
-              activation = "inactive", 
-              targets = 
-              {
-                => 'ParameterLinkTarget @e1b0588f-85be-437e-a243-6b37a7ed48f1 
-                {
-                  activation = "activationRequested", 
-                  target = {"data", -> @e37a3b2e-e551-4493-b422-fb01ab7712ce, "parameters.speed"}
-                }
-              }, 
-              value = 0.994370858632
-            }
-          }
-        }, 
         => 'OscPacketSender @b79a5092-aaee-4a36-a44c-e2b8f1ffb1bb 
         {
           label = "GrandMaOSCSenderEnergy", 
@@ -10336,11 +10318,6 @@
                 {
                   dynamicVariableSignature = {friendlyName = "BPMx5Transport->Play"}
                 }, 
-                => 'DynamicVariable(ObjectWeakPointer) @00000000-9ea4-4000-8000-b410017a1a4c 
-                {
-                  dynamicVariableSignature = {friendlyName = "Speed Target"}, 
-                  value = {"data", -> @d27539b9-64cc-464e-8dd8-32b39de60740, "value"}
-                }, 
                 => 'DynamicVariable(Percentage) @00000000-1b5b-4000-8000-461a45e2edac 
                 {
                   dynamicVariableSignature = {friendlyName = "VideoSpeedState Current State Index"}, 
@@ -10360,6 +10337,11 @@
                 {
                   dynamicVariableSignature = {friendlyName = "BPMx5"}, 
                   value = 0.747234344482
+                }, 
+                => 'DynamicVariable(PositiveReal) @00000000-9563-4000-8000-859169c31b95 
+                {
+                  dynamicVariableSignature = {friendlyName = "Speed"}, 
+                  value = 0.994370858632
                 }, 
                 => 'DynamicVariable(Trigger) @00000000-ed2c-4000-8000-edcc9ea7e26c 
                 {
@@ -11107,31 +11089,6 @@
                     {
                       dynamicVariableSignature = {friendlyName = "Laser Renderer Geometry Type"}, 
                       value = "lines"
-                    }, 
-                    => 'DynamicVariable(Boolean) @00000000-797d-4000-8000-dde9cfa9b058 
-                    {
-                      dynamicVariableSignature = {friendlyName = "Unwrap"}, 
-                      value = true
-                    }, 
-                    => 'DynamicVariable(Position3d) @00000000-9a19-4000-8000-5a3547560759 
-                    {
-                      dynamicVariableSignature = {friendlyName = "BottomRight"}, 
-                      value = {x = 0., y = 0., z = 0.}
-                    }, 
-                    => 'DynamicVariable(Position3d) @00000000-45ab-4000-8000-aefaeed15b51 
-                    {
-                      dynamicVariableSignature = {friendlyName = "BottomLeft"}, 
-                      value = {x = 1., y = 0., z = 0.}
-                    }, 
-                    => 'DynamicVariable(Position3d) @00000000-2ed7-4000-8000-212ff6c89500 
-                    {
-                      dynamicVariableSignature = {friendlyName = "LeftUp"}, 
-                      value = {x = 1., y = 1., z = 0.}
-                    }, 
-                    => 'DynamicVariable(Position3d) @00000000-ab30-4000-8000-d7e5a05dfadd 
-                    {
-                      dynamicVariableSignature = {friendlyName = "LeftRight"}, 
-                      value = {x = 0., y = 1., z = 0.}
                     }, 
                     => 'DynamicVariable(Boolean) @00000000-410d-4000-8000-851c28b2aa2c 
                     {
