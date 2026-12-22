@@ -2541,7 +2541,6 @@ Ui RS Report"
                               syncToTempo = 
                               {
                                 enabled = false, 
-                                tempo = -> @00000000-0000-0000-0000-000000000000, 
                                 lengthInBeats = {enabled = false, value = {p = 0, q = 1}}
                               }
                             }
@@ -2791,7 +2790,6 @@ Ui RS Report"
                               syncToTempo = 
                               {
                                 enabled = false, 
-                                tempo = -> @00000000-0000-0000-0000-000000000000, 
                                 lengthInBeats = {enabled = false, value = {p = 0, q = 1}}
                               }
                             }
