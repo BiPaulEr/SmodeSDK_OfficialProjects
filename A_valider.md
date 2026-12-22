@@ -151,7 +151,14 @@ Il ne reste aucune question ouverte dans cette section.
 - ✅ **Un seul fichier, `OrchestratorMidi.compo`**, référencé (et non copié) dans chaque orchestrateur : 2DModifierOrchestrator, Led_160_400_Vertical_Orchestrator…
 - ✅ Chaque instance a un **Numéro**, tapé dans le projet. Le paramètre « Numéro » de l'orchestrateur le transmet à la brique : ce lien est fait une seule fois, dans le fichier de l'orchestrateur.
 - ✅ Un potard **Menu** : la brique ne laisse passer le MIDI que si Menu = Numéro. Les autres instances gardent leurs valeurs. **Numéro 0 = suit toujours tout le MIDI** (réglage par défaut, comme aujourd'hui).
-- ⏳ Essai en cours dans Smode : la porte avec les modificateurs intégrés de Smode, et les liens qui tournent dans une compo imbriquée. Ensuite, une fiche de conception courte à valider.
+- ✅ **Essai réussi dans Smode (22/12), sans code de plugin.** On a testé 3 instances, avec les Numéros 1, 2 et 0, dont deux sur une content map jamais affichée :
+  - la brique imbriquée dans le .2dm tourne ;
+  - chaque instance garde son Numéro ;
+  - seule l'instance choisie par le Menu bouge, la 0 bouge toujours, et les autres gardent leur dernière valeur ;
+  - aucune ligne d'erreur dans le log.
+  - Le MIDI était simulé, faute de contrôleur. Un test avec le vrai Pocket reste à faire.
+- ⚠️ **Découverte : les « copies maîtres » tournent aussi.** Pour chaque fichier référencé, Smode fait tourner une copie de plus, avec les valeurs par défaut du fichier, et elle envoie aussi son OSC. Si le Numéro par défaut du fichier vaut 0, cette copie suit tout le MIDI et envoie des rapports en double. Le défaut à enregistrer dans les fichiers est à décider, voir la fiche de conception.
+- ⏳ Fiche de conception courte à valider, avant de construire.
 
 ### Ordre des chantiers du nouveau projet de référence
 
