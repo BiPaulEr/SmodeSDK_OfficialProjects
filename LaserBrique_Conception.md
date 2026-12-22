@@ -130,6 +130,16 @@ LaserBrique (compo 256 x 256)
 
 Sans DAC branché, aucun point ne part vers le laser : « Waiting for DAC » n'est pas un échec.
 
+**Résultats du 22/12/2026** (journaux Smode du 22/12, de 11-47 à 11-59) :
+
+- T1 : 5 erreurs « Target "<Disconnected>" » (l'ancienne copie de Laser2DModifier) et 1 erreur de topologie « MSI (192.168.1.96) Server does not have project loaded », qui vient de la machine.
+- T2 : il ne reste que l'erreur de topologie. Aucune ligne « Missing … ».
+- T3 : dans l'instance « Laser 1 », Laser Output = « Laser Output 1 » et Line Field = « Line Field ». La brique voit 1 à 3 lignes LED (le rectangle tourne), le Line Field du projet reçoit 1 à 3 polylignes. Copie maître : pointeurs vides, 0 ligne, aucune erreur.
+- T4 : aucune erreur.
+- T5 : Human Pose (CPU) trouve 3 personnes, environ 18 détections par seconde, 52 ms en médiane. Le Line Field reçoit 16 polylignes : 1 de la LED, 15 des squelettes.
+- T6 : aucune erreur. Le Line Field reçoit la ligne du rectangle (1 polyligne, 9 points), « UserColorAndMask » décochée.
+- Laser Output : 0 point projeté partout, normal sans DAC.
+
 ## 9. Les noms (mes propositions, tu peux tout renommer)
 
 | Quoi | Nom proposé |
