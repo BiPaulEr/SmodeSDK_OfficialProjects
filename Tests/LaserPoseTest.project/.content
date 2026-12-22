@@ -1,0 +1,195 @@
+
+{
+  softwareVersion = {programName = "Smode SDK", branchName = "master", majorVersion = 15, patch = 1618, commitHash = "12b31ae16a"}, 
+  content = => 'Project @325dffdc-c320-430f-9370-008dbb3925a1 
+  {
+    pipeline = #2 
+    {
+      parameters = {defaultTarget = {"@space", -> @94e959bc-21dd-4145-972b-5217e6688eb6, "rootArea"}, timeBase = {p = 24}}, 
+      contentMaps = 
+      {
+        => @94e959bc-21dd-4145-972b-5217e6688eb6 
+        {
+          label = "Laser Pose", 
+          rasterizer = {resolution = #1 {preset = "hd1080", width = 1920, height = 1080}}, 
+          rootArea = 
+          {
+            resolution = #1 {width = 1920, height = 1080}, 
+            placement = => 'Parametric2dPlacement @0a3c659c-a184-4937-ae8f-e246dc8a6c13 
+            {
+              scale = => 'SizePlacement2dScale @61d4cd7e-94f6-4e95-9f01-2642d6863064 {size = {width = 1., height = 1., ratio = 1.}}
+            }
+          }
+        }
+      }, 
+      stage = #1 
+      {
+        tools = 
+        {
+          => 'LaserOutput @c1c1a9d2-8d5d-4168-a7c4-79c907d589c0 
+          {
+            label = "Laser Output 1", 
+            device = {factory = "Remote Laser", deviceName = "LAser"}, 
+            videoProjector = {"@space", -> @2d2e2288-4e0d-43c1-8f57-2378546a0d02}, 
+            surface = {"@space", -> @6282fbde-07e6-494c-a9ff-895cf0332edd}
+          }, 
+          => 'LaserField @23e9a282-d719-46fe-b189-7cfb1af13015 {label = "Line Field"}
+        }, 
+        elements = 
+        {
+          => 'Surface @6282fbde-07e6-494c-a9ff-895cf0332edd 
+          {
+            label = "Laser Screen", 
+            placement = => 'PositionOrientation3dPlacement @6492e41b-8b7c-43f2-a50d-c689c415c45d {position = {y = 1.}}, 
+            source = {"@space", -> @94e959bc-21dd-4145-972b-5217e6688eb6, "rootArea"}, 
+            geometry = => 'PlaneGeometryGenerator @1d053867-7bf9-42b2-9801-41514945b296 #1 void, 
+            renderer = => 'SurfaceGeometryRenderer @1278a1fe-46e0-49b3-ae49-afe8b20fecbd 
+            {
+              placement = => 'PositionOrientationSize3dPlacement @2ca75548-50f2-4eeb-a4ab-41f70b2c1192 void
+            }
+          }, 
+          => 'VideoProjector @2d2e2288-4e0d-43c1-8f57-2378546a0d02 
+          {
+            label = "Laser Projector", 
+            placement = => 'PositionOrientation3dPlacement @d1417d04-3a04-42ab-9ff1-a2e8b01d5e02 
+            {
+              position = {y = 1., z = 3.}, 
+              orientation = {order = "zxy"}
+            }
+          }
+        }
+      }, 
+      outputs = 
+      {
+        => @14ace6b7-2d09-4d8c-8e79-0fe85fd05e7e 
+        {
+          source = {"@space", -> @94e959bc-21dd-4145-972b-5217e6688eb6, "rootArea"}, 
+          outputDevice = {factory = "Remote Video Output", deviceName = "MainVideoOutput"}
+        }
+      }
+    }, 
+    masterScene = 
+    {
+      tools = 
+      {
+        => 'SharedElement(TextureGenerator) @1b402c52-35c5-4c78-85cb-33fcfc8e118f 
+        {
+          label = "Pose", 
+          expose = false, 
+          content = => 'ImageFileTextureGenerator @004d45c3-40d4-4614-9049-08e98028374d 
+          {
+            extractor = => 'Parametric2dPlacement @75da245f-13c2-4cc6-94aa-7015be8698a1 
+            {
+              scale = => 'SizePlacement2dScale @90e1602b-2c42-454d-a81b-9525956d5aaf {size = {width = 1., height = 1., ratio = 1.}}
+            }, 
+            file = {path = "OfficialSmodeBackUpSDK/Tests/people.jpg"}
+          }
+        }
+      }, 
+      layers = 
+      {
+        => 'TextureLayer @ccd50852-4fc1-4313-8552-503e1609a1e4 
+        {
+          label = "Image Pose", 
+          generator = => 'ReferenceTextureGenerator @5874be73-8d1e-4a4d-8190-28fc4a2e88d4 
+          {
+            modifiers = 
+            {
+              => 'LaserColorTextureModifier @d2018e5e-602b-48bc-919f-4b33a22b4882 
+              {
+                label = "Line Color", 
+                preRasterizeQuality = {pixelType = "hdr16Bits"}, 
+                laserField = {"@space", -> @23e9a282-d719-46fe-b189-7cfb1af13015}, 
+                radius = 0.05, 
+                color = {red = 1., green = 0.2, blue = 0.}, 
+                mode = "halo"
+              }
+            }, 
+            extractor = => 'Parametric2dPlacement @ef18c996-422e-440e-8ccf-6068e18c422e 
+            {
+              scale = => 'SizePlacement2dScale @16b43214-a717-410c-a165-0850e1e3a8e0 {size = {width = 1., height = 1., ratio = 1.}}
+            }, 
+            referencer = {shared = true, address = {elementPointer = {"@space", -> @1b402c52-35c5-4c78-85cb-33fcfc8e118f, "content"}}}
+          }, 
+          renderer = => 'SingleTextureRenderer @25d0658c-3d07-4594-8a16-6f0c8c06f5f9 
+          {
+            placement = => 'Parametric2dPlacement @1202d99b-19f0-4335-99ab-3af6f81d5b65 
+            {
+              scale = => 'SizePlacement2dScale @de09df85-2fc6-4cb4-9ced-4ddbe0cb47ca {size = {width = 1., height = 1., ratio = 1.}}
+            }, 
+            target = {"@space", -> @94e959bc-21dd-4145-972b-5217e6688eb6, "rootArea"}
+          }
+        }, 
+        => 'TextureLayer @7d19caba-abb2-412a-9e31-7e6b70c12bf5 
+        {
+          label = "Laser 1", 
+          generator = => 'ReferenceTextureGenerator @7e507ee1-a74f-4f88-ab93-0ede3e96573d 
+          {
+            extractor = => 'Parametric2dPlacement @d4ec9b63-884c-419a-87f1-5e28bbf1a6b5 
+            {
+              scale = => 'SizePlacement2dScale @2b242b05-c524-4de1-91ca-ca126c676b9d {size = {width = 1., height = 1., ratio = 1.}}
+            }, 
+            referencer = 
+            {
+              address = {location = "external", file = {path = "2026/Laser/LaserBrique.compo"}}, 
+              dynamicVariables = 
+              {
+                => 'DynamicVariable(ActivationState) @bd8ec21d-d0eb-41e9-ae7a-8553d90f09bb 
+                {
+                  dynamicVariableSignature = {friendlyName = "Actif"}, 
+                  value = "active"
+                }, 
+                => 'DynamicVariable(ActivationState) @6e3c25db-8e34-46c8-80f6-d69646033b87 
+                {
+                  dynamicVariableSignature = {friendlyName = "Source LED"}, 
+                  value = "inactive"
+                }, 
+                => 'DynamicVariable(ActivationState) @4a6c0d11-e28a-4bb6-b5eb-13d840571c7b 
+                {
+                  dynamicVariableSignature = {friendlyName = "Source Pose"}, 
+                  value = "active"
+                }, 
+                => 'DynamicVariable(ActivationState) @7372127d-d3cf-4083-b457-1fcfeca302ec 
+                {
+                  dynamicVariableSignature = {friendlyName = "Voir les lignes"}, 
+                  value = "active"
+                }, 
+                => 'DynamicVariable(OwnedPointer(TextureGenerator)) @8184bcaa-1baf-483b-a9e3-3113bda6119e 
+                {
+                  dynamicVariableSignature = {friendlyName = "Video Pose"}, 
+                  value = => 'ReferenceTextureGenerator @1f0b6374-95e8-48c7-9911-f95a20f05ad9 
+                  {
+                    extractor = => 'Parametric2dPlacement @3d8f1332-1b19-4dd3-a66d-61305b6401a1 
+                    {
+                      scale = => 'SizePlacement2dScale @2bb5df46-a1b7-4aba-8a26-71877fa10de0 {size = {width = 1., height = 1., ratio = 1.}}
+                    }, 
+                    referencer = {shared = true, address = {elementPointer = {"@space", -> @1b402c52-35c5-4c78-85cb-33fcfc8e118f, "content"}}}
+                  }
+                }, 
+                => 'DynamicVariable(WeakPointer(LaserOutput)) @90d15ebe-bdd7-4b56-a1e8-04be20593a54 
+                {
+                  dynamicVariableSignature = {friendlyName = "Laser Output"}, 
+                  value = {"@space", -> @c1c1a9d2-8d5d-4168-a7c4-79c907d589c0}
+                }, 
+                => 'DynamicVariable(WeakPointer(LaserField)) @91b0c3c5-cb0a-45e5-bec0-59488a2b5be8 
+                {
+                  dynamicVariableSignature = {friendlyName = "Line Field"}, 
+                  value = {"@space", -> @23e9a282-d719-46fe-b189-7cfb1af13015}
+                }
+              }
+            }
+          }, 
+          renderer = => 'SingleTextureRenderer @67912ebe-846e-44f8-8158-261d68381b76 
+          {
+            placement = => 'Parametric2dPlacement @76e13021-0f28-4ae8-80b8-7bd720769b2e 
+            {
+              scale = => 'SizePlacement2dScale @ba82f4b5-a664-4d19-af68-56fec59c4385 {size = {width = 1., height = 1., ratio = 1.}}
+            }, 
+            target = {"@space", -> @94e959bc-21dd-4145-972b-5217e6688eb6, "rootArea"}
+          }
+        }
+      }
+    }
+  }, 
+  uiState = void
+}
