@@ -183,7 +183,7 @@ Il ne reste aucune question ouverte dans cette section.
 
 - Créer le device Art-Net **« LEDs »** (node des Cubes).
 - Réenregistrer Subkultur en R15 : efface les 3 lignes de Topology au format R14.
-- Créer un Laser Output dans Subkultur, si tu veux le laser dans ce show (« Missing Laser Output » n'est pas grave sinon).
+- ~~Créer un Laser Output dans Subkultur~~ : fait le 22/12, Subkultur passe par `2026/Laser/LaserBrique.compo` (voir section 6).
 - Retaper le tempo dans MainReferenceProject.
 - Tester StreamDiffusionBridge à la main, puis on fusionne les branches.
 - Ouvrir le port 8765 du pare-feu, si tu utilises le miroir web.
@@ -248,3 +248,29 @@ Il ne reste aucune question ouverte dans cette section.
 | 15 | ❓ Explication demandée sur le hub. ✅ Pas de laser dans les orchestrateurs : ils gèrent le flux ; le laser prend sa source dans la LED aujourd'hui, dans Human Pose plus tard. |
 | 16 | ✅ Un seul DAC pour l'instant. |
 | 17 | ✅ Au bon endroit, avec un nom cohérent avec les autres projets de test. Le nom reste à valider. |
+
+## 6. Fin du 22/12 : laser de Subkultur, rapports Mode, lumière grandMA
+
+### Ce qui est fait (commité, pas encore poussé)
+
+| Sujet | État |
+|---|---|
+| Laser de Subkultur | ✅ Passe par `2026/Laser/LaserBrique.compo`, avec « Laser Output 1 », « Line Field » et « Laser Projector » dans le projet (79a37ed). Plus d'erreur « Missing Laser Output ». Pas encore testé avec le vrai DAC. |
+| Énergie au chargement | ✅ AubioEnergy publie sa valeur dès son activation : l'énergie sauvée dans le fichier ne reste plus figée (plugin, 31f78c4). |
+| OscSoftware | ✅ Passe 3 (en-têtes teintés) fusionnée dans le master (e2e8206). Le sélecteur Parameters / Manual lit la clé `Mode`. |
+| Rapports des orchestrateurs | ✅ Clés `Mode` et `Activation` dans les 4 orchestrateurs (8ff7cb9, d575a61). Subkultur n'a pas eu besoin d'être modifié. |
+| Ordonnanceur | ✅ Exécuteur 202, 2 variantes pour AMBIANCE et BREAK, Speed2 = BPM÷2 et Speed3 = BPM÷4 (branche `feature/energy-fader-filter`, pas fusionnée). |
+| Show grandMA | ✅ État des cues et ce qu'il faut y changer : `Analyses/2026-12-22_GrandMA_PlanV1.md`. **Tu modifies les cues toi-même.** |
+
+### À valider
+
+1. **Mode « Manual »** : aucun interrupteur ne coupe aujourd'hui les déclenchements automatiques. La règle choisie : Mode vaut « Manual » quand les 5 probabilités (CDP, CS, CBT, Invert, Shape) sont à 0, « Parameters » sinon. Avec les valeurs des fichiers, Mode vaut « Parameters ». *(Ça te va, ou tu veux un vrai interrupteur ?)*
+2. **Activation** : « active » quand Menu = Numero, ou quand Numero = 0. Un orchestrateur au Numero 0 envoie donc toujours « active ». Au chargement et à chaque changement de Menu, la valeur peut arriver une image en retard (environ 30 ms).
+3. Fusionner `feature/energy-fader-filter` dans le main de l'Ordonnanceur. *(Oui, après ton essai sur le vrai grandMA.)*
+4. Supprimer la branche `feature/grandma-show-v1` du dépôt GrandMa3Project, créée par erreur (même commit que `feature/test-loop`). *(Oui.)*
+
+### À faire de ton côté
+
+- Dans les cues : un plancher de dimmer WASH (30 % minimum) et LYRE dans chaque cue, et les effets liés à Speed1, Speed2 ou Speed3 selon l'état.
+- Sur la machine .199 : vérifier l'adresse de l'interface OSC (Menu → In & Out → OSC). Ici, elle était à 0.0 parce que la préférence vise 10.0.0.0/8.
+- Essayer la brique MIDI et Activation avec le vrai Pocket.
