@@ -13,5 +13,7 @@ Les chemins vers ce dossier temporaire (captures, scripts, projets de test gén�
 | `2026-12-22_LaserProjetReference.md` | Le laser dans le projet de référence | Une brique par laser ; Laser Output et Line Field restent dans le projet et passent par pointeurs. |
 | `2026-12-22_LaserLineFieldDansBrique.md` | Le Line Field passe-t-il dans une brique référencée ? | Oui : le pointeur passe et la brique alimente le Line Field du projet. |
 | `2026-12-22_RapportsOsc.md` | Les rapports `/Smode/Report*` et OscSoftware | D'où venaient les rapports en double, et le contrat Identifier / Numero / Menu. |
+| `2026-12-22_GrandMA_BoucleDeTest.md` | Piloter et observer grandMA3 onPC depuis un script, et ce que fait l'énergie aujourd'hui | Faisable : commandes en OSC `/cmd`, relecture par un plugin Lua, grandMA3 verrouillé sur 127.0.0.1 car ce PC est sur le réseau du show. Les orchestrateurs ne retirent jamais d'élément, et l'énergie se recale en 3 à 7 s. |
+| `2026-12-22_LumiereEtSon_Recherche.md` | Recherche : comment associer la lumière à la musique, et ce que grandMA3 sait recevoir | Le pic se mérite, on change de look à la phrase, le battement fait bouger sans flasher, on divise le tempo ; Smode décide couleur et direction, grandMA3 intensité, mouvement et strobe. |
 
 Les décisions qui en sortent sont dans `A_valider.md` et `OrchestratorMidi_Conception.md`.
