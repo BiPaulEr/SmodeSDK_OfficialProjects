@@ -1,0 +1,129 @@
+
+{
+  softwareVersion = {programName = "Smode SDK", branchName = "master", majorVersion = 14, patch = 1015, commitHash = "895e0aad77"}, 
+  content = => 'Compo @8ad6fe56-6a07-4f9a-bd42-a8693e73b9f0 
+  {
+    rasterizer = #1 {resolution = #1 {width = 2048, height = 1080}}, 
+    defaultCamera = 
+    {
+      placement = => 'TargetOrientationDistance3dPlacement @851a0299-0ab9-466b-9f41-0c6d85bb1e79 
+      {
+        orientation = {x = -0.785398185253, y = 0.785398185253}, 
+        distance = 20.
+      }, 
+      focusParameters = {distance = 20.}, 
+      frustum = => 'FieldOfViewPerspectiveFrustum @ac68795c-0c57-4189-a43b-8e9b31bbeafd #2 
+      {
+        clippingDistances = {center = 1000.1, size = 1999.8, begin = 0.2, end = 2000.}, 
+        customAspectRatio = {value = {p = 256, q = 135}}, 
+        vertical = 0.992226484603
+      }
+    }, 
+    layers = 
+    {
+      => 'TextureLayer @69426714-87ff-4ca7-b0f1-0ffbac6af6d7 
+      {
+        label = "VideoMannequin1", 
+        generator = => 'Compo @8f74cec1-0055-4325-9dff-7a1229db4fbc 
+        {
+          rasterizer = #1 {resolution = #1 {width = 2048, height = 1080}}, 
+          mainAnimation = => 'TimelineCue @3d390734-c030-4a9e-886c-fca17afdf347 
+          {
+            transport = {length = 664.875, timeBase = {value = {p = 24}}}, 
+            parameters = {out = {value = 664.875}}, 
+            timeCode = {clock = {factory = "Remote Clock"}}, 
+            elementTracks = 
+            {
+              {
+                key = => @f75379e9-ad93-4d3c-9b89-4ea5fca8cb9e {"data", -> @e2cb9f53-4301-4d76-8d05-531bbe27aa0f}, 
+                value = => @c89477e8-3287-4468-9d3d-8d6a8b7122c2 
+                {
+                  blocks = 
+                  {
+                    => @d3a4cbf9-4b29-4b3a-8bec-dde62227d3ec #1 
+                    {
+                      length = 664.875, 
+                      footage = 
+                      {
+                        position = {shape = -> @00000000-0000-0000-0000-000000000000}, 
+                        intensity = 
+                        {
+                          fadeIn = 
+                          {
+                            value = 
+                            {
+                              shape = => 'LinearRampFunctionShape @3a580099-01e9-460a-b15a-34f2e262765a void
+                            }
+                          }, 
+                          fadeOut = 
+                          {
+                            value = 
+                            {
+                              shape = => 'LinearRampFunctionShape @59d37679-7e5e-4433-89da-0888018c1695 void
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }, 
+          defaultCamera = 
+          {
+            placement = => 'TargetOrientationDistance3dPlacement @71851e18-fb95-44e3-a434-82d171b9bb81 
+            {
+              orientation = {x = -0.314159274, y = 0.314159274}, 
+              distance = 3.5
+            }, 
+            focusParameters = {distance = 3.5}, 
+            frustum = => 'FieldOfViewPerspectiveFrustum @977f64c0-1998-48d0-81d2-679409059650 #2 
+            {
+              clippingDistances = {center = 175.0175, size = 349.965, begin = 0.035, end = 350.}, 
+              customAspectRatio = {value = {p = 256, q = 135}}, 
+              horizontal = 1.047197551197, 
+              vertical = 0.591090769652
+            }
+          }, 
+          layers = 
+          {
+            => 'TextureLayer @e2cb9f53-4301-4d76-8d05-531bbe27aa0f 
+            {
+              generator = => 'VideoFileTextureGenerator @d2f0d9f8-02cd-4224-97ec-859fd12ea716 
+              {
+                extractor = => 'Parametric2dPlacement @4711517c-c613-4f30-bbfb-7e3abba899c1 
+                {
+                  scale = => 'SizePlacement2dScale @3059e7fe-8b2e-4c5b-bc63-282088ea9961 {size = {width = 1., height = 1., ratio = 1.}}
+                }, 
+                file = {path = "SmodeVideo/Mannequin/HAP/mannequin.hap.mov"}, 
+                transport = {state = "paused", length = 664.875, timeBase = {value = {p = 24}}}, 
+                threadCount = {value = 2}, 
+                streamer = {file = {fileBuffer = {value = 2}, fileBackBuffer = {value = 3}}}
+              }, 
+              renderer = => 'SingleTextureRenderer @1b848216-7d68-4e2c-8d96-3035247987fa 
+              {
+                placement = => 'Parametric2dPlacement @50fda568-20fb-49e4-b0f4-7e37fc5020bd 
+                {
+                  scale = => 'ScaleFactorPlacement2dScale @33cc5aee-5901-4318-b350-efd77091a9f4 
+                  {
+                    scaleFactor = {width = 1.5, height = 1.6, linked = false, ratio = 0.9375}
+                  }, 
+                  rotation = 1.570796326795
+                }
+              }
+            }
+          }
+        }, 
+        renderer = => 'SingleTextureRenderer @12d2d2a6-c707-4369-a18a-39e52c1a5424 
+        {
+          placement = => 'Parametric2dPlacement @3f5f2ecc-0160-42fd-97f3-9a3725bd0daf 
+          {
+            scale = => 'ScaleFactorPlacement2dScale @5338e708-2b4c-4a79-890e-17dc3cf6cedd void
+          }
+        }
+      }
+    }
+  }, 
+  uiState = void
+}
