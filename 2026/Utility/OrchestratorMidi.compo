@@ -75,6 +75,11 @@
             }, 
             value = 0.
           }, 
+          => 'Parameter(ActivationState) @9a9f6340-b187-4593-8a4e-3f9bd4061c9b 
+          {
+            label = "MIDI Activation", 
+            value = "inactive"
+          }, 
           => 'Parameter(Percentage) @4cb8f62f-fb21-4cda-89ad-c8a78442990e {label = "Energy -> CDP Proba"}, 
           => 'Parameter(Percentage) @348081da-1199-40b6-81dd-6b10bd2d0395 {label = "Energy -> CS Proba"}, 
           => 'Parameter(Percentage) @6b8b4b48-6f06-4708-ac11-db83fb6789ec {label = "Energy -> CBT Proba"}, 
@@ -128,6 +133,26 @@
                   => 'DisableLinkModifier @0a6846a6-a2a1-4c3a-b233-80e4c1a45f98 void
                 }, 
                 target = {"data", -> @62bf70f0-df39-4eda-a5b2-04b8e7fa23bf, "activation"}
+              }, 
+              => 'ParameterLinkTarget @a3af02d8-5a7b-4e57-9b59-b0bccda1acc1 
+              {
+                label = "MenuGate < 0.5 -> MIDI Activation active", 
+                modifiers = 
+                {
+                  => 'IfLessThanLinkCondition @2333899a-08ca-441d-9993-0bcca601023a {value = => 'Real @963418ae-ca3b-4954-902b-a4121bec0d19 0.5}, 
+                  => 'EnableLinkModifier @1006db6f-028a-4408-a407-f0aff383174c void
+                }, 
+                target = {"data", -> @9a9f6340-b187-4593-8a4e-3f9bd4061c9b, "value"}
+              }, 
+              => 'ParameterLinkTarget @30be5a7c-9e31-4a97-9561-b14cc24ae509 
+              {
+                label = "MenuGate >= 0.5 -> MIDI Activation inactive", 
+                modifiers = 
+                {
+                  => 'IfGreaterThanOrEqualLinkCondition @4a1b5cf8-d5d3-4aa5-9c97-998534d916bd {value = => 'Real @d198351c-a16b-4602-b830-7612fd4b16c6 0.5}, 
+                  => 'DisableLinkModifier @d0e47330-bb15-46bb-a53b-245e4577d78b void
+                }, 
+                target = {"data", -> @9a9f6340-b187-4593-8a4e-3f9bd4061c9b, "value"}
               }
             }, 
             expose = false, 
