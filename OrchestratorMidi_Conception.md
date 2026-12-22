@@ -154,8 +154,8 @@ Dans un projet de test généré dans le scratchpad, lancé par le runner, comme
 - **2D Modifier bandes** : on en profite pour corriger ses 2 défauts (Invert et Shape visent le pont BPM éteint ; le pointeur « Audio Bands » n'a pas de label), comme dans la LED bandes.
 - Feu vert pour tout construire jusqu'au bout (§8), sans revue de plan intermédiaire.
 
-## 10. Question restante
+## 10. Numéros dans Subkultur
 
-1. **Les Numéros dans Subkultur.** Sans réponse, les positions de 2025. Avec Menu 1 à 5, on a 5 orchestrateurs au maximum. Au-delà, on ajoute des zones.
+1. **Décidé le 22/12 : les positions de 2025.** Avec Menu 1 à 5, on a 5 orchestrateurs au maximum. Au-delà, on ajoute des zones.
    - **Recommandé : les positions de 2025.** 2 = Led, 3 = MainSurfaceOutput (la vidéo), 4 = Mannequin1Output, 5 = Mannequin2Output. La zone 1 reste libre. Le potard tombe au même endroit qu'en 2025 pour la Led et la vidéo.
    - Ou simplement : 1 = Led, 2 = MainSurfaceOutput, 3 = Mannequin1Output, 4 = Mannequin2Output.
