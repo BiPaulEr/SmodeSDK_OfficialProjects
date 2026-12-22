@@ -1074,6 +1074,17 @@
       }, 
       stage = #1 
       {
+        tools = 
+        {
+          => 'LaserOutput @aa12a20a-55b1-4e03-a096-7808d5d04500 
+          {
+            label = "Laser Output 1", 
+            device = {factory = "Remote Laser", deviceName = "LAser"}, 
+            videoProjector = {"data", -> @ba7f2cd0-54d4-4933-b02e-89f5a7f1a397}, 
+            surface = {"data", -> @e40b33b7-da39-4b07-afc8-020178ed018a}
+          }, 
+          => 'LaserField @e7d5b57f-7ded-401e-9b37-954a1cf59ba1 {label = "Line Field"}
+        }, 
         elements = 
         {
           => 'Surface @e40b33b7-da39-4b07-afc8-020178ed018a 
@@ -1141,6 +1152,22 @@
                 color = {red = 0., green = 0., blue = 0., value = 0., alpha = 0.}
               }, 
               occlusion = => 'Uniform3dColorizer @428be4c3-a4c5-4042-acac-43684285f6e5 void
+            }
+          }, 
+          => 'VideoProjector @ba7f2cd0-54d4-4933-b02e-89f5a7f1a397 
+          {
+            label = "Laser Projector", 
+            placement = => 'PositionOrientation3dPlacement @6e20c99d-da4d-44b5-8a26-2beba9a7e588 
+            {
+              position = {y = 0.75, z = 3.}, 
+              orientation = {order = "zxy"}
+            }, 
+            optics = #2 
+            {
+              customAspectRatio = {value = {p = 16, q = 9}}, 
+              horizontal = 0.849539013408, 
+              vertical = 0.498272068791, 
+              throwRatio = 1.105447594046
             }
           }, 
           => 'GroupStageElement @e2c8a357-3703-43b6-988f-e67186ac717e #1 
@@ -10156,6 +10183,135 @@
             }
           }
         }, 
+        => 'SharedElement(TextureGenerator) @d0b40c91-9e80-4a7d-9cb5-5899b83e9035 
+        {
+          label = "Image Laser", 
+          expose = false, 
+          content = => 'Compo @b6f39647-a2c4-43b6-84b4-65b17376022e 
+          {
+            modifiers = 
+            {
+              => 'MaskTextureModifier @e4102f3f-1c2f-4f9c-b122-b442e7088ae5 
+              {
+                masks = 
+                {
+                  => 'TextureLayerTextureMask @9cb5e872-6ab3-4aa3-92ca-4622da393aee 
+                  {
+                    preset = {libraryName = "Default", presetName = "Compo Mask"}, 
+                    resolution = #1 {width = 2048, height = 1080}, 
+                    generator = => 'Compo @cc019960-195f-4503-8e83-924bfd83480c 
+                    {
+                      rasterizer = #1 {resolution = #1 {width = 2048, height = 1080}}, 
+                      defaultCamera = 
+                      {
+                        placement = => 'TargetOrientationDistance3dPlacement @52fdd8a5-7b0d-49f3-ba76-ad1603c5097b 
+                        {
+                          orientation = {x = -0.785398185253, y = 0.785398185253}, 
+                          distance = 20.
+                        }, 
+                        focusParameters = {distance = 20.}, 
+                        frustum = => 'FieldOfViewPerspectiveFrustum @0eaedf32-00d9-4981-92b6-d7c52f5bdf78 #2 
+                        {
+                          clippingDistances = {center = 1000.1, size = 1999.8, begin = 0.2, end = 2000.}, 
+                          customAspectRatio = {value = {p = 256, q = 135}}, 
+                          vertical = 0.992226484603
+                        }
+                      }, 
+                      layers = 
+                      {
+                        => 'TextureLayer @778e6908-a31a-48fc-80c5-e6c731f350b6 
+                        {
+                          generator = => 'ReferenceTextureGenerator @5ea6d86b-9313-499a-9f18-881c7e4ad4a7 
+                          {
+                            extractor = => 'Parametric2dPlacement @8bf282f3-4d84-40ce-a161-f3d5076dd82b 
+                            {
+                              scale = => 'SizePlacement2dScale @8882862c-6a8c-4ef6-8aa6-dca5fed247ef 
+                              {
+                                size = {width = 1., height = 1., ratio = 1.}
+                              }
+                            }, 
+                            referencer = 
+                            {
+                              shared = true, 
+                              address = {elementPointer = {"data", -> @1f96ed10-8bdf-4d76-9ac9-a129598e0a2b, "content"}}
+                            }
+                          }, 
+                          renderer = => 'SingleTextureRenderer @a56e1a53-86ab-4d87-9054-784f0c11c8e8 
+                          {
+                            blendingMode = "multiply", 
+                            placement = => 'Parametric2dPlacement @630c108c-96d9-4e67-bb22-72d198a6a74e 
+                            {
+                              scale = => 'ScaleFactorPlacement2dScale @ba446e5a-59e6-4819-8618-7ef92c0d95a7 
+                              {
+                                scaleFactor = {width = 1.6, height = 0.6395, linked = false, ratio = 2.501954652072}
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }, 
+                    colorSelector = => 'ChannelColorSelector @10347be2-ec99-4144-8fe7-89e010ea8d54 
+                    {
+                      function = => 'ColorLevelFunction @3c1aede9-1bfd-4ae7-8659-dc0b822ab9db void
+                    }, 
+                    placement = => 'Parametric2dPlacement @06fd6322-f657-4829-8fbb-9c13f6930579 
+                    {
+                      scale = => 'SizePlacement2dScale @d821b23e-b90f-45f1-8988-af2bff7372f8 {size = {width = 1., height = 1., ratio = 1.}}
+                    }
+                  }
+                }
+              }
+            }, 
+            rasterizer = #1 {resolution = #1 {width = 2048, height = 1080}}, 
+            defaultCamera = 
+            {
+              placement = => 'TargetOrientationDistance3dPlacement @b53a5a73-dc30-4bd5-aee4-27b09041acdf 
+              {
+                orientation = {x = -0.785398185253, y = 0.785398185253}, 
+                distance = 20.
+              }, 
+              focusParameters = {distance = 20.}, 
+              frustum = => 'FieldOfViewPerspectiveFrustum @f1937e6e-d6e4-4353-815e-7b4e7a8b2c7d #2 
+              {
+                clippingDistances = {center = 1000.1, size = 1999.8, begin = 0.2, end = 2000.}, 
+                customAspectRatio = {value = {p = 256, q = 135}}, 
+                vertical = 0.992226484603
+              }
+            }, 
+            layers = 
+            {
+              => 'TextureLayer @ef3a36f7-6c31-4b96-aac9-e3ee3824cdee 
+              {
+                generator = => 'ReferenceTextureGenerator @79e0d233-65d5-453c-8ddd-ebb7e692a28c 
+                {
+                  modifiers = 
+                  {
+                    => 'HueSaturationLuminanceTextureModifier @bfa2a51c-89ea-4080-9872-8a0ac2bfc97d 
+                    {
+                      preset = {libraryName = "Advanced Presets", presetName = "Saturation ++"}, 
+                      saturation = 0.3
+                    }
+                  }, 
+                  extractor = => 'Parametric2dPlacement @02ab2fe0-d4e0-4723-b70a-a77b8e5bf818 
+                  {
+                    scale = => 'SizePlacement2dScale @9d460068-08dc-4b58-8c5a-fb53936a69bd {size = {width = 1., height = 1., ratio = 1.}}
+                  }, 
+                  referencer = {shared = true, address = {elementPointer = {"data", -> @2beb473c-8f76-4d18-955b-6379ebac784a, "content"}}}
+                }, 
+                renderer = => 'SingleTextureRenderer @5eda2222-1239-4061-9da8-bae1ff7b4888 
+                {
+                  placement = => 'Parametric2dPlacement @f31055f5-40c8-4e6b-bc50-ed9b5322538e 
+                  {
+                    scale = => 'ScaleFactorPlacement2dScale @855e7bf2-1620-442c-b634-9951bbe2819a 
+                    {
+                      scaleFactor = {width = 0.1248, height = 0.2364, linked = false, ratio = 0.527918781726}
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }, 
         => 'OscPacketSender @b79a5092-aaee-4a36-a44c-e2b8f1ffb1bb 
         {
           label = "GrandMaOSCSenderEnergy", 
@@ -11104,161 +11260,68 @@
         => 'TextureLayer @3358569e-ea11-4f87-a9f8-e46786cbaaf4 
         {
           label = "Laser", 
-          generator = => 'Compo @b6f39647-a2c4-43b6-84b4-65b17376022e 
+          generator = => 'ReferenceTextureGenerator @2e7f2398-a2e4-44d1-886f-b00f4382bf6c 
           {
-            modifiers = 
+            extractor = => 'Parametric2dPlacement @3a09f2de-48f7-475a-9a1a-f434e4c48cd3 
             {
-              => 'MaskTextureModifier @e4102f3f-1c2f-4f9c-b122-b442e7088ae5 
-              {
-                masks = 
-                {
-                  => 'TextureLayerTextureMask @9cb5e872-6ab3-4aa3-92ca-4622da393aee 
-                  {
-                    preset = {libraryName = "Default", presetName = "Compo Mask"}, 
-                    resolution = #1 {width = 2048, height = 1080}, 
-                    generator = => 'Compo @cc019960-195f-4503-8e83-924bfd83480c 
-                    {
-                      rasterizer = #1 {resolution = #1 {width = 2048, height = 1080}}, 
-                      defaultCamera = 
-                      {
-                        placement = => 'TargetOrientationDistance3dPlacement @52fdd8a5-7b0d-49f3-ba76-ad1603c5097b 
-                        {
-                          orientation = {x = -0.785398185253, y = 0.785398185253}, 
-                          distance = 20.
-                        }, 
-                        focusParameters = {distance = 20.}, 
-                        frustum = => 'FieldOfViewPerspectiveFrustum @0eaedf32-00d9-4981-92b6-d7c52f5bdf78 #2 
-                        {
-                          clippingDistances = {center = 1000.1, size = 1999.8, begin = 0.2, end = 2000.}, 
-                          customAspectRatio = {value = {p = 256, q = 135}}, 
-                          vertical = 0.992226484603
-                        }
-                      }, 
-                      layers = 
-                      {
-                        => 'TextureLayer @778e6908-a31a-48fc-80c5-e6c731f350b6 
-                        {
-                          generator = => 'ReferenceTextureGenerator @5ea6d86b-9313-499a-9f18-881c7e4ad4a7 
-                          {
-                            extractor = => 'Parametric2dPlacement @8bf282f3-4d84-40ce-a161-f3d5076dd82b 
-                            {
-                              scale = => 'SizePlacement2dScale @8882862c-6a8c-4ef6-8aa6-dca5fed247ef 
-                              {
-                                size = {width = 1., height = 1., ratio = 1.}
-                              }
-                            }, 
-                            referencer = 
-                            {
-                              shared = true, 
-                              address = {elementPointer = {"data", -> @1f96ed10-8bdf-4d76-9ac9-a129598e0a2b, "content"}}
-                            }
-                          }, 
-                          renderer = => 'SingleTextureRenderer @a56e1a53-86ab-4d87-9054-784f0c11c8e8 
-                          {
-                            blendingMode = "multiply", 
-                            placement = => 'Parametric2dPlacement @630c108c-96d9-4e67-bb22-72d198a6a74e 
-                            {
-                              scale = => 'ScaleFactorPlacement2dScale @ba446e5a-59e6-4819-8618-7ef92c0d95a7 
-                              {
-                                scaleFactor = {width = 1.6, height = 0.6395, linked = false, ratio = 2.501954652072}
-                              }
-                            }
-                          }
-                        }
-                      }
-                    }, 
-                    colorSelector = => 'ChannelColorSelector @10347be2-ec99-4144-8fe7-89e010ea8d54 
-                    {
-                      function = => 'ColorLevelFunction @3c1aede9-1bfd-4ae7-8659-dc0b822ab9db void
-                    }, 
-                    placement = => 'Parametric2dPlacement @06fd6322-f657-4829-8fbb-9c13f6930579 
-                    {
-                      scale = => 'SizePlacement2dScale @d821b23e-b90f-45f1-8988-af2bff7372f8 {size = {width = 1., height = 1., ratio = 1.}}
-                    }
-                  }
-                }
-              }, 
-              => 'ReferenceTextureModifier @6a1656e4-e769-4760-a66c-57a72e162071 
-              {
-                referencer = 
-                {
-                  address = {location = "external", file = {path = "2026/Laser/Laser2DModifier.2dm"}}, 
-                  dynamicVariables = 
-                  {
-                    => 'DynamicVariable(ActivationState) @00000000-5dd8-4000-8000-5330779c3622 
-                    {
-                      dynamicVariableSignature = {friendlyName = "Thick Lines"}, 
-                      value = "inactive"
-                    }, 
-                    => 'DynamicVariable(ActivationState) @00000000-7db0-4000-8000-f95aa98d4095 
-                    {
-                      dynamicVariableSignature = {friendlyName = "Simple Points"}, 
-                      value = "inactive"
-                    }, 
-                    => 'DynamicVariable(ActivationState) @00000000-55d9-4000-8000-6ec0cfc85c88 
-                    {
-                      dynamicVariableSignature = {friendlyName = "Laser Renderer"}, 
-                      value = "active"
-                    }, 
-                    => 'DynamicVariable(LaserGeometryType) @00000000-245a-4000-8000-fa0a6ea9b218 
-                    {
-                      dynamicVariableSignature = {friendlyName = "Laser Renderer Geometry Type"}, 
-                      value = "lines"
-                    }, 
-                    => 'DynamicVariable(Boolean) @00000000-410d-4000-8000-851c28b2aa2c 
-                    {
-                      dynamicVariableSignature = {friendlyName = "UserColorAndMask"}, 
-                      value = true
-                    }
-                  }
-                }
-              }
+              scale = => 'SizePlacement2dScale @27e4155d-abd2-4320-8a89-3b2783edc8af {size = {width = 1., height = 1., ratio = 1.}}
             }, 
-            rasterizer = #1 {resolution = #1 {width = 2048, height = 1080}}, 
-            defaultCamera = 
+            referencer = 
             {
-              placement = => 'TargetOrientationDistance3dPlacement @b53a5a73-dc30-4bd5-aee4-27b09041acdf 
+              address = {location = "external", file = {path = "2026/Laser/LaserBrique.compo"}}, 
+              dynamicVariables = 
               {
-                orientation = {x = -0.785398185253, y = 0.785398185253}, 
-                distance = 20.
-              }, 
-              focusParameters = {distance = 20.}, 
-              frustum = => 'FieldOfViewPerspectiveFrustum @f1937e6e-d6e4-4353-815e-7b4e7a8b2c7d #2 
-              {
-                clippingDistances = {center = 1000.1, size = 1999.8, begin = 0.2, end = 2000.}, 
-                customAspectRatio = {value = {p = 256, q = 135}}, 
-                vertical = 0.992226484603
-              }
-            }, 
-            layers = 
-            {
-              => 'TextureLayer @ef3a36f7-6c31-4b96-aac9-e3ee3824cdee 
-              {
-                generator = => 'ReferenceTextureGenerator @79e0d233-65d5-453c-8ddd-ebb7e692a28c 
+                => 'DynamicVariable(ActivationState) @fe967613-8dcf-4822-9f71-bc0c77f51e41 
                 {
-                  modifiers = 
-                  {
-                    => 'HueSaturationLuminanceTextureModifier @bfa2a51c-89ea-4080-9872-8a0ac2bfc97d 
-                    {
-                      preset = {libraryName = "Advanced Presets", presetName = "Saturation ++"}, 
-                      saturation = 0.3
-                    }
-                  }, 
-                  extractor = => 'Parametric2dPlacement @02ab2fe0-d4e0-4723-b70a-a77b8e5bf818 
-                  {
-                    scale = => 'SizePlacement2dScale @9d460068-08dc-4b58-8c5a-fb53936a69bd {size = {width = 1., height = 1., ratio = 1.}}
-                  }, 
-                  referencer = {shared = true, address = {elementPointer = {"data", -> @2beb473c-8f76-4d18-955b-6379ebac784a, "content"}}}
+                  dynamicVariableSignature = {friendlyName = "Actif"}, 
+                  value = "active"
                 }, 
-                renderer = => 'SingleTextureRenderer @5eda2222-1239-4061-9da8-bae1ff7b4888 
+                => 'DynamicVariable(ActivationState) @9d7e7f8b-7087-4ea8-93ae-8607356fc570 
                 {
-                  placement = => 'Parametric2dPlacement @f31055f5-40c8-4e6b-bc50-ed9b5322538e 
+                  dynamicVariableSignature = {friendlyName = "Source LED"}, 
+                  value = "active"
+                }, 
+                => 'DynamicVariable(ActivationState) @3efd3b18-1b52-4fe2-9e29-d63af4cbb313 
+                {
+                  dynamicVariableSignature = {friendlyName = "Source Pose"}, 
+                  value = "inactive"
+                }, 
+                => 'DynamicVariable(ActivationState) @4b41dcb7-7ab7-4613-a7da-976ff428b723 
+                {
+                  dynamicVariableSignature = {friendlyName = "Voir les lignes"}, 
+                  value = "inactive"
+                }, 
+                => 'DynamicVariable(LaserGeometryType) @9e159f2e-39cb-40f4-b2d0-0d0bdf7a1969 
+                {
+                  dynamicVariableSignature = {friendlyName = "Points ou lignes"}, 
+                  value = "lines"
+                }, 
+                => 'DynamicVariable(Boolean) @5da896a5-f0f4-41f0-84ad-c02d76cb8fce 
+                {
+                  dynamicVariableSignature = {friendlyName = "Masque alpha"}, 
+                  value = true
+                }, 
+                => 'DynamicVariable(OwnedPointer(TextureGenerator)) @dd9b603c-d4b1-4f6b-8137-fdd6a83e41cd 
+                {
+                  dynamicVariableSignature = {friendlyName = "Image LED"}, 
+                  value = => 'ReferenceTextureGenerator @8df6010e-c2f3-4cc3-a8e3-1d2bd4f125b9 
                   {
-                    scale = => 'ScaleFactorPlacement2dScale @855e7bf2-1620-442c-b634-9951bbe2819a 
+                    extractor = => 'Parametric2dPlacement @d575cd12-ee4c-405f-9328-18f6a48afafd 
                     {
-                      scaleFactor = {width = 0.1248, height = 0.2364, linked = false, ratio = 0.527918781726}
-                    }
+                      scale = => 'SizePlacement2dScale @3fd059ce-9b63-4328-8111-0459f03f6597 {size = {width = 1., height = 1., ratio = 1.}}
+                    }, 
+                    referencer = {shared = true, address = {elementPointer = {"@space", -> @d0b40c91-9e80-4a7d-9cb5-5899b83e9035, "content"}}}
                   }
+                }, 
+                => 'DynamicVariable(WeakPointer(LaserOutput)) @f49fd672-85b9-49d1-b52f-61b3fc2cb34e 
+                {
+                  dynamicVariableSignature = {friendlyName = "Laser Output"}, 
+                  value = {"@space", -> @aa12a20a-55b1-4e03-a096-7808d5d04500}
+                }, 
+                => 'DynamicVariable(WeakPointer(LaserField)) @984988d2-9017-4e1c-a3e3-dd3de35c2d4b 
+                {
+                  dynamicVariableSignature = {friendlyName = "Line Field"}, 
+                  value = {"@space", -> @e7d5b57f-7ded-401e-9b37-954a1cf59ba1}
                 }
               }
             }
