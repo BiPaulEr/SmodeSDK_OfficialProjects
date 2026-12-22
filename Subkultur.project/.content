@@ -2069,6 +2069,18 @@
     {
       tools = 
       {
+        => 'AubioAnalyzerDevice @95595c99-a4ce-43ed-8d1f-30c302f803e6 
+        {
+          label = "Aubio Analyzer", 
+          frameSize = 1024, 
+          hopSize = 256, 
+          numMfccBands = 20
+        }, 
+        => 'AubioBands @a3a4f4e0-458d-4e00-be10-7e2b1de4b186 
+        {
+          label = "Aubio Bands", 
+          analyzer = {"data", -> @95595c99-a4ce-43ed-8d1f-30c302f803e6}
+        }, 
         => 'LinkBank @32bf933a-f62b-4b4c-a940-a5927e3b2e1e 
         {
           label = "AudioLinks", 
@@ -10464,6 +10476,21 @@
                 {
                   dynamicVariableSignature = {friendlyName = "Actif"}, 
                   value = "active"
+                }, 
+                => 'DynamicVariable(WeakPointer(AubioAnalyzerDevice)) @8f8da8e5-ca2d-44c1-ae18-37a20382a635 
+                {
+                  dynamicVariableSignature = {friendlyName = "Analyzer"}, 
+                  value = {"@space", -> @95595c99-a4ce-43ed-8d1f-30c302f803e6}
+                }, 
+                => 'DynamicVariable(ObjectWeakPointer) @b68193df-6758-4d69-b262-5b3df0074bc5 
+                {
+                  dynamicVariableSignature = {friendlyName = "Analyzer BPM"}, 
+                  value = {"@space", -> @95595c99-a4ce-43ed-8d1f-30c302f803e6, "bpm"}
+                }, 
+                => 'DynamicVariable(ObjectWeakPointer) @8f22abe0-668e-4d8c-8927-4b7d04d6b675 
+                {
+                  dynamicVariableSignature = {friendlyName = "Audio Bands Bar Phase"}, 
+                  value = {"@space", -> @a3a4f4e0-458d-4e00-be10-7e2b1de4b186, "barPhase"}
                 }
               }
             }
