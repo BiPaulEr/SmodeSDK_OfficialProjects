@@ -67,8 +67,8 @@ Devices déclarés dans la config Smode :
 |---|---|---|---|
 | Osc sender | OSC | → 127.0.0.1:13000 | ✅ |
 | OscGrandMa | OSC | 192.168.1.200:13001 → 192.168.1.199:9000 | ✅ |
-| GrandMaArtNet | Art-Net | → 192.168.1.199:6454 | 🔇 mute = true |
-| GrandMaFixtureMapper | sortie vidéo (plugin) | Art-Net via GrandMaArtNet | 🔇 mute = true |
+| GrandMaArtNet | Art-Net | → 192.168.1.199:6454 | ✅ réactivé le 21/12 (`mute = false`) |
+| GrandMaFixtureMapper | sortie vidéo (plugin) | Art-Net via GrandMaArtNet | ✅ réactivé le 21/12 (`mute = false`) |
 | LAser | Ether Dream | MAC 66:e6:37:a5:d8:6a | ✅ déclaré |
 | Pocket Control | MIDI USB (vid 0218) | — | ✅ |
 | MidiMix | MIDI USB « MIDI Mix » (vid 09e8) | — | ✅ |
@@ -87,7 +87,7 @@ Devices déclarés dans la config Smode :
 | Calque « Mannequin1Output » | Mannequin1Shared + 2DModifierOrchestrator | **2DModifierOrchestrator n°2** | carte Mannequin1 |
 | Calque « [Mannequin2Output » | Mannequin2Shared + 2DModifierOrchestrator | **2DModifierOrchestrator n°3** | carte Mannequin2 |
 | Calque « LedVertical » | MainSurfaceShared masqué par LED16x400 | partagé | cartes LedV et Cube |
-| Calque « Laser » | MainSurfaceShared (saturation++) → masque LED16x400 → `2026/Laser/Laser2DModifier.2dm` | instance | carte Main |
+| Calque « Laser » | `2026/Laser/LaserBrique.compo` (hub laser), image = élément partagé « Image Laser » (MainSurfaceShared masqué par LED16x400) | instance | carte Main, « Laser Output 1 » |
 | Tool GrandmaFixtureConfig | `2026/GrandMa/Subkulture_fixtures.csv` + `Subkulture_types_fixtures.json` | — | sortie GrandMaFixtureMapper |
 
 Les vidéos : une TimelineCue joue « VideoExplorateur » (compo intégrée « Live_V2_Ignare_album_1 », vidéos HAP EXplorateur1), « VideoMannequin1 » (`mannequin.hap.mov`) et « VideoMannequin2 ». 2DModifierOrchestrator référence lui-même `30th movie look.2dm` (Standard Pack).
@@ -184,7 +184,7 @@ Aucun projet ne **reçoit** d'OSC : Smode ne fait qu'envoyer.
 | `/Smode/ReportSpeed` (JSON) | audio, « Report Speed » | 127.0.0.1:13000 | OscSoftware, onglet Speed | ✅ |
 | `/Smode/ReportRandomSystem` (JSON) | 2DModifierOrchestrator ×3 et Led_160_400_Vertical_Orchestrator (pareil pour leurs variantes Bands), chacun avec son Identifier, son Numero, et les clés Mode (« Parameters » / « Manual ») et Activation (« active » / « inactive ») | 127.0.0.1:13000 | OscSoftware, un onglet par Identifier | ✅ |
 | `/Smode/ReportHighFrequencySystem` | seulement l'ancien `AudioReactifSystem.compo` (MainReference) | 127.0.0.1:13000 | onglet HighFrequency | 💤 vide avec Subkultur |
-| `/Smode/ReportGeneral` | personne | — | change d'onglet automatiquement | 💤 |
+| `/Smode/ReportGeneral` (JSON, clé `Menu`) | Subkultur, ListObjectStateUi « General » | 127.0.0.1:13000 | OscSoftware : change d'onglet automatiquement | ✅ |
 | `/audio/bpm` (entier) | AudioLinks « BPM » | 192.168.1.199:9000 | Ordonnanceur | ✅ |
 | `/audio/section_change` | AudioLinks EnergyChgtDetector | 192.168.1.199:9000 | Ordonnanceur | ✅ |
 | `/audio/energy` (réel) | AudioLinks Energy | 192.168.1.199:9000 | Ordonnanceur | ✅ |
@@ -223,16 +223,18 @@ Tel que les fichiers sont enregistrés, **aucun Art-Net ne sort de Smode** ❔ (
 
 ### 🔦 Laser
 
+Depuis le 22/12 (79a37ed), le hub laser `2026/Laser/LaserBrique.compo` :
+
 ```
-Calque « Laser » : MainSurface (saturation++) → masque LED16x400 → Laser2DModifier.2dm
-   └─ Texture Lines (VideoToGeometry) → Laser Renderer (activé par Subkultur)
-         └─ ❌ attend un pointeur vers un Laser Output : il n'y en a pas dans Subkultur
+Calque « Laser » (sur Main) = 2026/Laser/LaserBrique.compo   (Actif, Source LED ; Source Pose éteinte)
+   ├─ Image LED ◄── élément partagé « Image Laser » (MainSurface masquée par LED16x400)
+   └─ Laser Renderer ──► « Laser Output 1 » (device « LAser ») ──► DAC
+Dans le projet : « Laser Output 1 », « Line Field », « Laser Projector » (pointeurs donnés à la brique)
 ```
 
-- `Laser2DModifier.2dm` est au **format R14** : son Laser Renderer porte encore l'ancien champ device « Remote Laser / Laser ». Les paramètres BottomRight, BottomLeft, LeftUp, LeftRight et Unwrap visent des variables qui n'existent plus.
-- Le device s'appelle « **LAser** » dans la config et « Laser » dans le fichier.
-- Le laser à jour (Laser Output, Line Field, Texture Lines, Human Pose, effets Line) n'existe que dans `2026/Laser/TESTLASER_R15.project`, le projet ouvert actuellement par Smode.
-- La carte « Laser » 256×256 de Subkultur n'est utilisée par rien 💤.
+- Main sort sur MainVideoOutput (active) : sans sortie vidéo active, le laser reste noir.
+- ❔ Pas encore essayé avec le vrai DAC.
+- La carte « Laser » 256×256 de Subkultur n'est utilisée par rien 💤. On s'en servira le jour où des effets Line modifieront Main.
 
 ### 🎨 Hors du show
 
@@ -260,8 +262,8 @@ Calque « Laser » : MainSurface (saturation++) → masque LED16x400 → Laser2D
 | AubioAnalyzer | AubioAnalyzerDevice, AubioColor, AubioEnergy, AubioBands, ExpSmoothModifier | ✅ Device + Color (audio) ; Bands/Energy 💤 | aucun |
 | AudioReactiveStructureTool | Orchestrator, Bridges BPM/Bands, navigateurs, Invert/Shape, DefaultValue, modificateurs de liens | ✅ 2DModifierOrchestrator ×3, Led_160_400_Vertical_Orchestrator, audio | aucun |
 | LiveControlTools | ManualBPMDetector, BPM/EnergyToSpeed, IncrementalModifier, MidiToActionModifier, ListObjectStateUi | ✅ audio, 2DModifierOrchestrator, Led_160_400_Vertical_Orchestrator | aucun (l'OSC passe par les envoyeurs de Smode) |
-| VideoToGeometry | Texture Lines, Human Pose | ✅ Texture Lines dans Laser2DModifier ; Human Pose 💤 | aucun |
-| EtherDreamLaser | Laser Output, Laser Renderer, device Ether Dream | ⚠️ Laser Renderer au format R14, sans Laser Output | LAN : UDP 7654, TCP 7765 |
+| VideoToGeometry | Texture Lines, Human Pose | ✅ Texture Lines dans `LaserBrique.compo` (Source LED) ; Human Pose 💤 (Source Pose éteinte) | aucun |
+| EtherDreamLaser | Laser Output, Laser Renderer, device Ether Dream | ✅ `LaserBrique.compo` et « Laser Output 1 » (22/12) ; ❔ pas essayé avec le DAC | LAN : UDP 7654, TCP 7765 |
 | VideoFX | Line Field, Line Field Renderer, effets Line | 💤 | aucun |
 | GrandmaFixtureMapper | GrandmaFixtureConfig, sortie GrandMA Fixture Mapper | ⚠️ config présente, sortie éteinte | Art-Net via le device Smode |
 | StreamDiffusionBridge | StreamDiffusion | 💤 | local 127.0.0.1:4191 |
@@ -274,7 +276,7 @@ Liens entre plugins : BandsParameterBankBridge lit AubioBands **par nom** de var
 
 ### ❌ Cassé
 
-1. **Laser dans Subkultur** : ✅ corrigé le 22/12 (14fb0d3). Le Laser Renderer de `Laser2DModifier.2dm` est au format R15, les 5 paramètres morts sont supprimés, et un paramètre « Laser Output » (pointeur) attend d'être rempli. ⏳ Il reste à créer un Laser Output dans Subkultur, dans Smode (« Missing Laser Output » d'ici là, accepté).
+1. **Laser dans Subkultur** : ✅ corrigé le 22/12 (14fb0d3). Le Laser Renderer de `Laser2DModifier.2dm` est au format R15, les 5 paramètres morts sont supprimés, et un paramètre « Laser Output » (pointeur) attend d'être rempli. ✅ Depuis le 22/12 au soir (79a37ed), Subkultur passe par `2026/Laser/LaserBrique.compo`, avec « Laser Output 1 » dans le projet : plus de « Missing Laser Output ».
 2. **BPMx5 depuis Aubio** : ✅ corrigé le 22/12 (059eeac). BPMx5 lit `AubioBands.barPhase`, une mesure de 4 temps.
 3. **Vitesse de la timeline** : ✅ corrigé le 22/12 (fe01452, 14fb0d3). `AubioReactifSystem.compo` publie « Speed », et le lien d'AudioLinks la lit. Ce lien est **inactif**, comme avant : l'activer suffit pour que l'audio pilote la timeline.
 4. **Devices DMX** : ✅ « Control 2 » pointe sur « GrandMaArtNet » (d728f7e). ⏳ « Led » s'appelle maintenant « LEDs », et ce device reste à créer dans Smode.
@@ -314,9 +316,9 @@ Ignoré, car cela dépend de la machine : MIDI Mix et Pocket non branchés, DAC 
 
 - **Étiquettes MIDI fausses** : « C1C17/18/19 » = en réalité CC6/7/8 ; « CDP C1C27 » pilote CS ; « Modificator C1C30 » pilote Shape.
 - **Un potard pilote 4 Random Systems** (Pocket 6–10, 26–31). C'est voulu, mais à repenser. Le potard servait à choisir un random state et à faire varier la fréquence (énergie et probabilité de fréquence). C'était avant l'orchestrateur et AudioBands.
-- **Trois 2DModifierOrchestrator envoient le même identifiant** « 2D Modifier » : OscSoftware les met dans le même onglet. ⏳ Le nom viendra du Numéro de la brique MIDI.
+- ✅ **Identifiants des orchestrateurs** : chacun envoie un nom tiré de son Numero (« 2D Modifier 3 »…), OscSoftware leur donne un onglet chacun.
 - **Deux fichiers audio** qui ont divergé : ✅ depuis le 22/12, MainReferenceProject et Subkultur chargent tous les deux `AubioReactifSystem.compo` (fe01452). `AudioReactifSystem.compo` ne sert plus.
-- **OscSoftware** : ✅ depuis le 22/12, un onglet porte le nom exact de l'identifiant reçu (onglets dynamiques). Personne n'envoie encore `/Smode/ReportGeneral` : le changement d'onglet automatique attend le menu de la brique MIDI.
+- **OscSoftware** : ✅ depuis le 22/12, un onglet porte le nom exact de l'identifiant reçu (onglets dynamiques). Subkultur envoie `/Smode/ReportGeneral` avec la clé `Menu` : l'onglet suit le menu de la brique MIDI.
 - **Ordonnanceur** : son README dit que l'entrée est simulée et qu'il envoie `/audio/*` (faux : il envoie `/cmd`) ; executor par défaut 201 dans l'interface, 101 dans `grandma3_command_preview.py` ; faders 209/210 dans le code, 103/104 dans les tests et un commentaire.
 - **Type** : `BPMParameterBankBridge.bpmPhase` attend un Percentage, `AubioAnalyzerDevice.beatPhase` est un PositiveReal, alors que le README d'AubioAnalyzer dit de les relier ❔ (`AubioBands.beatPhase` est bien un Percentage).
 - **Docs périmées** : README d'EtherDreamLaser (décrit Line Field et effets, passés dans VideoFX), CLAUDE.md d'OscSoftware (un seul onglet RS, threads…).
