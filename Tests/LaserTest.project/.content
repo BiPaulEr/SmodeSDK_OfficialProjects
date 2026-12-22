@@ -179,11 +179,12 @@
         {
           => 'LaserOutput @b735b41e-1b4f-447f-839d-02a15054ffe6 
           {
+            label = "Laser Output 1", 
             device = {factory = "Remote Laser", deviceName = "LAser"}, 
             videoProjector = {"@space", -> @46085647-173d-4005-a36b-2a84dc572d34}, 
             surface = {"@space", -> @53ed8cc1-4cdd-4708-b108-eaa655f5131c}
           }, 
-          => 'LaserField @96fa4696-eb9e-435a-945d-866254647159 void
+          => 'LaserField @96fa4696-eb9e-435a-945d-866254647159 {label = "Line Field"}
         }, 
         elements = 
         {
@@ -382,6 +383,69 @@
               }
             }
           }
+        }, 
+        => 'SharedElement(TextureGenerator) @1e72f0e7-645c-4322-86ad-e36e05b2552f 
+        {
+          label = "LED", 
+          expose = false, 
+          content = => 'Compo @e56dc435-28a6-4dce-9a73-3b8980b81695 
+          {
+            rasterizer = #1 {resolution = #1 {width = 1920, height = 1080}}, 
+            defaultCamera = 
+            {
+              placement = => 'TargetOrientationDistance3dPlacement @5b250054-457b-4498-8edd-2a707c405005 
+              {
+                orientation = {x = -0.785398185253, y = 0.785398185253}, 
+                distance = 20.
+              }, 
+              focusParameters = {distance = 20.}, 
+              frustum = => 'FieldOfViewPerspectiveFrustum @1cec9490-52ae-405c-926a-ef7be94a95c5 #2 
+              {
+                clippingDistances = {center = 1000.1, size = 1999.8, begin = 0.2, end = 2000.}, 
+                customAspectRatio = {value = {p = 16, q = 9}}, 
+                vertical = 1.047198383614
+              }
+            }, 
+            layers = 
+            {
+              => 'TextureLayer @59095baa-d26c-40ab-9206-8b4940150f97 
+              {
+                generator = => 'UniformTextureGenerator @29cf6684-220f-439f-9894-bd39bfd110ae 
+                {
+                  preset = {libraryName = "Default", presetName = "Black"}, 
+                  resolution = #1 {width = 1920, height = 1080}
+                }, 
+                renderer = => 'SingleTextureRenderer @7f64449d-a742-469d-872c-1f89ff9b1556 
+                {
+                  placement = => 'Parametric2dPlacement @2966891b-0726-4dcc-a3c7-40f687d3b8f5 
+                  {
+                    scale = => 'ScaleFactorPlacement2dScale @b78ff093-cd5c-49d0-9699-fd233a3ffbc6 void
+                  }
+                }
+              }, 
+              => 'TextureLayer @d2f6240d-0459-4922-83d0-811ace3e30a4 
+              {
+                generator = => 'UniformTextureGenerator @9f0ae41a-ef72-4830-831a-eb69f5760ed1 
+                {
+                  preset = {libraryName = "Default", presetName = "White"}, 
+                  resolution = #1 {width = 1920, height = 1080}, 
+                  color = {red = 1., green = 1., blue = 1., value = 1.}
+                }, 
+                renderer = => 'SingleTextureRenderer @9ec396bd-ee60-4d65-8aa0-de4f466198cf 
+                {
+                  placement = => 'Parametric2dPlacement @2b3d91b7-7cc2-4559-bb4d-f4a545e67814 
+                  {
+                    position = {x = 0.111111111111}, 
+                    scale = => 'ScaleFactorPlacement2dScale @30155894-49da-4aaf-a857-ec54817b4e41 
+                    {
+                      scaleFactor = {width = 0.431376963854, linked = false, ratio = 0.431376963854}
+                    }, 
+                    rotation = 0.698131700798
+                  }
+                }
+              }
+            }
+          }
         }
       }, 
       layers = 
@@ -445,63 +509,13 @@
               }, 
               => 'TextureLayer @db4048ed-8649-4775-bcd8-ccfaecbfd37f 
               {
-                generator = => 'Compo @e56dc435-28a6-4dce-9a73-3b8980b81695 
+                generator = => 'ReferenceTextureGenerator @e9497da6-37ee-46c6-8297-bd3bc00cd9a1 
                 {
-                  rasterizer = #1 {resolution = #1 {width = 1920, height = 1080}}, 
-                  defaultCamera = 
+                  extractor = => 'Parametric2dPlacement @5ced7e96-72e2-4b79-a0b3-cc14b0f8b6d6 
                   {
-                    placement = => 'TargetOrientationDistance3dPlacement @5b250054-457b-4498-8edd-2a707c405005 
-                    {
-                      orientation = {x = -0.785398185253, y = 0.785398185253}, 
-                      distance = 20.
-                    }, 
-                    focusParameters = {distance = 20.}, 
-                    frustum = => 'FieldOfViewPerspectiveFrustum @1cec9490-52ae-405c-926a-ef7be94a95c5 #2 
-                    {
-                      clippingDistances = {center = 1000.1, size = 1999.8, begin = 0.2, end = 2000.}, 
-                      customAspectRatio = {value = {p = 16, q = 9}}, 
-                      vertical = 1.047198383614
-                    }
+                    scale = => 'SizePlacement2dScale @5fc36391-2992-40e4-8183-d9bc1d3a8985 {size = {width = 1., height = 1., ratio = 1.}}
                   }, 
-                  layers = 
-                  {
-                    => 'TextureLayer @59095baa-d26c-40ab-9206-8b4940150f97 
-                    {
-                      generator = => 'UniformTextureGenerator @29cf6684-220f-439f-9894-bd39bfd110ae 
-                      {
-                        preset = {libraryName = "Default", presetName = "Black"}, 
-                        resolution = #1 {width = 1920, height = 1080}
-                      }, 
-                      renderer = => 'SingleTextureRenderer @7f64449d-a742-469d-872c-1f89ff9b1556 
-                      {
-                        placement = => 'Parametric2dPlacement @2966891b-0726-4dcc-a3c7-40f687d3b8f5 
-                        {
-                          scale = => 'ScaleFactorPlacement2dScale @b78ff093-cd5c-49d0-9699-fd233a3ffbc6 void
-                        }
-                      }
-                    }, 
-                    => 'TextureLayer @d2f6240d-0459-4922-83d0-811ace3e30a4 
-                    {
-                      generator = => 'UniformTextureGenerator @9f0ae41a-ef72-4830-831a-eb69f5760ed1 
-                      {
-                        preset = {libraryName = "Default", presetName = "White"}, 
-                        resolution = #1 {width = 1920, height = 1080}, 
-                        color = {red = 1., green = 1., blue = 1., value = 1.}
-                      }, 
-                      renderer = => 'SingleTextureRenderer @9ec396bd-ee60-4d65-8aa0-de4f466198cf 
-                      {
-                        placement = => 'Parametric2dPlacement @2b3d91b7-7cc2-4559-bb4d-f4a545e67814 
-                        {
-                          position = {x = 0.111111111111}, 
-                          scale = => 'ScaleFactorPlacement2dScale @30155894-49da-4aaf-a857-ec54817b4e41 
-                          {
-                            scaleFactor = {width = 0.431376963854, linked = false, ratio = 0.431376963854}
-                          }, 
-                          rotation = 0.698131700798
-                        }
-                      }
-                    }
-                  }
+                  referencer = {shared = true, address = {elementPointer = {"@space", -> @1e72f0e7-645c-4322-86ad-e36e05b2552f, "content"}}}
                 }, 
                 renderer = => 'GroupTextureRenderer @4341f7bc-32d1-43c3-bc24-e4b9749073e3 
                 {
@@ -513,392 +527,6 @@
                   {
                     => 'SingleTextureRenderer @d4680862-0944-4671-9ed9-1a2de195bc5d 
                     {
-                      modifiers = 
-                      {
-                        => 'CompoBasedTextureModifier @2322ab28-a683-48b1-8d01-4bd7f1f359f7 
-                        {
-                          label = "Laser2DModifier", 
-                          tools = 
-                          {
-                            => 'ParameterBank @6a5cdaba-0839-4120-b70a-003ccc7c48b4 
-                            {
-                              label = "MainParameters", 
-                              parameters = 
-                              {
-                                => 'Parameter(ActivationState) @dc385924-1ac3-467e-aeca-11d75b64080f 
-                                {
-                                  targets = 
-                                  {
-                                    => 'ParameterLinkTarget @661bb150-0a35-4fe0-a8f1-a69aaeaf7b61 
-                                    {
-                                      target = {"@space", -> @648c5e5a-6cbf-4966-8f34-d92a9b1ed597, "activation"}
-                                    }
-                                  }
-                                }, 
-                                => 'Parameter(ActivationState) @56004695-320e-4b93-96de-d3f27ff3bde2 
-                                {
-                                  targets = 
-                                  {
-                                    => 'ParameterLinkTarget @8019a68b-c751-4c3f-a5fc-f44d0b717bf6 
-                                    {
-                                      target = {"@space", -> @76bec41f-1689-4eae-9cdd-541ee15be295, "activation"}
-                                    }
-                                  }, 
-                                  value = "inactive"
-                                }, 
-                                => 'Parameter(ActivationState) @52680c37-2af1-4d57-ae59-3ef8e1d48d10 
-                                {
-                                  targets = 
-                                  {
-                                    => 'ParameterLinkTarget @c8ca34dd-ac60-4243-9001-6a0c7dc1e9de 
-                                    {
-                                      target = {"@space", -> @095b87bd-f288-4b04-92cd-8244c4e125e2, "activation"}
-                                    }, 
-                                    => 'ParameterLinkTarget @4db3ea04-37c4-43f1-a403-851ec45dfc7c 
-                                    {
-                                      target = {"@space", -> @8c225964-692c-4ab6-a6cf-6d567d7d3040, "activation"}
-                                    }
-                                  }, 
-                                  value = "inactive"
-                                }, 
-                                => 'Parameter(LaserGeometryType) @29ec53ba-39ba-4857-84ee-2d8ff49cba35 
-                                {
-                                  targets = 
-                                  {
-                                    => 'ParameterLinkTarget @206e6876-df63-489d-ac4d-fed37b107cef 
-                                    {
-                                      target = {"@space", -> @095b87bd-f288-4b04-92cd-8244c4e125e2, "geometryType"}
-                                    }, 
-                                    => 'ParameterLinkTarget @a517b6af-44c7-492f-984f-11c1c28c694d 
-                                    {
-                                      target = {"@space", -> @8c225964-692c-4ab6-a6cf-6d567d7d3040, "geometryType"}
-                                    }
-                                  }
-                                }, 
-                                => 'Parameter(Boolean) @6729dfb5-cacf-438e-a324-42620412509c 
-                                {
-                                  label = "Unwrap", 
-                                  targets = 
-                                  {
-                                    => 'ParameterLinkTarget @176a2a80-4328-4404-a91a-9fc565c9eca6 
-                                    {
-                                      target = {"@space", -> @095b87bd-f288-4b04-92cd-8244c4e125e2, "uvwrap"}
-                                    }
-                                  }, 
-                                  value = true
-                                }, 
-                                => 'Parameter(Position3d) @fb6ef3da-a860-4813-87c0-fa2de9bc2dd3 
-                                {
-                                  label = "BottomRight", 
-                                  targets = 
-                                  {
-                                    => 'ParameterLinkTarget @4b9a8030-2234-4808-84f9-b1fbbe5aad63 
-                                    {
-                                      target = {"@space", -> @095b87bd-f288-4b04-92cd-8244c4e125e2, "point1"}
-                                    }
-                                  }
-                                }, 
-                                => 'Parameter(Position3d) @e486ee49-e27b-485c-bf76-8e308616768c 
-                                {
-                                  label = "BottomLeft", 
-                                  targets = 
-                                  {
-                                    => 'ParameterLinkTarget @7169bd20-d02b-4120-9158-46c08356b997 
-                                    {
-                                      target = {"@space", -> @095b87bd-f288-4b04-92cd-8244c4e125e2, "point2"}
-                                    }
-                                  }, 
-                                  value = {x = 1.}
-                                }, 
-                                => 'Parameter(Position3d) @d01c3652-6038-41f1-b4a5-05fed2adb879 
-                                {
-                                  label = "LeftUp", 
-                                  targets = 
-                                  {
-                                    => 'ParameterLinkTarget @a6f47295-29f3-4fd5-b789-53777cf71651 
-                                    {
-                                      target = {"@space", -> @095b87bd-f288-4b04-92cd-8244c4e125e2, "point3"}
-                                    }
-                                  }, 
-                                  value = {x = 1., y = 1.}
-                                }, 
-                                => 'Parameter(Position3d) @c2c7fcd5-71c8-4799-9fed-fa6095d437f1 
-                                {
-                                  label = "LeftRight", 
-                                  targets = 
-                                  {
-                                    => 'ParameterLinkTarget @89e2055a-84c2-4f7e-a0f9-6639f6518604 
-                                    {
-                                      target = {"@space", -> @095b87bd-f288-4b04-92cd-8244c4e125e2, "point4"}
-                                    }
-                                  }, 
-                                  value = {y = 1.}
-                                }, 
-                                => 'Parameter(Boolean) @b3bf2883-1c39-4241-8818-ad63ccccadf3 
-                                {
-                                  label = "UserColorAndMask", 
-                                  targets = 
-                                  {
-                                    => 'ParameterLinkTarget @6495e729-f649-45e8-93ce-c6b9f182c0f7 
-                                    {
-                                      target = {"@space", -> @ec1773ff-5a4a-4ea3-bcc0-1dc5f5bf8017, "useAlphaChannel"}
-                                    }
-                                  }, 
-                                  value = true
-                                }
-                              }
-                            }
-                          }, 
-                          compo = 
-                          {
-                            tools = 
-                            {
-                              => 'LaserField @d35533b4-8230-4553-a087-94d5cc8da23a {label = "LineField"}
-                            }, 
-                            rasterizer = #1 {resolution = #1 {preset = "custom", width = 256, height = 256}}, 
-                            currentCamera = {"@space", -> @2b2ed212-02dd-4083-b0f3-e70c51fb1a07}, 
-                            cameras = 
-                            {
-                              => 'AffineCamera @2b2ed212-02dd-4083-b0f3-e70c51fb1a07 
-                              {
-                                preset = {libraryName = "Default", presetName = "Orthographic Front"}, 
-                                placement = => 'TargetOrientationDistance3dPlacement @493c0129-62dd-47bf-be52-5981cb092260 {distance = 3.5}, 
-                                focusParameters = {distance = 3.5}, 
-                                frustum = => 'OrthographicFrustum @54b4ec54-45c4-4247-b628-de0558e6a30c #1 
-                                {
-                                  customAspectRatio = {enabled = true}, 
-                                  size = {width = 9.5, height = 9.5, linked = true, ratio = 1.}
-                                }
-                              }
-                            }, 
-                            defaultCamera = 
-                            {
-                              placement = => 'TargetOrientationDistance3dPlacement @386e695f-de70-4abd-abc5-245cd7891ab9 
-                              {
-                                orientation = {x = -0.314159274, y = 0.314159274}, 
-                                distance = 3.5
-                              }, 
-                              focusParameters = {distance = 3.5}, 
-                              frustum = => 'FieldOfViewPerspectiveFrustum @68cbce9b-1df0-41ac-84dc-a2ebed8559ba #2 
-                              {
-                                clippingDistances = {center = 175.0175, size = 349.965, begin = 0.035, end = 350.}, 
-                                horizontal = 1.047197551197
-                              }
-                            }, 
-                            layers = 
-                            {
-                              => 'GeometryLayer @eece029e-76b6-4e01-bf6a-6b62550ee109 
-                              {
-                                activation = "inactive", 
-                                generator = => 'TextureLinesGeometryGenerator @ec1773ff-5a4a-4ea3-bcc0-1dc5f5bf8017 
-                                {
-                                  activation = "activationRequested", 
-                                  generator = => 'ParentInputTextureGenerator @0242dab2-d1af-49df-8358-72dccf612919 
-                                  {
-                                    activation = "activationRequested", 
-                                    extractor = => 'Parametric2dPlacement @0fb857dc-0cd7-4e1f-b6fd-015fc0f632a7 
-                                    {
-                                      activation = "activationRequested", 
-                                      scale = => 'SizePlacement2dScale @80c6e976-a647-4805-bcf5-cbba019b12db 
-                                      {
-                                        size = {width = 1., height = 1., ratio = 1.}
-                                      }
-                                    }
-                                  }, 
-                                  size = {width = 9.5, height = 9.5, linked = true, ratio = 1.}
-                                }, 
-                                placement = => 'PositionOrientationSize3dPlacement @9c887bd8-6d46-48f3-b13f-c6ababfd429b 
-                                {
-                                  activation = "activationRequested"
-                                }, 
-                                renderer = => 'GroupGeometryLayerUser @f055bd0b-026f-494f-85a1-b5224ce528e3 
-                                {
-                                  activation = "activationRequested", 
-                                  placement = => 'PositionOrientationSize3dPlacement @f2fc2a44-bdcb-4446-89af-4c3185ba9f17 
-                                  {
-                                    activation = "activationRequested"
-                                  }, 
-                                  renderers = 
-                                  {
-                                    => 'ThickLinesGeometryRenderer @648c5e5a-6cbf-4966-8f34-d92a9b1ed597 #1 
-                                    {
-                                      activation = "activationRequested", 
-                                      placement = => 'PositionOrientationSize3dPlacement @3fe23bef-342d-4cae-a965-1dfc741029ec 
-                                      {
-                                        activation = "activationRequested"
-                                      }, 
-                                      map = => 'UniformTextureGenerator @8fd068e6-a8ee-43bb-bf8a-363dd0ffcb2d 
-                                      {
-                                        activation = "activationRequested", 
-                                        resolution = #1 {width = 1024, height = 1024}, 
-                                        color = {red = 1., green = 1., blue = 1., value = 1.}
-                                      }, 
-                                      thickness = 3., 
-                                      textureCoordinates = => 'FunctionGeometryMask @95be7b88-b8f9-423a-a67b-5154c526dad4 
-                                      {
-                                        activation = "activationRequested", 
-                                        mask = => 'TextureCoordinateGeometryMask @7eb0696f-f9ad-42a5-8701-496cc2c69a7a 
-                                        {
-                                          activation = "activationRequested"
-                                        }, 
-                                        function = => 'ParametricScalarFunction(Percentage, Percentage) @ee2573c9-4a97-49df-918e-9ac33a2f0096 
-                                        {
-                                          activation = "activationRequested", 
-                                          shape = => 'LinearRampFunctionShape @df2c941a-4a09-471b-8608-cee1f12bb319 
-                                          {
-                                            activation = "activationRequested"
-                                          }, 
-                                          parameters = {maximum = 1., period = 1., wrapMode = "clamp"}
-                                        }
-                                      }
-                                    }, 
-                                    => 'SimplePointsGeometryRenderer @76bec41f-1689-4eae-9cdd-541ee15be295 
-                                    {
-                                      activation = "inactive", 
-                                      placement = => 'PositionOrientationSize3dPlacement @ee55cf91-1516-4efa-aa73-f5437ec81945 
-                                      {
-                                        activation = "activationRequested"
-                                      }, 
-                                      map = => 'UniformTextureGenerator @00aa8fad-1385-4310-9f00-4190edeb6ed0 
-                                      {
-                                        activation = "activationRequested", 
-                                        resolution = #1 {width = 1024, height = 1024}, 
-                                        color = {red = 1., green = 1., blue = 1., value = 1.}
-                                      }
-                                    }, 
-                                    => 'LaserGeometryRenderer @095b87bd-f288-4b04-92cd-8244c4e125e2 
-                                    {
-                                      activation = "inactive", 
-                                      placement = => 'PositionOrientationSize3dPlacement @67c9cd50-c84e-47ae-ac90-95a1efea11da 
-                                      {
-                                        activation = "activationRequested"
-                                      }, 
-                                      laserOutput = {"@space", -> @b735b41e-1b4f-447f-839d-02a15054ffe6}
-                                    }, 
-                                    => 'LineFieldRenderer @58625980-f8a4-4cd1-8f4a-65f26c5be94a 
-                                    {
-                                      activation = "activationRequested", 
-                                      placement = => 'PositionOrientationSize3dPlacement @ee7f3805-2570-4a1e-90fb-fd75449de2fc 
-                                      {
-                                        activation = "activationRequested"
-                                      }, 
-                                      lineField = {"@space", -> @d35533b4-8230-4553-a087-94d5cc8da23a}
-                                    }
-                                  }
-                                }
-                              }, 
-                              => 'GeometryLayer @3e47f9aa-ae4f-4d4c-ac7b-44598bd0e784 
-                              {
-                                activation = "inactive", 
-                                generator = => 'HumanPoseGeometryGenerator @8103dd91-f2d8-408c-9af3-2640ee0c090a 
-                                {
-                                  activation = "activationRequested", 
-                                  modifiers = 
-                                  {
-                                    => 'Transform3dGeometryModifier @0bdd3840-0202-4b85-9313-f3da6b1a4aef 
-                                    {
-                                      activation = "activationRequested", 
-                                      scale = {x = 3.4914, y = 3.4914, z = 3.4914, linked = true}
-                                    }
-                                  }, 
-                                  generator = => 'ImageFileTextureGenerator @30b7ee91-b3c7-4931-9d45-b7ddfa789025 
-                                  {
-                                    activation = "activationRequested", 
-                                    extractor = => 'Parametric2dPlacement @4ab17f58-4b22-4ee7-823c-28738e49a002 
-                                    {
-                                      activation = "activationRequested", 
-                                      scale = => 'SizePlacement2dScale @3b125faf-5a97-4557-952f-31926c096359 
-                                      {
-                                        size = {width = 1., height = 1., ratio = 1.}
-                                      }
-                                    }, 
-                                    file = {path = "OfficialSmodeBackUpSDK/Tests/people.jpg"}
-                                  }
-                                }, 
-                                placement = => 'PositionOrientationSize3dPlacement @8d861316-fd7c-4b1d-a37f-04e065d76e26 
-                                {
-                                  activation = "activationRequested"
-                                }, 
-                                renderer = => 'GroupGeometryLayerUser @ee99f18c-5828-4bb9-9d8d-40063374d248 
-                                {
-                                  activation = "activationRequested", 
-                                  placement = => 'PositionOrientationSize3dPlacement @4eced5af-1b19-4cd6-9551-23b0d132b8a4 
-                                  {
-                                    activation = "activationRequested"
-                                  }, 
-                                  renderers = 
-                                  {
-                                    => 'ThickLinesGeometryRenderer @11edc395-2bfe-4878-81a4-c2f069236a54 #1 
-                                    {
-                                      activation = "activationRequested", 
-                                      placement = => 'PositionOrientationSize3dPlacement @a6f397f8-ff2a-43fa-a01f-a1dc189f6a36 
-                                      {
-                                        activation = "activationRequested"
-                                      }, 
-                                      map = => 'UniformTextureGenerator @6dc9de7b-412e-47b9-a119-5097fd4cd93f 
-                                      {
-                                        activation = "activationRequested", 
-                                        resolution = #1 {width = 1024, height = 1024}, 
-                                        color = {red = 1., green = 1., blue = 1., value = 1.}
-                                      }, 
-                                      thickness = 3., 
-                                      textureCoordinates = => 'FunctionGeometryMask @5037b8cf-4498-4a22-8b71-8b16e8b9e067 
-                                      {
-                                        activation = "activationRequested", 
-                                        mask = => 'TextureCoordinateGeometryMask @6d9cea41-8963-47a1-a029-01f8cb8d0163 
-                                        {
-                                          activation = "activationRequested"
-                                        }, 
-                                        function = => 'ParametricScalarFunction(Percentage, Percentage) @efbeff6e-4242-41ad-b1c2-8b7ea2f4672d 
-                                        {
-                                          activation = "activationRequested", 
-                                          shape = => 'LinearRampFunctionShape @84c4a655-4f82-4813-8726-3abaff11105f 
-                                          {
-                                            activation = "activationRequested"
-                                          }, 
-                                          parameters = {maximum = 1., period = 1., wrapMode = "clamp"}
-                                        }
-                                      }
-                                    }, 
-                                    => 'SimplePointsGeometryRenderer @5e018a61-9f60-49b3-9808-a8c45fa4007b 
-                                    {
-                                      activation = "activationRequested", 
-                                      placement = => 'PositionOrientationSize3dPlacement @479dd2b9-df49-4cf2-a3fd-0dc772596924 
-                                      {
-                                        activation = "activationRequested"
-                                      }, 
-                                      map = => 'UniformTextureGenerator @a2596f6d-f6be-4b31-a554-462ef7d01cf3 
-                                      {
-                                        activation = "activationRequested", 
-                                        resolution = #1 {width = 1024, height = 1024}, 
-                                        color = {red = 1., green = 1., blue = 1., value = 1.}
-                                      }
-                                    }, 
-                                    => 'LaserGeometryRenderer @8c225964-692c-4ab6-a6cf-6d567d7d3040 
-                                    {
-                                      activation = "inactive", 
-                                      placement = => 'PositionOrientationSize3dPlacement @e2b01389-53ea-461c-9892-7ab356760478 
-                                      {
-                                        activation = "activationRequested"
-                                      }, 
-                                      laserOutput = {"@space", -> @b735b41e-1b4f-447f-839d-02a15054ffe6}
-                                    }, 
-                                    => 'LineFieldRenderer @f9e29d06-c31d-486b-a33e-9580027df088 
-                                    {
-                                      activation = "activationRequested", 
-                                      placement = => 'PositionOrientationSize3dPlacement @4ffffc83-1ec9-4ea4-bc8f-0d072abbfb3e 
-                                      {
-                                        activation = "activationRequested"
-                                      }, 
-                                      lineField = {"@space", -> @d35533b4-8230-4553-a087-94d5cc8da23a}
-                                    }
-                                  }
-                                }
-                              }
-                            }
-                          }
-                        }
-                      }, 
                       placement = => 'Parametric2dPlacement @a86783b7-bd46-47f1-b243-2112d0068e01 
                       {
                         scale = => 'ScaleFactorPlacement2dScale @36ae0ea6-5687-44f0-b860-e8fde8b96115 void
@@ -937,7 +565,7 @@
               {
                 activation = "inactive", 
                 preRasterizeQuality = {pixelType = "hdr16Bits"}, 
-                laserField = {"@space", -> @d35533b4-8230-4553-a087-94d5cc8da23a}, 
+                laserField = {"@space", -> @96fa4696-eb9e-435a-945d-866254647159}, 
                 strength = 2., 
                 color = {red = 0.937254905701, green = 0., blue = 0.}, 
                 size = 0.14
@@ -946,7 +574,7 @@
               {
                 activation = "inactive", 
                 preRasterizeQuality = {pixelType = "hdr16Bits"}, 
-                laserField = {"@space", -> @d35533b4-8230-4553-a087-94d5cc8da23a}, 
+                laserField = {"@space", -> @96fa4696-eb9e-435a-945d-866254647159}, 
                 radius = 0.08, 
                 strength = 2., 
                 mode = "contrast"
@@ -954,7 +582,7 @@
               => 'LaserStylizeTextureModifier @0d63c284-8205-4630-8cc2-4991abe6948c 
               {
                 preRasterizeQuality = {pixelType = "hdr16Bits"}, 
-                laserField = {"@space", -> @d35533b4-8230-4553-a087-94d5cc8da23a}, 
+                laserField = {"@space", -> @96fa4696-eb9e-435a-945d-866254647159}, 
                 radius = 0.328, 
                 strength = 2., 
                 size = 0.047, 
@@ -966,7 +594,7 @@
                 activation = "inactive", 
                 preRasterize = true, 
                 preRasterizeQuality = {pixelType = "hdr16Bits"}, 
-                laserField = {"@space", -> @d35533b4-8230-4553-a087-94d5cc8da23a}, 
+                laserField = {"@space", -> @96fa4696-eb9e-435a-945d-866254647159}, 
                 radius = 0.092, 
                 strength = 0.98, 
                 mode = "swirl"
@@ -975,7 +603,7 @@
               {
                 activation = "inactive", 
                 preRasterizeQuality = {pixelType = "hdr16Bits"}, 
-                laserField = {"@space", -> @d35533b4-8230-4553-a087-94d5cc8da23a}, 
+                laserField = {"@space", -> @96fa4696-eb9e-435a-945d-866254647159}, 
                 radius = 0.086, 
                 strength = 0.87, 
                 mode = "smokeBeam", 
@@ -1144,6 +772,64 @@
               {
                 scaleFactor = {width = 0.94, height = 0.94, ratio = 1.}
               }
+            }, 
+            target = {"@space", -> @579d4035-bfe4-4582-952a-d187725443cb, "rootArea"}
+          }
+        }, 
+        => 'TextureLayer @11d692df-1e98-4b89-899c-6ba79962a9b8 
+        {
+          label = "Laser 1", 
+          generator = => 'ReferenceTextureGenerator @671c360c-9d51-4c35-9e9a-da548f7e424d 
+          {
+            extractor = => 'Parametric2dPlacement @071d70f0-f439-4857-8264-917a036a43fb 
+            {
+              scale = => 'SizePlacement2dScale @1aef6343-3e01-4a37-8dc5-66f1119cae60 {size = {width = 1., height = 1., ratio = 1.}}
+            }, 
+            referencer = 
+            {
+              address = {location = "external", file = {path = "2026/Laser/LaserBrique.compo"}}, 
+              dynamicVariables = 
+              {
+                => 'DynamicVariable(ActivationState) @da63a5e5-5243-4133-8776-f4da877b1327 
+                {
+                  dynamicVariableSignature = {friendlyName = "Actif"}, 
+                  value = "active"
+                }, 
+                => 'DynamicVariable(ActivationState) @4bd4f8e9-24c5-4de9-a4fd-2ea951215b31 
+                {
+                  dynamicVariableSignature = {friendlyName = "Voir les lignes"}, 
+                  value = "active"
+                }, 
+                => 'DynamicVariable(OwnedPointer(TextureGenerator)) @457e23fe-c741-4fbf-b071-70840a2744b6 
+                {
+                  dynamicVariableSignature = {friendlyName = "Image LED"}, 
+                  value = => 'ReferenceTextureGenerator @13f82585-87a2-47ee-8727-50f948b45181 
+                  {
+                    extractor = => 'Parametric2dPlacement @32a7b188-71b2-4fbc-9454-0c641e8688dc 
+                    {
+                      scale = => 'SizePlacement2dScale @07ba17b7-b390-49c8-9d6c-438ffde3f956 {size = {width = 1., height = 1., ratio = 1.}}
+                    }, 
+                    referencer = {shared = true, address = {elementPointer = {"@space", -> @1e72f0e7-645c-4322-86ad-e36e05b2552f, "content"}}}
+                  }
+                }, 
+                => 'DynamicVariable(WeakPointer(LaserOutput)) @9477cf16-b4a8-44fd-9602-01c79bcc51a6 
+                {
+                  dynamicVariableSignature = {friendlyName = "Laser Output"}, 
+                  value = {"@space", -> @b735b41e-1b4f-447f-839d-02a15054ffe6}
+                }, 
+                => 'DynamicVariable(WeakPointer(LaserField)) @c501a8cd-a7cd-497d-b908-7097fd19390d 
+                {
+                  dynamicVariableSignature = {friendlyName = "Line Field"}, 
+                  value = {"@space", -> @96fa4696-eb9e-435a-945d-866254647159}
+                }
+              }
+            }
+          }, 
+          renderer = => 'SingleTextureRenderer @c5adbd7b-3897-46e4-91aa-454861b1432c 
+          {
+            placement = => 'Parametric2dPlacement @a3c80d28-9857-4d34-a7b2-75291ddc4836 
+            {
+              scale = => 'SizePlacement2dScale @f17fb438-0293-41b1-8115-a0b4baf330d5 {size = {width = 1., height = 1., ratio = 1.}}
             }, 
             target = {"@space", -> @579d4035-bfe4-4582-952a-d187725443cb, "rootArea"}
           }
