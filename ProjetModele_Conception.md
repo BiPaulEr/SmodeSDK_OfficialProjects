@@ -1,6 +1,6 @@
 # Fiche de conception : le projet modèle
 
-22/12/2026. **À valider avant de construire.** Rien n'est construit.
+22/12/2026. ✅ **Validée le 22/12 au soir**, avec les 4 recommandations du §4 : `ProjetModele.project` à la racine, construit de zéro, les 4 orchestrateurs, les fichiers de fixtures de Subkultur.
 Sources : `A_valider.md` §4 à §6 et tes réponses, `OrchestratorMidi_Conception.md`, `LaserBrique_Conception.md`, `MainReferenceProject_README.md`, `CarteDuSysteme.md`, `Analyses/` (bus audio et hub laser, rapports OSC, plan grandMA V1, laser), et les fichiers `Subkultur.project`, `Tests/AudioTest.project`, les briques de `2026/`.
 
 ## 1. But
@@ -61,7 +61,9 @@ Pas dans le modèle : effets Line (pas construits), StreamDiffusion (branche pas
 
 Vérifié dans les fichiers : aucune brique ne lit ce contrôle, elles reçoivent seulement la valeur « Menu ». Il faut un potard ou un fader : un bouton ne donne que Menu 1 et Menu 5.
 
-## 4. Ce qui reste à décider
+## 4. Ce qui restait à décider
+
+✅ Décidé le 22/12 au soir : 1 A, 2 A, 3 B, 4 A (les recommandations).
 
 **1. Nom et dossier.**
 - A) `ProjetModele.project` à la racine, à côté de `Subkultur.project`. `MainReferenceProject.project` reste tel quel, en archive.
