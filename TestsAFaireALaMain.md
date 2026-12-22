@@ -1,0 +1,70 @@
+# Tests à faire à la main — en suspens au 22/12/2026
+
+Ces tests demandent du matériel, de la vraie musique ou la vraie console. Ils ne peuvent pas tourner sur ce PC aujourd'hui. Quand un test est fait, coche-le et note la date. Si quelque chose ne va pas, note ce que tu as vu : on corrige à partir de ça.
+
+Les tests automatiques, eux, sont dans chaque dépôt (voir en bas).
+
+## Ce soir
+
+### 1. grandMA sur la machine 192.168.1.199 : l'Ordonnanceur pilote la console
+
+- [ ] **Adresse OSC de la console.** Menu → In & Out → OSC : la ligne OSC (port 8000, Receive et Receive Command à Yes) doit écouter sur la carte réseau qui reçoit l'Ordonnanceur. Sur le PC de test, l'interface affichait 0.0, parce que la préférence vise 10.0.0.0/8.
+- [ ] **Les commandes arrivent.** Lance l'Ordonnanceur (son main à jour : exécuteur 202 par défaut, Speed2 et Speed3), puis regarde la ligne de commande de grandMA :
+
+| L'Ordonnanceur envoie | Ce que tu dois voir |
+|---|---|
+| `Goto Cue x.y Fade f Page 1 Executor 202` à chaque changement d'état | La Sequence 1 change de cue |
+| `FaderMaster Page 1.209 At <énergie>` | Le fader DIMMER (1.209) bouge avec l'énergie |
+| `FaderMaster Page 1.210 At BPM <bpm>` | Speed1 prend le tempo |
+| `Master 3.2 At BPM <bpm÷2>` et `Master 3.3 At BPM <bpm÷4>` | Speed2 à la moitié, Speed3 au quart |
+
+- [ ] **L'onglet Direct** (ton onglet du 26/09) marche toujours après la fusion avec mes changements.
+
+### 2. Tes cues, après modification
+
+- [ ] Énergie à 0 : les WASH restent visibles, à 30 % minimum, dans chaque état.
+- [ ] ❔ Le niveau de dimmer d'une cue de la Sequence 1 et le fader DIMMER (Sequence 12 sur 1.209) se combinent : la valeur la plus haute gagne. C'est à confirmer, je n'ai pas pu vérifier leur priorité.
+- [ ] Les effets suivent la bonne vitesse : Speed3 (¼) en calme, Speed2 (½) en ambiance, Speed1 (tempo entier) au pic.
+
+### 3. StreamDiffusionBridge dans Smode
+
+- [ ] Le générateur StreamDiffusion démarre le serveur Python (port 4191), l'image sort et suit l'entrée.
+- [ ] Après ça, on fusionne les branches `feature/streamdiffusion-bridge` et `feature/e2e-tests` du dépôt des plugins.
+
+## Plus tard : il faut du matériel
+
+### 4. Vraie musique
+
+L'entrée audio de Smode est muette sur ce PC : l'énergie reste à 0, et aubio invente un tempo vers 123 BPM.
+
+- [ ] Envoie une vraie musique dans l'entrée audio de Smode. L'énergie (AubioEnergy) bouge, et le BPM suit la musique.
+- [ ] `/audio/energy`, `/audio/bpm` et `/audio/section_change` arrivent dans l'Ordonnanceur, et ses états changent avec la musique.
+- [ ] Plus tard, avec un morceau de référence plus simple : est-ce qu'on voit le bon état au bon moment ?
+
+### 5. Laser avec le vrai DAC
+
+- [ ] Subkultur : le laser passe par `2026/Laser/LaserBrique.compo`, « Laser Output 1 » sur le DAC « LAser ».
+- [ ] Une sortie vidéo active est nécessaire, sinon la content map du laser n'est pas rendue et le laser reste noir.
+- [ ] On Air, calibration, et les effets Line sur le vrai faisceau.
+
+### 6. Contrôleurs MIDI (Pocket, MidiMix)
+
+- [ ] Brique MIDI : le potard Menu choisit l'orchestrateur, et seul celui dont le Numéro correspond bouge.
+- [ ] OscSoftware : `Activation` passe à « active » sur l'orchestrateur sélectionné.
+- [ ] CC22 (Bank Selector), et les boutons CDP / CS / CBT en manuel.
+- [ ] L'interrupteur Parameters / Manual (en construction) : en Manual, plus aucun déclenchement automatique, mais les boutons marchent.
+
+### 7. LED et autres PC
+
+- [ ] Après la création du device Art-Net « LEDs » : les Cubes s'allument.
+- [ ] OscSoftware sur les autres PC : régénérer les fichiers `*Ui.py`, puis vérifier les onglets.
+- [ ] Le miroir web d'OscSoftware sur téléphone, si tu t'en sers : il faut ouvrir le port 8765 du pare-feu.
+
+## Les tests automatiques, et où ils sont
+
+| Dépôt | Où | Comment les lancer |
+|---|---|---|
+| OrdonnanceurBridge | `tests/` (branche main) | `python -m pytest` |
+| OscSoftware | `test_orchestrator_reports.py`, `e2e_udp.py`, `startup_check.py` | voir le README du dépôt |
+| Plugins Smode | `tests/SmodeProjectTest.ps1`, et `<plugin>/tests/` pour chaque plugin (branche `feature/e2e-tests`) | `tests/SmodeProjectTest.ps1` ; un seul Smode à la fois |
+| GrandMa3Project | `tests/` (branche `feature/test-loop`) | `tests/README.md` : pilote grandMA3 onPC sur ce PC, sans session réseau |
