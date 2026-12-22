@@ -240,8 +240,8 @@ Il ne reste aucune question ouverte dans cette section.
 | 1 | ✅ Numéro 99 par défaut dans les fichiers. |
 | 2 | ✅ Fait (220e552). L'interrupteur « Actif » éteint la copie maître de la compo audio, qui envoyait le BPM « Manual » et faisait la 2ᵉ analyse. Il est allumé dans Subkultur, MainReferenceProject et Festival (Festival n'est pas suivi par git). Mesuré sur Subkultur : le BPM ne vient plus que d'« Aubio », Speed passe de 24,7 à 0,7 message/s, et il n'y a plus qu'un seul émetteur Energy. **Un projet qui utilise `AubioReactifSystem.compo` doit avoir Actif allumé, sinon son audio reste éteint.** |
 | 3, 5, 7, 9, 10, 11 | ✅ Comme recommandé. |
-| 4 | ✅ Le Menu est lu une seule fois, dans le projet. ❓ Quel contrôle : voir la question sur le CC22. |
-| 6 | ✅ Bank Selector de 0 à 1. ❓ Le CC22 devient-il plutôt le potard Menu ? |
+| 4 | ✅ Le Menu est lu une seule fois, dans le projet. ❓ Quel potard libre : Pocket CC 11 à 13, 17 à 19, 24 ou 25, ou MidiMix CC61 ? |
+| 6 | ✅ Le CC22 reste Bank Selector, dans la brique (soumis au Menu), de 0 à 1 pour tous les orchestrateurs. |
 | 8 | ✅ Le noteOff 22 est supprimé, il ne vise plus rien. |
 | 12 | ✅ Fusionné : le master d'OscSoftware est à 7cd7b8b (onglets dynamiques et miroir web). |
 | 13 | ❓ Explication demandée. Tu préfères rester simple. |
