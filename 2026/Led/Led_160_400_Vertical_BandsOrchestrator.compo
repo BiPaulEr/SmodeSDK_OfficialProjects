@@ -352,6 +352,21 @@
               {
                 label = "Energy -> CDP Proba", 
                 target = {"data", -> @471c8b19-d0f9-45ba-82cb-a04c41ac349a, "probability"}
+              }, 
+              => 'ParameterLinkTarget @5db27f84-53e9-4754-808d-772cdeb8ccb6 
+              {
+                label = "-> offset of Energy -> CS Proba, for Sum CDP + CS", 
+                target = {"data", -> @861a8ede-5644-47ab-b096-7664aea19688, "offset"}
+              }, 
+              => 'ParameterLinkTarget @e4c4e291-f927-4f9e-badb-6806f8428d25 
+              {
+                label = "+ Energy -> CS Proba -> Sum CDP + CS", 
+                modifiers = 
+                {
+                  => 'ToRealLinkModifier @b6e28bd8-0b15-4c6b-8c06-1d65d0316bac void, 
+                  => 'OffsetLinkModifier @da1b9da0-ff91-4fac-8e4c-a6c510c1ed5c {offset = 0.}
+                }, 
+                target = {"data", -> @fe97a344-0e04-4420-8d31-bf42524094da, "value"}
               }
             }, 
             value = 0.014
@@ -365,6 +380,21 @@
               {
                 label = "Energy -> CS Proba", 
                 target = {"data", -> @471c8b19-6d34-45ba-82cb-348bf4f7898e, "probability"}
+              }, 
+              => 'ParameterLinkTarget @afc632e5-366f-48aa-86f9-31684bd99856 
+              {
+                label = "-> offset of Energy -> CDP Proba, for Sum CDP + CS", 
+                target = {"data", -> @da1b9da0-ff91-4fac-8e4c-a6c510c1ed5c, "offset"}
+              }, 
+              => 'ParameterLinkTarget @bdefe1e7-d5b1-4a97-97ea-42bc1e199309 
+              {
+                label = "+ Energy -> CDP Proba -> Sum CDP + CS", 
+                modifiers = 
+                {
+                  => 'ToRealLinkModifier @26d2f1c0-c206-430b-b081-c7e6e6837ff7 void, 
+                  => 'OffsetLinkModifier @861a8ede-5644-47ab-b096-7664aea19688 {offset = 0.014}
+                }, 
+                target = {"data", -> @fe97a344-0e04-4420-8d31-bf42524094da, "value"}
               }
             }
           }, 
@@ -377,6 +407,21 @@
               {
                 label = "Energy -> CBT Proba", 
                 target = {"data", -> @471c8b19-4cc3-45ba-82cb-fd5bc8ec0e4c, "probability"}
+              }, 
+              => 'ParameterLinkTarget @068766d4-f26b-4411-94c3-822cdf4b2cda 
+              {
+                label = "-> offset of Sum CDP + CS, for Sum CDP + CS + CBT", 
+                target = {"data", -> @eb6d8988-d445-4265-8599-ec71d9fb4b0c, "offset"}
+              }, 
+              => 'ParameterLinkTarget @8de3fa3b-d58c-4aca-a29b-0dea9967e458 
+              {
+                label = "+ Sum CDP + CS -> Sum CDP + CS + CBT", 
+                modifiers = 
+                {
+                  => 'ToRealLinkModifier @6b56d024-1473-46c5-a81c-59ce06710b13 void, 
+                  => 'OffsetLinkModifier @864dad31-ec30-4c79-af43-b301b5db3b1b {offset = 0.014}
+                }, 
+                target = {"data", -> @6ab0b0c0-3012-4cfa-b56f-f70e3a006691, "value"}
               }
             }, 
             value = 0.033
@@ -390,6 +435,21 @@
               {
                 label = "BPMx5 -> Invert Proba", 
                 target = {"data", -> @471c8b19-4654-45ba-82cb-99e6e9e1f77d, "probability"}
+              }, 
+              => 'ParameterLinkTarget @322d3b6e-1264-46c3-91c3-9d0afbec382f 
+              {
+                label = "-> offset of Sum CDP + CS + CBT, for Sum CDP + CS + CBT + Invert", 
+                target = {"data", -> @85c70014-be0a-40bc-acff-cb140eb2ee6b, "offset"}
+              }, 
+              => 'ParameterLinkTarget @d84c8731-d9f4-42f5-b17f-6e8125bedb89 
+              {
+                label = "+ Sum CDP + CS + CBT -> Sum CDP + CS + CBT + Invert", 
+                modifiers = 
+                {
+                  => 'ToRealLinkModifier @0baee5fc-07a5-49aa-9547-e1a34e8d0f38 void, 
+                  => 'OffsetLinkModifier @d62cb6d1-67a8-486e-8bc3-8be5fade4359 {offset = 0.047}
+                }, 
+                target = {"data", -> @902d5282-edca-4823-b355-f7a8503b8621, "value"}
               }
             }
           }, 
@@ -402,6 +462,21 @@
               {
                 label = "BPMx5 -> Shape Proba", 
                 target = {"data", -> @471c8b19-5391-45ba-82cb-3019fe7c7b45, "probability"}
+              }, 
+              => 'ParameterLinkTarget @adf55450-1146-4611-8e32-d0ebc451fcc1 
+              {
+                label = "-> offset of Sum CDP + CS + CBT + Invert, for Proba Sum", 
+                target = {"data", -> @b95e46cf-57c7-43b6-a26d-5332ecd2769b, "offset"}
+              }, 
+              => 'ParameterLinkTarget @279a6359-441c-471b-b337-278bbd424ef7 
+              {
+                label = "+ Sum CDP + CS + CBT + Invert -> Proba Sum", 
+                modifiers = 
+                {
+                  => 'ToRealLinkModifier @538b6b7d-a825-4dc2-83e4-da4d1668c258 void, 
+                  => 'OffsetLinkModifier @3b3d4b8c-1e0d-4310-81c6-b19b91019cc4 {offset = 0.047}
+                }, 
+                target = {"data", -> @93e1e6fb-8a69-4124-b277-9882ab807296, "value"}
               }
             }
           }, 
@@ -1303,6 +1378,11 @@ Important Video input To adjust for the Texture in Output
               {
                 dynamicVariableSignature = {friendlyName = "Aux 4"}, 
                 value = 0
+              }, 
+              => 'DynamicVariable(ActivationState) @bcc91217-5a9d-4b5a-b04f-938562e8342f 
+              {
+                dynamicVariableSignature = {friendlyName = "MIDI Activation"}, 
+                value = "inactive"
               }
             }
           }
@@ -4048,6 +4128,117 @@ Links Banks :
 
 Ui RS Report"
             }, 
+            => 'ParameterBank @674a5d7f-f8a3-489f-a05c-4000af4aa4b3 
+            {
+              label = "Report Mode", 
+              parameters = 
+              {
+                => 'Parameter(Real) @fe97a344-0e04-4420-8d31-bf42524094da 
+                {
+                  label = "Sum CDP + CS", 
+                  targets = 
+                  {
+                    => 'ParameterLinkTarget @e70588b8-4865-4b7d-b440-ec03331ce2e4 
+                    {
+                      label = "-> offset of Energy -> CBT Proba, for Sum CDP + CS + CBT", 
+                      target = {"data", -> @864dad31-ec30-4c79-af43-b301b5db3b1b, "offset"}
+                    }, 
+                    => 'ParameterLinkTarget @3b02a7ab-8860-481c-b691-03d60c860e6f 
+                    {
+                      label = "+ Energy -> CBT Proba -> Sum CDP + CS + CBT", 
+                      modifiers = 
+                      {
+                        => 'OffsetLinkModifier @eb6d8988-d445-4265-8599-ec71d9fb4b0c {offset = 0.033}
+                      }, 
+                      target = {"data", -> @6ab0b0c0-3012-4cfa-b56f-f70e3a006691, "value"}
+                    }
+                  }, 
+                  expose = false, 
+                  value = 0.014
+                }, 
+                => 'Parameter(Real) @6ab0b0c0-3012-4cfa-b56f-f70e3a006691 
+                {
+                  label = "Sum CDP + CS + CBT", 
+                  targets = 
+                  {
+                    => 'ParameterLinkTarget @03b1b5d0-4830-4990-a5f2-6eeac4b96f12 
+                    {
+                      label = "-> offset of BPMx5 -> Invert Proba, for Sum CDP + CS + CBT + Invert", 
+                      target = {"data", -> @d62cb6d1-67a8-486e-8bc3-8be5fade4359, "offset"}
+                    }, 
+                    => 'ParameterLinkTarget @dc98db21-5b01-4ca2-967e-bfcd2923e6c5 
+                    {
+                      label = "+ BPMx5 -> Invert Proba -> Sum CDP + CS + CBT + Invert", 
+                      modifiers = 
+                      {
+                        => 'OffsetLinkModifier @85c70014-be0a-40bc-acff-cb140eb2ee6b {offset = 0.}
+                      }, 
+                      target = {"data", -> @902d5282-edca-4823-b355-f7a8503b8621, "value"}
+                    }
+                  }, 
+                  expose = false, 
+                  value = 0.047
+                }, 
+                => 'Parameter(Real) @902d5282-edca-4823-b355-f7a8503b8621 
+                {
+                  label = "Sum CDP + CS + CBT + Invert", 
+                  targets = 
+                  {
+                    => 'ParameterLinkTarget @c3d9aac7-13be-4b44-ab68-9b5a13906956 
+                    {
+                      label = "-> offset of BPMx5 -> Shape Proba, for Proba Sum", 
+                      target = {"data", -> @3b3d4b8c-1e0d-4310-81c6-b19b91019cc4, "offset"}
+                    }, 
+                    => 'ParameterLinkTarget @b0474ace-2075-4ff0-b8a7-6a7ee115c001 
+                    {
+                      label = "+ BPMx5 -> Shape Proba -> Proba Sum", 
+                      modifiers = 
+                      {
+                        => 'OffsetLinkModifier @b95e46cf-57c7-43b6-a26d-5332ecd2769b {offset = 0.}
+                      }, 
+                      target = {"data", -> @93e1e6fb-8a69-4124-b277-9882ab807296, "value"}
+                    }
+                  }, 
+                  expose = false, 
+                  value = 0.047
+                }, 
+                => 'Parameter(Real) @93e1e6fb-8a69-4124-b277-9882ab807296 
+                {
+                  label = "Proba Sum", 
+                  targets = 
+                  {
+                    => 'ParameterLinkTarget @d61eaa55-1f67-4b7c-8914-a0fca5ca2bcd 
+                    {
+                      label = "Sum <= 0 -> Manual", 
+                      modifiers = 
+                      {
+                        => 'IfLessThanOrEqualLinkCondition @b411b0bf-b11b-4427-9449-f2ab16456bcb {value = => 'Real @bbb5b387-c42e-44f3-9ca0-99c11dee90dc 0.}, 
+                        => 'SetConstantLinkModifier @da681a82-9a37-4a98-9044-636805d0b0cd {value = => 'String @877f6cae-55d8-430b-ab6a-677f1f1c63d2 "Manual"}
+                      }, 
+                      target = {"data", -> @78e578e6-e836-4cde-bdac-4545195a5c0d, "value"}
+                    }, 
+                    => 'ParameterLinkTarget @341b280f-04f2-46f0-af04-75d7dd5173ba 
+                    {
+                      label = "Sum > 0 -> Parameters", 
+                      modifiers = 
+                      {
+                        => 'IfGreaterThanLinkCondition @803664e5-47af-4fe4-8b5d-de16da655062 {value = => 'Real @dca51bf9-7c66-469b-8ff9-e381cb1c5ea6 0.}, 
+                        => 'SetConstantLinkModifier @c2be3a8c-47af-4688-a2fd-fde7bab370eb {value = => 'String @9c000420-4567-484c-8687-f3e8c40b72dd "Parameters"}
+                      }, 
+                      target = {"data", -> @78e578e6-e836-4cde-bdac-4545195a5c0d, "value"}
+                    }
+                  }, 
+                  expose = false, 
+                  value = 0.047
+                }, 
+                => 'Parameter(String) @78e578e6-e836-4cde-bdac-4545195a5c0d 
+                {
+                  label = "Mode", 
+                  expose = false, 
+                  value = "Parameters"
+                }
+              }
+            }, 
             => 'ListObjectStateUi @471c8b19-783e-45ba-82cb-5f64d7bc5274 
             {
               label = "Led 16x40 99", 
@@ -4130,6 +4321,16 @@ Ui RS Report"
                 {
                   target = {"data", -> @2c032275-ab9a-40ae-a3a8-7c48fe184f50, "value"}, 
                   key = "Numero"
+                }, 
+                => @e0814605-f8e0-42bb-b3e8-030b0b6cbaf7 
+                {
+                  target = {"data", -> @78e578e6-e836-4cde-bdac-4545195a5c0d, "value"}, 
+                  key = "Mode"
+                }, 
+                => @7068dcec-8c8b-476c-8a99-7d22108a5e72 
+                {
+                  target = {"data", -> @bcc91217-5a9d-4b5a-b04f-938562e8342f, "value"}, 
+                  key = "Activation"
                 }
               }, 
               autoUpdate = true
