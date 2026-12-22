@@ -28,13 +28,13 @@ Complément : [MainReferenceProject_README.md](MainReferenceProject_README.md) e
 │     rapports JSON               EnergyChgtDetector)      Orchestrator.compo            │
 │                                                                                       │
 │  📺 Vidéos (TimelineCue) → cartes Main / Mannequin1 / Mannequin2 → MainVideoOutput     │
-│  🔦 Laser2DModifier.2dm (format R14, pas de Laser Output)                              │
+│  🔦 Laser : 2026/Laser/LaserBrique.compo + « Laser Output 1 »                          │
 │  💡 GrandmaFixtureConfig + sortie « GrandMA Fixture Mapper » (réactivée)               │
 │  💡 Cubes LED → device Art-Net « Led » (selon le spectacle)                            │
 │                                                                                       │
 │  🖥️ OscSoftware ◄── OSC JSON sur 127.0.0.1:13000 ── rapports /Smode/Report…            │
 └───────────────────────────────────────────────────────────────────────────────────────┘
-        │ OSC → 192.168.1.199:9000 : /audio/bpm ✅, /audio/section_change ✅, /audio/energy 🔇
+        │ OSC → 192.168.1.199:9000 : /audio/bpm ✅, /audio/section_change ✅, /audio/energy ✅
         │ Art-Net → 192.168.1.199:6454 (device réactivé le 21/12 ✅)
         ▼
 ┌──────────────────── PC 192.168.1.199 (confirmé, peut changer) ─────────────────────────┐
@@ -125,7 +125,7 @@ La banque **AudioLinks** de Subkultur distribue les valeurs exposées par l'audi
 | Source | Cibles |
 |---|---|
 | EnergyChgtDetector | 2DModifierOrchestrator ×3, Led_160_400_Vertical_Orchestrator, OSC `/audio/section_change` → Ordonnanceur ✅ |
-| Energy | 2DModifierOrchestrator ×3, Led_160_400_Vertical_Orchestrator, OSC `/audio/energy` → Ordonnanceur (🔇 émetteur inactif) |
+| Energy | 2DModifierOrchestrator ×3, Led_160_400_Vertical_Orchestrator, OSC `/audio/energy` → Ordonnanceur (✅ émetteur réactivé) |
 | BPMx5 | 2DModifierOrchestrator ×3, Led_160_400_Vertical_Orchestrator |
 | « BPM » | OSC `/audio/bpm` → Ordonnanceur ✅ |
 | ❌ source disparue (@4cf69c4d…) | vitesse de la TimelineCue |
@@ -182,15 +182,16 @@ Aucun projet ne **reçoit** d'OSC : Smode ne fait qu'envoyer.
 | `/Smode/ReportEnergy` (JSON) | audio, « Report Energy » | 127.0.0.1:13000 | OscSoftware, onglet Energy | ✅ |
 | `/Smode/ReportBPM` (JSON) | audio, « Report BPM » | 127.0.0.1:13000 | OscSoftware, onglet BPM | ✅ |
 | `/Smode/ReportSpeed` (JSON) | audio, « Report Speed » | 127.0.0.1:13000 | OscSoftware, onglet Speed | ✅ |
-| `/Smode/ReportRandomSystem` (JSON) | 2DModifierOrchestrator ×3 (« 2D Modifier »), Led_160_400_Vertical_Orchestrator (« Led 16x40 ») | 127.0.0.1:13000 | OscSoftware, onglets RS Video et RS Led 16x40 | ⚠️ les trois 2DModifierOrchestrator partagent le même onglet |
+| `/Smode/ReportRandomSystem` (JSON) | 2DModifierOrchestrator ×3 et Led_160_400_Vertical_Orchestrator (pareil pour leurs variantes Bands), chacun avec son Identifier, son Numero, et les clés Mode (« Parameters » / « Manual ») et Activation (« active » / « inactive ») | 127.0.0.1:13000 | OscSoftware, un onglet par Identifier | ✅ |
 | `/Smode/ReportHighFrequencySystem` | seulement l'ancien `AudioReactifSystem.compo` (MainReference) | 127.0.0.1:13000 | onglet HighFrequency | 💤 vide avec Subkultur |
 | `/Smode/ReportGeneral` | personne | — | change d'onglet automatiquement | 💤 |
 | `/audio/bpm` (entier) | AudioLinks « BPM » | 192.168.1.199:9000 | Ordonnanceur | ✅ |
 | `/audio/section_change` | AudioLinks EnergyChgtDetector | 192.168.1.199:9000 | Ordonnanceur | ✅ |
-| `/audio/energy` (réel) | AudioLinks Energy | 192.168.1.199:9000 | Ordonnanceur | 🔇 émetteur inactif |
-| `/cmd` « Goto Cue x.y Fade f Page 1 Executor 201 » | Ordonnanceur, à chaque changement d'état | 127.0.0.1:8000 | GrandMA3 | ✅ |
+| `/audio/energy` (réel) | AudioLinks Energy | 192.168.1.199:9000 | Ordonnanceur | ✅ |
+| `/cmd` « Goto Cue x.y Fade f Page 1 Executor 202 » | Ordonnanceur, à chaque changement d'état | 127.0.0.1:8000 | GrandMA3 | ✅ |
 | `/cmd` « FaderMaster Page 1.209 At \<énergie\> » | Ordonnanceur, 25 fois/s | 127.0.0.1:8000 | GrandMA3 | ✅ |
-| `/cmd` « FaderMaster Page 1.210 At BPM \<bpm\> » | Ordonnanceur, quand le BPM change | 127.0.0.1:8000 | GrandMA3 | ✅ |
+| `/cmd` « FaderMaster Page 1.210 At BPM \<bpm\> » | Ordonnanceur, quand le BPM change | 127.0.0.1:8000 | GrandMA3 (Speed1, tempo entier) | ✅ |
+| `/cmd` « Master 3.2 At BPM \<bpm÷2\> » et « Master 3.3 At BPM \<bpm÷4\> » | Ordonnanceur, quand le BPM change | 127.0.0.1:8000 | GrandMA3 (Speed2 ½, Speed3 ¼) | ✅ commande testée sur onPC |
 
 Formats différents : OscSoftware attend une **chaîne JSON** (il ignore les nombres), l'Ordonnanceur attend des **nombres OSC**.
 
@@ -303,9 +304,8 @@ Ignoré, car cela dépend de la machine : MIDI Mix et Pocket non branchés, DAC 
 
 ### 🔇 Éteint ou muet : où exactement
 
-- **Émetteur OSC `/audio/energy`** vers l'Ordonnanceur : élément « GrandMaOSCSenderEnergy » de Subkultur, à côté de GrandMaOSCSenderBPM et GrandMaOSCSenderSectioChange. Il est désactivé (`activation = "inactive"`, `Subkultur.project/.content:10173-10182`). Sans lui, l'Ordonnanceur ne peut pas tourner sur le vrai audio.
+- ✅ **Émetteur OSC `/audio/energy`** vers l'Ordonnanceur : élément « GrandMaOSCSenderEnergy » de Subkultur, à côté de GrandMaOSCSenderBPM et GrandMaOSCSenderSectioChange. Il est réactivé (plus de `activation = "inactive"`).
 - ✅ **Device Art-Net « GrandMaArtNet »** et **sortie « GrandMaFixtureMapper »** : les Mute étaient des tests temporaires. Ils ont été réactivés le 21/12 dans `Engine_15_1618.configuration` (lignes 40 et 164, `mute = false`). Ce sont des réglages de la machine, pas du projet.
-- `/audio/energy` coupé : pas grave, d'après toi.
 - **GrandmaFixturesGroup** : sa sortie est inactive dans Subkultur.
 - Paramètre « Speed » de Subkultur inactif : la vitesse calculée par l'audio n'atteint pas la TimelineCue.
 - Groupe LedVertical inactif.
