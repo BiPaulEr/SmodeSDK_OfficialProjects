@@ -259,8 +259,9 @@ Il ne reste aucune question ouverte dans cette section.
 | Énergie au chargement | ✅ AubioEnergy publie sa valeur dès son activation : l'énergie sauvée dans le fichier ne reste plus figée (plugin, 31f78c4). |
 | OscSoftware | ✅ Passe 3 (en-têtes teintés) fusionnée dans le master (e2e8206). Le sélecteur Parameters / Manual lit la clé `Mode`. |
 | Rapports des orchestrateurs | ✅ Clés `Mode` et `Activation` dans les 4 orchestrateurs (8ff7cb9, d575a61). Subkultur n'a pas eu besoin d'être modifié. |
-| Ordonnanceur | ✅ Exécuteur 202, 2 variantes pour AMBIANCE et BREAK, Speed2 = BPM÷2 et Speed3 = BPM÷4 (branche `feature/energy-fader-filter`, pas fusionnée). |
+| Ordonnanceur | ✅ Exécuteur 202, 2 variantes pour AMBIANCE et BREAK, Speed2 = BPM÷2 et Speed3 = BPM÷4. Fusionné dans le main (voir le point 3). |
 | Show grandMA | ✅ État des cues et ce qu'il faut y changer : `Analyses/2026-12-22_GrandMA_PlanV1.md`. **Tu modifies les cues toi-même.** |
+| Projet modèle | ✅ `ProjetModele.project` (96b75bc), construit selon `ProjetModele_Conception.md`. Il contient l'audio, le menu MIDI (Pocket CC 11), les 4 orchestrateurs (2 allumés, les 2 « Bands » éteints), le hub laser, la Stage, la config de fixtures de Subkultur et les sorties. Il s'ouvre sans erreur dans Smode. Sa config de fixtures a le même identifiant que celle de Subkultur, donc la sortie grandMA du PC marche dans les deux. Pour un spectacle : tu copies le dossier, puis tu supprimes ce qui ne sert pas. |
 
 ### À valider
 
@@ -271,6 +272,9 @@ Il ne reste aucune question ouverte dans cette section.
 5. ✅ Le Mode est un vrai interrupteur (87b3f76). C'est une case à cocher exposée, « Manual Mode », dans les paramètres principaux des 4 orchestrateurs. Décochée par défaut, elle donne Parameters, comme avant. Cochée, elle coupe les 2 entrées des déclenchements automatiques (Energy Chgt Detector et BPMx5), sans toucher aux probabilités ; les boutons MIDI marchent toujours. Le rapport OSC envoie « Parameters » ou « Manual ». Testé dans Smode : 0 déclenchement automatique en Manual, ils repartent au retour. À valider par toi :
    - Une case à cocher te va ? Une vraie liste « Parameters | Manual » demanderait un plugin à recompiler.
    - ❔ Non vérifié : quand « Invert » est déclenché depuis le projet, le compteur Invert du rapport n'a pas bougé (un outil interne porte aussi ce nom). Les boutons MIDI ne sont pas concernés.
+6. **Projet modèle** : à regarder une fois dans Smode.
+   - ❔ Non vérifié sur une vraie sortie : le traitement de la sortie vidéo (4096×2160, Main en haut à gauche).
+   - Le Numéro, le Menu et le CC du Pocket se règlent chacun à un seul endroit, dans le projet copié.
 
 ### À faire de ton côté
 

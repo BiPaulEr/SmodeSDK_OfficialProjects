@@ -341,6 +341,7 @@ Ignoré, car cela dépend de la machine : MIDI Mix et Pocket non branchés, DAC 
 > - Étapes 1 à 3 : faites pour l'essentiel. Subkultur s'ouvre avec 4 lignes d'erreur au lieu de 70, et un seul fichier audio sert partout.
 > - Il reste le **template MIDI**, qui sera remplacé par une brique partagée, et les gestes à faire dans Smode : device « LEDs », Laser Output, réenregistrement en R15.
 > - Étape 4 : découpée en 5 chantiers, dans cet ordre : brique MIDI, bus audio, laser, rapports OSC, projet modèle. Les règles et l'ordre sont dans [A_valider.md](A_valider.md), section 4.
+> - (22/12, fin d'après-midi) Les 5 chantiers sont faits. Le **projet modèle** existe : `ProjetModele.project`, à copier pour chaque spectacle (conception : [ProjetModele_Conception.md](ProjetModele_Conception.md)). Il reste les tests à la main : [TestsAFaireALaMain.md](TestsAFaireALaMain.md).
 > - Le texte ci-dessous est le plan d'origine.
 
 Dans l'ordre que tu as donné :
