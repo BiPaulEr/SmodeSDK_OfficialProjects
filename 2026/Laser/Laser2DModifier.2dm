@@ -1,6 +1,6 @@
 
 {
-  softwareVersion = {programName = "Smode SDK", branchName = "master", majorVersion = 14, patch = 1015, commitHash = "895e0aad77"}, 
+  softwareVersion = {programName = "Smode SDK", branchName = "master", majorVersion = 15, patch = 1618, commitHash = "12b31ae16a"}, 
   content = => 'CompoBasedTextureModifier @3a070156-3720-49fd-8acb-154b6ccc4ea4 
   {
     label = "Laser2DModifier", 
@@ -19,7 +19,8 @@
               {
                 target = {"data", -> @7da9f424-fd1c-482a-88fe-87b60621c2c4, "activation"}
               }
-            }
+            }, 
+            value = "inactive"
           }, 
           => 'Parameter(ActivationState) @4f25eceb-a3ad-4adf-9114-8d6ee2ccaab1 
           {
@@ -39,6 +40,18 @@
               => 'ParameterLinkTarget @d1ef9ea3-3dc3-430f-97cb-3490e0fefe8d 
               {
                 target = {"data", -> @107e2dc3-632b-4a48-9507-dcd859de32b1, "activation"}
+              }
+            }, 
+            value = "inactive"
+          }, 
+          => 'Parameter(ActivationState) @61d2fc8a-93b2-42fa-8365-62a9cfad0e1e 
+          {
+            label = "Line Field Renderer", 
+            targets = 
+            {
+              => 'ParameterLinkTarget @211f6754-327e-4123-8769-4883640125e1 
+              {
+                target = {"data", -> @9cb56469-ea8f-46a7-a919-659b36c42e62, "activation"}
               }
             }, 
             value = "inactive"
@@ -65,6 +78,17 @@
               }
             }
           }, 
+          => 'Parameter(WeakPointer(LaserField)) @2d18f550-25eb-4d97-9020-c13250ac1ecb 
+          {
+            label = "Line Field", 
+            targets = 
+            {
+              => 'ParameterLinkTarget @fdaf4406-3d73-45c9-b10d-0b86ede7f0b0 
+              {
+                target = {"data", -> @9cb56469-ea8f-46a7-a919-659b36c42e62, "lineField"}
+              }
+            }
+          }, 
           => 'Parameter(Boolean) @aa9a82fd-8d9a-430d-8fd2-f3ff51f3baa0 
           {
             label = "UserColorAndMask", 
@@ -74,8 +98,7 @@
               {
                 target = {"data", -> @f532d981-cbe9-4fef-bb0a-435968809744, "useAlphaChannel"}
               }
-            }, 
-            value = true
+            }
           }
         }
       }
@@ -125,8 +148,7 @@
                 scale = => 'SizePlacement2dScale @99e34308-37e4-4949-bb3f-95269ca40588 {size = {width = 1., height = 1., ratio = 1.}}
               }
             }, 
-            size = {width = 10., height = 10., linked = true, ratio = 1.}, 
-            useAlphaChannel = true
+            size = {width = 9.5, height = 9.5, linked = true, ratio = 1.}
           }, 
           placement = => 'PositionOrientationSize3dPlacement @85add1a6-fce5-49bf-b6f5-983736c255c8 void, 
           renderer = => 'GroupGeometryLayerUser @e9701775-93cc-4803-826b-ebbed1da3fb0 
@@ -136,19 +158,32 @@
             {
               => 'ThickLinesGeometryRenderer @7da9f424-fd1c-482a-88fe-87b60621c2c4 #1 
               {
-                placement = => 'PositionOrientationSize3dPlacement @26c79191-a58e-4de2-aeaf-4360e92f3ebf void, 
+                activation = "inactive", 
+                placement = => 'PositionOrientationSize3dPlacement @26c79191-a58e-4de2-aeaf-4360e92f3ebf 
+                {
+                  activation = "activationRequested"
+                }, 
                 map = => 'UniformTextureGenerator @96f5c298-394d-42f7-b840-68a14dc0dc7e 
                 {
+                  activation = "activationRequested", 
                   resolution = #1 {width = 1024, height = 1024}, 
                   color = {red = 1., green = 1., blue = 1., value = 1.}
                 }, 
                 thickness = 3., 
                 textureCoordinates = => 'FunctionGeometryMask @8c9bd1f6-295a-4376-a1b1-0fc85819cd87 
                 {
-                  mask = => 'TextureCoordinateGeometryMask @6795c311-680e-43e9-80cb-17f05ff98d29 void, 
+                  activation = "activationRequested", 
+                  mask = => 'TextureCoordinateGeometryMask @6795c311-680e-43e9-80cb-17f05ff98d29 
+                  {
+                    activation = "activationRequested"
+                  }, 
                   function = => 'ParametricScalarFunction(Percentage, Percentage) @f700d9b7-db34-4893-9644-c45fa71017c5 
                   {
-                    shape = => 'LinearRampFunctionShape @c6093e64-dbaa-4657-81c2-907d6c14a44a void, 
+                    activation = "activationRequested", 
+                    shape = => 'LinearRampFunctionShape @c6093e64-dbaa-4657-81c2-907d6c14a44a 
+                    {
+                      activation = "activationRequested"
+                    }, 
                     parameters = {maximum = 1., period = 1., wrapMode = "clamp"}
                   }
                 }
@@ -175,6 +210,14 @@
                   activation = "activationRequested"
                 }, 
                 geometryType = "lines"
+              }, 
+              => 'LineFieldRenderer @9cb56469-ea8f-46a7-a919-659b36c42e62 
+              {
+                activation = "inactive", 
+                placement = => 'PositionOrientationSize3dPlacement @8d593240-0cb0-4ad8-bd29-cc04c41dd51e 
+                {
+                  activation = "activationRequested"
+                }
               }
             }
           }
