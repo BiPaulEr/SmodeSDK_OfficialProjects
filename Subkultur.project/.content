@@ -10147,7 +10147,6 @@
         => 'OscPacketSender @b79a5092-aaee-4a36-a44c-e2b8f1ffb1bb 
         {
           label = "GrandMaOSCSenderEnergy", 
-          activation = "inactive", 
           device = {factory = "Remote Osc Control", deviceName = "OscGrandMa"}, 
           address = "/audio/energy", 
           type = "oscReal", 
