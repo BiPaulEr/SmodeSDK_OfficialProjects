@@ -5,7 +5,7 @@
   {
     tools =
     {
-      => 'GrandmaFixtureConfig @8d103ed3-cc66-4e97-9773-308cdc6b13ab
+      => 'GrandmaFixtureConfig @2ecdb9fd-f5d5-4537-b4bc-2f1361adfbe6
       {
         fixturesCsv = {path = "2026/GrandMa/Subkulture_fixtures.csv"},
         fixtureTypesJson = {path = "2026/GrandMa/Subkulture_types_fixtures.json"},
