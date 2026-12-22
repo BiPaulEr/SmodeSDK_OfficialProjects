@@ -321,11 +321,36 @@
           => 'Parameter(Angle) @aaafddeb-69fb-4240-b557-990ceb8bbd0c {label = "Hue", value = 0.911289158215}, 
           => 'Parameter(Real) @e31ec6e6-545d-4073-9491-8cc6f2eb7ffa {label = "Saturation", value = 0.112390013284}, 
           => 'Parameter(Real) @d6e7491f-ac4a-489c-97c4-20f668ef85c1 {label = "Contraste", value = 0.056195006642}, 
-          => 'Parameter(Real) @ee31d1bd-c42d-4d56-b962-d93932a3b468 {label = "Exposure", value = 1.112390055525}
+          => 'Parameter(Real) @ee31d1bd-c42d-4d56-b962-d93932a3b468 {label = "Exposure", value = 1.112390055525}, 
+          => 'Parameter(ActivationState) @616a4d86-2a83-48d9-92bf-fd1fc6ab622c 
+          {
+            label = "Actif", 
+            targets = 
+            {
+              => 'ParameterLinkTarget @56a132f6-8844-4e23-9502-fc50d2d2af83 
+              {
+                target = {"data", -> @73233d2c-3051-4620-98af-cad11267295f, "activation"}
+              }, 
+              => 'ParameterLinkTarget @b59c51ab-fc13-410f-a77e-8c62e6b036b9 
+              {
+                target = {"data", -> @03e9bf99-9ff0-45d0-bc58-66a770685ab3, "activation"}
+              }, 
+              => 'ParameterLinkTarget @bc104d52-7d38-4dba-8cb5-0f293f2a2a5d 
+              {
+                target = {"data", -> @03e9bf99-63ca-45d0-bc58-d11eb348062e, "activation"}
+              }, 
+              => 'ParameterLinkTarget @976e2ce8-b8c1-42b5-a98c-6096f71be9e8 
+              {
+                target = {"data", -> @03e9bf99-4e81-45d0-bc58-b6e1ad030608, "activation"}
+              }
+            }, 
+            value = "inactive"
+          }
         }
       }, 
       => 'AubioAnalyzerDevice @73233d2c-3051-4620-98af-cad11267295f 
       {
+        activation = "inactive", 
         frameSize = 1024, 
         hopSize = 256, 
         numMfccBands = 20
@@ -429,6 +454,7 @@ IN Links:
                   => 'OscPacketSender @03e9bf99-9ff0-45d0-bc58-66a770685ab3 
                   {
                     label = "Energy OSC Sender", 
+                    activation = "inactive", 
                     device = {factory = "Remote Osc Control", deviceName = "Osc sender"}, 
                     address = "/Smode/ReportEnergy", 
                     type = "oscString", 
@@ -998,6 +1024,7 @@ IN Links:
                   => 'OscPacketSender @03e9bf99-63ca-45d0-bc58-d11eb348062e 
                   {
                     label = "BPM OSC Sender", 
+                    activation = "inactive", 
                     device = {factory = "Remote Osc Control", deviceName = "Osc sender"}, 
                     address = "/Smode/ReportBPM", 
                     type = "oscString", 
@@ -1631,6 +1658,7 @@ IN Links:
                   => 'OscPacketSender @03e9bf99-4e81-45d0-bc58-b6e1ad030608 
                   {
                     label = "Speed OSC Sender", 
+                    activation = "inactive", 
                     device = {factory = "Remote Osc Control", deviceName = "Osc sender"}, 
                     address = "/Smode/ReportSpeed", 
                     type = "oscString", 

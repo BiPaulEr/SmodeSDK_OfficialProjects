@@ -6972,6 +6972,11 @@
                 {
                   dynamicVariableSignature = {friendlyName = "Exposure"}, 
                   value = 1.112390055525
+                }, 
+                => 'DynamicVariable(ActivationState) @4466b750-1607-4c48-b716-cb5495105a8d 
+                {
+                  dynamicVariableSignature = {friendlyName = "Actif"}, 
+                  value = "active"
                 }
               }
             }
