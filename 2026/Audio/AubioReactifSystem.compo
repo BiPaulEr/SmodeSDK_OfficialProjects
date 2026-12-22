@@ -279,6 +279,16 @@
         parameters = 
         {
           => 'Parameter(Percentage) @03e9bf99-48f7-45d0-bc58-8a50d4039125 {label = "Energy", value = 0.141313107522}, 
+          => 'Parameter(Percentage) @da847ac0-9bfb-45a7-9491-f6ab360d361a {label = "Energy Ordonnanceur", value = 0.}, 
+          => 'Parameter(Percentage) @32d93ba4-a62f-42e5-a24a-d199909b4af2 
+          {
+            label = "Energy Ordonnanceur Mode", 
+            targets = 
+            {
+              => 'ParameterLinkTarget @7fd6a1e1-42f2-4c71-9872-97a6b15572ed {target = {"data", -> @7e2fcd9b-0bc9-4f6d-b423-4c791c6a6cc6, "energyMode"}}
+            }, 
+            value = 0.1
+          }, 
           => 'Parameter(Percentage) @03e9bf99-178d-45d0-bc58-8649de3e6d93 
           {
             label = "BPMx5", 
@@ -350,7 +360,8 @@
               => 'ParameterLinkTarget @976e2ce8-b8c1-42b5-a98c-6096f71be9e8 
               {
                 target = {"data", -> @03e9bf99-4e81-45d0-bc58-b6e1ad030608, "activation"}
-              }
+              }, 
+              => 'ParameterLinkTarget @463a79ef-25fc-4e58-80fe-1fa2b1c8e278 {target = {"data", -> @7e2fcd9b-0bc9-4f6d-b423-4c791c6a6cc6, "activation"}}
             }, 
             value = "inactive"
           }, 
@@ -366,7 +377,8 @@
               => 'ParameterLinkTarget @a5f76fc2-1d3c-4bb3-96dd-d5b4fb2a5ae1 
               {
                 target = {"data", -> @e675f453-42d1-49c3-8165-9df44e3a22eb, "analyzer"}
-              }
+              }, 
+              => 'ParameterLinkTarget @f649d79d-330f-457d-bd9f-886986c5e2cc {target = {"data", -> @7e2fcd9b-0bc9-4f6d-b423-4c791c6a6cc6, "analyzer"}}
             }
           }, 
           => 'Parameter(ObjectWeakPointer) @55821401-52f9-4163-b85c-b65b541eb9e9 
@@ -484,6 +496,18 @@ IN Links:
                     release = 75., 
                     maxForgetTime = 6.7, 
                     minFollowTime = 3.3
+                  }, 
+                  => 'AubioEnergy @7e2fcd9b-0bc9-4f6d-b423-4c791c6a6cc6 
+                  {
+                    label = "Energy Ordonnanceur", 
+                    activation = "inactive", 
+                    lowFrequency = 30., 
+                    highFrequency = 5000., 
+                    energyMode = 0.1, 
+                    attack = 158., 
+                    release = 1658., 
+                    maxForgetTime = 333., 
+                    minFollowTime = 833.
                   }, 
                   => 'OscPacketSender @03e9bf99-9ff0-45d0-bc58-66a770685ab3 
                   {
@@ -620,6 +644,15 @@ IN Links:
                           {
                             target = {"data", -> @03e9bf99-f416-45d0-bc58-896db0b69415, "value"}
                           }
+                        }
+                      }, 
+                      => @7283d992-e675-4b04-8244-e362f08706f4 
+                      {
+                        label = "EnergyOrdonnanceurToParameter", 
+                        source = => 'ParameterLinkSource @9ccdc362-6d89-4d45-9e62-6b6baa7fb054 {target = {"data", -> @7e2fcd9b-0bc9-4f6d-b423-4c791c6a6cc6, "energy"}}, 
+                        targets = 
+                        {
+                          => 'ParameterLinkTarget @83e73bf6-b0e3-466f-bbe2-14c3352a33aa {target = {"data", -> @da847ac0-9bfb-45a7-9491-f6ab360d361a, "value"}}
                         }
                       }, 
                       => @03e9bf99-44f5-45d0-bc58-8f407da0a764 

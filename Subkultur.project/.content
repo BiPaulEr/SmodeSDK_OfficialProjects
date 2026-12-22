@@ -2168,8 +2168,19 @@
                 => 'ParameterLinkTarget @8136eb4e-3699-490f-a96b-2695308fc0de 
                 {
                   target = {"data", -> @cee3ab5c-4871-46c8-8d80-b8f467010747, "value"}
-                }, 
-                => 'ParameterLinkTarget @0362370f-5be6-4089-bd4d-21de5a26af36 
+                }
+              }
+            }, 
+            => @04631984-1b1e-40d9-94be-df3cbf0e57a1 
+            {
+              label = "Energy Ordonnanceur -> /audio/energy", 
+              source = => 'ParameterLinkSource @e0a3c7a9-b651-4731-8297-76a197c2f261 
+              {
+                target = {"data", -> @b9d911a8-8e1a-4698-b89e-4d4ad93f356f, "value"}
+              }, 
+              targets = 
+              {
+                => 'ParameterLinkTarget @15fce5bc-981e-4550-abb3-8090bd0785cc 
                 {
                   target = {"data", -> @b79a5092-aaee-4a36-a44c-e2b8f1ffb1bb, "realValue"}
                 }
@@ -10583,6 +10594,10 @@
                 {
                   dynamicVariableSignature = {friendlyName = "Energy"}, 
                   value = 0.110781771025
+                }, 
+                => 'DynamicVariable(Percentage) @b9d911a8-8e1a-4698-b89e-4d4ad93f356f 
+                {
+                  dynamicVariableSignature = {friendlyName = "Energy Ordonnanceur"}
                 }, 
                 => 'DynamicVariable(Percentage) @00000000-4545-4000-8000-1c751059559f 
                 {

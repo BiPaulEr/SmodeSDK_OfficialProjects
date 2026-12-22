@@ -1560,15 +1560,23 @@ Sortie GrandMaFixtureMapper : dans les devices de Smode, son Â« Fixture Config Â
             },
             => @cb517e6a-12a3-454b-9aeb-22a514185d06
             {
-              label = "Energy -> 4 orchestrators + /audio/energy",
+              label = "Energy -> 4 orchestrators",
               source = => 'ParameterLinkSource @d69871bc-a4ab-4eec-b7a6-437bd9c2b0cf {target = {"@space", -> @6e9d7077-dca1-484f-82f0-1b582c61cbec, "value"}},
               targets =
               {
                 => 'ParameterLinkTarget @e66743dc-5e3c-4d96-9721-c6e50597ebc1 {label = "-> Led 16x40 2 (LED16x400)", target = {"@space", -> @ceb52fc3-b5d4-4e45-bc96-9920d8fe4338, "value"}},
                 => 'ParameterLinkTarget @334c76b8-e42b-4627-b84d-a68248a3ff76 {label = "-> Led 16x40 Bands 1 (LED16x400, off)", target = {"@space", -> @e61baceb-dd90-485b-be5d-933d991ba3ce, "value"}},
                 => 'ParameterLinkTarget @73c2f6f0-6ce9-4732-bc37-7da0e48e1b4d {label = "-> 2D Modifier 3 (MainSurfaceOutput)", target = {"@space", -> @e9a1a258-8b62-4cba-9dfe-36f1acf424d9, "value"}},
-                => 'ParameterLinkTarget @7b6eb806-cc54-4333-b056-ddb0f1da2b29 {label = "-> 2D Modifier Bands 4 (MainSurfaceOutput, off)", target = {"@space", -> @d73ecd63-d064-4cf9-929c-03b0b9cf3dde, "value"}},
-                => 'ParameterLinkTarget @68457e41-41ad-4e67-b9ee-f8dbff876918 {label = "-> /audio/energy", target = {"@space", -> @45547d9d-0b9e-4d4d-82a4-c12e779409b9, "realValue"}}
+                => 'ParameterLinkTarget @7b6eb806-cc54-4333-b056-ddb0f1da2b29 {label = "-> 2D Modifier Bands 4 (MainSurfaceOutput, off)", target = {"@space", -> @d73ecd63-d064-4cf9-929c-03b0b9cf3dde, "value"}}
+              }
+            },
+            => @d3bcc2b9-4467-4cb1-b7cb-6ba408204d3b
+            {
+              label = "Energy Ordonnanceur -> /audio/energy",
+              source = => 'ParameterLinkSource @9292c708-5eb4-4f58-b229-2b743ab256bc {target = {"@space", -> @bf366657-6cec-44b5-a230-cfc19036f35f, "value"}},
+              targets =
+              {
+                => 'ParameterLinkTarget @ed0cec14-daf0-46e0-8f9f-ffdf211588a5 {label = "-> /audio/energy", target = {"@space", -> @45547d9d-0b9e-4d4d-82a4-c12e779409b9, "realValue"}}
               }
             },
             => @883062fa-bf2d-488b-821e-a0e2338c9127
@@ -1988,6 +1996,7 @@ Sortie GrandMaFixtureMapper : dans les devices de Smode, son Â« Fixture Config Â
                 => 'DynamicVariable(Percentage) @c2485eaa-9b11-4332-ad18-be2f56a10d9b {dynamicVariableSignature = {friendlyName = "VideoSpeedState Current State Index"}, value = 1.},
                 => 'DynamicVariable(Percentage) @949eba96-e141-4d02-bd3c-aa1f2e635d0d {dynamicVariableSignature = {friendlyName = "BPM State Current State Index"}, value = 1.},
                 => 'DynamicVariable(Percentage) @6e9d7077-dca1-484f-82f0-1b582c61cbec {dynamicVariableSignature = {friendlyName = "Energy"}},
+                => 'DynamicVariable(Percentage) @bf366657-6cec-44b5-a230-cfc19036f35f {dynamicVariableSignature = {friendlyName = "Energy Ordonnanceur"}},
                 => 'DynamicVariable(Percentage) @9da7fdf2-675b-44b3-938f-cc237cb10028 {dynamicVariableSignature = {friendlyName = "BPMx5"}},
                 => 'DynamicVariable(PositiveReal) @f97c4298-fa01-408b-85c3-28968ccc6ff2 {dynamicVariableSignature = {friendlyName = "Speed"}},
                 => 'DynamicVariable(Trigger) @9927a8fd-76ee-49aa-8eb0-ff74670f2134 {dynamicVariableSignature = {friendlyName = "EnergyChgtDetector"}},
