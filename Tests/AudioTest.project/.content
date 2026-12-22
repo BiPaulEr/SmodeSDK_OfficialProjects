@@ -1,0 +1,139 @@
+
+{
+  softwareVersion = {programName = "Smode SDK", branchName = "master", majorVersion = 15, patch = 1618, commitHash = "12b31ae16a"},
+  content = => 'Project @94a6c783-b0c6-4720-b6fa-bff918127b7f
+  {
+    pipeline = #2
+    {
+      parameters = {defaultTarget = {"@space", -> @08498299-b932-42f2-8033-92dd7fafc306, "rootArea"}, timeBase = {p = 24}},
+      contentMaps =
+      {
+        => @08498299-b932-42f2-8033-92dd7fafc306
+        {
+          label = "Audio",
+          rasterizer = {resolution = #1 {preset = "custom", width = 640, height = 360}},
+          rootArea =
+          {
+            resolution = #1 {width = 640, height = 360},
+            placement = => 'Parametric2dPlacement @aa11bb10-a03b-41bd-a964-4bf610567683
+            {
+              scale = => 'SizePlacement2dScale @ef0a7732-15e3-430d-ab57-ae0ac92764b0 {size = {width = 1., height = 1., ratio = 1.}}
+            }
+          }
+        }
+      }
+    },
+    masterScene =
+    {
+      tools =
+      {
+        => 'DescriptionTool @457471ae-868a-4740-8b4e-069903ba3a14
+        {
+          documentation = "Audio test: the project holds the audio analysis, the bricks get it by pointer.
+- Aubio Analyzer (AubioAnalyzerDevice) and Aubio Bands (AubioBands) live here, in masterScene tools.
+- AubioReactifSystem.compo: Actif = active, BPM State = Aubio, and its 3 pointer inputs: Analyzer = the analyzer, Analyzer BPM = its variable bpm, Audio Bands Bar Phase = the AubioBands variable barPhase.
+- Led_160_400_Vertical_BandsOrchestrator.compo: Audio Bands = the AubioBands.
+Without music the values may stay at 0: this project checks that everything loads and that the pointers arrive."
+        },
+        => 'AubioAnalyzerDevice @b23ad208-dbe5-4adc-8968-a01faf394e65
+        {
+          label = "Aubio Analyzer",
+          frameSize = 1024,
+          hopSize = 256,
+          numMfccBands = 20
+        },
+        => 'AubioBands @172f2e05-ce8f-4a6f-95e0-87eb65d4876c
+        {
+          label = "Aubio Bands",
+          analyzer = {"data", -> @b23ad208-dbe5-4adc-8968-a01faf394e65}
+        }
+      },
+      layers =
+      {
+        => 'TextureLayer @10400358-2b40-4720-bfcb-3fe9bb1f23e8
+        {
+          label = "Audio",
+          generator = => 'ReferenceTextureGenerator @1d8f8429-718b-4498-9e59-c743492878e2
+          {
+            extractor = => 'Parametric2dPlacement @25f4ce2f-9ac9-4ca4-927b-dc48b9ea24dc
+            {
+              scale = => 'SizePlacement2dScale @edbe842a-49df-428d-89b2-40813796352b {size = {width = 1., height = 1., ratio = 1.}}
+            },
+            referencer =
+            {
+              address = {location = "external", file = {path = "OfficialSmodeBackUpSDK/2026/Audio/AubioReactifSystem.compo"}},
+              dynamicVariables =
+              {
+                => 'DynamicVariable(Percentage) @8c9f9717-38c9-4fa4-84dd-b7e81384b722
+                {
+                  dynamicVariableSignature = {friendlyName = "BPM State Current State Index"},
+                  value = 1.
+                },
+                => 'DynamicVariable(ActivationState) @c93606c5-67cc-4de4-a223-b52a48d17550
+                {
+                  dynamicVariableSignature = {friendlyName = "Actif"},
+                  value = "active"
+                },
+                => 'DynamicVariable(WeakPointer(AubioAnalyzerDevice)) @9930f9c7-0120-4a94-aa9f-f685c11848b1
+                {
+                  dynamicVariableSignature = {friendlyName = "Analyzer"},
+                  value = {"@space", -> @b23ad208-dbe5-4adc-8968-a01faf394e65}
+                },
+                => 'DynamicVariable(ObjectWeakPointer) @ea990411-69d2-4a4e-8f8d-68d7a6eeeaaf
+                {
+                  dynamicVariableSignature = {friendlyName = "Analyzer BPM"},
+                  value = {"@space", -> @b23ad208-dbe5-4adc-8968-a01faf394e65, "bpm"}
+                },
+                => 'DynamicVariable(ObjectWeakPointer) @351e84ca-ee20-4af9-85c9-5b968ec94e52
+                {
+                  dynamicVariableSignature = {friendlyName = "Audio Bands Bar Phase"},
+                  value = {"@space", -> @172f2e05-ce8f-4a6f-95e0-87eb65d4876c, "barPhase"}
+                }
+              }
+            }
+          },
+          renderer = => 'SingleTextureRenderer @d2bbe951-eab5-4854-9065-6d453fa04ee3
+          {
+            placement = => 'Parametric2dPlacement @302c7fd2-1fcb-45c1-a74a-9bdc2897d47f
+            {
+              scale = => 'ScaleFactorPlacement2dScale @9307ceb2-6012-4c09-81e4-eef34fa4ae0c void
+            },
+            target = {"@space", -> @08498299-b932-42f2-8033-92dd7fafc306, "rootArea"}
+          }
+        },
+        => 'TextureLayer @2efbea58-7642-422b-9ceb-73dffce058a4
+        {
+          label = "Led Bands",
+          generator = => 'ReferenceTextureGenerator @a38d659c-fecb-4caa-abd6-e7b7da7da72e
+          {
+            extractor = => 'Parametric2dPlacement @c1ab1406-df7f-44a1-88df-89303577b9e4
+            {
+              scale = => 'SizePlacement2dScale @b3a39795-4268-4da4-b475-d40934958a9c {size = {width = 1., height = 1., ratio = 1.}}
+            },
+            referencer =
+            {
+              address = {location = "external", file = {path = "OfficialSmodeBackUpSDK/2026/Led/Led_160_400_Vertical_BandsOrchestrator.compo"}},
+              dynamicVariables =
+              {
+                => 'DynamicVariable(WeakPointer(Tool)) @4db97ecf-29ca-476b-93ce-2817fbe84c59
+                {
+                  dynamicVariableSignature = {friendlyName = "Audio Bands"},
+                  value = {"@space", -> @172f2e05-ce8f-4a6f-95e0-87eb65d4876c}
+                }
+              }
+            }
+          },
+          renderer = => 'SingleTextureRenderer @d9df2ef4-70bc-4c7b-998a-70c04a06fcd5
+          {
+            placement = => 'Parametric2dPlacement @0e9d1ffb-bed8-4ec4-bfbf-8a456515a55e
+            {
+              scale = => 'ScaleFactorPlacement2dScale @0b2e2199-6cc2-4095-95fb-af41bf7dcda5 void
+            },
+            target = {"@space", -> @08498299-b932-42f2-8033-92dd7fafc306, "rootArea"}
+          }
+        }
+      }
+    }
+  },
+  uiState = void
+}

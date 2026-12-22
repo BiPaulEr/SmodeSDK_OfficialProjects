@@ -239,7 +239,7 @@
           {
             source = => 'ParameterLinkSource @25d7443b-34d5-46d7-9cc3-f643f507a8fd 
             {
-              target = {"data", -> @73233d2c-3051-4620-98af-cad11267295f, "bpm"}, 
+              target = {"data", -> @7b981e1e-e879-439c-a17f-152f0320591d, "value"}, 
               numChanges = 1434
             }, 
             targets = 
@@ -248,6 +248,10 @@
               {
                 activation = "inactive", 
                 target = {"data", -> @03e9bf99-cb05-45d0-bc58-f472adcef86c, "value"}
+              }, 
+              => 'ParameterLinkTarget @6d2853f5-6b38-40f1-aaf5-882bab4d024b 
+              {
+                target = {"data", -> @4c5f03b7-1f6e-4a9a-ad25-ca235d8825f9, "value"}
               }
             }
           }, 
@@ -255,7 +259,7 @@
           {
             source = => 'ParameterLinkSource @969515ce-b912-4a65-bedb-03bf1cbc1796 
             {
-              target = {"data", -> @af9bfa60-4632-45d7-85b5-daa0ada98ade, "barPhase"}, 
+              target = {"data", -> @7b981e1e-e879-439c-a17f-152f0320591d, "value"}, 
               numChanges = 402452
             }, 
             targets = 
@@ -329,7 +333,11 @@
             {
               => 'ParameterLinkTarget @56a132f6-8844-4e23-9502-fc50d2d2af83 
               {
-                target = {"data", -> @73233d2c-3051-4620-98af-cad11267295f, "activation"}
+                target = {"data", -> @03e9bf99-7d2d-45d0-bc58-4a8a231dd50d, "activation"}
+              }, 
+              => 'ParameterLinkTarget @b50c0046-1e0c-4bd8-a027-5c1be1a829dd 
+              {
+                target = {"data", -> @e675f453-42d1-49c3-8165-9df44e3a22eb, "activation"}
               }, 
               => 'ParameterLinkTarget @b59c51ab-fc13-410f-a77e-8c62e6b036b9 
               {
@@ -345,23 +353,49 @@
               }
             }, 
             value = "inactive"
+          }, 
+          => 'Parameter(WeakPointer(AubioAnalyzerDevice)) @45aaee73-3e01-4fd4-a609-cc2f94d211b8 
+          {
+            label = "Analyzer", 
+            targets = 
+            {
+              => 'ParameterLinkTarget @b805388e-9942-4fc2-aabc-9a1b662c4b99 
+              {
+                target = {"data", -> @03e9bf99-7d2d-45d0-bc58-4a8a231dd50d, "analyzer"}
+              }, 
+              => 'ParameterLinkTarget @a5f76fc2-1d3c-4bb3-96dd-d5b4fb2a5ae1 
+              {
+                target = {"data", -> @e675f453-42d1-49c3-8165-9df44e3a22eb, "analyzer"}
+              }
+            }
+          }, 
+          => 'Parameter(ObjectWeakPointer) @55821401-52f9-4163-b85c-b65b541eb9e9 
+          {
+            label = "Analyzer BPM", 
+            targets = 
+            {
+              => 'ParameterLinkTarget @74629d5d-1cd8-4b6e-944b-d83c8d1adf45 
+              {
+                target = {"data", -> @25d7443b-34d5-46d7-9cc3-f643f507a8fd, "target"}
+              }
+            }
+          }, 
+          => 'Parameter(ObjectWeakPointer) @97d7d0a8-0bf5-483b-bf4b-f8dce0a4977b 
+          {
+            label = "Audio Bands Bar Phase", 
+            targets = 
+            {
+              => 'ParameterLinkTarget @c908074c-7fb0-4078-b244-14ab16b68798 
+              {
+                target = {"data", -> @969515ce-b912-4a65-bedb-03bf1cbc1796, "target"}
+              }
+            }
           }
         }
       }, 
-      => 'AubioAnalyzerDevice @73233d2c-3051-4620-98af-cad11267295f 
-      {
-        activation = "inactive", 
-        frameSize = 1024, 
-        hopSize = 256, 
-        numMfccBands = 20
-      }, 
-      => 'AubioBands @af9bfa60-4632-45d7-85b5-daa0ada98ade 
-      {
-        analyzer = {"data", -> @73233d2c-3051-4620-98af-cad11267295f}
-      }, 
       => 'AubioColor @e675f453-42d1-49c3-8165-9df44e3a22eb 
       {
-        analyzer = {"data", -> @73233d2c-3051-4620-98af-cad11267295f}, 
+        activation = "inactive", 
         minSaturation = -0.2, 
         maxSaturation = 0.2
       }
@@ -442,7 +476,7 @@ IN Links:
                 {
                   => 'AubioEnergy @03e9bf99-7d2d-45d0-bc58-4a8a231dd50d 
                   {
-                    analyzer = {"data", -> @73233d2c-3051-4620-98af-cad11267295f}, 
+                    activation = "inactive", 
                     lowFrequency = 30., 
                     highFrequency = 5000., 
                     energyMode = 1., 
@@ -821,7 +855,7 @@ IN Links:
                       }, 
                       => @6e89aef5-a12f-42e8-8f5b-aaa8e2dd6e4d 
                       {
-                        target = {"data", -> @73233d2c-3051-4620-98af-cad11267295f, "bpm"}, 
+                        target = {"data", -> @4c5f03b7-1f6e-4a9a-ad25-ca235d8825f9, "value"}, 
                         key = "BPM Aubio"
                       }
                     }, 
@@ -1254,6 +1288,16 @@ IN Links:
                         }, 
                         expose = false, 
                         value = 156.
+                      }, 
+                      => 'Parameter(Real) @4c5f03b7-1f6e-4a9a-ad25-ca235d8825f9 
+                      {
+                        label = "BPM Aubio", 
+                        expose = false
+                      }, 
+                      => 'Parameter(Percentage) @7b981e1e-e879-439c-a17f-152f0320591d 
+                      {
+                        label = "Empty Pointer Fallback", 
+                        expose = false
                       }
                     }
                   }
