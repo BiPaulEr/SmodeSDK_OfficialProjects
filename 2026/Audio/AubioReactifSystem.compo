@@ -267,7 +267,7 @@
           {
             source = => 'ParameterLinkSource @969515ce-b912-4a65-bedb-03bf1cbc1796 
             {
-              target = {"data", -> @73233d2c-3051-4620-98af-cad11267295f, "beatPhaseSlow"}, 
+              target = {"data", -> @af9bfa60-4632-45d7-85b5-daa0ada98ade, "barPhase"}, 
               numChanges = 402452
             }, 
             targets = 
@@ -340,6 +340,10 @@
         frameSize = 1024, 
         hopSize = 256, 
         numMfccBands = 20
+      }, 
+      => 'AubioBands @af9bfa60-4632-45d7-85b5-daa0ada98ade 
+      {
+        analyzer = {"data", -> @73233d2c-3051-4620-98af-cad11267295f}
       }, 
       => 'AubioColor @e675f453-42d1-49c3-8165-9df44e3a22eb 
       {
@@ -422,16 +426,16 @@ IN Links:
               {
                 tools = 
                 {
-                  => 'AudioEnergyExtractor @03e9bf99-7d2d-45d0-bc58-4a8a231dd50d 
+                  => 'AubioEnergy @03e9bf99-7d2d-45d0-bc58-4a8a231dd50d 
                   {
-                    sensitivity = 3., 
-                    attack = 0.4, 
-                    release = 0.2, 
-                    maxlimitDecay = 0.0025, 
-                    minlimitDecay = 0.005, 
-                    stateFromPercentage = 1., 
-                    outputEnergyPercentage = 0.141313107522, 
-                    state = "ultra pulse + decrease"
+                    analyzer = {"data", -> @73233d2c-3051-4620-98af-cad11267295f}, 
+                    lowFrequency = 30., 
+                    highFrequency = 5000., 
+                    energyMode = 1., 
+                    attack = 33., 
+                    release = 75., 
+                    maxForgetTime = 6.7, 
+                    minFollowTime = 3.3
                   }, 
                   => 'OscPacketSender @03e9bf99-9ff0-45d0-bc58-66a770685ab3 
                   {
@@ -487,7 +491,7 @@ IN Links:
                       }, 
                       => @7a8f385b-c84d-4000-83f0-7377a04d8651 
                       {
-                        target = {"data", -> @03e9bf99-7d2d-45d0-bc58-4a8a231dd50d, "state"}, 
+                        target = {"data", -> @03e9bf99-7d2d-45d0-bc58-4a8a231dd50d, "energyModeName"}, 
                         key = "Energy State"
                       }
                     }, 
@@ -544,38 +548,12 @@ IN Links:
                     label = "Energy Midi Links", 
                     links = 
                     {
-                      => @03e9bf99-6f4e-45d0-bc58-561abea15d36 
-                      {
-                        label = "MusicMeanExtractor", 
-                        source = => 'AudioSpectrumLinkSource @03e9bf99-17c8-45d0-bc58-e5a09799fc21 
-                        {
-                          extractor = 
-                          {
-                            audioChannel = {"engine", -> @e470872f-dd0a-4bd9-8036-f2d09be2ee31}, 
-                            frequencyInterval = 
-                            {
-                              center = 2545.724037666814, 
-                              size = 5047.348075333627, 
-                              begin = 22.05, 
-                              end = 5069.398075333627
-                            }, 
-                            amplitudeInterval = {center = -33.739208280773, size = 32.521583438454, begin = -50., end = -17.478416561546}
-                          }
-                        }, 
-                        targets = 
-                        {
-                          => 'ParameterLinkTarget @03e9bf99-d66e-45d0-bc58-d9f90e159d3f 
-                          {
-                            target = {"data", -> @03e9bf99-7d2d-45d0-bc58-4a8a231dd50d, "value"}
-                          }
-                        }
-                      }, 
                       => @03e9bf99-ef3a-45d0-bc58-ddc5fedc122d 
                       {
                         label = "EnergyOutputToEnergyExtractor", 
                         source = => 'ParameterLinkSource @03e9bf99-0687-45d0-bc58-17958e185fbc 
                         {
-                          target = {"data", -> @03e9bf99-7d2d-45d0-bc58-4a8a231dd50d, "outputEnergyPercentage"}, 
+                          target = {"data", -> @03e9bf99-7d2d-45d0-bc58-4a8a231dd50d, "energy"}, 
                           numChanges = 2615504
                         }, 
                         targets = 
@@ -655,6 +633,10 @@ IN Links:
                       {
                         source = => 'SinglePrecisionDeviceLinkSource @03e9bf99-f5a1-45d0-bc58-434af692ee1f 
                         {
+                          modifiers = 
+                          {
+                            => 'RemapLinkModifier @b945a2b1-89a5-4c3d-a216-a723605e3d50 {inputRange = {center = 63.5, size = 127., end = 127.}}
+                          }, 
                           device = {factory = "Remote Control", deviceName = "MidiMix"}, 
                           controllerIdentifier = => 'MidiControllerIdentifier @03e9bf99-e02f-45d0-bc58-721ad9573eb4 
                           {
@@ -666,7 +648,7 @@ IN Links:
                         {
                           => 'ParameterLinkTarget @03e9bf99-7aac-45d0-bc58-6112f6e38175 
                           {
-                            target = {"data", -> @03e9bf99-7d2d-45d0-bc58-4a8a231dd50d, "stateFromPercentage"}
+                            target = {"data", -> @03e9bf99-7d2d-45d0-bc58-4a8a231dd50d, "energyMode"}
                           }
                         }
                       }
