@@ -7,8 +7,8 @@
     {
       => 'GrandmaFixtureConfig @2ecdb9fd-f5d5-4537-b4bc-2f1361adfbe6 
       {
-        fixturesCsv = {path = "2026/GrandMa/Subkulture_fixtures.csv"}, 
-        fixtureTypesJson = {path = "2026/GrandMa/Subkulture_types_fixtures.json"}, 
+        fixturesCsv = {path = "2027/GrandMa/Subkulture_fixtures.csv"}, 
+        fixtureTypesJson = {path = "2027/GrandMa/Subkulture_types_fixtures.json"}, 
         posMinA = -2., 
         posMaxA = 2., 
         posMaxB = 2., 
@@ -10067,7 +10067,7 @@
                   }, 
                   referencer = 
                   {
-                    address = {location = "external", file = {path = "2026/Led/Led_160_400_Vertical_Orchestrator.compo"}}, 
+                    address = {location = "external", file = {path = "2027/Led/Led_160_400_Vertical_Orchestrator.compo"}}, 
                     dynamicVariables = 
                     {
                       => 'DynamicVariable(PositiveInteger) @319d95f6-d45e-4f10-adfa-b39b170721c2 
@@ -10569,7 +10569,7 @@
             }, 
             referencer = 
             {
-              address = {location = "external", file = {path = "2026/Audio/AubioReactifSystem.compo"}}, 
+              address = {location = "external", file = {path = "2027/Audio/AubioReactifSystem.compo"}}, 
               dynamicVariables = 
               {
                 => 'DynamicVariable(Trigger) @00000000-6cea-4000-8000-6ffb09bfc2e1 
@@ -10888,7 +10888,7 @@
                     {
                       referencer = 
                       {
-                        address = {location = "external", file = {path = "2026/2DModifier/2DModifierOrchestrator.2dm"}}, 
+                        address = {location = "external", file = {path = "2027/2DModifier/2DModifierOrchestrator.2dm"}}, 
                         dynamicVariables = 
                         {
                           => 'DynamicVariable(PositiveInteger) @76109585-e3cb-412d-82a0-49942dac2e0d 
@@ -11029,7 +11029,7 @@
                     {
                       referencer = 
                       {
-                        address = {location = "external", file = {path = "2026/2DModifier/2DModifierOrchestrator.2dm"}}, 
+                        address = {location = "external", file = {path = "2027/2DModifier/2DModifierOrchestrator.2dm"}}, 
                         dynamicVariables = 
                         {
                           => 'DynamicVariable(PositiveInteger) @0bddff0a-c111-44de-9034-ff6cf9bad6ee 
@@ -11167,7 +11167,7 @@
                     {
                       referencer = 
                       {
-                        address = {location = "external", file = {path = "2026/2DModifier/2DModifierOrchestrator.2dm"}}, 
+                        address = {location = "external", file = {path = "2027/2DModifier/2DModifierOrchestrator.2dm"}}, 
                         dynamicVariables = 
                         {
                           => 'DynamicVariable(PositiveInteger) @d95d8a7d-2990-47a1-825b-d482e37b9058 
@@ -11283,7 +11283,7 @@
             }, 
             referencer = 
             {
-              address = {location = "external", file = {path = "2026/Laser/LaserBrique.compo"}}, 
+              address = {location = "external", file = {path = "2027/Laser/LaserBrique.compo"}}, 
               dynamicVariables = 
               {
                 => 'DynamicVariable(ActivationState) @fe967613-8dcf-4822-9f71-bc0c77f51e41 

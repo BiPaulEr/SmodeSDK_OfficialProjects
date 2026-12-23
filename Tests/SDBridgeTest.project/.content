@@ -1,0 +1,199 @@
+
+{
+  softwareVersion = {programName = "Smode SDK", branchName = "master", majorVersion = 14, patch = 1015, commitHash = "895e0aad77"}, 
+  content = => 'Project @bc322ce0-5b32-4118-b4d4-3111f2cb444c 
+  {
+    topology = 
+    {
+      hardwares = 
+      {
+        => 'SmodeServerHardware @86f9a6ec-d49c-447f-a3a6-d03f3a582c26 
+        {
+          address = {host = "192.168.56.1", port = 5186, hostName = "MSI"}, 
+          engineClient = 
+          {
+            information = 
+            {
+              network = 
+              {
+                hostName = "MSI", 
+                networkAdapters = 
+                {
+                  => @dae762c9-3bbf-4368-8847-9f09c83b4ad0 
+                  {
+                    name = "Connexion au réseau local", 
+                    dhcp = true, 
+                    macAddress = "00-ff-e8-23-27-52", 
+                    ipAddresses = 
+                    {
+                      => @635d00f1-b232-47ff-ab64-4182b80ba643 "169.254.168.157"
+                    }
+                  }, 
+                  => @9a3ab54c-dc5d-4a0e-ba9a-bd97b61f3b75 
+                  {
+                    name = "Connexion au réseau local* 3", 
+                    dhcp = true, 
+                    macAddress = "e8-f4-08-db-8c-66", 
+                    ipAddresses = 
+                    {
+                      => @c6f709b2-1188-4f97-b428-17f0f78c62d9 "169.254.52.72"
+                    }
+                  }, 
+                  => @cf7a4475-04cd-44b9-aa05-02e097ea7967 
+                  {
+                    name = "Connexion au réseau local* 4", 
+                    dhcp = true, 
+                    macAddress = "ea-f4-08-db-8c-65", 
+                    ipAddresses = 
+                    {
+                      => @527c738b-0880-4e58-a976-dee21a715822 "169.254.230.16"
+                    }
+                  }, 
+                  => @f445f3fb-2020-45c3-b427-5d4c8c58738a 
+                  {
+                    name = "Connexion réseau Bluetooth", 
+                    dhcp = true, 
+                    macAddress = "e8-f4-08-db-8c-69", 
+                    ipAddresses = 
+                    {
+                      => @4c1d2ddc-cf16-418f-b7f3-21b0dbb15358 "169.254.138.243"
+                    }
+                  }, 
+                  => @808dec5b-7ed9-4568-8f7e-a3a8cf3fea8e 
+                  {
+                    name = "Ethernet", 
+                    macAddress = "2c-f0-5d-b7-27-ea", 
+                    ipAddresses = 
+                    {
+                      => @e7aad74b-0677-47ef-90a6-6fa80574e5c1 "169.254.197.97", 
+                      => @d1b975ca-e410-406b-858c-11f56ec4a035 "192.168.1.200"
+                    }
+                  }, 
+                  => @845c596c-736a-4c2f-b036-99ddf9cff390 
+                  {
+                    name = "Ethernet 2", 
+                    connected = true, 
+                    macAddress = "0a-00-27-00-00-15", 
+                    ipAddresses = 
+                    {
+                      => @563fda37-7c8b-4733-9c96-ddc83389a7e2 "192.168.56.1"
+                    }
+                  }, 
+                  => @c32acfa9-b427-4f9d-90b0-ced4774fa4ff 
+                  {
+                    name = "OpenVPN Wintun", 
+                    macAddress = "00-00-00-00-00-00", 
+                    ipAddresses = 
+                    {
+                      => @892c2cbb-6034-4f91-abcd-020ae6a3e12c "169.254.147.5"
+                    }
+                  }, 
+                  => @8b0ba38c-6fff-4d98-9446-a4e5e4688cd4 
+                  {
+                    name = "Wi-Fi", 
+                    connected = true, 
+                    dhcp = true, 
+                    macAddress = "e8-f4-08-db-8c-65", 
+                    ipAddresses = 
+                    {
+                      => @892a67a5-d0a8-415e-bc16-1173bb3d797d "192.168.1.96"
+                    }
+                  }, 
+                  => @31bf2403-bcec-4c5f-92f8-7f2ecc26d61a 
+                  {
+                    name = "vEthernet (Default Switch)", 
+                    connected = true, 
+                    macAddress = "00-15-5d-cb-9c-00", 
+                    ipAddresses = 
+                    {
+                      => @83201974-2b35-4863-b398-7e6bf857f7ee "172.19.96.1"
+                    }
+                  }
+                }
+              }, 
+              softwareVersion = 
+              {
+                programName = "Smode SDK", 
+                branchName = "master", 
+                majorVersion = 14, 
+                patch = 1015, 
+                commitHash = "895e0aad77"
+              }, 
+              preciseTimeSinceStartup = 8109.6174155, 
+              licenseContainer = "3-5236610", 
+              devices = 
+              {
+                => @720c7ebb-b8c1-4ef0-8408-0f901d88340c {label = "MainVideoOutput", deviceClass = VideoOutputDevice}, 
+                => @42213bc1-baf1-4f27-8b83-bfccd8084879 void, 
+                => @b40cf053-49c4-4a9c-94df-3feff3184a35 void, 
+                => @97d5b07a-5788-4310-a132-988c22774459 void, 
+                => @d969e5aa-26ba-4384-a125-ab658d1b4435 void, 
+                => @2f0de19d-e36b-49f0-99d7-500f8e461dc4 void, 
+                => @e3ec27fd-7507-481e-a5bc-a9552aadf9df void, 
+                => @73d959c3-1fc8-49e2-a534-02348c58fee3 void
+              }
+            }
+          }
+        }
+      }
+    }, 
+    pipeline = 
+    {
+      parameters = {defaultTarget = {"data", -> @6e2707cd-31a5-4c7a-bcab-5feb00b8cfc3, "rootArea"}}, 
+      contentMaps = 
+      {
+        => @6e2707cd-31a5-4c7a-bcab-5feb00b8cfc3 
+        {
+          rasterizer = {resolution = #1 {preset = "hd1080", width = 1920, height = 1080}}, 
+          rootArea = 
+          {
+            placement = => 'Parametric2dPlacement @50d57e3e-5e48-4bae-b1e7-46ce993353df 
+            {
+              scale = => 'SizePlacement2dScale @efd7d2c5-0c61-4c37-b2bc-b0525c7b54a8 {size = {width = 1., height = 1., ratio = 1.}}
+            }
+          }, 
+          signalMonitor = 
+          {
+            testPattern = => 'TestPatternTextureGenerator @4da3cd22-b814-4759-9f52-aceee42ce314 #1 
+            {
+              resolutionText = {enabled = true}, 
+              horizontalBar = {enabled = true}, 
+              verticalBar = {enabled = true}
+            }
+          }
+        }
+      }, 
+      outputs = 
+      {
+        => @b3d30a62-78db-47f0-9cf6-15e838f27719 
+        {
+          source = {"data", -> @6e2707cd-31a5-4c7a-bcab-5feb00b8cfc3, "rootArea"}, 
+          outputDevice = {factory = "Remote Video Output", deviceName = "MainVideoOutput"}
+        }
+      }
+    }, 
+    masterScene = 
+    {
+      layers = 
+      {
+        => 'TextureLayer @1508cf41-5e3e-44ba-911b-72a84c32f675 
+        {
+          label = "StreamDiffusion Test", 
+          generator = => 'StreamDiffusionGenerator @0d5e7a10-3c1b-4b8e-9a51-5d2b9c0e7f11 
+          {
+            generator = => 'ImageFileTextureGenerator @b1e583c6-9181-45fd-8f31-30b7a290bbb6 {file = {path = "OfficialSmodeBackUpSDK/Tests/sd_orientation.png"}}
+          }, 
+          renderer = => 'SingleTextureRenderer @739085c1-0377-4b61-94e0-cac8ba589ed2 
+          {
+            placement = => 'Parametric2dPlacement @a01db6dd-b525-4dd8-8be5-12d94b1dea04 
+            {
+              scale = => 'ScaleFactorPlacement2dScale @0e3a550f-f51d-42e8-b326-5c6143d5124d void
+            }, 
+            target = {"data", -> @6e2707cd-31a5-4c7a-bcab-5feb00b8cfc3, "rootArea"}
+          }
+        }
+      }
+    }
+  }, 
+  uiState = void
+}

@@ -7,8 +7,8 @@
     {
       => 'GrandmaFixtureConfig @2ecdb9fd-f5d5-4537-b4bc-2f1361adfbe6
       {
-        fixturesCsv = {path = "2026/GrandMa/Subkulture_fixtures.csv"},
-        fixtureTypesJson = {path = "2026/GrandMa/Subkulture_types_fixtures.json"},
+        fixturesCsv = {path = "2027/GrandMa/Subkulture_fixtures.csv"},
+        fixtureTypesJson = {path = "2027/GrandMa/Subkulture_types_fixtures.json"},
         posMinA = -2.,
         posMaxA = 2.,
         posMaxB = 2.,
@@ -1671,7 +1671,7 @@ Sortie GrandMaFixtureMapper : dans les devices de Smode, son Â« Fixture Config Â
                   },
                   referencer =
                   {
-                    address = {location = "external", file = {path = "2026/Led/Led_160_400_Vertical_Orchestrator.compo"}},
+                    address = {location = "external", file = {path = "2027/Led/Led_160_400_Vertical_Orchestrator.compo"}},
                     dynamicVariables =
                     {
                       => 'DynamicVariable(PositiveInteger) @da2d6582-bfd6-4e7f-a2c6-31335f64e0d2 {dynamicVariableSignature = {friendlyName = "Numero"}, value = 2},
@@ -1707,7 +1707,7 @@ Sortie GrandMaFixtureMapper : dans les devices de Smode, son Â« Fixture Config Â
                   },
                   referencer =
                   {
-                    address = {location = "external", file = {path = "2026/Led/Led_160_400_Vertical_BandsOrchestrator.compo"}},
+                    address = {location = "external", file = {path = "2027/Led/Led_160_400_Vertical_BandsOrchestrator.compo"}},
                     dynamicVariables =
                     {
                       => 'DynamicVariable(PositiveInteger) @34c590e7-2124-4447-907f-37d417647fa2 {dynamicVariableSignature = {friendlyName = "Numero"}, value = 1},
@@ -1990,7 +1990,7 @@ Sortie GrandMaFixtureMapper : dans les devices de Smode, son Â« Fixture Config Â
             },
             referencer =
             {
-              address = {location = "external", file = {path = "2026/Audio/AubioReactifSystem.compo"}},
+              address = {location = "external", file = {path = "2027/Audio/AubioReactifSystem.compo"}},
               dynamicVariables =
               {
                 => 'DynamicVariable(Percentage) @c2485eaa-9b11-4332-ad18-be2f56a10d9b {dynamicVariableSignature = {friendlyName = "VideoSpeedState Current State Index"}, value = 1.},
@@ -2232,7 +2232,7 @@ Sortie GrandMaFixtureMapper : dans les devices de Smode, son Â« Fixture Config Â
                       label = "2D Modifier - Numero 3 (2DModifierOrchestrator)",
                       referencer =
                       {
-                        address = {location = "external", file = {path = "2026/2DModifier/2DModifierOrchestrator.2dm"}},
+                        address = {location = "external", file = {path = "2027/2DModifier/2DModifierOrchestrator.2dm"}},
                         dynamicVariables =
                         {
                           => 'DynamicVariable(PositiveInteger) @38636231-9d89-4a6d-927c-3a5b4e287100 {dynamicVariableSignature = {friendlyName = "Numero"}, value = 3},
@@ -2253,7 +2253,7 @@ Sortie GrandMaFixtureMapper : dans les devices de Smode, son Â« Fixture Config Â
                       activation = "inactive",
                       referencer =
                       {
-                        address = {location = "external", file = {path = "2026/2DModifier/2DModifierBandsOrchestrator.2dm"}},
+                        address = {location = "external", file = {path = "2027/2DModifier/2DModifierBandsOrchestrator.2dm"}},
                         dynamicVariables =
                         {
                           => 'DynamicVariable(PositiveInteger) @24adef7d-c51d-4956-a60b-483d4035d97c {dynamicVariableSignature = {friendlyName = "Numero"}, value = 4},
@@ -2306,7 +2306,7 @@ Sortie GrandMaFixtureMapper : dans les devices de Smode, son Â« Fixture Config Â
             },
             referencer =
             {
-              address = {location = "external", file = {path = "2026/Laser/LaserBrique.compo"}},
+              address = {location = "external", file = {path = "2027/Laser/LaserBrique.compo"}},
               dynamicVariables =
               {
                 => 'DynamicVariable(ActivationState) @5d39f1b8-e9b2-406a-b442-a8cc7acd7a45

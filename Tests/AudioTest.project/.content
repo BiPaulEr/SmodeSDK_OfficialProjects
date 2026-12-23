@@ -61,7 +61,7 @@ Without music the values may stay at 0: this project checks that everything load
             },
             referencer =
             {
-              address = {location = "external", file = {path = "OfficialSmodeBackUpSDK/2026/Audio/AubioReactifSystem.compo"}},
+              address = {location = "external", file = {path = "OfficialSmodeBackUpSDK/2027/Audio/AubioReactifSystem.compo"}},
               dynamicVariables =
               {
                 => 'DynamicVariable(Percentage) @8c9f9717-38c9-4fa4-84dd-b7e81384b722
@@ -112,7 +112,7 @@ Without music the values may stay at 0: this project checks that everything load
             },
             referencer =
             {
-              address = {location = "external", file = {path = "OfficialSmodeBackUpSDK/2026/Led/Led_160_400_Vertical_BandsOrchestrator.compo"}},
+              address = {location = "external", file = {path = "OfficialSmodeBackUpSDK/2027/Led/Led_160_400_Vertical_BandsOrchestrator.compo"}},
               dynamicVariables =
               {
                 => 'DynamicVariable(WeakPointer(Tool)) @4db97ecf-29ca-476b-93ce-2817fbe84c59

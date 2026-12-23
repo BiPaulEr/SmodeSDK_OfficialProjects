@@ -131,7 +131,7 @@
             }, 
             referencer = 
             {
-              address = {location = "external", file = {path = "2026/Laser/LaserBrique.compo"}}, 
+              address = {location = "external", file = {path = "2027/Laser/LaserBrique.compo"}}, 
               dynamicVariables = 
               {
                 => 'DynamicVariable(ActivationState) @bd8ec21d-d0eb-41e9-ae7a-8553d90f09bb 

@@ -6915,7 +6915,7 @@
             }, 
             referencer = 
             {
-              address = {location = "external", file = {path = "2026/Audio/AubioReactifSystem.compo"}}, 
+              address = {location = "external", file = {path = "2027/Audio/AubioReactifSystem.compo"}}, 
               dynamicVariables = 
               {
                 => 'DynamicVariable(Trigger) @00000000-6cea-4000-8000-6ffb09bfc2e1 
