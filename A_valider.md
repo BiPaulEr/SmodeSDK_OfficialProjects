@@ -183,7 +183,7 @@ Il ne reste aucune question ouverte dans cette section.
 
 - Créer le device Art-Net **« LEDs »** (node des Cubes).
 - Réenregistrer Subkultur en R15 : efface les 3 lignes de Topology au format R14.
-- ~~Créer un Laser Output dans Subkultur~~ : fait le 22/12, Subkultur passe par `2026/Laser/LaserBrique.compo` (voir section 6).
+- ~~Créer un Laser Output dans Subkultur~~ : fait le 22/12, Subkultur passe par `2027/Laser/LaserBrique.compo` (voir section 6).
 - Retaper le tempo dans MainReferenceProject.
 - Tester StreamDiffusionBridge à la main, puis on fusionne les branches.
 - Ouvrir le port 8765 du pare-feu, si tu utilises le miroir web.
@@ -245,7 +245,7 @@ Il ne reste aucune question ouverte dans cette section.
 | 8 | ✅ Le noteOff 22 est supprimé, il ne vise plus rien. |
 | 12 | ✅ Fusionné : le master d'OscSoftware est à 7cd7b8b (onglets dynamiques et miroir web). |
 | 13 | ✅ (22/12 au soir, après `Analyses/2026-12-22_BusAudio_et_HubLaser.md`) On garde **B** : les liens d'AudioLinks, zéro code. L'outil `AudioBusReceiver` est mis de côté : « si ça fonctionne pour l'instant, c'est OK ». |
-| 15 | ✅ Pas de laser dans les orchestrateurs : ils gèrent le flux ; le laser prend sa source dans la LED aujourd'hui, dans Human Pose plus tard. ✅ (22/12 au soir) Le hub, c'est `2026/Laser/LaserBrique.compo` : on le garde, et le laser reste dans Main. Dans le projet modèle, le hub est à sa place dès le départ. |
+| 15 | ✅ Pas de laser dans les orchestrateurs : ils gèrent le flux ; le laser prend sa source dans la LED aujourd'hui, dans Human Pose plus tard. ✅ (22/12 au soir) Le hub, c'est `2027/Laser/LaserBrique.compo` : on le garde, et le laser reste dans Main. Dans le projet modèle, le hub est à sa place dès le départ. |
 | 16 | ✅ Un seul DAC pour l'instant. |
 | 17 | ✅ Au bon endroit, avec un nom cohérent avec les autres projets de test. Le nom reste à valider. |
 
@@ -255,7 +255,7 @@ Il ne reste aucune question ouverte dans cette section.
 
 | Sujet | État |
 |---|---|
-| Laser de Subkultur | ✅ Passe par `2026/Laser/LaserBrique.compo`, avec « Laser Output 1 », « Line Field » et « Laser Projector » dans le projet (79a37ed). Plus d'erreur « Missing Laser Output ». Pas encore testé avec le vrai DAC. |
+| Laser de Subkultur | ✅ Passe par `2027/Laser/LaserBrique.compo`, avec « Laser Output 1 », « Line Field » et « Laser Projector » dans le projet (79a37ed). Plus d'erreur « Missing Laser Output ». Pas encore testé avec le vrai DAC. |
 | Énergie au chargement | ✅ AubioEnergy publie sa valeur dès son activation : l'énergie sauvée dans le fichier ne reste plus figée (plugin, 31f78c4). |
 | OscSoftware | ✅ Passe 3 (en-têtes teintés) fusionnée dans le master (e2e8206). Le sélecteur Parameters / Manual lit la clé `Mode`. |
 | Rapports des orchestrateurs | ✅ Clés `Mode` et `Activation` dans les 4 orchestrateurs (8ff7cb9, d575a61). Subkultur n'a pas eu besoin d'être modifié. |

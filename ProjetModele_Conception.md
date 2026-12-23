@@ -1,6 +1,8 @@
 # Fiche de conception : le projet modèle
 
 22/12/2026. ✅ **Validée le 22/12 au soir**, avec les 4 recommandations du §4 : `ProjetModele.project` à la racine, construit de zéro, les 4 orchestrateurs, les fichiers de fixtures de Subkultur.
+
+**23/12 : le modèle et ses briques sont dans `2027/`.** Le dossier `2027/` reçoit le travail nouveau : `2027/ProjetModele.project` à sa racine, les briques dans `2027/Audio`, `2027/2DModifier`, `2027/Laser`, `2027/Led`, `2027/Utility` et `2027/GrandMa`. Subkultur, Festival et MainReferenceProject sont d'anciennes versions, qui ne serviront plus à terme. Ils pointent eux aussi vers les briques de `2027/`. Les projets de test restent dans `Tests/`, à la racine.
 Sources : `A_valider.md` §4 à §6 et tes réponses, `OrchestratorMidi_Conception.md`, `LaserBrique_Conception.md`, `MainReferenceProject_README.md`, `CarteDuSysteme.md`, `Analyses/` (bus audio et hub laser, rapports OSC, plan grandMA V1, laser), et les fichiers `Subkultur.project`, `Tests/AudioTest.project`, les briques de `2026/`.
 
 ## 1. But
@@ -10,6 +12,8 @@ Sources : `A_valider.md` §4 à §6 et tes réponses, `OrchestratorMidi_Concepti
 - Les réglages d'un spectacle vivent dans **sa copie** du modèle, jamais dans les briques.
 
 **Réussi si** un nouveau spectacle se résume à : copier, supprimer, régler quelques valeurs, jouer. Le test niveau 1 passe sur la copie.
+
+**Ta cible (23/12) :** le modèle contiendra, en 3D, tout ton matériel : les LED, les vidéoprojecteurs, les lasers et les fixtures grandMA. Pour un spectacle, tu copies le modèle, tu supprimes ce qui ne sert pas et tu ajustes les positions 3D.
 
 Règles reprises telles quelles (décidées) :
 - le projet possède l'infrastructure : sorties, Stage, analyseur, Laser Output, Line Field, émetteurs `/audio/*`. Les briques reçoivent des pointeurs et renvoient des images et des valeurs ;
@@ -22,15 +26,15 @@ Règles reprises telles quelles (décidées) :
 | Élément | Où | Relié à | Par défaut dans le modèle |
 |---|---|---|---|
 | « Aubio Analyzer » (AubioAnalyzerDevice) et « Aubio Bands » | projet, outils de « Show » | Aubio Bands lit l'analyseur | frame 1024, hop 256 (Subkultur) |
-| `2026/Audio/AubioReactifSystem.compo` | brique, calque « Audio » sur Main | pointeurs Analyzer, Analyzer BPM (bpm de l'analyseur), Audio Bands Bar Phase (barPhase d'Aubio Bands) | **Actif allumé**. BPM = Aubio, vitesse = BPMx5 -> Speed, Standard Deviation Factor 3 |
+| `2027/Audio/AubioReactifSystem.compo` | brique, calque « Audio » sur Main | pointeurs Analyzer, Analyzer BPM (bpm de l'analyseur), Audio Bands Bar Phase (barPhase d'Aubio Bands) | **Actif allumé**. BPM = Aubio, vitesse = BPMx5 -> Speed, Standard Deviation Factor 3 |
 | Banque de liens « AudioLinks » (option B, pas d'AudioBusReceiver) | projet | Energy, BPMx5, EnergyChgtDetector → les 3 entrées de chaque orchestrateur. Energy, BPM, EnergyChgtDetector → les 3 émetteurs `/audio/*`. Speed → vitesse de la timeline | tout allumé, sauf Speed → timeline (éteint, comme Subkultur) |
 | Devices « Pocket Control » et « MidiMix » | config Engine de la machine | — | — |
 | Le Menu : banque « Menu » (Menu, Menu MIDI brut, états Menu 1 à 5) et banque de liens « Menu MIDI » | projet, outils de « Show » | **un seul lien** : Pocket CC 11 → 5 zones → Menu. Menu → « Menu » de chaque orchestrateur | Menu enregistré à 0 : personne n'écoute avant le 1er mouvement du potard |
-| `2026/Utility/OrchestratorMidi.compo` | brique, **dans** chaque orchestrateur, jamais dans le projet | reçoit Numero et Menu de son orchestrateur | Numero 99 dans le fichier |
-| `2026/Led/Led_160_400_Vertical_Orchestrator.compo` | brique, dans l'élément partagé « LED16x400 » | 3 liens d'AudioLinks, cible du Menu | **Numero 2**, Manual Mode décoché, probas 0,5 / 0,2 / 0,1 |
-| `2026/2DModifier/2DModifierOrchestrator.2dm` | brique, modificateur du calque « MainSurfaceOutput » sur Main | 3 liens d'AudioLinks, cible du Menu | **Numero 3**, Manual Mode décoché, probas 0,5 / 0,2 / 0,1 |
+| `2027/Utility/OrchestratorMidi.compo` | brique, **dans** chaque orchestrateur, jamais dans le projet | reçoit Numero et Menu de son orchestrateur | Numero 99 dans le fichier |
+| `2027/Led/Led_160_400_Vertical_Orchestrator.compo` | brique, dans l'élément partagé « LED16x400 » | 3 liens d'AudioLinks, cible du Menu | **Numero 2**, Manual Mode décoché, probas 0,5 / 0,2 / 0,1 |
+| `2027/2DModifier/2DModifierOrchestrator.2dm` | brique, modificateur du calque « MainSurfaceOutput » sur Main | 3 liens d'AudioLinks, cible du Menu | **Numero 3**, Manual Mode décoché, probas 0,5 / 0,2 / 0,1 |
 | Les versions Bands des deux orchestrateurs | à décider, §4 choix 3 | en plus : pointeur « Audio Bands » = Aubio Bands | — |
-| Hub laser `2026/Laser/LaserBrique.compo` | brique, calque « Laser » sur Main (Q15) | Laser Output = « Laser Output 1 », Line Field = « Line Field », Image LED = élément partagé « Image Laser » | Actif et Source LED allumés. Source Pose et Voir les lignes éteints. Lignes. Masque alpha coché |
+| Hub laser `2027/Laser/LaserBrique.compo` | brique, calque « Laser » sur Main (Q15) | Laser Output = « Laser Output 1 », Line Field = « Line Field », Image LED = élément partagé « Image Laser » | Actif et Source LED allumés. Source Pose et Voir les lignes éteints. Lignes. Masque alpha coché |
 | « Laser Output 1 » (device « LAser »), « Line Field », « Laser Projector » | projet, Stage | Laser Output lit le Laser Projector | calibration de Subkultur, à refaire par lieu. Un seul DAC |
 | GrandmaFixtureConfig, banque « GrandMaFixturesBank », groupe « GrandMaFixturesGroup », sortie « GrandMaFixtureMapper » | projet (outil, Stage, sorties). Device Art-Net « GrandMaArtNet » dans la config Engine | lit les couleurs de Main | fichiers : §4 choix 4. Sortie allumée. Send Through DMX de la banque éteint |
 | Groupes LED « Cubes » (device « LEDs ») et « LedVertical » (device « GrandMaArtNet », ex « Control 2 ») | projet, Stage | content maps « Cube » et « LedV » (16×40) | Cubes allumé, LedVertical éteint (Subkultur) |
@@ -46,7 +50,7 @@ Pas dans le modèle : effets Line (pas construits), StreamDiffusion (branche pas
 
 ## 3. Ce que tu fais pour un nouveau spectacle
 
-1. Copie le dossier `ProjetModele.project` à la racine de la bibliothèque, sous le nom du spectacle.
+1. Copie le dossier `2027/ProjetModele.project` dans `2027/`, sous le nom du spectacle. Les chemins des briques partent de la racine de la bibliothèque : la copie les retrouve sans rien changer.
 2. Supprime ce qui ne sert pas. Pour un orchestrateur supprimé, retire aussi ses 3 cibles dans « AudioLinks » et sa cible dans le Menu.
 3. Mets tes vidéos dans « MainSurfaceShared ».
 4. Règle la résolution de Main, les fichiers de fixtures du lieu et la calibration du laser.
@@ -85,7 +89,7 @@ Vérifié dans les fichiers : aucune brique ne lit ce contrôle, elles reçoiven
   - ❔ À mesurer : un orchestrateur éteint envoie-t-il encore son rapport OSC ?
 
 **4. Fichiers de fixtures du modèle.**
-- A) Ceux de Subkultur, `2026/GrandMa/Subkulture_fixtures.csv` et `2026/GrandMa/Subkulture_types_fixtures.json`, ajoutés à git (ils ne sont pas suivis aujourd'hui).
+- A) Ceux de Subkultur, `2027/GrandMa/Subkulture_fixtures.csv` et `2027/GrandMa/Subkulture_types_fixtures.json`, ajoutés à git (ils ne sont pas suivis aujourd'hui).
 - B) Aucun fichier : GrandmaFixtureConfig vide, sortie éteinte.
 - *Recommandé : A.* C'est le seul jeu essayé avec la vraie console. Un modèle qui vise des fichiers non suivis casse sur une autre machine. Tu les remplaces à l'étape 4 du §3.
 
@@ -102,7 +106,7 @@ Vérifié dans les fichiers : aucune brique ne lit ce contrôle, elles reçoiven
 **Niveau 1, automatique** (dépôt des plugins `C:\ProgramData\Smode SDK\src\Plugins`) :
 
 ```
-pwsh -NoProfile -File tests\SmodeProjectTest.ps1 -Project C:\Users\PaulE\Documents\Smode\OfficialSmodeBackUpSDK\ProjetModele.project
+pwsh -NoProfile -File tests\SmodeProjectTest.ps1 -Project C:\Users\PaulE\Documents\Smode\OfficialSmodeBackUpSDK\2027\ProjetModele.project
 ```
 
 | # | Ce qu'on vérifie | Réussi si |

@@ -5,7 +5,7 @@ Sources : `Analyses/2026-12-22_LaserProjetReference.md` (l'analyse), `Analyses/2
 
 ## 1. L'idée, en image
 
-- **Un laser = une instance** du fichier `2026/Laser/LaserBrique.compo`, posée comme un calque dans le projet.
+- **Un laser = une instance** du fichier `2027/Laser/LaserBrique.compo`, posée comme un calque dans le projet.
 - La brique transforme une image en lignes laser. Elle a deux sources, qu'on allume ou qu'on éteint :
   - **LED** : les bords clairs/sombres de l'image LED deviennent des lignes (Texture Lines) ;
   - **Pose** : le squelette des personnes vues par une caméra ou une vidéo (Human Pose).
@@ -30,7 +30,7 @@ Sources : `Analyses/2026-12-22_LaserProjetReference.md` (l'analyse), `Analyses/2
 
 **Pas de laser dans les orchestrateurs.** Ils fabriquent l'image LED ; la brique laser la lit.
 
-## 3. La brique `2026/Laser/LaserBrique.compo`
+## 3. La brique `2027/Laser/LaserBrique.compo`
 
 ### Ses entrées (banque « MainParameters »)
 
@@ -144,7 +144,7 @@ Sans DAC branché, aucun point ne part vers le laser : « Waiting for DAC » n'e
 
 | Quoi | Nom proposé |
 |---|---|
-| Le fichier de la brique | `2026/Laser/LaserBrique.compo` (calque racine « LaserBrique ») |
+| Le fichier de la brique | `2027/Laser/LaserBrique.compo` (calque racine « LaserBrique ») |
 | Les entrées | Actif, Source LED, Source Pose, Laser Output, Line Field, Voir les lignes, Points ou lignes, Masque alpha |
 | Les entrées d'image | Image LED, Video Pose |
 | Dans la brique | calque « Laser », « Compo Laser », sources « LED » et « Pose », renderers « Lignes LED / Laser LED / Line Field LED » et « Lignes Pose / Laser Pose / Line Field Pose » |

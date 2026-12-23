@@ -6,6 +6,8 @@ Ce document décrit **le système tel qu'il est aujourd'hui** : le show `Subkult
 
 > ✅ **Mise à jour du 22/12 au soir.** Subkultur a été nettoyé : à l'ouverture dans Smode R15, **70 lignes d'erreur sont tombées à 4**. Restent 3 lignes de Topology au format R14, qui partiront au réenregistrement en R15, et « Missing Laser Output ». Le détail est dans la section 6, et les décisions dans [A_valider.md](A_valider.md), section 4. Commits : 059eeac, d728f7e, fe01452, 14fb0d3, et le correctif des lignes `tempo`.
 
+> 📁 **Rangement du 23/12.** Le travail nouveau est dans `2027/` : le projet modèle `2027/ProjetModele.project` et ses briques (`2027/Audio`, `2027/2DModifier`, `2027/Laser`, `2027/Led`, `2027/Utility`, `2027/GrandMa`). Subkultur pointe aussi vers ces briques : les chemins `2026/...` de cette carte qui les citent ont été mis à jour. Les projets de test sont dans `Tests/`. Subkultur, Festival et MainReferenceProject sont d'anciennes versions.
+
 Sources : les graphes Graphify des plugins, d'OrdonnanceurBridge et d'OscSoftware, le code, les fichiers de projet (lus, pas ouverts dans Smode) et la configuration Smode (`%APPDATA%\Smode SDK\configurations\Engine_15_1618.configuration`). Le graphe du SDK était en cours de régénération.
 
 Légende : ✅ branché et actif · ⚠️ incohérent ou à vérifier · ❌ cassé · 🔇 éteint ou muet · 💤 jamais utilisé · ❔ déduit, pas vérifié
@@ -28,7 +30,7 @@ Complément : [MainReferenceProject_README.md](MainReferenceProject_README.md) e
 │     rapports JSON               EnergyChgtDetector)      Orchestrator.compo            │
 │                                                                                       │
 │  📺 Vidéos (TimelineCue) → cartes Main / Mannequin1 / Mannequin2 → MainVideoOutput     │
-│  🔦 Laser : 2026/Laser/LaserBrique.compo + « Laser Output 1 »                          │
+│  🔦 Laser : 2027/Laser/LaserBrique.compo + « Laser Output 1 »                          │
 │  💡 GrandmaFixtureConfig + sortie « GrandMA Fixture Mapper » (réactivée)               │
 │  💡 Cubes LED → device Art-Net « Led » (selon le spectacle)                            │
 │                                                                                       │
@@ -81,14 +83,14 @@ Devices déclarés dans la config Smode :
 
 | Élément | Fichier | Mode | Va vers |
 |---|---|---|---|
-| Calque audio (sans nom) | `2026/Audio/AubioReactifSystem.compo` | instance | carte Main (ne dessine rien d'utile, sert à faire tourner l'analyse) |
-| SharedElement « LED16x400 » | `2026/Led/Led_160_400_Vertical_Orchestrator.compo` | instance dans une compo 160×400 | masque de « LedVertical » et de « Laser » |
-| Calque « MainSurfaceOutput » | MainSurfaceShared + `2026/2DModifier/2DModifierOrchestrator.2dm` | **2DModifierOrchestrator n°1** | carte Main |
+| Calque audio (sans nom) | `2027/Audio/AubioReactifSystem.compo` | instance | carte Main (ne dessine rien d'utile, sert à faire tourner l'analyse) |
+| SharedElement « LED16x400 » | `2027/Led/Led_160_400_Vertical_Orchestrator.compo` | instance dans une compo 160×400 | masque de « LedVertical » et de « Laser » |
+| Calque « MainSurfaceOutput » | MainSurfaceShared + `2027/2DModifier/2DModifierOrchestrator.2dm` | **2DModifierOrchestrator n°1** | carte Main |
 | Calque « Mannequin1Output » | Mannequin1Shared + 2DModifierOrchestrator | **2DModifierOrchestrator n°2** | carte Mannequin1 |
 | Calque « [Mannequin2Output » | Mannequin2Shared + 2DModifierOrchestrator | **2DModifierOrchestrator n°3** | carte Mannequin2 |
 | Calque « LedVertical » | MainSurfaceShared masqué par LED16x400 | partagé | cartes LedV et Cube |
-| Calque « Laser » | `2026/Laser/LaserBrique.compo` (hub laser), image = élément partagé « Image Laser » (MainSurfaceShared masqué par LED16x400) | instance | carte Main, « Laser Output 1 » |
-| Tool GrandmaFixtureConfig | `2026/GrandMa/Subkulture_fixtures.csv` + `Subkulture_types_fixtures.json` | — | sortie GrandMaFixtureMapper |
+| Calque « Laser » | `2027/Laser/LaserBrique.compo` (hub laser), image = élément partagé « Image Laser » (MainSurfaceShared masqué par LED16x400) | instance | carte Main, « Laser Output 1 » |
+| Tool GrandmaFixtureConfig | `2027/GrandMa/Subkulture_fixtures.csv` + `Subkulture_types_fixtures.json` | — | sortie GrandMaFixtureMapper |
 
 Les vidéos : une TimelineCue joue « VideoExplorateur » (compo intégrée « Live_V2_Ignare_album_1 », vidéos HAP EXplorateur1), « VideoMannequin1 » (`mannequin.hap.mov`) et « VideoMannequin2 ». 2DModifierOrchestrator référence lui-même `30th movie look.2dm` (Standard Pack).
 
@@ -223,10 +225,10 @@ Tel que les fichiers sont enregistrés, **aucun Art-Net ne sort de Smode** ❔ (
 
 ### 🔦 Laser
 
-Depuis le 22/12 (79a37ed), le hub laser `2026/Laser/LaserBrique.compo` :
+Depuis le 22/12 (79a37ed), le hub laser `2027/Laser/LaserBrique.compo` :
 
 ```
-Calque « Laser » (sur Main) = 2026/Laser/LaserBrique.compo   (Actif, Source LED ; Source Pose éteinte)
+Calque « Laser » (sur Main) = 2027/Laser/LaserBrique.compo   (Actif, Source LED ; Source Pose éteinte)
    ├─ Image LED ◄── élément partagé « Image Laser » (MainSurface masquée par LED16x400)
    └─ Laser Renderer ──► « Laser Output 1 » (device « LAser ») ──► DAC
 Dans le projet : « Laser Output 1 », « Line Field », « Laser Projector » (pointeurs donnés à la brique)
@@ -240,9 +242,9 @@ Dans le projet : « Laser Output 1 », « Line Field », « Laser Projector » (
 
 | Quoi | Où |
 |---|---|
-| StreamDiffusion | `2026/StreamDiffusion/SDBridgeTest.project` (image en entrée) |
-| Human Pose, Line Field, effets Line | `2026/Laser/TESTLASER_R15.project`, `TESTLASER.project` |
-| AubioBands, AubioEnergy, BandsParameterBankBridge | `2026/2DModifier/VideoModifierBandsOrchestrator.compo` + `2DModifierBandsOrchestrator.2dm` |
+| StreamDiffusion | `Tests/SDBridgeTest.project` (image en entrée) |
+| Human Pose, Line Field, effets Line | `Tests/LaserTest.project`, `Tests/LaserPoseTest.project` |
+| AubioBands, AubioEnergy, BandsParameterBankBridge | `2026/2DModifier/VideoModifierBandsOrchestrator.compo` + `2027/2DModifier/2DModifierBandsOrchestrator.2dm` |
 | Autres shows | `MainReferenceProject.project` (ancien audio `AudioReactifSystem.compo`, VideoModifier.2dm, Led_16_40_Vertical.compo), `Festival.project` |
 
 ### 🖥️ Afficheurs
@@ -276,7 +278,7 @@ Liens entre plugins : BandsParameterBankBridge lit AubioBands **par nom** de var
 
 ### ❌ Cassé
 
-1. **Laser dans Subkultur** : ✅ corrigé le 22/12 (14fb0d3). Le Laser Renderer de `Laser2DModifier.2dm` est au format R15, les 5 paramètres morts sont supprimés, et un paramètre « Laser Output » (pointeur) attend d'être rempli. ✅ Depuis le 22/12 au soir (79a37ed), Subkultur passe par `2026/Laser/LaserBrique.compo`, avec « Laser Output 1 » dans le projet : plus de « Missing Laser Output ».
+1. **Laser dans Subkultur** : ✅ corrigé le 22/12 (14fb0d3). Le Laser Renderer de `Laser2DModifier.2dm` est au format R15, les 5 paramètres morts sont supprimés, et un paramètre « Laser Output » (pointeur) attend d'être rempli. ✅ Depuis le 22/12 au soir (79a37ed), Subkultur passe par `2027/Laser/LaserBrique.compo`, avec « Laser Output 1 » dans le projet : plus de « Missing Laser Output ».
 2. **BPMx5 depuis Aubio** : ✅ corrigé le 22/12 (059eeac). BPMx5 lit `AubioBands.barPhase`, une mesure de 4 temps.
 3. **Vitesse de la timeline** : ✅ corrigé le 22/12 (fe01452, 14fb0d3). `AubioReactifSystem.compo` publie « Speed », et le lien d'AudioLinks la lit. Ce lien est **inactif**, comme avant : l'activer suffit pour que l'audio pilote la timeline.
 4. **Devices DMX** : ✅ « Control 2 » pointe sur « GrandMaArtNet » (d728f7e). ⏳ « Led » s'appelle maintenant « LEDs », et ce device reste à créer dans Smode.

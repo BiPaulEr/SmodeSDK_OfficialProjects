@@ -6,7 +6,7 @@ Sources : les analyses du 22/12 (contrat MIDI avec les UUID par orchestrateur, e
 ## 1. L'idée, en image
 
 - Aujourd'hui, chaque orchestrateur a sa propre copie des liens MIDI, toujours branchée : un mouvement de potard de la Pocket règle les 4 orchestrateurs de Subkultur à la fois.
-- Demain : **un seul boîtier MIDI**, le fichier `2026/Utility/OrchestratorMidi.compo`, glissé en référence dans chaque orchestrateur.
+- Demain : **un seul boîtier MIDI**, le fichier `2027/Utility/OrchestratorMidi.compo`, glissé en référence dans chaque orchestrateur.
 - Chaque orchestrateur porte un **Numéro** (1, 2, 3…), tapé dans le projet.
 - **Le potard Menu choisit qui écoute** : seul l'orchestrateur dont le Numéro = Menu reçoit la Pocket et le MidiMix. Les autres gardent leurs réglages.
 - Ce que tu verras :
@@ -46,7 +46,7 @@ source = => 'SinglePrecisionDeviceLinkSource
   - Le projet n'a pas de copie maître, donc pas de doublon.
 - **À chaque orchestrateur importé, 2 gestes à la main** : taper son Numéro, et ajouter son DV « Menu » aux cibles du Menu du projet. Si tu l'oublies, il reste à 99 : sourd et sans onglet, ça se voit tout de suite.
 
-## 3. La brique `2026/Utility/OrchestratorMidi.compo`
+## 3. La brique `2027/Utility/OrchestratorMidi.compo`
 
 Elle ne fait **que le MIDI** (choix 3 = A). La rampe BPMx5, Inter, Rep et l'énergie restent dans chaque orchestrateur.
 
@@ -74,7 +74,7 @@ Elle ne fait **que le MIDI** (choix 3 = A). La rampe BPMx5, Inter, Rep et l'éne
 
 ## 4. Dans chaque orchestrateur (3 fichiers)
 
-Les fichiers : `2026/2DModifier/2DModifierOrchestrator.2dm`, `2026/2DModifier/2DModifierBandsOrchestrator.2dm`, `2026/Led/Led_160_400_Vertical_Orchestrator.compo`, et la future LED version bandes `2026/Led/Led_160_400_Vertical_BandsOrchestrator.compo` (en construction le 22/12).
+Les fichiers : `2027/2DModifier/2DModifierOrchestrator.2dm`, `2027/2DModifier/2DModifierBandsOrchestrator.2dm`, `2027/Led/Led_160_400_Vertical_Orchestrator.compo`, et la future LED version bandes `2027/Led/Led_160_400_Vertical_BandsOrchestrator.compo` (en construction le 22/12).
 
 **On ajoute :**
 - dans « MainParameters » : « Numéro » (PositiveInteger, 99) et « Menu » (Real, 0), exposés, qui visent les DV de la brique ;
@@ -131,7 +131,7 @@ Dans un projet de test généré dans le scratchpad, lancé par le runner, comme
 
 | # | Ce qu'on vérifie | Attendu, ou ce qu'on fait sinon |
 |---|---|---|
-| T1 | Quel chemin charge `2026/Utility/OrchestratorMidi.compo` depuis `2026/2DModifier/` ? Aujourd'hui, aucune référence entre briques ne change de dossier | Si aucun chemin ne marche, on t'en reparle (déplacer des fichiers) |
+| T1 | Quel chemin charge `2027/Utility/OrchestratorMidi.compo` depuis `2026/2DModifier/` ? Aujourd'hui, aucune référence entre briques ne change de dossier | Si aucun chemin ne marche, on t'en reparle (déplacer des fichiers) |
 | T2 | À l'ouverture, un « link from » de la brique écrase-t-il la proba réglée par instance (0,8 dans le projet, 0 dans la brique) ? (`contrat.md` §4.5, point 5) | Pas d'écrasement. Sinon, on revoit la structure avant de construire |
 | T3 | Le Menu : `MidiToActionModifier` + 5 états qui règlent un Real, avec les valeurs simulées 0, 25, 26, 68 et 127 | Menu 1, 1, 2, 3, 5 |
 | T4 | Un `MidiToActionModifier` sur un « link from » (Aux 4, couleurs de la Led) | L'état couleur s'applique. Sinon, le CC60 reste un lien direct dans la Led, hors Menu |
@@ -150,7 +150,7 @@ Dans un projet de test généré dans le scratchpad, lancé par le runner, comme
 ## 9. Décisions du 22/12
 
 - **Rapport OSC : option B** (§4). Option A, le rapport dans la brique, écartée : la brique ne voit pas les valeurs de l'orchestrateur, il aurait fallu 13 liens par orchestrateur et une 2e liste pour le custom.
-- **LED version bandes** : `2026/Led/Led_160_400_Vertical_BandsOrchestrator.compo`, label « Led_16_40_Vertical_Bands », pont « Bands Bridge ». Elle passe à la brique comme les autres.
+- **LED version bandes** : `2027/Led/Led_160_400_Vertical_BandsOrchestrator.compo`, label « Led_16_40_Vertical_Bands », pont « Bands Bridge ». Elle passe à la brique comme les autres.
 - **2D Modifier bandes** : on en profite pour corriger ses 2 défauts (Invert et Shape visent le pont BPM éteint ; le pointeur « Audio Bands » n'a pas de label), comme dans la LED bandes.
 - Feu vert pour tout construire jusqu'au bout (§8), sans revue de plan intermédiaire.
 

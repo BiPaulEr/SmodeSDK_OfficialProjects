@@ -51,7 +51,7 @@ L'entrée audio de Smode est muette sur ce PC : l'énergie reste à 0, et aubio 
 
 ### 5. Laser avec le vrai DAC
 
-- [ ] Subkultur : le laser passe par `2026/Laser/LaserBrique.compo`, « Laser Output 1 » sur le DAC « LAser ».
+- [ ] Subkultur : le laser passe par `2027/Laser/LaserBrique.compo`, « Laser Output 1 » sur le DAC « LAser ».
 - [ ] Une sortie vidéo active est nécessaire, sinon la content map du laser n'est pas rendue et le laser reste noir.
 - [ ] On Air, calibration, et les effets Line sur le vrai faisceau.
 
