@@ -55,7 +55,17 @@ Notes :
 
 ### 3.1 Plancher des washes et équilibre par état
 
-Le dimmer est en HTP : c'est la valeur la plus haute qui gagne. Si une cue de la Sequence 1 met les washes à 30 %, ils restent à 30 % quand l'énergie est basse et montent avec le fader 209 au-dessus. ❔ Il faut vérifier que la Sequence 1 et la Sequence 12 se combinent bien en HTP : même priorité, dimmer non verrouillé.
+⚠️ Correction (23/12) : les Sequences 1 et 12 sont en priorité **LTP**, pas HTP (lu dans l'export du show). En LTP, le fader DIMMER à 0 éteint tout, plancher compris : c'est ce que le test sur la console a montré. Il faut les mettre toutes les deux en **HTP**.
+
+Le dimmer en 3 couches :
+
+| Couche | Où | Exécuteur | Rôle |
+|---|---|---|---|
+| Plancher | Dimmer des WASH à 30 % dans chaque cue de la Sequence 1 | 202 | Toujours là |
+| Énergie | Sequence 12 « DIMMER », **dimmer seul** (aujourd'hui sa Cue 1 contient aussi le preset Color 1, à retirer), pilotée par l'Ordonnanceur | 209 (et 212) | Monte au-dessus du plancher, ne descend jamais en dessous |
+| Manuel | Grand Master (Master 2.1) | 208 | Multiplie tout : seul moyen de descendre sous le plancher, jusqu'au noir |
+
+Sortie = Grand Master × max(plancher, énergie). Aucune séquence en priorité Super.
 
 Le niveau mis dans une cue est un **plancher**, pas une cible. Une famille mise à 100 % dans une cue ne respire plus avec l'énergie.
 
