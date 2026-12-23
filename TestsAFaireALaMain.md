@@ -9,7 +9,9 @@ Les tests automatiques, eux, sont dans chaque dépôt (voir en bas).
 ### 1. grandMA sur la machine 192.168.1.199 : l'Ordonnanceur pilote la console
 
 - [ ] **Adresse OSC de la console.** Menu → In & Out → OSC : la ligne OSC (port 8000, Receive et Receive Command à Yes) doit écouter sur la carte réseau qui reçoit l'Ordonnanceur. Sur le PC de test, l'interface affichait 0.0, parce que la préférence vise 10.0.0.0/8.
-- [ ] **Les commandes arrivent.** Lance l'Ordonnanceur (son main à jour : exécuteur 202 par défaut, Speed2 et Speed3), puis regarde la ligne de commande de grandMA :
+- [ ] **Les commandes arrivent.** Lance l'Ordonnanceur (son main à jour : exécuteur 202 par défaut, Speed2 et Speed3) par un double-clic, puis regarde la ligne de commande de grandMA :
+  - `run_console.bat` pour la console 192.168.1.199:8000 ;
+  - `run.bat` pour grandMA3 onPC sur ton PC (127.0.0.1:8000).
 
 | L'Ordonnanceur envoie | Ce que tu dois voir |
 |---|---|
