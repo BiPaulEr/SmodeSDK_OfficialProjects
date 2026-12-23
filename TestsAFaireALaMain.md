@@ -26,7 +26,7 @@ Les tests automatiques, eux, sont dans chaque dépôt (voir en bas).
 
 - [ ] Énergie à 0 : les WASH restent visibles, à 30 % minimum, dans chaque état.
 - [ ] Le niveau de dimmer d'une cue de la Sequence 1 et le fader DIMMER (Sequence 12 sur 1.209) se combinent : la valeur la plus haute gagne. ⚠️ Dans le show, les 2 séquences sont en priorité **LTP** (lu dans l'export du 22/12). Pour que la plus haute gagne, mets **Priority = HTP** sur les Sequences 1 et 12 (réglages de la séquence), puis vérifie : énergie à 0, les WASH restent à 30 %.
-- [ ] Les effets suivent la bonne vitesse : Speed3 (¼) en calme, Speed2 (½) en ambiance, Speed1 (tempo entier) au pic. ⚠️ Le speed master se choisit pour la séquence entière (la Sequence 1 suit Speed1), pas cue par cue. Test d'abord : bouge Speed1 (1.210) à la main. Si les cercles changent de vitesse, l'Ordonnanceur peut envoyer à Speed1 le tempo adapté à l'état.
+- [ ] Les effets suivent la bonne vitesse : Speed3 (¼) en calme, Speed2 (½) en ambiance, Speed1 (tempo entier) au pic. La Sequence 1 entière suit Speed1 (réglage de la séquence), mais chaque effet peut aussi être lié à un autre speed master, cue par cue : dans le programmeur, page de layers « Phaser », layer « SpeedMaster ». Essai sur une seule cue d'abord (2.1 → Speed2), puis bouge le fader 211 : le cercle de la cue 2.1 doit changer de vitesse.
 
 ### 3. StreamDiffusionBridge dans Smode
 
