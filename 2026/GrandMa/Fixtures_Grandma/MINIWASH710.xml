@@ -76,7 +76,7 @@
         <DMXChannels>
           <DMXChannel Coarse="1" Default="800000" Geometry="Base.Yoke"><LogicalChannel Attribute="Pan"><ChannelFunction Attribute="Pan" PhysicalFrom="-270.0000" PhysicalTo="270.0000"/></LogicalChannel></DMXChannel>
           <DMXChannel Coarse="2" Default="800000" Geometry="Base.Yoke.Head"><LogicalChannel Attribute="Tilt"><ChannelFunction Attribute="Tilt" PhysicalFrom="-90.0000" PhysicalTo="90.0000"/></LogicalChannel></DMXChannel>
-          <DMXChannel Coarse="3" DefaultChannelFunction="Dimmer.Dimmer 1" Geometry="Base.Yoke.Head.Beam"><LogicalChannel Attribute="Dimmer"><ChannelFunction Attribute="Dimmer" Default="000000"/></LogicalChannel></DMXChannel>
+          <DMXChannel Coarse="3" DefaultChannelFunction="Dimmer.Dimmer 1" Geometry="Base.Yoke.Head.Beam"><LogicalChannel Attribute="Dimmer" Master="Grand"><ChannelFunction Attribute="Dimmer" Default="000000"/></LogicalChannel></DMXChannel>
           <DMXChannel Coarse="4" DefaultChannelFunction="ColorRGB_R.ColorRGB_R 1" Geometry="Base.Yoke.Head.Beam"><LogicalChannel Attribute="ColorRGB_R"><ChannelFunction Attribute="ColorRGB_R" Default="000000"/></LogicalChannel></DMXChannel>
           <DMXChannel Coarse="5" DefaultChannelFunction="ColorRGB_G.ColorRGB_G 1" Geometry="Base.Yoke.Head.Beam"><LogicalChannel Attribute="ColorRGB_G"><ChannelFunction Attribute="ColorRGB_G" Default="000000"/></LogicalChannel></DMXChannel>
           <DMXChannel Coarse="6" DefaultChannelFunction="ColorRGB_B.ColorRGB_B 1" Geometry="Base.Yoke.Head.Beam"><LogicalChannel Attribute="ColorRGB_B"><ChannelFunction Attribute="ColorRGB_B" Default="000000"/></LogicalChannel></DMXChannel>
@@ -91,7 +91,7 @@
           <DMXChannel Coarse="1" Fine="2" Default="800000" Geometry="Base.Yoke"><LogicalChannel Attribute="Pan"><ChannelFunction Attribute="Pan" PhysicalFrom="-270.0000" PhysicalTo="270.0000"/></LogicalChannel></DMXChannel>
           <DMXChannel Coarse="3" Fine="4" Default="800000" Geometry="Base.Yoke.Head"><LogicalChannel Attribute="Tilt"><ChannelFunction Attribute="Tilt" PhysicalFrom="-90.0000" PhysicalTo="90.0000"/></LogicalChannel></DMXChannel>
           <DMXChannel Coarse="5" DefaultChannelFunction="PositionMSpeed.PositionMSpeed 1" Geometry="Base.Yoke"><LogicalChannel Attribute="PositionMSpeed"><ChannelFunction Attribute="PositionMSpeed" Default="000000"/></LogicalChannel></DMXChannel>
-          <DMXChannel Coarse="6" DefaultChannelFunction="Dimmer.Dimmer 1" Geometry="Base.Yoke.Head.Beam"><LogicalChannel Attribute="Dimmer"><ChannelFunction Attribute="Dimmer" Default="000000"/></LogicalChannel></DMXChannel>
+          <DMXChannel Coarse="6" DefaultChannelFunction="Dimmer.Dimmer 1" Geometry="Base.Yoke.Head.Beam"><LogicalChannel Attribute="Dimmer" Master="Grand"><ChannelFunction Attribute="Dimmer" Default="000000"/></LogicalChannel></DMXChannel>
           <DMXChannel Coarse="7" DefaultChannelFunction="ColorRGB_R.ColorRGB_R 1" Geometry="Base.Yoke.Head.Beam"><LogicalChannel Attribute="ColorRGB_R"><ChannelFunction Attribute="ColorRGB_R" Default="000000"/></LogicalChannel></DMXChannel>
           <DMXChannel Coarse="8" DefaultChannelFunction="ColorRGB_G.ColorRGB_G 1" Geometry="Base.Yoke.Head.Beam"><LogicalChannel Attribute="ColorRGB_G"><ChannelFunction Attribute="ColorRGB_G" Default="000000"/></LogicalChannel></DMXChannel>
           <DMXChannel Coarse="9" DefaultChannelFunction="ColorRGB_B.ColorRGB_B 1" Geometry="Base.Yoke.Head.Beam"><LogicalChannel Attribute="ColorRGB_B"><ChannelFunction Attribute="ColorRGB_B" Default="000000"/></LogicalChannel></DMXChannel>
@@ -106,6 +106,7 @@
     </DMXModes>
     <Revisions>
       <Revision Text="v7 - Tilt Ti18 -90/+90 (180deg total), fixture reglée en Ti18" Date="20.07.2026 00:00:00" UserID="0"/>
+      <Revision Text="v8 - Dimmer: LogicalChannel Master=Grand (les 2 modes). Sans lui, le Grand Master n'agissait pas sur cette fixture (vu au test du 23.12.2026)." Date="23.12.2026 00:00:00" UserID="0"/>
     </Revisions>
     <Protocols>
       <RDMFixtureType>

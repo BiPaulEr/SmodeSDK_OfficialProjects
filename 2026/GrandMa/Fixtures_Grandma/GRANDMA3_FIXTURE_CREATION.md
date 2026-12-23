@@ -98,7 +98,7 @@ Base                    static body
 | Pan                       | `Base.Yoke`            | No    | `800000`    |
 | Tilt                      | `Base.Yoke.Head`       | No    | `800000`    |
 | Pan/Tilt speed            | `Base.Yoke`            | No    | `000000`    |
-| Dimmer                    | `Base.Yoke.Head.Beam`  | No    | `000000`    |
+| Dimmer (+ `Master="Grand"`) | `Base.Yoke.Head.Beam`  | No    | `000000`    |
 | Strobe                    | `Base.Yoke.Head.Beam`  | No    | `000000`    |
 | R, G, B, W                | `Base.Yoke.Head.Beam`  | No    | `000000`    |
 | Color wheel               | `Base.Yoke.Head`       | Yes   | `000000`    |
@@ -333,13 +333,20 @@ Omitting `Coarse` on any channel causes GrandMA3 to ignore it (footprint shows 1
 
 ### Standard channels (everything except Pan/Tilt)
 
+**Dimmer : `Master="Grand"` obligatoire** sur le `LogicalChannel`, dans chaque mode. Sans lui, le
+Grand Master n'agit pas sur la fixture : à 0, elle reste allumée (vu le 23/12/2026 sur MW710 et MS60,
+corrigé en MINIWASH710 v8 et MS60 v17). Le helper ci-dessous l'ajoute tout seul pour `Dimmer`.
+
 ```python
-def ch(geom, attr, snap="No", default="000000", coarse=None, fine=None):
+def ch(geom, attr, snap="No", default="000000", coarse=None, fine=None, master=None):
     c  = f' Coarse="{coarse}"' if coarse is not None else ""
     f_ = f' Fine="{fine}"'     if fine   is not None else ""
+    if master is None and attr == "Dimmer":
+        master = "Grand"
+    m  = f' Master="{master}"' if master is not None else ""
     return (
         f'<DMXChannel{c}{f_} Geometry="{geom}">'
-        f'<LogicalChannel Attribute="{attr}" Snap="{snap}">'
+        f'<LogicalChannel Attribute="{attr}" Snap="{snap}"{m}>'
         f'<ChannelFunction Attribute="{attr}" Default="{default}"/>'
         f'</LogicalChannel></DMXChannel>'
     )
