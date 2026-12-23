@@ -61,7 +61,7 @@ Le dimmer en 3 couches :
 
 | Couche | Où | Exécuteur | Rôle |
 |---|---|---|---|
-| Plancher | Dimmer des WASH à 30 % dans chaque cue de la Sequence 1 | 202 | Toujours là |
+| Plancher | Dimmer des WASH à 30 % dans chaque cue de la Sequence 1 | 202, **fader à 100 %** (à 0 % dans le show du 22/12 : le plancher n'existe pas) | Toujours là |
 | Énergie | Sequence 12 « DIMMER », **dimmer seul** (aujourd'hui sa Cue 1 contient aussi le preset Color 1, à retirer), pilotée par l'Ordonnanceur | 209 (et 212) | Monte au-dessus du plancher, ne descend jamais en dessous |
 | Manuel | Grand Master (Master 2.1) | 208 | Multiplie tout : seul moyen de descendre sous le plancher, jusqu'au noir |
 
