@@ -1,4 +1,4 @@
-# Tests à faire à la main — en suspens au 22/12/2026
+# Tests à faire à la main — en suspens au 24/12/2026
 
 Ces tests demandent du matériel, de la vraie musique ou la vraie console. Ils ne peuvent pas tourner sur ce PC aujourd'hui. Quand un test est fait, coche-le et note la date. Si quelque chose ne va pas, note ce que tu as vu : on corrige à partir de ça.
 
@@ -67,6 +67,18 @@ L'entrée audio de Smode est muette sur ce PC : l'énergie reste à 0, et aubio 
 - [ ] Après la création du device Art-Net « LEDs » : les Cubes s'allument.
 - [ ] OscSoftware sur les autres PC : régénérer les fichiers `*Ui.py`, puis vérifier les onglets.
 - [ ] Le miroir web d'OscSoftware sur téléphone, si tu t'en sers : il faut ouvrir le port 8765 du pare-feu.
+
+### 8. Depth Zones (plugin VideoToGeometry, branche `feature/depth-zones`)
+
+Mise en place : un calque avec la caméra ; dans un 2D Modifier de ce calque (Invert, par exemple), ajoute le masque **Depth Zones** dans **Masks**, puis mets la caméra dans **Depth Source → Video Source**. À côté, un calque avec un **Depth Estimation** sur la même caméra, pour voir la profondeur. Mode d'emploi : `VideoToGeometry/README.md` du dépôt des plugins.
+
+- [ ] **Caméra en direct sur le public, le DJ et la scène.** Dans la profondeur, ce qui est près de la caméra est blanc, le fond est noir. Avec **Front Level** à 100 %, seul ce qui est proche est modifié ; avec **Middle Level**, le milieu ; avec **Back Level**, le fond. Quand quelqu'un s'approche de la caméra, les zones glissent doucement, sans sauter d'un coup.
+- [ ] **Flashs sur la vraie musique.** Relie `AubioBands` : **Grave detected** → **Back Flash**, **Medium detected** → **Middle Flash**, **Aigu detected** → **Front Flash**. Chaque coup allume sa zone, qui retombe en **Decay** (300 ms par défaut). Aucune zone ne reste allumée entre les coups.
+- [ ] **Balayages dans les deux sens.** **Mode** = Sweep, relie un trigger à **Sweep**. En **Back to front**, la bande part du fond, traverse et sort par l'avant en **Sweep Duration** (1 s par défaut), puis le masque est vide. En **Front to back**, l'inverse. Un nouveau coup pendant un passage le relance depuis le début.
+- [ ] **Le contenu de l'écran comme source.** **Video Source** = une Reference vers le contenu des LED. La profondeur suit l'image affichée : pas de noir, pas de plantage.
+- [ ] **Changement de caméra 16:9 → 4:3 en direct.** Pendant que ça tourne, change de caméra (ou de résolution). L'image de profondeur prend les nouvelles proportions, Smode ne plante pas, et les zones se recalent en une ou deux secondes.
+- [ ] **10 minutes d'endurance sur DirectML.** **Engine** = GPU, **Active Engine** affiche DirectML. Laisse tourner 10 minutes avec la caméra et la musique. Smode ne gèle pas, l'écran ne passe pas au noir, **Depth / s** reste stable (environ 40 sur le PC de test) et **Inference Time** ne monte pas ; les zones ne sautent pas. En cas de gel, note l'heure et garde les logs (`%APPDATA%\Smode SDK\logs`).
+- [ ] (Si tu utilises plusieurs masques) **Une seule inférence.** Le Depth Estimation dans un `SharedElement`, et dans chaque masque une `ReferenceTextureGenerator` vers lui avec **Shared** = true. **Depth / s** et **Inference Time** ne changent pas quand tu ajoutes un masque. Avec **Shared** = false, note si **Inference Time** monte : ce serait une deuxième inférence qui partage le GPU.
 
 ## Les tests automatiques, et où ils sont
 
