@@ -78,6 +78,8 @@ Mise en place : un calque avec la caméra ; dans un 2D Modifier de ce calque (In
 - [ ] **Le contenu de l'écran comme source.** **Video Source** = une Reference vers le contenu des LED. La profondeur suit l'image affichée : pas de noir, pas de plantage.
 - [ ] **Changement de caméra 16:9 → 4:3 en direct.** Pendant que ça tourne, change de caméra (ou de résolution). L'image de profondeur prend les nouvelles proportions, Smode ne plante pas, et les zones se recalent en une ou deux secondes.
 - [ ] **10 minutes d'endurance sur DirectML.** **Engine** = GPU, **Active Engine** affiche DirectML. Laisse tourner 10 minutes avec la caméra et la musique. Smode ne gèle pas, l'écran ne passe pas au noir, **Depth / s** reste stable (environ 40 sur le PC de test) et **Inference Time** ne monte pas ; les zones ne sautent pas. En cas de gel, note l'heure et garde les logs (`%APPDATA%\Smode SDK\logs`).
+- [ ] **Sans source.** Dans l'arbre, supprime la **Depth Source** d'un masque : il affiche « Missing depth source », le modificateur n'a plus d'effet, et Smode ne plante pas.
+- [ ] **Objectif masqué ou noir complet.** Cache l'objectif de la caméra (ou passe la salle au noir). Note ce que deviennent les zones : une image presque uniforme peut être étirée en zones arbitraires (point connu, pas encore corrigé).
 - [ ] (Si tu utilises plusieurs masques) **Une seule inférence.** Le Depth Estimation dans un `SharedElement`, et dans chaque masque une `ReferenceTextureGenerator` vers lui avec **Shared** = true. **Depth / s** et **Inference Time** ne changent pas quand tu ajoutes un masque. Avec **Shared** = false, note si **Inference Time** monte : ce serait une deuxième inférence qui partage le GPU.
 
 ## Les tests automatiques, et où ils sont
