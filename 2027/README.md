@@ -211,5 +211,6 @@ Le `.content` fait foi.
 - [La fiche du modèle](../ProjetModele_Conception.md) : le but, les règles, les tests.
 - [Les références](../MainReferenceProject_README.md) : ce qui passe entre le projet et une brique.
 - [La brique laser](../LaserBrique_Conception.md) et [la brique MIDI, le Menu et les Numeros](../OrchestratorMidi_Conception.md).
+- [La chaîne couleur grandMA](../Tests/GrandMa/README.md) : comment ça marche, les deux fichiers, les erreurs, et son projet de test `Tests/GrandmaTest.project`.
 - [La carte du système](../CarteDuSysteme.md) : machines, ports, OSC, grandMA.
 - [Les tests à la main](../TestsAFaireALaMain.md).
