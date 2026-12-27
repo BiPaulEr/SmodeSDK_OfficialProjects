@@ -34,11 +34,11 @@ Les tests automatiques, eux, sont dans chaque dépôt (voir en bas).
 ### 3. StreamDiffusionBridge dans Smode
 
 - [x] Le générateur StreamDiffusion démarre le serveur Python (port 4191), l'image sort et suit l'entrée (27/12, avec Acceleration = None : TensorRT donne une image floue qui ignore le prompt).
-- [ ] **Format** (sous Seed) : Landscape 16:9, Portrait 9:16, Like the Video Source. L'image garde le nombre de pixels de 512 × 512 (16:9 = 680 × 384), elle reste nette et suit le prompt. Changer de format relance le serveur (20 à 30 s).
-- [ ] **Framing** : Fill recadre le centre de la webcam, Whole la montre entière avec des bandes noires.
-- [ ] **Flip Input / Flip Output** agissent tout de suite, sans relancer le serveur.
-- [ ] `SDBridgeTest.project` repassé sur Acceleration = None, puis sauvegardé.
-- [ ] Après ça, on fusionne les branches du dépôt des plugins dans `master` (`feature/energy-band-grandma-log` contient toutes les autres).
+- [x] **Format** (sous Seed) : Landscape 16:9, Portrait 9:16, Like the Video Source. L'image garde le nombre de pixels de 512 × 512 (16:9 = 680 × 384), elle reste nette et suit le prompt. Changer de format relance le serveur (20 à 30 s). (28/12)
+- [x] **Framing** : Fill recadre le centre de la webcam, Whole la montre entière avec des bandes noires. (28/12)
+- [x] **Flip Input / Flip Output** agissent tout de suite, sans relancer le serveur. (28/12)
+- [x] `SDBridgeTest.project` s'ouvre en Acceleration = None (28/12) : le fichier n'écrit pas l'accélération, il prend donc la nouvelle valeur par défaut.
+- [x] Fusion dans `master` du dépôt des plugins (28/12, commit 5627b62 : StreamDiffusionBridge, Depth Zones, tests e2e, builds uniformes).
 
 ## Plus tard : il faut du matériel
 
