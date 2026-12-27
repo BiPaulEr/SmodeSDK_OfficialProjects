@@ -1,0 +1,211 @@
+{
+  softwareVersion = {programName = "Smode SDK", branchName = "master", majorVersion = 15, patch = 1618, commitHash = "12b31ae16a"},
+  content = => 'Project @f7813dae-f8dc-4c0d-8cd7-58699f080baa
+  {
+    pipeline = #2
+    {
+      parameters = {defaultTarget = {"@space", -> @0997117b-5aee-4886-a868-401db2a19e04, "rootArea"}, timeBase = {p = 24}},
+      contentMaps =
+      {
+        => @0997117b-5aee-4886-a868-401db2a19e04
+        {
+          label = "Depth Zones",
+          rasterizer = {resolution = #1 {preset = "hd1080", width = 1920, height = 1080}},
+          rootArea =
+          {
+            resolution = #1 {width = 1920, height = 1080},
+            placement = => 'Parametric2dPlacement @bf05f36e-1aff-490f-98ef-c848c80f2f9b
+            {
+              scale = => 'SizePlacement2dScale @7f2f20d7-6648-46c2-b938-8410ac206b6e {size = {width = 1.0, height = 1.0, ratio = 1.}}
+            }
+          }
+        }
+      },
+      outputs =
+      {
+        => @374436ee-868b-4027-ac15-fbf6bdc43c98
+        {
+          source = {"@space", -> @0997117b-5aee-4886-a868-401db2a19e04, "rootArea"},
+          outputDevice = {factory = "Remote Video Output", deviceName = "MainVideoOutput"}
+        }
+      }
+    },
+    masterScene =
+    {
+      tools =
+      {
+        => 'SharedElement(TextureGenerator) @856b89ad-d7f5-4db0-b382-d81f7ac37e95
+        {
+          label = "Depth Estimation (shared)",
+          expose = false,
+          content = => 'DepthTextureGenerator @a0552aa4-dfc7-425d-9122-9d265a8ed81e
+          {
+            extractor = => 'Parametric2dPlacement @131010ef-7c8f-4c74-bcaa-ddfc6480c334
+            {
+              scale = => 'SizePlacement2dScale @f2a2200d-9316-4959-a7e2-e5bd19f4ab5d {size = {width = 1.0, height = 1.0, ratio = 1.}}
+            },
+            generator = => 'VideoInputTextureGenerator @de94abcd-3f80-4ca1-9236-ec773e31bde2 #1
+            {
+              extractor = => 'Parametric2dPlacement @6aa66695-409f-4512-b58c-9cd9e51ec3f6
+              {
+                scale = => 'SizePlacement2dScale @79c37590-0e38-4dcf-9df6-e8ee4dfd0c68 {size = {width = 1.0, height = 1.0, ratio = 1.}}
+              },
+              device = {factory = "Remote Video Input", deviceName = "Video Input 1"}
+            }
+          }
+        }
+      },
+      layers =
+      {
+        => 'TextureLayer @b630e6d6-7862-4b31-9741-091e3a807244
+        {
+          label = "Depth (view)",
+          generator = => 'ReferenceTextureGenerator @dfb38406-2710-4b73-a101-f3f8b97d9eda
+          {
+            extractor = => 'Parametric2dPlacement @0142acb2-4f5a-4311-9640-a95197695842
+            {
+              scale = => 'SizePlacement2dScale @d037f686-6dab-4086-a0bd-5d96572f5e03 {size = {width = 1.0, height = 1.0, ratio = 1.}}
+            },
+            referencer = {shared = true, address = {elementPointer = {"@space", -> @856b89ad-d7f5-4db0-b382-d81f7ac37e95, "content"}}}
+          },
+          renderer = => 'SingleTextureRenderer @4ebf8d3f-9649-4e1e-9aa1-0eea0381ef93
+          {
+            placement = => 'Parametric2dPlacement @4a04bf76-f104-4835-8355-d267c8163770
+            {
+              position = {x = -0.25, y = 0.25},
+              scale = => 'SizePlacement2dScale @07781bc5-2369-4897-a0d0-e0cf08383c36 {size = {width = 0.5, height = 0.5, ratio = 1.}}
+            },
+            target = {"@space", -> @0997117b-5aee-4886-a868-401db2a19e04, "rootArea"}
+          }
+        },
+        => 'TextureLayer @9b6aa429-d8a6-4c17-b96d-1087a97f4389
+        {
+          label = "Back zone (Invert)",
+          generator = => 'VideoInputTextureGenerator @63719715-a436-4939-9e30-2ed79bd9a59c #1
+          {
+            extractor = => 'Parametric2dPlacement @a2aa1807-c6ae-4787-a781-be3de2c56248
+            {
+              scale = => 'SizePlacement2dScale @2a6faed7-4d3f-4378-802f-224598828d8b {size = {width = 1.0, height = 1.0, ratio = 1.}}
+            },
+            device = {factory = "Remote Video Input", deviceName = "Video Input 1"}
+          },
+          modifiers =
+          {
+            => 'InvertTextureModifier @0deee5e0-51b5-47cc-973c-e114916ab403
+            {
+              masks =
+              {
+                => 'DepthZoneMask @4713dcc9-a250-44f6-9318-55a87921e41a
+                {
+                  generator = => 'ReferenceTextureGenerator @9ba55746-b5b0-4640-961b-501ede6b7562
+                  {
+                    extractor = => 'Parametric2dPlacement @6ee26b87-69a4-4864-9839-44ff9c42c214
+                    {
+                      scale = => 'SizePlacement2dScale @76037f69-d18b-44e3-8337-20a3b29e37d7 {size = {width = 1.0, height = 1.0, ratio = 1.}}
+                    },
+                    referencer = {shared = true, address = {elementPointer = {"@space", -> @856b89ad-d7f5-4db0-b382-d81f7ac37e95, "content"}}}
+                  },
+                  backLevel = 1.
+                }
+              }
+            }
+          },
+          renderer = => 'SingleTextureRenderer @ea24bcf1-6b94-4ebd-9b07-74da2d461596
+          {
+            placement = => 'Parametric2dPlacement @265f9abd-ad36-4ce2-96d0-b8b904cf8233
+            {
+              position = {x = 0.25, y = 0.25},
+              scale = => 'SizePlacement2dScale @36052e9e-248e-438b-8dad-c6b3f75286fd {size = {width = 0.5, height = 0.5, ratio = 1.}}
+            },
+            target = {"@space", -> @0997117b-5aee-4886-a868-401db2a19e04, "rootArea"}
+          }
+        },
+        => 'TextureLayer @e2c6b199-db7e-4124-a38d-59386950ca62
+        {
+          label = "Middle zone (Invert)",
+          generator = => 'VideoInputTextureGenerator @fc13b716-31fa-4f2d-b525-7bb0c7affd0e #1
+          {
+            extractor = => 'Parametric2dPlacement @1710adf1-98e0-4b89-bd2e-b2155d22e0a9
+            {
+              scale = => 'SizePlacement2dScale @e17d4a67-abfd-4ad6-bee5-281f68e10abc {size = {width = 1.0, height = 1.0, ratio = 1.}}
+            },
+            device = {factory = "Remote Video Input", deviceName = "Video Input 1"}
+          },
+          modifiers =
+          {
+            => 'InvertTextureModifier @d70d4202-e5e3-4d5d-b0a4-660719af5ba1
+            {
+              masks =
+              {
+                => 'DepthZoneMask @2966a93d-f237-4c14-a05c-0452b7cb439f
+                {
+                  generator = => 'ReferenceTextureGenerator @b3b7fc04-db94-4009-b912-01f77b63d783
+                  {
+                    extractor = => 'Parametric2dPlacement @f97800b4-2573-4593-9ddb-856bd6d763ff
+                    {
+                      scale = => 'SizePlacement2dScale @790b588d-d1d8-4904-ab96-3e0cc39d5cfc {size = {width = 1.0, height = 1.0, ratio = 1.}}
+                    },
+                    referencer = {shared = true, address = {elementPointer = {"@space", -> @856b89ad-d7f5-4db0-b382-d81f7ac37e95, "content"}}}
+                  },
+                  middleLevel = 1.
+                }
+              }
+            }
+          },
+          renderer = => 'SingleTextureRenderer @e26ddb1b-c75d-4497-92b2-de5d8654afb2
+          {
+            placement = => 'Parametric2dPlacement @a4ccc038-d763-4927-8774-bb08951dc77b
+            {
+              position = {x = -0.25, y = -0.25},
+              scale = => 'SizePlacement2dScale @b94b6c61-03eb-49a0-9f9f-9418af965076 {size = {width = 0.5, height = 0.5, ratio = 1.}}
+            },
+            target = {"@space", -> @0997117b-5aee-4886-a868-401db2a19e04, "rootArea"}
+          }
+        },
+        => 'TextureLayer @fd32d6b9-3827-4810-930d-c2069507f926
+        {
+          label = "Front zone (Invert)",
+          generator = => 'VideoInputTextureGenerator @9a5055c8-a69a-4b68-9aa0-5ff594f20166 #1
+          {
+            extractor = => 'Parametric2dPlacement @5ffecf3c-35e0-446e-b78e-bf8190da5c89
+            {
+              scale = => 'SizePlacement2dScale @8af40657-1b13-4ebb-a99f-fd7b4c6ded0e {size = {width = 1.0, height = 1.0, ratio = 1.}}
+            },
+            device = {factory = "Remote Video Input", deviceName = "Video Input 1"}
+          },
+          modifiers =
+          {
+            => 'InvertTextureModifier @7689144a-d241-4ca2-9db5-dbef9edfb84f
+            {
+              masks =
+              {
+                => 'DepthZoneMask @9e3393c7-980f-4221-8027-e4efaae868e7
+                {
+                  generator = => 'ReferenceTextureGenerator @890c5015-a4b7-4afd-9ddd-4afff8bc1cbe
+                  {
+                    extractor = => 'Parametric2dPlacement @bcbf28d5-737d-4d45-b560-301ee2864823
+                    {
+                      scale = => 'SizePlacement2dScale @502fcd70-d97f-4635-8db6-a90112cb11f6 {size = {width = 1.0, height = 1.0, ratio = 1.}}
+                    },
+                    referencer = {shared = true, address = {elementPointer = {"@space", -> @856b89ad-d7f5-4db0-b382-d81f7ac37e95, "content"}}}
+                  },
+                  frontLevel = 1.
+                }
+              }
+            }
+          },
+          renderer = => 'SingleTextureRenderer @a93150a7-61bc-437c-973d-a122d1cba87b
+          {
+            placement = => 'Parametric2dPlacement @5495b2cc-307f-41cd-9e55-0038e58ef2e6
+            {
+              position = {x = 0.25, y = -0.25},
+              scale = => 'SizePlacement2dScale @9a12729a-06c7-4654-ad01-5b5cc82d66e2 {size = {width = 0.5, height = 0.5, ratio = 1.}}
+            },
+            target = {"@space", -> @0997117b-5aee-4886-a868-401db2a19e04, "rootArea"}
+          }
+        }
+      }
+    }
+  },
+  uiState = void
+}

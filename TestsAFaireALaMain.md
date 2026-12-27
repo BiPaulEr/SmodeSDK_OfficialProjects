@@ -33,8 +33,12 @@ Les tests automatiques, eux, sont dans chaque dépôt (voir en bas).
 
 ### 3. StreamDiffusionBridge dans Smode
 
-- [ ] Le générateur StreamDiffusion démarre le serveur Python (port 4191), l'image sort et suit l'entrée.
-- [ ] Après ça, on fusionne les branches `feature/streamdiffusion-bridge` et `feature/e2e-tests` du dépôt des plugins.
+- [x] Le générateur StreamDiffusion démarre le serveur Python (port 4191), l'image sort et suit l'entrée (27/12, avec Acceleration = None : TensorRT donne une image floue qui ignore le prompt).
+- [ ] **Format** (sous Seed) : Landscape 16:9, Portrait 9:16, Like the Video Source. L'image garde le nombre de pixels de 512 × 512 (16:9 = 680 × 384), elle reste nette et suit le prompt. Changer de format relance le serveur (20 à 30 s).
+- [ ] **Framing** : Fill recadre le centre de la webcam, Whole la montre entière avec des bandes noires.
+- [ ] **Flip Input / Flip Output** agissent tout de suite, sans relancer le serveur.
+- [ ] `SDBridgeTest.project` repassé sur Acceleration = None, puis sauvegardé.
+- [ ] Après ça, on fusionne les branches du dépôt des plugins dans `master` (`feature/energy-band-grandma-log` contient toutes les autres).
 
 ## Plus tard : il faut du matériel
 
@@ -68,9 +72,11 @@ L'entrée audio de Smode est muette sur ce PC : l'énergie reste à 0, et aubio 
 - [ ] OscSoftware sur les autres PC : régénérer les fichiers `*Ui.py`, puis vérifier les onglets.
 - [ ] Le miroir web d'OscSoftware sur téléphone, si tu t'en sers : il faut ouvrir le port 8765 du pare-feu.
 
-### 8. Depth Zones (plugin VideoToGeometry, branche `feature/depth-zones`)
+### 8. Depth Zones (plugin VideoToGeometry, branche `feature/energy-band-grandma-log`)
 
-Mise en place : un calque avec la caméra ; dans un 2D Modifier de ce calque (Invert, par exemple), ajoute le masque **Depth Zones** dans **Masks**, puis mets la caméra dans **Depth Source → Video Source**. À côté, un calque avec un **Depth Estimation** sur la même caméra, pour voir la profondeur. Mode d'emploi : `VideoToGeometry/README.md` du dépôt des plugins.
+Projet prêt : `Tests/DepthZonesTest.project`. Une seule **Depth Estimation**, dans un `SharedElement` à la racine, lit la caméra. Quatre quarts d'écran la référencent : la profondeur, puis la caméra inversée sur le fond, sur le milieu et sur le devant (un masque **Depth Zones** par zone, son niveau à 100 %). Un masque = un effet : pour trois effets, trois masques, qui référencent tous la même Depth Estimation. Mode d'emploi : `VideoToGeometry/README.md` du dépôt des plugins.
+
+- [x] Les zones marchent avec la caméra chez toi (27/12, DirectML, 16 profondeurs/s, 55 ms par image).
 
 - [ ] **Caméra en direct sur le public, le DJ et la scène.** Dans la profondeur, ce qui est près de la caméra est blanc, le fond est noir. Avec **Front Level** à 100 %, seul ce qui est proche est modifié ; avec **Middle Level**, le milieu ; avec **Back Level**, le fond. Quand quelqu'un s'approche de la caméra, les zones glissent doucement, sans sauter d'un coup.
 - [ ] **Flashs sur la vraie musique.** Relie `AubioBands` : **Grave detected** → **Back Flash**, **Medium detected** → **Middle Flash**, **Aigu detected** → **Front Flash**. Chaque coup allume sa zone, qui retombe en **Decay** (300 ms par défaut). Aucune zone ne reste allumée entre les coups.
