@@ -20,20 +20,25 @@ Résumé par lieu :
 
 ## A. Depth Zones, chez toi (caméra du PC)
 
-Projet : `Tests/DepthZonesTest.project`. En haut à gauche, la profondeur. En haut à droite, la caméra inversée sur le fond. En bas à gauche, sur le milieu. En bas à droite, sur le devant. Une seule **Depth Estimation**, dans l'outil « Depth Estimation (shared) » à la racine, sert aux trois masques.
+A1 à A12 validés le 28/12, avant le changement du jour : les Flash et Decay sont retirés, et le Sweep est maintenant une position 0-100 % (A13 à A15, à tester après la nouvelle DLL).
 
-- [ ] **A1. Le projet s'affiche.** Les 4 quarts sont visibles. Le quart « profondeur » est gris : proche = blanc, loin = noir.
-- [ ] **A2. Une seule inférence.** Sélectionne « Depth Estimation (shared) » : **Depth / s** et **Inference Time** ont les mêmes valeurs qu'avec un seul masque (environ 16/s et 55 ms chez toi le 27/12).
-- [ ] **A3. Chaque zone au bon endroit.** Approche ta main de la caméra : elle s'inverse dans le quart « devant », pas dans les autres. Recule : tu passes dans « milieu », puis le mur est dans « fond ».
-- [ ] **A4. Pas de saut.** Quand tu avances ou recules lentement, les zones glissent doucement, sans clignoter.
-- [ ] **A5. Flash.** Dans un masque, remets son Level à 0, puis clique sur son **Flash** (Back, Middle ou Front Flash) : la zone s'allume à 100 % et s'éteint en **Decay** (300 ms par défaut).
-- [ ] **A6. Balayage fond → avant.** Dans un masque : **Mode** = Sweep, **Direction** = Back to front, puis clique sur **Sweep**. Une bande part du fond, traverse et sort par l'avant en **Sweep Duration** (1 s), puis le masque est vide.
-- [ ] **A7. Balayage avant → fond.** Pareil avec **Direction** = Front to back. Un nouveau clic pendant un passage le relance depuis le début.
-- [ ] **A8. Sans source.** Supprime la **Depth Source** d'un masque dans l'arbre : il affiche « Missing depth source », son quart n'est plus inversé, Smode ne plante pas. (Annule ensuite avec Ctrl+Z, ou ne sauvegarde pas.)
-- [ ] **A9. Changement de caméra en direct.** Pendant que ça tourne, change la résolution ou les proportions de la caméra (16:9 → 4:3). La profondeur prend les nouvelles proportions, Smode ne plante pas, les zones se recalent en une ou deux secondes.
-- [ ] **A10. Objectif caché.** Mets la main sur l'objectif, ou éteins la lumière. Note ce que font les zones : une image presque uniforme peut être découpée en zones au hasard (point connu, pas encore corrigé).
-- [ ] **A11. 10 minutes d'endurance.** Laisse tourner 10 minutes (**Engine** = GPU, **Active Engine** = DirectML). Pas de gel, pas d'écran noir, **Depth / s** stable, **Inference Time** qui ne monte pas. En cas de gel : note l'heure, garde les logs.
-- [ ] **A12. L'écran comme source.** Dans « Depth Estimation (shared) », remplace la **Video Source** par une Reference vers une vidéo ou une compo. La profondeur suit l'image : pas de noir, pas de plantage. (Ne sauvegarde pas ce changement.)
+Projet : `Tests/DepthZonesTest.project` (positions corrigées par toi le 28/12). En haut à gauche, la profondeur. En haut à droite, la caméra inversée sur le devant. En bas à gauche, sur le fond. En bas à droite, sur le milieu. Une seule **Depth Estimation**, dans l'outil « Depth Estimation (shared) » à la racine, sert aux trois masques.
+
+- [x] **A1. Le projet s'affiche.** Les 4 quarts sont visibles. Le quart « profondeur » est gris : proche = blanc, loin = noir. (28/12)
+- [x] **A2. Une seule inférence.** Sélectionne « Depth Estimation (shared) » : **Depth / s** et **Inference Time** ont les mêmes valeurs qu'avec un seul masque (environ 16/s et 55 ms chez toi le 27/12). (28/12)
+- [x] **A3. Chaque zone au bon endroit.** Approche ta main de la caméra : elle s'inverse dans le quart « devant », pas dans les autres. Recule : tu passes dans « milieu », puis le mur est dans « fond ». (28/12)
+- [x] **A4. Pas de saut.** Quand tu avances ou recules lentement, les zones glissent doucement, sans clignoter. (28/12)
+- [x] **A5. Flash (retiré depuis).** Dans un masque, remets son Level à 0, puis clique sur son **Flash** (Back, Middle ou Front Flash) : la zone s'allume à 100 % et s'éteint en **Decay** (300 ms par défaut). (28/12)
+- [x] **A6. Balayage fond → avant (ancien trigger).** Dans un masque : **Mode** = Sweep, **Direction** = Back to front, puis clique sur **Sweep**. Une bande part du fond, traverse et sort par l'avant en **Sweep Duration** (1 s), puis le masque est vide. (28/12)
+- [x] **A7. Balayage avant → fond (ancien trigger).** Pareil avec **Direction** = Front to back. Un nouveau clic pendant un passage le relance depuis le début. (28/12)
+- [x] **A8. Sans source.** Supprime la **Depth Source** d'un masque dans l'arbre : il affiche « Missing depth source », son quart n'est plus inversé, Smode ne plante pas. (Annule ensuite avec Ctrl+Z, ou ne sauvegarde pas.) (28/12)
+- [x] **A9. Changement de caméra en direct.** Pendant que ça tourne, change la résolution ou les proportions de la caméra (16:9 → 4:3). La profondeur prend les nouvelles proportions, Smode ne plante pas, les zones se recalent en une ou deux secondes. (28/12)
+- [x] **A10. Objectif caché.** Mets la main sur l'objectif, ou éteins la lumière. Note ce que font les zones : une image presque uniforme peut être découpée en zones au hasard (point connu, pas encore corrigé). (28/12)
+- [x] **A11. 10 minutes d'endurance.** Laisse tourner 10 minutes (**Engine** = GPU, **Active Engine** = DirectML). Pas de gel, pas d'écran noir, **Depth / s** stable, **Inference Time** qui ne monte pas. En cas de gel : note l'heure, garde les logs. (28/12)
+- [x] **A12. L'écran comme source.** Dans « Depth Estimation (shared) », remplace la **Video Source** par une Reference vers une vidéo ou une compo. La profondeur suit l'image : pas de noir, pas de plantage. (Ne sauvegarde pas ce changement.) (28/12)
+- [ ] **A13. Sweep Position à la main.** Dans un masque : **Mode** = Sweep, puis fais glisser **Sweep Position** de 0 à 100 %. À 0 % et à 100 %, rien n'est inversé ; entre les deux, la bande traverse du fond vers l'avant (**Direction** = Back to front), ou l'inverse.
+- [ ] **A14. Sweep calé sur le tempo.** Relie **Sweep Position** à **Grave phase** (ou **Beat phase**) d'`AubioBands` : la bande traverse une fois par cycle, sans saut visible quand la rampe repart de 0.
+- [ ] **A15. Plus de Flash.** Les masques n'ont plus Back/Middle/Front Flash ni Decay, ni Sweep Duration ; ton projet de test s'ouvre sans « Unknown variable ».
 
 ## B. Projets à ouvrir et réenregistrer dans Smode (chez toi)
 
@@ -122,8 +127,8 @@ Le potard Menu est le **CC 11 de la Pocket** (device « Pocket Control ») : 5 z
 ## J. Depth Zones au show
 
 - [ ] **J1. Caméra sur le public, le DJ et la scène.** Avec **Front Level** à 100 %, seul ce qui est proche de la caméra change ; **Middle Level**, le milieu ; **Back Level**, le fond.
-- [ ] **J2. Flashs sur la musique.** Relie `AubioBands` : **Grave detected** → **Back Flash**, **Medium detected** → **Middle Flash**, **Aigu detected** → **Front Flash**. Chaque coup allume sa zone, qui retombe ; aucune zone ne reste allumée entre les coups.
-- [ ] **J3. Balayage sur un changement de section.** Relie un trigger (section change, ou un coup de grave) à **Sweep** : la bande traverse la salle à chaque déclenchement.
+- [ ] **J2. Les zones sur la musique.** Relie `AubioBands` : **Grave pulse** → **Back Level**, **Medium pulse** → **Middle Level**, **Aigu pulse** → **Front Level**. Chaque zone respire avec sa bande ; aucune ne reste allumée dans les silences.
+- [ ] **J3. Balayages calés sur la musique.** Un masque par effet, chacun avec sa **Sweep Position** reliée à sa propre rampe (**Grave phase**, **Aigu phase**, **Beat phase** ou **Bar phase**) : chaque bande traverse la salle à son rythme.
 - [ ] **J4. L'écran LED comme source.** **Video Source** = une Reference vers le contenu des LED : la profondeur suit l'image affichée.
 
 ## K. Réponses que j'attends de toi

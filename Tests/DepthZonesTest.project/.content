@@ -1,211 +1,3366 @@
+
 {
-  softwareVersion = {programName = "Smode SDK", branchName = "master", majorVersion = 15, patch = 1618, commitHash = "12b31ae16a"},
-  content = => 'Project @f7813dae-f8dc-4c0d-8cd7-58699f080baa
+  softwareVersion = {programName = "Smode SDK", branchName = "master", majorVersion = 15, patch = 1618, commitHash = "12b31ae16a"}, 
+  content = => 'Project @f7813dae-f8dc-4c0d-8cd7-58699f080baa 
   {
-    pipeline = #2
+    pipeline = #2 
     {
-      parameters = {defaultTarget = {"@space", -> @0997117b-5aee-4886-a868-401db2a19e04, "rootArea"}, timeBase = {p = 24}},
-      contentMaps =
+      parameters = {defaultTarget = {"@space", -> @0997117b-5aee-4886-a868-401db2a19e04, "rootArea"}, timeBase = {p = 24}}, 
+      contentMaps = 
       {
-        => @0997117b-5aee-4886-a868-401db2a19e04
+        => @0997117b-5aee-4886-a868-401db2a19e04 
         {
-          label = "Depth Zones",
-          rasterizer = {resolution = #1 {preset = "hd1080", width = 1920, height = 1080}},
-          rootArea =
+          label = "Depth Zones", 
+          placement = {position = {enabled = true, value = {x = 0.960000038147, y = 0.540000021458}}}, 
+          rasterizer = {resolution = #1 {preset = "hd1080", width = 1920, height = 1080}}, 
+          rootArea = 
           {
-            resolution = #1 {width = 1920, height = 1080},
-            placement = => 'Parametric2dPlacement @bf05f36e-1aff-490f-98ef-c848c80f2f9b
+            resolution = #1 {width = 1920, height = 1080}, 
+            placement = => 'Parametric2dPlacement @bf05f36e-1aff-490f-98ef-c848c80f2f9b 
             {
-              scale = => 'SizePlacement2dScale @7f2f20d7-6648-46c2-b938-8410ac206b6e {size = {width = 1.0, height = 1.0, ratio = 1.}}
+              scale = => 'SizePlacement2dScale @7f2f20d7-6648-46c2-b938-8410ac206b6e {size = {width = 1., height = 1., ratio = 1.}}
+            }
+          }, 
+          signalMonitor = 
+          {
+            testPattern = => 'TestPatternTextureGenerator @000a7e84-783d-4541-a8e1-e7ffe9642c4b #1 
+            {
+              resolutionText = {enabled = true}, 
+              horizontalBar = {enabled = true}, 
+              verticalBar = {enabled = true}
             }
           }
         }
-      },
-      outputs =
+      }, 
+      outputs = 
       {
-        => @374436ee-868b-4027-ac15-fbf6bdc43c98
+        => @374436ee-868b-4027-ac15-fbf6bdc43c98 
         {
-          source = {"@space", -> @0997117b-5aee-4886-a868-401db2a19e04, "rootArea"},
+          source = {"@space", -> @0997117b-5aee-4886-a868-401db2a19e04, "rootArea"}, 
           outputDevice = {factory = "Remote Video Output", deviceName = "MainVideoOutput"}
         }
       }
-    },
-    masterScene =
+    }, 
+    masterScene = 
     {
-      tools =
+      tools = 
       {
-        => 'SharedElement(TextureGenerator) @856b89ad-d7f5-4db0-b382-d81f7ac37e95
+        => 'SharedElement(TextureGenerator) @856b89ad-d7f5-4db0-b382-d81f7ac37e95 
         {
-          label = "Depth Estimation (shared)",
-          expose = false,
-          content = => 'DepthTextureGenerator @a0552aa4-dfc7-425d-9122-9d265a8ed81e
+          label = "Depth Estimation (shared)", 
+          expose = false, 
+          content = => 'DepthTextureGenerator @a0552aa4-dfc7-425d-9122-9d265a8ed81e 
           {
-            extractor = => 'Parametric2dPlacement @131010ef-7c8f-4c74-bcaa-ddfc6480c334
+            extractor = => 'Parametric2dPlacement @131010ef-7c8f-4c74-bcaa-ddfc6480c334 
             {
-              scale = => 'SizePlacement2dScale @f2a2200d-9316-4959-a7e2-e5bd19f4ab5d {size = {width = 1.0, height = 1.0, ratio = 1.}}
-            },
-            generator = => 'VideoInputTextureGenerator @de94abcd-3f80-4ca1-9236-ec773e31bde2 #1
+              scale = => 'SizePlacement2dScale @f2a2200d-9316-4959-a7e2-e5bd19f4ab5d {size = {width = 1., height = 1., ratio = 1.}}
+            }, 
+            generator = => 'VideoInputTextureGenerator @de94abcd-3f80-4ca1-9236-ec773e31bde2 #1 
             {
-              extractor = => 'Parametric2dPlacement @6aa66695-409f-4512-b58c-9cd9e51ec3f6
+              extractor = => 'Parametric2dPlacement @6aa66695-409f-4512-b58c-9cd9e51ec3f6 
               {
-                scale = => 'SizePlacement2dScale @79c37590-0e38-4dcf-9df6-e8ee4dfd0c68 {size = {width = 1.0, height = 1.0, ratio = 1.}}
-              },
-              device = {factory = "Remote Video Input", deviceName = "Video Input 1"}
+                scale = => 'SizePlacement2dScale @79c37590-0e38-4dcf-9df6-e8ee4dfd0c68 {size = {width = 1., height = 1., ratio = 1.}}
+              }, 
+              device = {factory = "Remote Video Input"}
             }
           }
         }
-      },
-      layers =
+      }, 
+      layers = 
       {
-        => 'TextureLayer @b630e6d6-7862-4b31-9741-091e3a807244
+        => 'TextureLayer @b630e6d6-7862-4b31-9741-091e3a807244 
         {
-          label = "Depth (view)",
-          generator = => 'ReferenceTextureGenerator @dfb38406-2710-4b73-a101-f3f8b97d9eda
+          label = "Depth (view)", 
+          generator = => 'ReferenceTextureGenerator @dfb38406-2710-4b73-a101-f3f8b97d9eda 
           {
-            extractor = => 'Parametric2dPlacement @0142acb2-4f5a-4311-9640-a95197695842
+            extractor = => 'Parametric2dPlacement @0142acb2-4f5a-4311-9640-a95197695842 
             {
-              scale = => 'SizePlacement2dScale @d037f686-6dab-4086-a0bd-5d96572f5e03 {size = {width = 1.0, height = 1.0, ratio = 1.}}
-            },
+              scale = => 'SizePlacement2dScale @d037f686-6dab-4086-a0bd-5d96572f5e03 {size = {width = 1., height = 1., ratio = 1.}}
+            }, 
             referencer = {shared = true, address = {elementPointer = {"@space", -> @856b89ad-d7f5-4db0-b382-d81f7ac37e95, "content"}}}
-          },
-          renderer = => 'SingleTextureRenderer @4ebf8d3f-9649-4e1e-9aa1-0eea0381ef93
+          }, 
+          renderer = => 'SingleTextureRenderer @4ebf8d3f-9649-4e1e-9aa1-0eea0381ef93 
           {
-            placement = => 'Parametric2dPlacement @4a04bf76-f104-4835-8355-d267c8163770
+            placement = => 'Parametric2dPlacement @4a04bf76-f104-4835-8355-d267c8163770 
             {
-              position = {x = -0.25, y = 0.25},
+              position = {x = 0.25, y = 0.25}, 
               scale = => 'SizePlacement2dScale @07781bc5-2369-4897-a0d0-e0cf08383c36 {size = {width = 0.5, height = 0.5, ratio = 1.}}
-            },
+            }, 
             target = {"@space", -> @0997117b-5aee-4886-a868-401db2a19e04, "rootArea"}
           }
-        },
-        => 'TextureLayer @9b6aa429-d8a6-4c17-b96d-1087a97f4389
+        }, 
+        => 'TextureLayer @9b6aa429-d8a6-4c17-b96d-1087a97f4389 
         {
-          label = "Back zone (Invert)",
-          generator = => 'VideoInputTextureGenerator @63719715-a436-4939-9e30-2ed79bd9a59c #1
+          label = "Back zone (Invert)", 
+          generator = => 'VideoInputTextureGenerator @63719715-a436-4939-9e30-2ed79bd9a59c #1 
           {
-            extractor = => 'Parametric2dPlacement @a2aa1807-c6ae-4787-a781-be3de2c56248
+            modifiers = 
             {
-              scale = => 'SizePlacement2dScale @2a6faed7-4d3f-4378-802f-224598828d8b {size = {width = 1.0, height = 1.0, ratio = 1.}}
-            },
-            device = {factory = "Remote Video Input", deviceName = "Video Input 1"}
-          },
-          modifiers =
-          {
-            => 'InvertTextureModifier @0deee5e0-51b5-47cc-973c-e114916ab403
-            {
-              masks =
+              => 'InvertTextureModifier @0deee5e0-51b5-47cc-973c-e114916ab403 
               {
-                => 'DepthZoneMask @4713dcc9-a250-44f6-9318-55a87921e41a
+                masks = 
                 {
-                  generator = => 'ReferenceTextureGenerator @9ba55746-b5b0-4640-961b-501ede6b7562
+                  => 'DepthZoneMask @4713dcc9-a250-44f6-9318-55a87921e41a 
                   {
-                    extractor = => 'Parametric2dPlacement @6ee26b87-69a4-4864-9839-44ff9c42c214
+                    generator = => 'ReferenceTextureGenerator @9ba55746-b5b0-4640-961b-501ede6b7562 
                     {
-                      scale = => 'SizePlacement2dScale @76037f69-d18b-44e3-8337-20a3b29e37d7 {size = {width = 1.0, height = 1.0, ratio = 1.}}
-                    },
-                    referencer = {shared = true, address = {elementPointer = {"@space", -> @856b89ad-d7f5-4db0-b382-d81f7ac37e95, "content"}}}
-                  },
-                  backLevel = 1.
+                      extractor = => 'Parametric2dPlacement @6ee26b87-69a4-4864-9839-44ff9c42c214 
+                      {
+                        scale = => 'SizePlacement2dScale @76037f69-d18b-44e3-8337-20a3b29e37d7 
+                        {
+                          size = {width = 1., height = 1., ratio = 1.}
+                        }
+                      }, 
+                      referencer = 
+                      {
+                        shared = true, 
+                        address = {elementPointer = {"@space", -> @856b89ad-d7f5-4db0-b382-d81f7ac37e95, "content"}}
+                      }
+                    }, 
+                    backLevel = 1.
+                  }
                 }
               }
-            }
-          },
-          renderer = => 'SingleTextureRenderer @ea24bcf1-6b94-4ebd-9b07-74da2d461596
-          {
-            placement = => 'Parametric2dPlacement @265f9abd-ad36-4ce2-96d0-b8b904cf8233
+            }, 
+            extractor = => 'Parametric2dPlacement @a2aa1807-c6ae-4787-a781-be3de2c56248 
             {
-              position = {x = 0.25, y = 0.25},
+              scale = => 'SizePlacement2dScale @2a6faed7-4d3f-4378-802f-224598828d8b {size = {width = 1., height = 1., ratio = 1.}}
+            }, 
+            device = {factory = "Remote Video Input"}
+          }, 
+          renderer = => 'SingleTextureRenderer @ea24bcf1-6b94-4ebd-9b07-74da2d461596 
+          {
+            placement = => 'Parametric2dPlacement @265f9abd-ad36-4ce2-96d0-b8b904cf8233 
+            {
+              position = {x = 0.25, y = 0.75}, 
               scale = => 'SizePlacement2dScale @36052e9e-248e-438b-8dad-c6b3f75286fd {size = {width = 0.5, height = 0.5, ratio = 1.}}
-            },
+            }, 
             target = {"@space", -> @0997117b-5aee-4886-a868-401db2a19e04, "rootArea"}
           }
-        },
-        => 'TextureLayer @e2c6b199-db7e-4124-a38d-59386950ca62
+        }, 
+        => 'TextureLayer @e2c6b199-db7e-4124-a38d-59386950ca62 
         {
-          label = "Middle zone (Invert)",
-          generator = => 'VideoInputTextureGenerator @fc13b716-31fa-4f2d-b525-7bb0c7affd0e #1
+          label = "Middle zone (Invert)", 
+          generator = => 'VideoInputTextureGenerator @fc13b716-31fa-4f2d-b525-7bb0c7affd0e #1 
           {
-            extractor = => 'Parametric2dPlacement @1710adf1-98e0-4b89-bd2e-b2155d22e0a9
+            modifiers = 
             {
-              scale = => 'SizePlacement2dScale @e17d4a67-abfd-4ad6-bee5-281f68e10abc {size = {width = 1.0, height = 1.0, ratio = 1.}}
-            },
-            device = {factory = "Remote Video Input", deviceName = "Video Input 1"}
-          },
-          modifiers =
-          {
-            => 'InvertTextureModifier @d70d4202-e5e3-4d5d-b0a4-660719af5ba1
-            {
-              masks =
+              => 'InvertTextureModifier @d70d4202-e5e3-4d5d-b0a4-660719af5ba1 
               {
-                => 'DepthZoneMask @2966a93d-f237-4c14-a05c-0452b7cb439f
+                masks = 
                 {
-                  generator = => 'ReferenceTextureGenerator @b3b7fc04-db94-4009-b912-01f77b63d783
+                  => 'DepthZoneMask @2966a93d-f237-4c14-a05c-0452b7cb439f 
                   {
-                    extractor = => 'Parametric2dPlacement @f97800b4-2573-4593-9ddb-856bd6d763ff
+                    generator = => 'ReferenceTextureGenerator @b3b7fc04-db94-4009-b912-01f77b63d783 
                     {
-                      scale = => 'SizePlacement2dScale @790b588d-d1d8-4904-ab96-3e0cc39d5cfc {size = {width = 1.0, height = 1.0, ratio = 1.}}
-                    },
-                    referencer = {shared = true, address = {elementPointer = {"@space", -> @856b89ad-d7f5-4db0-b382-d81f7ac37e95, "content"}}}
-                  },
-                  middleLevel = 1.
+                      extractor = => 'Parametric2dPlacement @f97800b4-2573-4593-9ddb-856bd6d763ff 
+                      {
+                        scale = => 'SizePlacement2dScale @790b588d-d1d8-4904-ab96-3e0cc39d5cfc 
+                        {
+                          size = {width = 1., height = 1., ratio = 1.}
+                        }
+                      }, 
+                      referencer = 
+                      {
+                        shared = true, 
+                        address = {elementPointer = {"@space", -> @856b89ad-d7f5-4db0-b382-d81f7ac37e95, "content"}}
+                      }
+                    }, 
+                    middleLevel = 1.
+                  }
                 }
               }
-            }
-          },
-          renderer = => 'SingleTextureRenderer @e26ddb1b-c75d-4497-92b2-de5d8654afb2
-          {
-            placement = => 'Parametric2dPlacement @a4ccc038-d763-4927-8774-bb08951dc77b
+            }, 
+            extractor = => 'Parametric2dPlacement @1710adf1-98e0-4b89-bd2e-b2155d22e0a9 
             {
-              position = {x = -0.25, y = -0.25},
+              scale = => 'SizePlacement2dScale @e17d4a67-abfd-4ad6-bee5-281f68e10abc {size = {width = 1., height = 1., ratio = 1.}}
+            }, 
+            device = {factory = "Remote Video Input"}
+          }, 
+          renderer = => 'SingleTextureRenderer @e26ddb1b-c75d-4497-92b2-de5d8654afb2 
+          {
+            placement = => 'Parametric2dPlacement @a4ccc038-d763-4927-8774-bb08951dc77b 
+            {
+              position = {x = 0.75, y = 0.75}, 
               scale = => 'SizePlacement2dScale @b94b6c61-03eb-49a0-9f9f-9418af965076 {size = {width = 0.5, height = 0.5, ratio = 1.}}
-            },
+            }, 
             target = {"@space", -> @0997117b-5aee-4886-a868-401db2a19e04, "rootArea"}
           }
-        },
-        => 'TextureLayer @fd32d6b9-3827-4810-930d-c2069507f926
+        }, 
+        => 'TextureLayer @fd32d6b9-3827-4810-930d-c2069507f926 
         {
-          label = "Front zone (Invert)",
-          generator = => 'VideoInputTextureGenerator @9a5055c8-a69a-4b68-9aa0-5ff594f20166 #1
+          label = "Front zone (Invert)", 
+          generator = => 'VideoInputTextureGenerator @9a5055c8-a69a-4b68-9aa0-5ff594f20166 #1 
           {
-            extractor = => 'Parametric2dPlacement @5ffecf3c-35e0-446e-b78e-bf8190da5c89
+            modifiers = 
             {
-              scale = => 'SizePlacement2dScale @8af40657-1b13-4ebb-a99f-fd7b4c6ded0e {size = {width = 1.0, height = 1.0, ratio = 1.}}
-            },
-            device = {factory = "Remote Video Input", deviceName = "Video Input 1"}
-          },
-          modifiers =
-          {
-            => 'InvertTextureModifier @7689144a-d241-4ca2-9db5-dbef9edfb84f
-            {
-              masks =
+              => 'InvertTextureModifier @7689144a-d241-4ca2-9db5-dbef9edfb84f 
               {
-                => 'DepthZoneMask @9e3393c7-980f-4221-8027-e4efaae868e7
+                masks = 
                 {
-                  generator = => 'ReferenceTextureGenerator @890c5015-a4b7-4afd-9ddd-4afff8bc1cbe
+                  => 'DepthZoneMask @9e3393c7-980f-4221-8027-e4efaae868e7 
                   {
-                    extractor = => 'Parametric2dPlacement @bcbf28d5-737d-4d45-b560-301ee2864823
+                    generator = => 'ReferenceTextureGenerator @890c5015-a4b7-4afd-9ddd-4afff8bc1cbe 
                     {
-                      scale = => 'SizePlacement2dScale @502fcd70-d97f-4635-8db6-a90112cb11f6 {size = {width = 1.0, height = 1.0, ratio = 1.}}
-                    },
-                    referencer = {shared = true, address = {elementPointer = {"@space", -> @856b89ad-d7f5-4db0-b382-d81f7ac37e95, "content"}}}
-                  },
-                  frontLevel = 1.
+                      extractor = => 'Parametric2dPlacement @bcbf28d5-737d-4d45-b560-301ee2864823 
+                      {
+                        scale = => 'SizePlacement2dScale @502fcd70-d97f-4635-8db6-a90112cb11f6 
+                        {
+                          size = {width = 1., height = 1., ratio = 1.}
+                        }
+                      }, 
+                      referencer = 
+                      {
+                        shared = true, 
+                        address = {elementPointer = {"@space", -> @856b89ad-d7f5-4db0-b382-d81f7ac37e95, "content"}}
+                      }
+                    }, 
+                    frontLevel = 1.
+                  }
                 }
               }
-            }
-          },
-          renderer = => 'SingleTextureRenderer @a93150a7-61bc-437c-973d-a122d1cba87b
-          {
-            placement = => 'Parametric2dPlacement @5495b2cc-307f-41cd-9e55-0038e58ef2e6
+            }, 
+            extractor = => 'Parametric2dPlacement @5ffecf3c-35e0-446e-b78e-bf8190da5c89 
             {
-              position = {x = 0.25, y = -0.25},
+              scale = => 'SizePlacement2dScale @8af40657-1b13-4ebb-a99f-fd7b4c6ded0e {size = {width = 1., height = 1., ratio = 1.}}
+            }, 
+            device = {factory = "Remote Video Input"}
+          }, 
+          renderer = => 'SingleTextureRenderer @a93150a7-61bc-437c-973d-a122d1cba87b 
+          {
+            placement = => 'Parametric2dPlacement @5495b2cc-307f-41cd-9e55-0038e58ef2e6 
+            {
+              position = {x = 0.75, y = 0.25}, 
               scale = => 'SizePlacement2dScale @9a12729a-06c7-4654-ad01-5b5cc82d66e2 {size = {width = 0.5, height = 0.5, ratio = 1.}}
-            },
+            }, 
             target = {"@space", -> @0997117b-5aee-4886-a868-401db2a19e04, "rootArea"}
           }
         }
       }
     }
-  },
-  uiState = void
+  }, 
+  uiState = => 'WorkspaceContainer 
+  {
+    widget = 'RotaryLayout 
+    {
+      widgets = 
+      {
+        'Workspace 
+        {
+          caption = "Default", 
+          content = 'WorkspaceSplitLayout 
+          {
+            orientation = "horizontal", 
+            ratio = 0.703567681007, 
+            first = 'WorkspaceSplitLayout 
+            {
+              orientation = "horizontal", 
+              ratio = 0.3, 
+              first = 'WorkspaceTabbedLayout 
+              {
+                widgets = 
+                {
+                  'WorkspaceSplitLayout 
+                  {
+                    caption = "Assets", 
+                    ratio = 0.6, 
+                    first = 'WorkspaceLeaf 
+                    {
+                      content = 'WorkspaceLeafContextualEditor 
+                      {
+                        state = 
+                        {
+                          {
+                            key = => 'ClassObject AssetLibrariesWorkspaceComponent, 
+                            value = => => 'AssetLibrariesWorkspaceComponent 
+                            {
+                              widget = 'WidgetSlot 
+                              {
+                                content = 'AssetLibraryEditorHost 
+                                {
+                                  state = 
+                                  {
+                                    currentCategory = 
+                                    {
+                                      "@engineSpace", 
+                                      "root", 
+                                      "assetClient", 
+                                      "serviceSpace", 
+                                      -> @00000000-001a-4000-8000-bcfdb7893993, 
+                                      "repositorySpace", 
+                                      "root", 
+                                      "database", 
+                                      "rootFolder"
+                                    }
+                                  }, 
+                                  widget = 'AssetDatabaseEditor 
+                                  {
+                                    widget = 'ToolsAndContentLayout {content = 'SplitLayout {ratio = 0.498412698507}}
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }, 
+                      componentClass = AssetLibrariesWorkspaceComponent
+                    }, 
+                    second = 'WorkspaceTabbedLayout 
+                    {
+                      widgets = 
+                      {
+                        'WorkspaceLeaf 
+                        {
+                          content = 'WorkspaceLeafContextualEditor 
+                          {
+                            state = 
+                            {
+                              {
+                                key = => 'ClassObject AssetPreviewWorkspaceComponent, 
+                                value = => => 'AssetPreviewWorkspaceComponent 
+                                {
+                                  widget = 'AttachableWorkspaceComponentContextualEditor 
+                                  {
+                                    state = 
+                                    {
+                                      {
+                                        key = => 'ObjectWeakPointer 
+                                        {
+                                          "@engineSpace", 
+                                          "root", 
+                                          "assetClient", 
+                                          "serviceSpace", 
+                                          -> @00000000-001a-4000-8000-bcfdb7893993, 
+                                          "repositorySpace", 
+                                          "root", 
+                                          "database", 
+                                          "rootFolder"
+                                        }, 
+                                        value = => => 'AssetFolderPreviewHost 
+                                        {
+                                          state = 
+                                          {
+                                            viewType = "mosaic", 
+                                            normalizedZoom = 0.75, 
+                                            currentCategory = 
+                                            {
+                                              "@engineSpace", 
+                                              "root", 
+                                              "assetClient", 
+                                              "serviceSpace", 
+                                              -> @00000000-001a-4000-8000-bcfdb7893993, 
+                                              "repositorySpace", 
+                                              "root", 
+                                              "database", 
+                                              "rootFolder"
+                                            }, 
+                                            name = "Libraries Database", 
+                                            showHeader = false
+                                          }, 
+                                          widget = 'AssetDatabaseBrowserEditor 
+                                          {
+                                            widget = 'ToolsAndContentLayout {content = 'SplitLayout {ratio = 0.40000000596}}
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }, 
+                          componentClass = AssetPreviewWorkspaceComponent
+                        }, 
+                        'WorkspaceLeaf 
+                        {
+                          content = 'WorkspaceLeafContextualEditor 
+                          {
+                            state = 
+                            {
+                              {
+                                key = => 'ClassObject IssuesWorkspaceComponent, 
+                                value = => => 'IssuesWorkspaceComponent 
+                                {
+                                  widget = 'ToolsAndContentLayout 
+                                  {
+                                    content = 'TableWidget 
+                                    {
+                                      state = 
+                                      {
+                                        header = => 'TableHeader 
+                                        {
+                                          stretchToFit = true, 
+                                          columns = 
+                                          {
+                                            => {name = "time", width = 60}, 
+                                            => {name = "status", width = 22}, 
+                                            => {name = "message", width = 189}, 
+                                            => {name = "relatedObject", width = 22}
+                                          }
+                                        }, 
+                                        expandedRowTargets = {{"@engineSpace", "root", "issues", "group"}}
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }, 
+                          componentClass = IssuesWorkspaceComponent
+                        }
+                      }, 
+                      tabsLocation = "bottom", 
+                      currentTabIndex = 0
+                    }
+                  }, 
+                  'WorkspaceLeaf 
+                  {
+                    content = 'WorkspaceLeafContextualEditor 
+                    {
+                      state = 
+                      {
+                        {
+                          key = => 'ClassObject DevicesWorkspaceComponent, 
+                          value = => => 'DevicesWorkspaceComponent void
+                        }
+                      }
+                    }, 
+                    componentClass = DevicesWorkspaceComponent
+                  }
+                }, 
+                currentTabIndex = 0
+              }, 
+              second = 'WorkspaceSplitLayout 
+              {
+                ratio = 0.625, 
+                first = 'WorkspaceLeaf 
+                {
+                  content = 'WorkspaceLeafContextualEditor 
+                  {
+                    state = 
+                    {
+                      {
+                        key = => 'ClassObject ViewportWorkspaceComponent, 
+                        value = => => 'ViewportWorkspaceComponent 
+                        {
+                          widget = 'AttachableWorkspaceComponentContextualEditor 
+                          {
+                            state = 
+                            {
+                              {
+                                key = => 'ObjectWeakPointer {"@instanceSpace", -> @dfb38406-2710-4b73-a101-f3f8b97d9eda}, 
+                                value = => => 'TextureGeneratorViewportEditor 
+                                {
+                                  widget = 'ElementViewportContent 
+                                  {
+                                    rootViewport = 'Leaf2dViewport 
+                                    {
+                                      widget = 'ViewportGizmoContainer 
+                                      {
+                                        gizmo = => 'Viewport2dGizmo 
+                                        {
+                                          target = 
+                                          {
+                                            "@engineSpace", 
+                                            -> @335b11a3-912e-492f-8f42-05b77f3bf77e, 
+                                            "instanceSpace", 
+                                            -> @dfb38406-2710-4b73-a101-f3f8b97d9eda
+                                          }, 
+                                          content = => 'TextureGenerator2dViewportView 
+                                          {
+                                            target = 
+                                            {
+                                              "@engineSpace", 
+                                              -> @335b11a3-912e-492f-8f42-05b77f3bf77e, 
+                                              "instanceSpace", 
+                                              -> @dfb38406-2710-4b73-a101-f3f8b97d9eda
+                                            }
+                                          }, 
+                                          viewportCamera = 
+                                          {
+                                            placement = => 'TargetOrientationDistance3dPlacement 
+                                            {
+                                              orientation = {x = -0.785398185253, y = 0.785398185253}, 
+                                              distance = 20.
+                                            }, 
+                                            focusParameters = {distance = 20.}, 
+                                            frustum = => 'FieldOfViewPerspectiveFrustum #2 
+                                            {
+                                              clippingDistances = {center = 1000.1, size = 1999.8, begin = 0.2, end = 2000.}, 
+                                              vertical = 1.047198383614
+                                            }
+                                          }, 
+                                          cameraHelper = 
+                                          {
+                                            helper = => 'PerspectiveCameraInteractiveGizmo 
+                                            {
+                                              target = {"@space", -> @80434e78-3314-4e53-acfa-f40214adda9e, "viewportCamera"}, 
+                                              orbitalMoveHelper = {target = {"@space", -> @39f15a16-24a9-4b3f-af86-6f2334b2dc4d}}, 
+                                              panningHelper = 
+                                              {
+                                                target = {"@space", -> @80434e78-3314-4e53-acfa-f40214adda9e, "viewportCamera"}
+                                              }, 
+                                              distanceHelper = {target = {"@space", -> @39f15a16-24a9-4b3f-af86-6f2334b2dc4d}}, 
+                                              fovHelper = {target = {"@space", -> @e086b4d8-d3b3-454c-86c6-5a406ced5716, "horizontal"}}
+                                            }
+                                          }, 
+                                          currentTool = => 'ManipulationTool void, 
+                                          showWireframe = false, 
+                                          viewCamera = 
+                                          {
+                                            placement = => 'TargetOrientationDistance3dPlacement 
+                                            {
+                                              target = {x = 0.6400000453, y = 0.359999924898, z = 1.}, 
+                                              orientation = {x = 3.141592741013}
+                                            }, 
+                                            focusParameters = {distance = 1.}, 
+                                            frustum = => 'OrthographicFrustum #1 
+                                            {
+                                              clippingDistances = {invertible = false, automatic = false}, 
+                                              customAspectRatio = {value = {p = 16, q = 9}}, 
+                                              size = {width = 1.348941087723, height = 0.755999982357, ratio = 1.78431364974}
+                                            }
+                                          }, 
+                                          viewCameraHelper = 
+                                          {
+                                            target = {"@space", -> @80434e78-3314-4e53-acfa-f40214adda9e, "viewCamera"}, 
+                                            panningMoveHelper = 
+                                            {
+                                              target = {"@space", -> @80434e78-3314-4e53-acfa-f40214adda9e, "viewCamera"}
+                                            }, 
+                                            frustumSizeHelper = 
+                                            {
+                                              target = {"@space", -> @80434e78-3314-4e53-acfa-f40214adda9e, "viewCamera"}
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }, 
+                                  state = 
+                                  {
+                                    transformModeTranslate = true, 
+                                    currentView = => 'TextureGeneratorViewportSelector "twoDimensions"
+                                  }
+                                }
+                              }, 
+                              {
+                                key = => 'ObjectWeakPointer {"@instanceSpace", "root", "masterScene"}, 
+                                value = => => 'SceneViewportEditor 
+                                {
+                                  widget = 'ElementViewportContent 
+                                  {
+                                    rootViewport = 'ContentMapViewport 
+                                    {
+                                      widget = 'ViewportGizmoContainer 
+                                      {
+                                        gizmo = => 'Viewport2dGizmo 
+                                        {
+                                          target = 
+                                          {
+                                            "@engineSpace", 
+                                            -> @335b11a3-912e-492f-8f42-05b77f3bf77e, 
+                                            "instanceSpace", 
+                                            "root", 
+                                            "masterScene"
+                                          }, 
+                                          content = => 'ContentMapViewportView 
+                                          {
+                                            target = 
+                                            {
+                                              "@engineSpace", 
+                                              -> @335b11a3-912e-492f-8f42-05b77f3bf77e, 
+                                              "instanceSpace", 
+                                              "root", 
+                                              "masterScene"
+                                            }, 
+                                            rasterizer = 
+                                            {
+                                              "@engineSpace", 
+                                              -> @335b11a3-912e-492f-8f42-05b77f3bf77e, 
+                                              "instanceSpace", 
+                                              -> @0997117b-5aee-4886-a868-401db2a19e04, 
+                                              "rasterizer"
+                                            }
+                                          }, 
+                                          viewportCamera = 
+                                          {
+                                            placement = => 'TargetOrientationDistance3dPlacement 
+                                            {
+                                              orientation = {x = -0.785398185253, y = 0.785398185253}, 
+                                              distance = 20.
+                                            }, 
+                                            focusParameters = {distance = 20.}, 
+                                            frustum = => 'FieldOfViewPerspectiveFrustum #2 
+                                            {
+                                              clippingDistances = {center = 1000.1, size = 1999.8, begin = 0.2, end = 2000.}, 
+                                              vertical = 1.047198383614
+                                            }
+                                          }, 
+                                          cameraHelper = 
+                                          {
+                                            helper = => 'PerspectiveCameraInteractiveGizmo 
+                                            {
+                                              target = {"@space", -> @b4e846a9-480b-4117-940d-046f8b1335d4, "viewportCamera"}, 
+                                              orbitalMoveHelper = {target = {"@space", -> @c9bff9f4-b12d-4392-82ad-c2dc637770f9}}, 
+                                              panningHelper = 
+                                              {
+                                                target = {"@space", -> @b4e846a9-480b-4117-940d-046f8b1335d4, "viewportCamera"}
+                                              }, 
+                                              distanceHelper = {target = {"@space", -> @c9bff9f4-b12d-4392-82ad-c2dc637770f9}}, 
+                                              fovHelper = {target = {"@space", -> @e0a30c47-fb71-4cf6-802f-99c10befd131, "horizontal"}}
+                                            }
+                                          }, 
+                                          currentTool = => 'ManipulationTool void, 
+                                          showWireframe = false, 
+                                          currentSelection = 
+                                          {
+                                            {
+                                              "@engineSpace", 
+                                              -> @335b11a3-912e-492f-8f42-05b77f3bf77e, 
+                                              "instanceSpace", 
+                                              -> @4713dcc9-a250-44f6-9318-55a87921e41a
+                                            }
+                                          }, 
+                                          currentElementTree = 
+                                          {
+                                            "@engineSpace", 
+                                            -> @335b11a3-912e-492f-8f42-05b77f3bf77e, 
+                                            "instanceSpace", 
+                                            "root"
+                                          }, 
+                                          viewCamera = 
+                                          {
+                                            placement = => 'TargetOrientationDistance3dPlacement 
+                                            {
+                                              target = {x = 0.960000038147, y = 0.539999961853, z = 1.}, 
+                                              orientation = {x = 3.141592741013}
+                                            }, 
+                                            focusParameters = {distance = 1.}, 
+                                            frustum = => 'OrthographicFrustum #1 
+                                            {
+                                              clippingDistances = {invertible = false, automatic = false}, 
+                                              customAspectRatio = {value = {p = 16, q = 9}}, 
+                                              size = {width = 2.422813825288, height = 1.357840657234, ratio = 1.784313801756}
+                                            }
+                                          }, 
+                                          viewCameraHelper = 
+                                          {
+                                            target = {"@space", -> @b4e846a9-480b-4117-940d-046f8b1335d4, "viewCamera"}, 
+                                            panningMoveHelper = 
+                                            {
+                                              target = {"@space", -> @b4e846a9-480b-4117-940d-046f8b1335d4, "viewCamera"}
+                                            }, 
+                                            frustumSizeHelper = 
+                                            {
+                                              target = {"@space", -> @b4e846a9-480b-4117-940d-046f8b1335d4, "viewCamera"}
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }, 
+                                  state = 
+                                  {
+                                    transformModeTranslate = true, 
+                                    currentView = => 'SceneViewportSelector 
+                                    {
+                                      source = {"@instanceSpace", -> @0997117b-5aee-4886-a868-401db2a19e04}
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }, 
+                  componentClass = ViewportWorkspaceComponent
+                }, 
+                second = 'WorkspaceTabbedLayout 
+                {
+                  widgets = 
+                  {
+                    'WorkspaceLeaf 
+                    {
+                      content = 'WorkspaceLeafContextualEditor 
+                      {
+                        state = 
+                        {
+                          {
+                            key = => 'ClassObject PipelineWorkspaceComponent, 
+                            value = => => 'PipelineWorkspaceComponent 
+                            {
+                              widget = 'AttachableWorkspaceComponentContextualEditor 
+                              {
+                                state = 
+                                {
+                                  {
+                                    key = => 'ObjectWeakPointer {"@instanceSpace", "root", "pipeline"}, 
+                                    value = => => 'PipelineEditor void
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }, 
+                      componentClass = PipelineWorkspaceComponent
+                    }, 
+                    'WorkspaceLeaf 
+                    {
+                      content = 'WorkspaceLeafContextualEditor 
+                      {
+                        state = 
+                        {
+                          {
+                            key = => 'ClassObject TimelineWorkspaceComponent, 
+                            value = => => 'TimelineWorkspaceComponent void
+                          }
+                        }
+                      }, 
+                      componentClass = TimelineWorkspaceComponent
+                    }
+                  }, 
+                  currentTabIndex = 0
+                }
+              }
+            }, 
+            second = 'WorkspaceSplitLayout 
+            {
+              ratio = 0.496767241379, 
+              first = 'WorkspaceLeaf 
+              {
+                content = 'WorkspaceLeafContextualEditor 
+                {
+                  state = 
+                  {
+                    {
+                      key = => 'ClassObject ElementTreeWorkspaceComponent, 
+                      value = => => 'ElementTreeWorkspaceComponent 
+                      {
+                        widget = 'AttachableWorkspaceComponentContextualEditor 
+                        {
+                          state = 
+                          {
+                            {
+                              key = => 'ObjectWeakPointer {"@instanceSpace", "root"}, 
+                              value = => => 'ElementTableEditor 
+                              {
+                                widget = 'ToolsAndContentLayout 
+                                {
+                                  content = 'ElementTableWidget 
+                                  {
+                                    state = 
+                                    {
+                                      header = => 'TableHeader 
+                                      {
+                                        stretchToFit = true, 
+                                        columns = 
+                                        {
+                                          => {name = "visualize", width = 22}, 
+                                          => {name = "elements", width = 131}, 
+                                          => {name = "status", width = 22}, 
+                                          => {name = "activation", width = 22}, 
+                                          => {name = "solo", width = 22}, 
+                                          => {name = "colorLabel", width = 22}, 
+                                          => {name = "editable", width = 22}, 
+                                          => {name = "value", width = 144}, 
+                                          => {name = "responsive", visible = false, width = 22}, 
+                                          => {name = "profile", visible = false, width = 180}, 
+                                          => {name = "activity", width = 22}, 
+                                          => {name = "loading", visible = false, width = 22}, 
+                                          => {name = "type", visible = false, width = 100}, 
+                                          => {name = "menu", visible = false, width = 22}
+                                        }
+                                      }, 
+                                      expandedRowTargets = 
+                                      {
+                                        {"@instanceSpace", "root", "masterScene"}, 
+                                        {"@instanceSpace", "root"}, 
+                                        {"@instanceSpace", "root", "masterScene", "layers"}, 
+                                        {
+                                          "@instanceSpace", 
+                                          -> @9b6aa429-d8a6-4c17-b96d-1087a97f4389
+                                        }, 
+                                        {"@instanceSpace", -> @0deee5e0-51b5-47cc-973c-e114916ab403}, 
+                                        {
+                                          "@instanceSpace", 
+                                          -> @7689144a-d241-4ca2-9db5-dbef9edfb84f
+                                        }, 
+                                        {"@instanceSpace", -> @4713dcc9-a250-44f6-9318-55a87921e41a}
+                                      }, 
+                                      selectedRowTargets = {{"@instanceSpace", -> @4713dcc9-a250-44f6-9318-55a87921e41a}}, 
+                                      lastSelectedRowTarget = {"@instanceSpace", -> @4713dcc9-a250-44f6-9318-55a87921e41a}
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }, 
+                componentClass = ElementTreeWorkspaceComponent
+              }, 
+              second = 'WorkspaceLeaf 
+              {
+                content = 'WorkspaceLeafContextualEditor 
+                {
+                  state = 
+                  {
+                    {
+                      key = => 'ClassObject ParametersWorkspaceComponent, 
+                      value = => => 'ParametersWorkspaceComponent 
+                      {
+                        widget = 'AttachableWorkspaceComponentContextualEditor 
+                        {
+                          state = 
+                          {
+                            {
+                              key = => 'ObjectWeakPointer {"@instanceSpace", "root"}, 
+                              value = => => 'ItemParametersEditor void
+                            }, 
+                            {
+                              key = => 'ObjectWeakPointer {"@instanceSpace", -> @b630e6d6-7862-4b31-9741-091e3a807244}, 
+                              value = => => 'ItemParametersEditor 
+                              {
+                                widget = 'WeakPointerContextualEditor 
+                                {
+                                  state = 
+                                  {
+                                    {
+                                      key = => 'ObjectWeakPointer {"@instanceSpace", -> @b630e6d6-7862-4b31-9741-091e3a807244, "generator"}, 
+                                      value = => => 'ParametersSectionEditor 
+                                      {
+                                        widget = 'ToolsAndContentLayout 
+                                        {
+                                          content = 'TableWidget 
+                                          {
+                                            state = 
+                                            {
+                                              header = => 'TableHeader 
+                                              {
+                                                stretchToFit = true, 
+                                                columns = 
+                                                {
+                                                  => {name = "name", width = 168}, 
+                                                  => {name = "pointerToSources", width = 22}, 
+                                                  => {name = "value", width = 253}
+                                                }
+                                              }, 
+                                              expandedRowTargets = 
+                                              {
+                                                {"@instanceSpace", -> @b630e6d6-7862-4b31-9741-091e3a807244, "generator"}, 
+                                                {
+                                                  "@instanceSpace", 
+                                                  -> @dfb38406-2710-4b73-a101-f3f8b97d9eda, 
+                                                  "referencer", 
+                                                  "dynamicVariables"
+                                                }, 
+                                                {"@instanceSpace", -> @dfb38406-2710-4b73-a101-f3f8b97d9eda, "referencer"}
+                                              }, 
+                                              rowHeightByTarget = 
+                                              {
+                                                {
+                                                  key = => {"@instanceSpace", -> @b630e6d6-7862-4b31-9741-091e3a807244, "generator"}, 
+                                                  value = => 40
+                                                }, 
+                                                {
+                                                  key = => {"@instanceSpace", -> @dfb38406-2710-4b73-a101-f3f8b97d9eda, "resolution"}, 
+                                                  value = => 62
+                                                }, 
+                                                {
+                                                  key = => {"@instanceSpace", -> @dfb38406-2710-4b73-a101-f3f8b97d9eda, "referencer"}, 
+                                                  value = => 40
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }, 
+                                    {
+                                      key = => 'ObjectWeakPointer {"@instanceSpace", -> @b630e6d6-7862-4b31-9741-091e3a807244, "renderer"}, 
+                                      value = => => 'ParametersSectionEditor 
+                                      {
+                                        widget = 'ToolsAndContentLayout 
+                                        {
+                                          content = 'TableWidget 
+                                          {
+                                            state = 
+                                            {
+                                              header = => 'TableHeader 
+                                              {
+                                                stretchToFit = true, 
+                                                columns = 
+                                                {
+                                                  => {name = "name", width = 161}, 
+                                                  => {name = "pointerToSources", width = 22}, 
+                                                  => {name = "value", width = 242}
+                                                }
+                                              }, 
+                                              expandedRowTargets = 
+                                              {
+                                                {"@instanceSpace", -> @b630e6d6-7862-4b31-9741-091e3a807244, "renderer"}, 
+                                                {
+                                                  "@instanceSpace", 
+                                                  -> @4ebf8d3f-9649-4e1e-9aa1-0eea0381ef93, 
+                                                  "placement"
+                                                }, 
+                                                {"@instanceSpace", -> @4a04bf76-f104-4835-8355-d267c8163770, "links"}, 
+                                                {
+                                                  "@instanceSpace", 
+                                                  -> @07781bc5-2369-4897-a0d0-e0cf08383c36
+                                                }
+                                              }, 
+                                              rowHeightByTarget = 
+                                              {
+                                                {
+                                                  key = => {"@instanceSpace", -> @b630e6d6-7862-4b31-9741-091e3a807244, "renderer"}, 
+                                                  value = => 40
+                                                }, 
+                                                {
+                                                  key = => {"@instanceSpace", -> @4ebf8d3f-9649-4e1e-9aa1-0eea0381ef93, "placement"}, 
+                                                  value = => 40
+                                                }, 
+                                                {
+                                                  key = => {"@instanceSpace", -> @4a04bf76-f104-4835-8355-d267c8163770, "links"}, 
+                                                  value = => 40
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }, 
+                                currentSection = {"@instanceSpace", -> @b630e6d6-7862-4b31-9741-091e3a807244, "renderer"}
+                              }
+                            }, 
+                            {
+                              key = => 'ObjectWeakPointer {"@instanceSpace", -> @856b89ad-d7f5-4db0-b382-d81f7ac37e95}, 
+                              value = => => 'ItemParametersEditor 
+                              {
+                                widget = 'WeakPointerContextualEditor 
+                                {
+                                  state = 
+                                  {
+                                    {
+                                      key = => 'ObjectWeakPointer {"@instanceSpace", -> @856b89ad-d7f5-4db0-b382-d81f7ac37e95}, 
+                                      value = => => 'ParametersSectionEditor 
+                                      {
+                                        widget = 'ToolsAndContentLayout 
+                                        {
+                                          content = 'TableWidget 
+                                          {
+                                            state = 
+                                            {
+                                              header = => 'TableHeader 
+                                              {
+                                                stretchToFit = true, 
+                                                columns = 
+                                                {
+                                                  => {name = "name", width = 161}, 
+                                                  => {name = "pointerToSources", width = 22}, 
+                                                  => {name = "value", width = 242}
+                                                }
+                                              }, 
+                                              expandedRowTargets = 
+                                              {
+                                                {"@instanceSpace", -> @856b89ad-d7f5-4db0-b382-d81f7ac37e95}, 
+                                                {
+                                                  "@instanceSpace", 
+                                                  -> @856b89ad-d7f5-4db0-b382-d81f7ac37e95, 
+                                                  "content"
+                                                }
+                                              }, 
+                                              rowHeightByTarget = 
+                                              {
+                                                {
+                                                  key = => {"@instanceSpace", -> @856b89ad-d7f5-4db0-b382-d81f7ac37e95}, 
+                                                  value = => 40
+                                                }, 
+                                                {
+                                                  key = => {"@instanceSpace", -> @856b89ad-d7f5-4db0-b382-d81f7ac37e95, "content"}, 
+                                                  value = => 40
+                                                }, 
+                                                {
+                                                  key = => {"@instanceSpace", -> @a0552aa4-dfc7-425d-9122-9d265a8ed81e, "resolution"}, 
+                                                  value = => 62
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }, 
+                                currentSection = {"@instanceSpace", -> @856b89ad-d7f5-4db0-b382-d81f7ac37e95}
+                              }
+                            }, 
+                            {
+                              key = => 'ObjectWeakPointer {"@instanceSpace", -> @9e3393c7-980f-4221-8027-e4efaae868e7}, 
+                              value = => => 'ItemParametersEditor 
+                              {
+                                widget = 'WeakPointerContextualEditor 
+                                {
+                                  state = 
+                                  {
+                                    {
+                                      key = => 'ObjectWeakPointer {"@instanceSpace", -> @9e3393c7-980f-4221-8027-e4efaae868e7}, 
+                                      value = => => 'ParametersSectionEditor 
+                                      {
+                                        widget = 'ToolsAndContentLayout 
+                                        {
+                                          content = 'TableWidget 
+                                          {
+                                            widget = 'ToolsAndContentLayout {content = 'ViewportLayout {viewPosition = {y = 104}}}, 
+                                            state = 
+                                            {
+                                              viewPosition = {y = 104}, 
+                                              header = => 'TableHeader 
+                                              {
+                                                stretchToFit = true, 
+                                                columns = 
+                                                {
+                                                  => {name = "name", width = 161}, 
+                                                  => {name = "pointerToSources", width = 22}, 
+                                                  => {name = "value", width = 242}
+                                                }
+                                              }, 
+                                              expandedRowTargets = {{"@instanceSpace", -> @9e3393c7-980f-4221-8027-e4efaae868e7}}, 
+                                              rowHeightByTarget = 
+                                              {
+                                                {
+                                                  key = => {"@instanceSpace", -> @9e3393c7-980f-4221-8027-e4efaae868e7}, 
+                                                  value = => 40
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }, 
+                                currentSection = {"@instanceSpace", -> @9e3393c7-980f-4221-8027-e4efaae868e7}
+                              }
+                            }, 
+                            {
+                              key = => 'ObjectWeakPointer {"@instanceSpace", -> @e2c6b199-db7e-4124-a38d-59386950ca62}, 
+                              value = => => 'ItemParametersEditor 
+                              {
+                                widget = 'WeakPointerContextualEditor 
+                                {
+                                  state = 
+                                  {
+                                    {
+                                      key = => 'ObjectWeakPointer {"@instanceSpace", -> @e2c6b199-db7e-4124-a38d-59386950ca62, "generator"}, 
+                                      value = => => 'ParametersSectionEditor 
+                                      {
+                                        widget = 'ToolsAndContentLayout 
+                                        {
+                                          content = 'TableWidget 
+                                          {
+                                            state = 
+                                            {
+                                              header = => 'TableHeader 
+                                              {
+                                                stretchToFit = true, 
+                                                columns = 
+                                                {
+                                                  => {name = "name", width = 200}, 
+                                                  => {name = "pointerToSources", width = 22}, 
+                                                  => {name = "value", width = 300}
+                                                }
+                                              }, 
+                                              expandedRowTargets = 
+                                              {
+                                                {"@instanceSpace", -> @e2c6b199-db7e-4124-a38d-59386950ca62, "generator"}
+                                              }, 
+                                              rowHeightByTarget = 
+                                              {
+                                                {
+                                                  key = => {"@instanceSpace", -> @e2c6b199-db7e-4124-a38d-59386950ca62, "generator"}, 
+                                                  value = => 40
+                                                }, 
+                                                {
+                                                  key = => {"@instanceSpace", -> @fc13b716-31fa-4f2d-b525-7bb0c7affd0e, "resolution"}, 
+                                                  value = => 62
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }, 
+                                    {
+                                      key = => 'ObjectWeakPointer {"@instanceSpace", -> @e2c6b199-db7e-4124-a38d-59386950ca62, "renderer"}, 
+                                      value = => => 'ParametersSectionEditor 
+                                      {
+                                        widget = 'ToolsAndContentLayout 
+                                        {
+                                          content = 'TableWidget 
+                                          {
+                                            state = 
+                                            {
+                                              header = => 'TableHeader 
+                                              {
+                                                stretchToFit = true, 
+                                                columns = 
+                                                {
+                                                  => {name = "name", width = 161}, 
+                                                  => {name = "pointerToSources", width = 22}, 
+                                                  => {name = "value", width = 242}
+                                                }
+                                              }, 
+                                              expandedRowTargets = 
+                                              {
+                                                {"@instanceSpace", -> @e2c6b199-db7e-4124-a38d-59386950ca62, "renderer"}, 
+                                                {
+                                                  "@instanceSpace", 
+                                                  -> @e26ddb1b-c75d-4497-92b2-de5d8654afb2, 
+                                                  "placement"
+                                                }, 
+                                                {"@instanceSpace", -> @a4ccc038-d763-4927-8774-bb08951dc77b, "links"}, 
+                                                {
+                                                  "@instanceSpace", 
+                                                  -> @b94b6c61-03eb-49a0-9f9f-9418af965076
+                                                }
+                                              }, 
+                                              rowHeightByTarget = 
+                                              {
+                                                {
+                                                  key = => {"@instanceSpace", -> @e2c6b199-db7e-4124-a38d-59386950ca62, "renderer"}, 
+                                                  value = => 40
+                                                }, 
+                                                {
+                                                  key = => {"@instanceSpace", -> @a4ccc038-d763-4927-8774-bb08951dc77b, "links"}, 
+                                                  value = => 40
+                                                }, 
+                                                {
+                                                  key = => {"@instanceSpace", -> @e26ddb1b-c75d-4497-92b2-de5d8654afb2, "placement"}, 
+                                                  value = => 40
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }, 
+                                currentSection = {"@instanceSpace", -> @e2c6b199-db7e-4124-a38d-59386950ca62, "renderer"}
+                              }
+                            }, 
+                            {
+                              key = => 'ObjectWeakPointer {"@instanceSpace", -> @fd32d6b9-3827-4810-930d-c2069507f926}, 
+                              value = => => 'ItemParametersEditor 
+                              {
+                                widget = 'WeakPointerContextualEditor 
+                                {
+                                  state = 
+                                  {
+                                    {
+                                      key = => 'ObjectWeakPointer {"@instanceSpace", -> @fd32d6b9-3827-4810-930d-c2069507f926, "renderer"}, 
+                                      value = => => 'ParametersSectionEditor 
+                                      {
+                                        widget = 'ToolsAndContentLayout 
+                                        {
+                                          content = 'TableWidget 
+                                          {
+                                            state = 
+                                            {
+                                              header = => 'TableHeader 
+                                              {
+                                                stretchToFit = true, 
+                                                columns = 
+                                                {
+                                                  => {name = "name", width = 161}, 
+                                                  => {name = "pointerToSources", width = 22}, 
+                                                  => {name = "value", width = 242}
+                                                }
+                                              }, 
+                                              expandedRowTargets = 
+                                              {
+                                                {"@instanceSpace", -> @fd32d6b9-3827-4810-930d-c2069507f926, "renderer"}, 
+                                                {
+                                                  "@instanceSpace", 
+                                                  -> @9a12729a-06c7-4654-ad01-5b5cc82d66e2
+                                                }, 
+                                                {"@instanceSpace", -> @a93150a7-61bc-437c-973d-a122d1cba87b, "placement"}, 
+                                                {
+                                                  "@instanceSpace", 
+                                                  -> @5495b2cc-307f-41cd-9e55-0038e58ef2e6, 
+                                                  "links"
+                                                }
+                                              }, 
+                                              rowHeightByTarget = 
+                                              {
+                                                {
+                                                  key = => {"@instanceSpace", -> @5495b2cc-307f-41cd-9e55-0038e58ef2e6, "links"}, 
+                                                  value = => 40
+                                                }, 
+                                                {
+                                                  key = => {"@instanceSpace", -> @fd32d6b9-3827-4810-930d-c2069507f926, "renderer"}, 
+                                                  value = => 40
+                                                }, 
+                                                {
+                                                  key = => {"@instanceSpace", -> @a93150a7-61bc-437c-973d-a122d1cba87b, "placement"}, 
+                                                  value = => 40
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }, 
+                                    {
+                                      key = => 'ObjectWeakPointer {"@instanceSpace", -> @fd32d6b9-3827-4810-930d-c2069507f926, "generator"}, 
+                                      value = => => 'ParametersSectionEditor 
+                                      {
+                                        widget = 'ToolsAndContentLayout 
+                                        {
+                                          content = 'TableWidget 
+                                          {
+                                            state = 
+                                            {
+                                              header = => 'TableHeader 
+                                              {
+                                                stretchToFit = true, 
+                                                columns = 
+                                                {
+                                                  => {name = "name", width = 200}, 
+                                                  => {name = "pointerToSources", width = 22}, 
+                                                  => {name = "value", width = 300}
+                                                }
+                                              }, 
+                                              expandedRowTargets = 
+                                              {
+                                                {"@instanceSpace", -> @fd32d6b9-3827-4810-930d-c2069507f926, "generator"}
+                                              }, 
+                                              rowHeightByTarget = 
+                                              {
+                                                {
+                                                  key = => {"@instanceSpace", -> @fd32d6b9-3827-4810-930d-c2069507f926, "generator"}, 
+                                                  value = => 40
+                                                }, 
+                                                {
+                                                  key = => {"@instanceSpace", -> @9a5055c8-a69a-4b68-9aa0-5ff594f20166, "resolution"}, 
+                                                  value = => 62
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }, 
+                                currentSection = {"@instanceSpace", -> @fd32d6b9-3827-4810-930d-c2069507f926, "renderer"}
+                              }
+                            }, 
+                            {
+                              key = => 'ObjectWeakPointer {"@instanceSpace", -> @9b6aa429-d8a6-4c17-b96d-1087a97f4389}, 
+                              value = => => 'ItemParametersEditor 
+                              {
+                                widget = 'WeakPointerContextualEditor 
+                                {
+                                  state = 
+                                  {
+                                    {
+                                      key = => 'ObjectWeakPointer {"@instanceSpace", -> @9b6aa429-d8a6-4c17-b96d-1087a97f4389, "generator"}, 
+                                      value = => => 'ParametersSectionEditor 
+                                      {
+                                        widget = 'ToolsAndContentLayout 
+                                        {
+                                          content = 'TableWidget 
+                                          {
+                                            state = 
+                                            {
+                                              header = => 'TableHeader 
+                                              {
+                                                stretchToFit = true, 
+                                                columns = 
+                                                {
+                                                  => {name = "name", width = 168}, 
+                                                  => {name = "pointerToSources", width = 22}, 
+                                                  => {name = "value", width = 253}
+                                                }
+                                              }, 
+                                              expandedRowTargets = 
+                                              {
+                                                {"@instanceSpace", -> @9b6aa429-d8a6-4c17-b96d-1087a97f4389, "generator"}
+                                              }, 
+                                              rowHeightByTarget = 
+                                              {
+                                                {
+                                                  key = => {"@instanceSpace", -> @9b6aa429-d8a6-4c17-b96d-1087a97f4389, "generator"}, 
+                                                  value = => 40
+                                                }, 
+                                                {
+                                                  key = => {"@instanceSpace", -> @63719715-a436-4939-9e30-2ed79bd9a59c, "resolution"}, 
+                                                  value = => 62
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }, 
+                                    {
+                                      key = => 'ObjectWeakPointer {"@instanceSpace", -> @9b6aa429-d8a6-4c17-b96d-1087a97f4389, "renderer"}, 
+                                      value = => => 'ParametersSectionEditor 
+                                      {
+                                        widget = 'ToolsAndContentLayout 
+                                        {
+                                          content = 'TableWidget 
+                                          {
+                                            widget = 'ToolsAndContentLayout {content = 'ViewportLayout {viewPosition = {y = 84}}}, 
+                                            state = 
+                                            {
+                                              viewPosition = {y = 84}, 
+                                              header = => 'TableHeader 
+                                              {
+                                                stretchToFit = true, 
+                                                columns = 
+                                                {
+                                                  => {name = "name", width = 161}, 
+                                                  => {name = "pointerToSources", width = 22}, 
+                                                  => {name = "value", width = 242}
+                                                }
+                                              }, 
+                                              expandedRowTargets = 
+                                              {
+                                                {"@instanceSpace", -> @9b6aa429-d8a6-4c17-b96d-1087a97f4389, "renderer"}, 
+                                                {
+                                                  "@instanceSpace", 
+                                                  -> @ea24bcf1-6b94-4ebd-9b07-74da2d461596, 
+                                                  "placement"
+                                                }, 
+                                                {"@instanceSpace", -> @265f9abd-ad36-4ce2-96d0-b8b904cf8233, "links"}, 
+                                                {
+                                                  "@instanceSpace", 
+                                                  -> @36052e9e-248e-438b-8dad-c6b3f75286fd
+                                                }
+                                              }, 
+                                              rowHeightByTarget = 
+                                              {
+                                                {
+                                                  key = => {"@instanceSpace", -> @9b6aa429-d8a6-4c17-b96d-1087a97f4389, "renderer"}, 
+                                                  value = => 40
+                                                }, 
+                                                {
+                                                  key = => {"@instanceSpace", -> @ea24bcf1-6b94-4ebd-9b07-74da2d461596, "placement"}, 
+                                                  value = => 40
+                                                }, 
+                                                {
+                                                  key = => {"@instanceSpace", -> @265f9abd-ad36-4ce2-96d0-b8b904cf8233, "links"}, 
+                                                  value = => 40
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }, 
+                                currentSection = {"@instanceSpace", -> @9b6aa429-d8a6-4c17-b96d-1087a97f4389, "renderer"}
+                              }
+                            }, 
+                            {
+                              key = => 'ObjectWeakPointer {"@instanceSpace", -> @0deee5e0-51b5-47cc-973c-e114916ab403}, 
+                              value = => => 'ItemParametersEditor 
+                              {
+                                widget = 'WeakPointerContextualEditor 
+                                {
+                                  state = 
+                                  {
+                                    {
+                                      key = => 'ObjectWeakPointer {"@instanceSpace", -> @0deee5e0-51b5-47cc-973c-e114916ab403}, 
+                                      value = => => 'ParametersSectionEditor 
+                                      {
+                                        widget = 'ToolsAndContentLayout 
+                                        {
+                                          content = 'TableWidget 
+                                          {
+                                            state = 
+                                            {
+                                              header = => 'TableHeader 
+                                              {
+                                                stretchToFit = true, 
+                                                columns = 
+                                                {
+                                                  => {name = "name", width = 168}, 
+                                                  => {name = "pointerToSources", width = 22}, 
+                                                  => {name = "value", width = 253}
+                                                }
+                                              }, 
+                                              expandedRowTargets = {{"@instanceSpace", -> @0deee5e0-51b5-47cc-973c-e114916ab403}}, 
+                                              rowHeightByTarget = 
+                                              {
+                                                {
+                                                  key = => {"@instanceSpace", -> @0deee5e0-51b5-47cc-973c-e114916ab403}, 
+                                                  value = => 40
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }, 
+                                currentSection = {"@instanceSpace", -> @0deee5e0-51b5-47cc-973c-e114916ab403}
+                              }
+                            }, 
+                            {
+                              key = => 'ObjectWeakPointer {"@instanceSpace", -> @9ba55746-b5b0-4640-961b-501ede6b7562}, 
+                              value = => => 'ItemParametersEditor 
+                              {
+                                widget = 'WeakPointerContextualEditor 
+                                {
+                                  state = 
+                                  {
+                                    {
+                                      key = => 'ObjectWeakPointer {"@instanceSpace", -> @9ba55746-b5b0-4640-961b-501ede6b7562}, 
+                                      value = => => 'ParametersSectionEditor 
+                                      {
+                                        widget = 'ToolsAndContentLayout 
+                                        {
+                                          content = 'TableWidget 
+                                          {
+                                            state = 
+                                            {
+                                              header = => 'TableHeader 
+                                              {
+                                                stretchToFit = true, 
+                                                columns = 
+                                                {
+                                                  => {name = "name", width = 168}, 
+                                                  => {name = "pointerToSources", width = 22}, 
+                                                  => {name = "value", width = 253}
+                                                }
+                                              }, 
+                                              expandedRowTargets = 
+                                              {
+                                                {"@instanceSpace", -> @9ba55746-b5b0-4640-961b-501ede6b7562}, 
+                                                {
+                                                  "@instanceSpace", 
+                                                  -> @9ba55746-b5b0-4640-961b-501ede6b7562, 
+                                                  "referencer"
+                                                }, 
+                                                {
+                                                  "@instanceSpace", 
+                                                  -> @9ba55746-b5b0-4640-961b-501ede6b7562, 
+                                                  "referencer", 
+                                                  "dynamicVariables"
+                                                }
+                                              }, 
+                                              rowHeightByTarget = 
+                                              {
+                                                {
+                                                  key = => {"@instanceSpace", -> @9ba55746-b5b0-4640-961b-501ede6b7562}, 
+                                                  value = => 40
+                                                }, 
+                                                {
+                                                  key = => {"@instanceSpace", -> @9ba55746-b5b0-4640-961b-501ede6b7562, "resolution"}, 
+                                                  value = => 62
+                                                }, 
+                                                {
+                                                  key = => {"@instanceSpace", -> @9ba55746-b5b0-4640-961b-501ede6b7562, "referencer"}, 
+                                                  value = => 40
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }, 
+                                currentSection = {"@instanceSpace", -> @9ba55746-b5b0-4640-961b-501ede6b7562}
+                              }
+                            }, 
+                            {
+                              key = => 'ObjectWeakPointer {"@instanceSpace", -> @4713dcc9-a250-44f6-9318-55a87921e41a}, 
+                              value = => => 'ItemParametersEditor 
+                              {
+                                widget = 'WeakPointerContextualEditor 
+                                {
+                                  state = 
+                                  {
+                                    {
+                                      key = => 'ObjectWeakPointer {"@instanceSpace", -> @4713dcc9-a250-44f6-9318-55a87921e41a}, 
+                                      value = => => 'ParametersSectionEditor 
+                                      {
+                                        widget = 'ToolsAndContentLayout 
+                                        {
+                                          content = 'TableWidget 
+                                          {
+                                            widget = 'ToolsAndContentLayout {content = 'ViewportLayout {viewPosition = {y = 104}}}, 
+                                            state = 
+                                            {
+                                              viewPosition = {y = 104}, 
+                                              header = => 'TableHeader 
+                                              {
+                                                stretchToFit = true, 
+                                                columns = 
+                                                {
+                                                  => {name = "name", width = 161}, 
+                                                  => {name = "pointerToSources", width = 22}, 
+                                                  => {name = "value", width = 242}
+                                                }
+                                              }, 
+                                              expandedRowTargets = {{"@instanceSpace", -> @4713dcc9-a250-44f6-9318-55a87921e41a}}, 
+                                              rowHeightByTarget = 
+                                              {
+                                                {
+                                                  key = => {"@instanceSpace", -> @4713dcc9-a250-44f6-9318-55a87921e41a}, 
+                                                  value = => 40
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }, 
+                                currentSection = {"@instanceSpace", -> @4713dcc9-a250-44f6-9318-55a87921e41a}
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }, 
+                componentClass = ParametersWorkspaceComponent
+              }
+            }
+          }, 
+          templateFilePath = "A-Default.workspace", 
+          workspaceState = => 'DocumentWorkspaceState 
+          {
+            currentSelection = {{"@instanceSpace", -> @4713dcc9-a250-44f6-9318-55a87921e41a}}, 
+            currentElementTree = {"@instanceSpace", "root"}, 
+            currentVisualizedElement = {"@instanceSpace", "root", "masterScene"}, 
+            currentItem = {"@instanceSpace", -> @4713dcc9-a250-44f6-9318-55a87921e41a}, 
+            currentReferenceTarget = {"@instanceSpace", -> @a0552aa4-dfc7-425d-9122-9d265a8ed81e}, 
+            currentPipeline = {"@instanceSpace", "root", "pipeline"}
+          }
+        }, 
+        'Workspace 
+        {
+          caption = "Stage", 
+          content = 'WorkspaceSplitLayout 
+          {
+            orientation = "horizontal", 
+            ratio = 0.713011542497, 
+            first = 'WorkspaceSplitLayout 
+            {
+              orientation = "horizontal", 
+              ratio = 0.138389886893, 
+              first = 'WorkspaceLeaf 
+              {
+                content = 'WorkspaceLeafContextualEditor 
+                {
+                  state = 
+                  {
+                    {
+                      key = => 'ClassObject AssetLibrariesWorkspaceComponent, 
+                      value = => => 'AssetLibrariesWorkspaceComponent 
+                      {
+                        widget = 'WidgetSlot 
+                        {
+                          content = 'AssetLibraryEditorHost 
+                          {
+                            state = 
+                            {
+                              currentCategory = 
+                              {
+                                "@engineSpace", 
+                                "root", 
+                                "assetClient", 
+                                "serviceSpace", 
+                                -> @00000000-001a-4000-8000-bcfdb7893993, 
+                                "repositorySpace", 
+                                "root", 
+                                "database", 
+                                "rootFolder"
+                              }
+                            }, 
+                            widget = 'AssetDatabaseEditor {widget = 'ToolsAndContentLayout {content = 'SplitLayout {ratio = 0.4}}}
+                          }
+                        }
+                      }
+                    }
+                  }
+                }, 
+                componentClass = AssetLibrariesWorkspaceComponent
+              }, 
+              second = 'WorkspaceLeaf 
+              {
+                content = 'WorkspaceLeafContextualEditor 
+                {
+                  state = 
+                  {
+                    {
+                      key = => 'ClassObject ViewportWorkspaceComponent, 
+                      value = => => 'ViewportWorkspaceComponent 
+                      {
+                        widget = 'AttachableWorkspaceComponentContextualEditor 
+                        {
+                          state = 
+                          {
+                            {
+                              key = => 'ObjectWeakPointer {"@instanceSpace", "root", "masterScene"}, 
+                              value = => => 'SceneViewportEditor 
+                              {
+                                widget = 'ElementViewportContent 
+                                {
+                                  rootViewport = 'Stage3dX4Viewport 
+                                  {
+                                    bottomRight = 'Stage3dViewport 
+                                    {
+                                      widget = 'ViewportGizmoContainer 
+                                      {
+                                        gizmo = => 'Viewport3dGizmo 
+                                        {
+                                          target = 
+                                          {
+                                            "@engineSpace", 
+                                            -> @335b11a3-912e-492f-8f42-05b77f3bf77e, 
+                                            "instanceSpace", 
+                                            "root", 
+                                            "masterScene"
+                                          }, 
+                                          content = => 'StageViewportView 
+                                          {
+                                            target = 
+                                            {
+                                              "@engineSpace", 
+                                              -> @335b11a3-912e-492f-8f42-05b77f3bf77e, 
+                                              "instanceSpace", 
+                                              "root", 
+                                              "masterScene"
+                                            }, 
+                                            renderingOptions = {renderingMode = "preview", defaultGammaValue = 1.}
+                                          }, 
+                                          viewportCamera = 
+                                          {
+                                            label = "Perspective", 
+                                            activation = "activationRequested", 
+                                            placement = => 'TargetOrientationDistance3dPlacement 
+                                            {
+                                              activation = "activationRequested", 
+                                              orientation = {x = -0.314159274101, y = 0.314159274101}, 
+                                              distance = 3.5
+                                            }, 
+                                            frustum = => 'FieldOfViewPerspectiveFrustum #2 
+                                            {
+                                              activation = "activationRequested", 
+                                              vertical = 1.596852347198
+                                            }
+                                          }, 
+                                          currentTool = => 'ManipulationTool void, 
+                                          showWireframe = false, 
+                                          currentSelection = 
+                                          {
+                                            {"@engineSpace", -> @335b11a3-912e-492f-8f42-05b77f3bf77e, "instanceSpace", "root"}
+                                          }, 
+                                          currentElementTree = 
+                                          {
+                                            "@engineSpace", 
+                                            -> @335b11a3-912e-492f-8f42-05b77f3bf77e, 
+                                            "instanceSpace", 
+                                            "root", 
+                                            "pipeline", 
+                                            "stage"
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }, 
+                                state = 
+                                {
+                                  transformModeTranslate = true, 
+                                  currentView = => 'SceneViewportSelector {source = {"@instanceSpace", "root", "pipeline", "stage"}}
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }, 
+                componentClass = ViewportWorkspaceComponent
+              }
+            }, 
+            second = 'WorkspaceSplitLayout 
+            {
+              ratio = 0.403017241379, 
+              first = 'WorkspaceLeaf 
+              {
+                content = 'WorkspaceLeafContextualEditor 
+                {
+                  state = 
+                  {
+                    {
+                      key = => 'ClassObject ElementTreeWorkspaceComponent, 
+                      value = => => 'ElementTreeWorkspaceComponent 
+                      {
+                        widget = 'AttachableWorkspaceComponentContextualEditor 
+                        {
+                          state = 
+                          {
+                            {
+                              key = => 'ObjectWeakPointer {"@instanceSpace", "root", "pipeline", "stage"}, 
+                              value = => => 'ElementTableEditor 
+                              {
+                                widget = 'ToolsAndContentLayout 
+                                {
+                                  content = 'ElementTableWidget 
+                                  {
+                                    state = 
+                                    {
+                                      header = => 'TableHeader 
+                                      {
+                                        stretchToFit = true, 
+                                        columns = 
+                                        {
+                                          => {name = "visualize", width = 22}, 
+                                          => {name = "elements", width = 220}, 
+                                          => {name = "status", width = 22}, 
+                                          => {name = "activation", width = 22}, 
+                                          => {name = "solo", width = 22}, 
+                                          => {name = "colorLabel", width = 22}, 
+                                          => {name = "editable", width = 22}, 
+                                          => {name = "value", width = 240}, 
+                                          => {name = "responsive", visible = false, width = 22}, 
+                                          => {name = "profile", visible = false, width = 180}, 
+                                          => {name = "activity", width = 22}, 
+                                          => {name = "loading", visible = false, width = 22}, 
+                                          => {name = "type", visible = false, width = 100}, 
+                                          => {name = "menu", visible = false, width = 22}
+                                        }
+                                      }, 
+                                      expandedRowTargets = {{"@instanceSpace", "root", "pipeline", "stage"}}
+                                    }
+                                  }
+                                }
+                              }
+                            }, 
+                            {
+                              key = => 'ObjectWeakPointer {"@instanceSpace", "root"}, 
+                              value = => => 'ElementTableEditor 
+                              {
+                                widget = 'ToolsAndContentLayout 
+                                {
+                                  content = 'ElementTableWidget 
+                                  {
+                                    state = 
+                                    {
+                                      header = => 'TableHeader 
+                                      {
+                                        stretchToFit = true, 
+                                        columns = 
+                                        {
+                                          => {name = "visualize", width = 22}, 
+                                          => {name = "elements", width = 220}, 
+                                          => {name = "status", width = 22}, 
+                                          => {name = "activation", width = 22}, 
+                                          => {name = "solo", width = 22}, 
+                                          => {name = "colorLabel", width = 22}, 
+                                          => {name = "editable", width = 22}, 
+                                          => {name = "value", width = 240}, 
+                                          => {name = "responsive", visible = false, width = 22}, 
+                                          => {name = "profile", visible = false, width = 180}, 
+                                          => {name = "activity", width = 22}, 
+                                          => {name = "loading", visible = false, width = 22}, 
+                                          => {name = "type", visible = false, width = 100}, 
+                                          => {name = "menu", visible = false, width = 22}
+                                        }
+                                      }, 
+                                      expandedRowTargets = {{"@instanceSpace", "root"}}
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }, 
+                componentClass = ElementTreeWorkspaceComponent
+              }, 
+              second = 'WorkspaceLeaf 
+              {
+                content = 'WorkspaceLeafContextualEditor 
+                {
+                  state = 
+                  {
+                    {
+                      key = => 'ClassObject ParametersWorkspaceComponent, 
+                      value = => => 'ParametersWorkspaceComponent 
+                      {
+                        widget = 'AttachableWorkspaceComponentContextualEditor 
+                        {
+                          state = 
+                          {
+                            {
+                              key = => 'ObjectWeakPointer {"@instanceSpace", "root"}, 
+                              value = => => 'ItemParametersEditor void
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }, 
+                componentClass = ParametersWorkspaceComponent
+              }
+            }
+          }, 
+          templateFilePath = "B-Stage.workspace", 
+          workspaceState = => 'DocumentWorkspaceState 
+          {
+            currentSelection = {{"@instanceSpace", "root"}}, 
+            currentElementTree = {"@instanceSpace", "root", "pipeline", "stage"}, 
+            currentVisualizedElement = {"@instanceSpace", "root", "masterScene"}, 
+            currentItem = {"@instanceSpace", "root"}, 
+            currentPipeline = {"@instanceSpace", "root", "pipeline"}
+          }
+        }, 
+        'Workspace 
+        {
+          caption = "Fixtures", 
+          content = 'WorkspaceSplitLayout 
+          {
+            ratio = 0.539170506912, 
+            first = 'WorkspaceSplitLayout 
+            {
+              orientation = "horizontal", 
+              ratio = 0.657210401891, 
+              first = 'WorkspaceLeaf 
+              {
+                content = 'WorkspaceLeafContextualEditor 
+                {
+                  state = 
+                  {
+                    {
+                      key = => 'ClassObject FixtureBankWorkspaceComponent, 
+                      value = => => 'FixtureBankWorkspaceComponent void
+                    }
+                  }
+                }, 
+                componentClass = FixtureBankWorkspaceComponent
+              }, 
+              second = 'WorkspaceLeaf 
+              {
+                content = 'WorkspaceLeafContextualEditor 
+                {
+                  state = 
+                  {
+                    {
+                      key = => 'ClassObject ViewportWorkspaceComponent, 
+                      value = => => 'ViewportWorkspaceComponent 
+                      {
+                        widget = 'AttachableWorkspaceComponentContextualEditor 
+                        {
+                          state = 
+                          {
+                            {
+                              key = => 'ObjectWeakPointer {"@instanceSpace", "root", "masterScene"}, 
+                              value = => => 'SceneViewportEditor 
+                              {
+                                widget = 'ElementViewportContent 
+                                {
+                                  rootViewport = 'ContentMapViewport 
+                                  {
+                                    widget = 'ViewportGizmoContainer 
+                                    {
+                                      gizmo = => 'Viewport2dGizmo 
+                                      {
+                                        target = 
+                                        {
+                                          "@engineSpace", 
+                                          -> @335b11a3-912e-492f-8f42-05b77f3bf77e, 
+                                          "instanceSpace", 
+                                          "root", 
+                                          "masterScene"
+                                        }, 
+                                        content = => 'ContentMapViewportView 
+                                        {
+                                          target = 
+                                          {
+                                            "@engineSpace", 
+                                            -> @335b11a3-912e-492f-8f42-05b77f3bf77e, 
+                                            "instanceSpace", 
+                                            "root", 
+                                            "masterScene"
+                                          }, 
+                                          rasterizer = 
+                                          {
+                                            "@engineSpace", 
+                                            -> @335b11a3-912e-492f-8f42-05b77f3bf77e, 
+                                            "instanceSpace", 
+                                            -> @0997117b-5aee-4886-a868-401db2a19e04, 
+                                            "rasterizer"
+                                          }
+                                        }, 
+                                        viewportCamera = 
+                                        {
+                                          activation = "activationRequested", 
+                                          placement = => 'TargetOrientationDistance3dPlacement 
+                                          {
+                                            activation = "activationRequested", 
+                                            orientation = {x = -0.785398185253, y = 0.785398185253}, 
+                                            distance = 20.
+                                          }, 
+                                          frustum = => 'FieldOfViewPerspectiveFrustum #2 
+                                          {
+                                            activation = "activationRequested", 
+                                            vertical = 1.047198383614
+                                          }
+                                        }, 
+                                        currentTool = => 'ManipulationTool void, 
+                                        showWireframe = false, 
+                                        viewCamera = 
+                                        {
+                                          activation = "activationRequested", 
+                                          placement = => 'TargetOrientationDistance3dPlacement 
+                                          {
+                                            activation = "activationRequested", 
+                                            orientation = {x = 3.141592741013}
+                                          }, 
+                                          frustum = => 'OrthographicFrustum #1 
+                                          {
+                                            activation = "activationRequested", 
+                                            clippingDistances = {invertible = false, automatic = false}, 
+                                            customAspectRatio = {value = {p = 16, q = 9}}, 
+                                            size = {width = 1.777777791023, height = 1., ratio = 1.777777791023}
+                                          }
+                                        }, 
+                                        viewCameraHelper = {target = {"@space", -> @ca3900fd-9ff1-4883-b310-0df5fb74dda6, "viewCamera"}}
+                                      }
+                                    }
+                                  }
+                                }, 
+                                state = 
+                                {
+                                  transformModeTranslate = true, 
+                                  currentView = => 'SceneViewportSelector 
+                                  {
+                                    source = {"@instanceSpace", -> @0997117b-5aee-4886-a868-401db2a19e04}
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }, 
+                componentClass = ViewportWorkspaceComponent
+              }
+            }, 
+            second = 'WorkspaceSplitLayout 
+            {
+              orientation = "horizontal", 
+              first = 'WorkspaceTabbedLayout 
+              {
+                widgets = 
+                {
+                  'WorkspaceLeaf 
+                  {
+                    content = 'WorkspaceLeafContextualEditor 
+                    {
+                      state = 
+                      {
+                        {
+                          key = => 'ClassObject ElementTreeWorkspaceComponent, 
+                          value = => => 'ElementTreeWorkspaceComponent 
+                          {
+                            widget = 'AttachableWorkspaceComponentContextualEditor 
+                            {
+                              state = 
+                              {
+                                {
+                                  key = => 'ObjectWeakPointer {"@instanceSpace", "root"}, 
+                                  value = => => 'ElementTableEditor 
+                                  {
+                                    widget = 'ToolsAndContentLayout 
+                                    {
+                                      content = 'ElementTableWidget 
+                                      {
+                                        state = 
+                                        {
+                                          header = => 'TableHeader 
+                                          {
+                                            stretchToFit = true, 
+                                            columns = 
+                                            {
+                                              => {name = "visualize", width = 22}, 
+                                              => {name = "elements", width = 220}, 
+                                              => {name = "status", width = 22}, 
+                                              => {name = "activation", width = 22}, 
+                                              => {name = "solo", width = 22}, 
+                                              => {name = "colorLabel", width = 22}, 
+                                              => {name = "editable", width = 22}, 
+                                              => {name = "value", width = 240}, 
+                                              => {name = "responsive", visible = false, width = 22}, 
+                                              => {name = "profile", visible = false, width = 180}, 
+                                              => {name = "activity", width = 22}, 
+                                              => {name = "loading", visible = false, width = 22}, 
+                                              => {name = "type", visible = false, width = 100}, 
+                                              => {name = "menu", visible = false, width = 22}
+                                            }
+                                          }, 
+                                          expandedRowTargets = {{"@instanceSpace", "root"}}
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }, 
+                    componentClass = ElementTreeWorkspaceComponent
+                  }, 
+                  'WorkspaceLeaf 
+                  {
+                    content = 'WorkspaceLeafContextualEditor 
+                    {
+                      state = 
+                      {
+                        {
+                          key = => 'ClassObject DevicesWorkspaceComponent, 
+                          value = => => 'DevicesWorkspaceComponent void
+                        }
+                      }
+                    }, 
+                    componentClass = DevicesWorkspaceComponent
+                  }
+                }, 
+                currentTabIndex = 0
+              }, 
+              second = 'WorkspaceLeaf 
+              {
+                content = 'WorkspaceLeafContextualEditor 
+                {
+                  state = 
+                  {
+                    {
+                      key = => 'ClassObject ParametersWorkspaceComponent, 
+                      value = => => 'ParametersWorkspaceComponent 
+                      {
+                        widget = 'AttachableWorkspaceComponentContextualEditor 
+                        {
+                          state = 
+                          {
+                            {
+                              key = => 'ObjectWeakPointer {"@instanceSpace", "root"}, 
+                              value = => => 'ItemParametersEditor void
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }, 
+                componentClass = ParametersWorkspaceComponent
+              }
+            }
+          }, 
+          templateFilePath = "C-Fixtures.workspace", 
+          workspaceState = => 'DocumentWorkspaceState 
+          {
+            currentSelection = {{"@instanceSpace", "root"}}, 
+            currentElementTree = {"@instanceSpace", "root"}, 
+            currentVisualizedElement = {"@instanceSpace", "root", "masterScene"}, 
+            currentItem = {"@instanceSpace", "root"}, 
+            currentPipeline = {"@instanceSpace", "root", "pipeline"}
+          }
+        }, 
+        'Workspace 
+        {
+          caption = "Dual View", 
+          content = 'WorkspaceSplitLayout 
+          {
+            orientation = "horizontal", 
+            ratio = 0.677859391396, 
+            first = 'WorkspaceSplitLayout 
+            {
+              orientation = "horizontal", 
+              ratio = 0.408702408702, 
+              first = 'WorkspaceTabbedLayout 
+              {
+                widgets = 
+                {
+                  'WorkspaceSplitLayout 
+                  {
+                    caption = "Assets", 
+                    ratio = 0.668888888889, 
+                    first = 'WorkspaceLeaf 
+                    {
+                      content = 'WorkspaceLeafContextualEditor 
+                      {
+                        state = 
+                        {
+                          {
+                            key = => 'ClassObject AssetLibrariesWorkspaceComponent, 
+                            value = => => 'AssetLibrariesWorkspaceComponent 
+                            {
+                              widget = 'WidgetSlot 
+                              {
+                                content = 'AssetLibraryEditorHost 
+                                {
+                                  state = 
+                                  {
+                                    currentCategory = 
+                                    {
+                                      "@engineSpace", 
+                                      "root", 
+                                      "assetClient", 
+                                      "serviceSpace", 
+                                      -> @00000000-001a-4000-8000-bcfdb7893993, 
+                                      "repositorySpace", 
+                                      "root", 
+                                      "database", 
+                                      "rootFolder"
+                                    }
+                                  }, 
+                                  widget = 'AssetDatabaseEditor {widget = 'ToolsAndContentLayout {content = 'SplitLayout {ratio = 0.4}}}
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }, 
+                      componentClass = AssetLibrariesWorkspaceComponent
+                    }, 
+                    second = 'WorkspaceTabbedLayout 
+                    {
+                      widgets = 
+                      {
+                        'WorkspaceLeaf 
+                        {
+                          content = 'WorkspaceLeafContextualEditor 
+                          {
+                            state = 
+                            {
+                              {
+                                key = => 'ClassObject AssetPreviewWorkspaceComponent, 
+                                value = => => 'AssetPreviewWorkspaceComponent 
+                                {
+                                  widget = 'AttachableWorkspaceComponentContextualEditor 
+                                  {
+                                    state = 
+                                    {
+                                      {
+                                        key = => 'ObjectWeakPointer 
+                                        {
+                                          "@engineSpace", 
+                                          "root", 
+                                          "assetClient", 
+                                          "serviceSpace", 
+                                          -> @00000000-001a-4000-8000-bcfdb7893993, 
+                                          "repositorySpace", 
+                                          "root", 
+                                          "database", 
+                                          "rootFolder"
+                                        }, 
+                                        value = => => 'AssetFolderPreviewHost 
+                                        {
+                                          state = 
+                                          {
+                                            viewType = "mosaic", 
+                                            normalizedZoom = 0.75, 
+                                            currentCategory = 
+                                            {
+                                              "@engineSpace", 
+                                              "root", 
+                                              "assetClient", 
+                                              "serviceSpace", 
+                                              -> @00000000-001a-4000-8000-bcfdb7893993, 
+                                              "repositorySpace", 
+                                              "root", 
+                                              "database", 
+                                              "rootFolder"
+                                            }, 
+                                            name = "Libraries Database", 
+                                            showHeader = false
+                                          }, 
+                                          widget = 'AssetDatabaseBrowserEditor 
+                                          {
+                                            widget = 'ToolsAndContentLayout {content = 'SplitLayout {ratio = 0.40000000596}}
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }, 
+                          componentClass = AssetPreviewWorkspaceComponent
+                        }, 
+                        'WorkspaceLeaf 
+                        {
+                          content = 'WorkspaceLeafContextualEditor 
+                          {
+                            state = 
+                            {
+                              {
+                                key = => 'ClassObject IssuesWorkspaceComponent, 
+                                value = => => 'IssuesWorkspaceComponent 
+                                {
+                                  widget = 'ToolsAndContentLayout 
+                                  {
+                                    content = 'TableWidget 
+                                    {
+                                      state = 
+                                      {
+                                        header = => 'TableHeader 
+                                        {
+                                          stretchToFit = true, 
+                                          columns = 
+                                          {
+                                            => {name = "time", width = 60}, 
+                                            => {name = "status", width = 22}, 
+                                            => {name = "message", width = 220}, 
+                                            => {name = "relatedObject", width = 22}
+                                          }
+                                        }, 
+                                        expandedRowTargets = {{"@engineSpace", "root", "issues", "group"}}
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }, 
+                          componentClass = IssuesWorkspaceComponent
+                        }
+                      }, 
+                      tabsLocation = "bottom", 
+                      currentTabIndex = 0
+                    }
+                  }, 
+                  'WorkspaceLeaf 
+                  {
+                    content = 'WorkspaceLeafContextualEditor 
+                    {
+                      state = 
+                      {
+                        {
+                          key = => 'ClassObject DevicesWorkspaceComponent, 
+                          value = => => 'DevicesWorkspaceComponent void
+                        }
+                      }
+                    }, 
+                    componentClass = DevicesWorkspaceComponent
+                  }
+                }, 
+                currentTabIndex = 0
+              }, 
+              firstExpanded = false, 
+              second = 'WorkspaceSplitLayout 
+              {
+                ratio = 0.625, 
+                first = 'WorkspaceSplitLayout 
+                {
+                  orientation = "horizontal", 
+                  first = 'WorkspaceLeaf 
+                  {
+                    content = 'WorkspaceLeafContextualEditor 
+                    {
+                      state = 
+                      {
+                        {
+                          key = => 'ClassObject ViewportWorkspaceComponent, 
+                          value = => => 'ViewportWorkspaceComponent 
+                          {
+                            widget = 'AttachableWorkspaceComponentContextualEditor 
+                            {
+                              state = 
+                              {
+                                {
+                                  key = => 'ObjectWeakPointer {"@instanceSpace", "root", "masterScene"}, 
+                                  value = => => 'SceneViewportEditor 
+                                  {
+                                    widget = 'ElementViewportContent 
+                                    {
+                                      rootViewport = 'ContentMapViewport 
+                                      {
+                                        widget = 'ViewportGizmoContainer 
+                                        {
+                                          gizmo = => 'Viewport2dGizmo 
+                                          {
+                                            target = 
+                                            {
+                                              "@engineSpace", 
+                                              -> @335b11a3-912e-492f-8f42-05b77f3bf77e, 
+                                              "instanceSpace", 
+                                              "root", 
+                                              "masterScene"
+                                            }, 
+                                            content = => 'ContentMapViewportView 
+                                            {
+                                              target = 
+                                              {
+                                                "@engineSpace", 
+                                                -> @335b11a3-912e-492f-8f42-05b77f3bf77e, 
+                                                "instanceSpace", 
+                                                "root", 
+                                                "masterScene"
+                                              }, 
+                                              rasterizer = 
+                                              {
+                                                "@engineSpace", 
+                                                -> @335b11a3-912e-492f-8f42-05b77f3bf77e, 
+                                                "instanceSpace", 
+                                                -> @0997117b-5aee-4886-a868-401db2a19e04, 
+                                                "rasterizer"
+                                              }
+                                            }, 
+                                            viewportCamera = 
+                                            {
+                                              activation = "activationRequested", 
+                                              placement = => 'TargetOrientationDistance3dPlacement 
+                                              {
+                                                activation = "activationRequested", 
+                                                orientation = {x = -0.785398185253, y = 0.785398185253}, 
+                                                distance = 20.
+                                              }, 
+                                              frustum = => 'FieldOfViewPerspectiveFrustum #2 
+                                              {
+                                                activation = "activationRequested", 
+                                                vertical = 1.047198383614
+                                              }
+                                            }, 
+                                            currentTool = => 'ManipulationTool void, 
+                                            showWireframe = false, 
+                                            viewCamera = 
+                                            {
+                                              activation = "activationRequested", 
+                                              placement = => 'TargetOrientationDistance3dPlacement 
+                                              {
+                                                activation = "activationRequested", 
+                                                orientation = {x = 3.141592741013}
+                                              }, 
+                                              frustum = => 'OrthographicFrustum #1 
+                                              {
+                                                activation = "activationRequested", 
+                                                clippingDistances = {invertible = false, automatic = false}, 
+                                                customAspectRatio = {value = {p = 16, q = 9}}, 
+                                                size = {width = 1.777777791023, height = 1., ratio = 1.777777791023}
+                                              }
+                                            }, 
+                                            viewCameraHelper = 
+                                            {
+                                              target = {"@space", -> @9e897bd9-fbc4-4d18-b10d-a3ac619a6884, "viewCamera"}, 
+                                              panningMoveHelper = 
+                                              {
+                                                target = {"@space", -> @9e897bd9-fbc4-4d18-b10d-a3ac619a6884, "viewCamera"}
+                                              }, 
+                                              frustumSizeHelper = 
+                                              {
+                                                target = {"@space", -> @9e897bd9-fbc4-4d18-b10d-a3ac619a6884, "viewCamera"}
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }, 
+                                    state = 
+                                    {
+                                      transformModeTranslate = true, 
+                                      currentView = => 'SceneViewportSelector 
+                                      {
+                                        source = {"@instanceSpace", -> @0997117b-5aee-4886-a868-401db2a19e04}
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }, 
+                    componentClass = ViewportWorkspaceComponent
+                  }, 
+                  second = 'WorkspaceLeaf 
+                  {
+                    content = 'WorkspaceLeafContextualEditor 
+                    {
+                      state = 
+                      {
+                        {
+                          key = => 'ClassObject ViewportWorkspaceComponent, 
+                          value = => => 'ViewportWorkspaceComponent 
+                          {
+                            widget = 'AttachableWorkspaceComponentContextualEditor 
+                            {
+                              state = 
+                              {
+                                {
+                                  key = => 'ObjectWeakPointer {"@instanceSpace", "root", "masterScene"}, 
+                                  value = => => 'SceneViewportEditor 
+                                  {
+                                    widget = 'ElementViewportContent 
+                                    {
+                                      rootViewport = 'ContentMapViewport 
+                                      {
+                                        widget = 'ViewportGizmoContainer 
+                                        {
+                                          gizmo = => 'Viewport2dGizmo 
+                                          {
+                                            target = 
+                                            {
+                                              "@engineSpace", 
+                                              -> @335b11a3-912e-492f-8f42-05b77f3bf77e, 
+                                              "instanceSpace", 
+                                              "root", 
+                                              "masterScene"
+                                            }, 
+                                            content = => 'ContentMapViewportView 
+                                            {
+                                              target = 
+                                              {
+                                                "@engineSpace", 
+                                                -> @335b11a3-912e-492f-8f42-05b77f3bf77e, 
+                                                "instanceSpace", 
+                                                "root", 
+                                                "masterScene"
+                                              }, 
+                                              rasterizer = 
+                                              {
+                                                "@engineSpace", 
+                                                -> @335b11a3-912e-492f-8f42-05b77f3bf77e, 
+                                                "instanceSpace", 
+                                                -> @0997117b-5aee-4886-a868-401db2a19e04, 
+                                                "rasterizer"
+                                              }
+                                            }, 
+                                            viewportCamera = 
+                                            {
+                                              activation = "activationRequested", 
+                                              placement = => 'TargetOrientationDistance3dPlacement 
+                                              {
+                                                activation = "activationRequested", 
+                                                orientation = {x = -0.785398185253, y = 0.785398185253}, 
+                                                distance = 20.
+                                              }, 
+                                              frustum = => 'FieldOfViewPerspectiveFrustum #2 
+                                              {
+                                                activation = "activationRequested", 
+                                                vertical = 1.047198383614
+                                              }
+                                            }, 
+                                            currentTool = => 'ManipulationTool void, 
+                                            showWireframe = false, 
+                                            viewCamera = 
+                                            {
+                                              activation = "activationRequested", 
+                                              placement = => 'TargetOrientationDistance3dPlacement 
+                                              {
+                                                activation = "activationRequested", 
+                                                orientation = {x = 3.141592741013}
+                                              }, 
+                                              frustum = => 'OrthographicFrustum #1 
+                                              {
+                                                activation = "activationRequested", 
+                                                clippingDistances = {invertible = false, automatic = false}, 
+                                                customAspectRatio = {value = {p = 16, q = 9}}, 
+                                                size = {width = 1.777777791023, height = 1., ratio = 1.777777791023}
+                                              }
+                                            }, 
+                                            viewCameraHelper = 
+                                            {
+                                              target = {"@space", -> @fd81c029-e33e-4d2a-9a60-d4608f3fc850, "viewCamera"}
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }, 
+                                    state = 
+                                    {
+                                      transformModeTranslate = true, 
+                                      currentView = => 'SceneViewportSelector 
+                                      {
+                                        source = {"@instanceSpace", -> @0997117b-5aee-4886-a868-401db2a19e04}
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }, 
+                    componentClass = ViewportWorkspaceComponent
+                  }
+                }, 
+                second = 'WorkspaceTabbedLayout 
+                {
+                  widgets = 
+                  {
+                    'WorkspaceLeaf 
+                    {
+                      content = 'WorkspaceLeafContextualEditor 
+                      {
+                        state = 
+                        {
+                          {
+                            key = => 'ClassObject PipelineWorkspaceComponent, 
+                            value = => => 'PipelineWorkspaceComponent 
+                            {
+                              widget = 'AttachableWorkspaceComponentContextualEditor 
+                              {
+                                state = 
+                                {
+                                  {
+                                    key = => 'ObjectWeakPointer {"@instanceSpace", "root", "pipeline"}, 
+                                    value = => => 'PipelineEditor void
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }, 
+                      componentClass = PipelineWorkspaceComponent
+                    }, 
+                    'WorkspaceLeaf 
+                    {
+                      content = 'WorkspaceLeafContextualEditor 
+                      {
+                        state = 
+                        {
+                          {
+                            key = => 'ClassObject TimelineWorkspaceComponent, 
+                            value = => => 'TimelineWorkspaceComponent void
+                          }
+                        }
+                      }, 
+                      componentClass = TimelineWorkspaceComponent
+                    }
+                  }, 
+                  currentTabIndex = 0
+                }
+              }
+            }, 
+            second = 'WorkspaceSplitLayout 
+            {
+              ratio = 0.496767241379, 
+              first = 'WorkspaceLeaf 
+              {
+                content = 'WorkspaceLeafContextualEditor 
+                {
+                  state = 
+                  {
+                    {
+                      key = => 'ClassObject ElementTreeWorkspaceComponent, 
+                      value = => => 'ElementTreeWorkspaceComponent 
+                      {
+                        widget = 'AttachableWorkspaceComponentContextualEditor 
+                        {
+                          state = 
+                          {
+                            {
+                              key = => 'ObjectWeakPointer {"@instanceSpace", "root"}, 
+                              value = => => 'ElementTableEditor 
+                              {
+                                widget = 'ToolsAndContentLayout 
+                                {
+                                  content = 'ElementTableWidget 
+                                  {
+                                    state = 
+                                    {
+                                      header = => 'TableHeader 
+                                      {
+                                        stretchToFit = true, 
+                                        columns = 
+                                        {
+                                          => {name = "visualize", width = 22}, 
+                                          => {name = "elements", width = 220}, 
+                                          => {name = "status", width = 22}, 
+                                          => {name = "activation", width = 22}, 
+                                          => {name = "solo", width = 22}, 
+                                          => {name = "colorLabel", width = 22}, 
+                                          => {name = "editable", width = 22}, 
+                                          => {name = "value", width = 240}, 
+                                          => {name = "responsive", visible = false, width = 22}, 
+                                          => {name = "profile", visible = false, width = 180}, 
+                                          => {name = "activity", width = 22}, 
+                                          => {name = "loading", visible = false, width = 22}, 
+                                          => {name = "type", visible = false, width = 100}, 
+                                          => {name = "menu", visible = false, width = 22}
+                                        }
+                                      }, 
+                                      expandedRowTargets = {{"@instanceSpace", "root"}}
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }, 
+                componentClass = ElementTreeWorkspaceComponent
+              }, 
+              second = 'WorkspaceLeaf 
+              {
+                content = 'WorkspaceLeafContextualEditor 
+                {
+                  state = 
+                  {
+                    {
+                      key = => 'ClassObject ParametersWorkspaceComponent, 
+                      value = => => 'ParametersWorkspaceComponent 
+                      {
+                        widget = 'AttachableWorkspaceComponentContextualEditor 
+                        {
+                          state = 
+                          {
+                            {
+                              key = => 'ObjectWeakPointer {"@instanceSpace", "root"}, 
+                              value = => => 'ItemParametersEditor void
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }, 
+                componentClass = ParametersWorkspaceComponent
+              }
+            }
+          }, 
+          templateFilePath = "D-Dual View.workspace", 
+          workspaceState = => 'DocumentWorkspaceState 
+          {
+            currentSelection = {{"@instanceSpace", "root"}}, 
+            currentElementTree = {"@instanceSpace", "root"}, 
+            currentVisualizedElement = {"@instanceSpace", "root", "masterScene"}, 
+            currentItem = {"@instanceSpace", "root"}, 
+            currentPipeline = {"@instanceSpace", "root", "pipeline"}
+          }
+        }, 
+        'Workspace 
+        {
+          caption = "Pipeline", 
+          content = 'WorkspaceSplitLayout 
+          {
+            orientation = "horizontal", 
+            ratio = 0.711962224554, 
+            first = 'WorkspaceSplitLayout 
+            {
+              ratio = 0.51400862069, 
+              first = 'WorkspaceLeaf 
+              {
+                content = 'WorkspaceLeafContextualEditor 
+                {
+                  state = 
+                  {
+                    {
+                      key = => 'ClassObject PipelineWorkspaceComponent, 
+                      value = => => 'PipelineWorkspaceComponent 
+                      {
+                        widget = 'AttachableWorkspaceComponentContextualEditor 
+                        {
+                          state = 
+                          {
+                            {
+                              key = => 'ObjectWeakPointer {"@instanceSpace", "root", "pipeline"}, 
+                              value = => => 'PipelineEditor void
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }, 
+                componentClass = PipelineWorkspaceComponent
+              }, 
+              second = 'WorkspaceLeaf 
+              {
+                content = 'WorkspaceLeafContextualEditor 
+                {
+                  state = 
+                  {
+                    {
+                      key = => 'ClassObject DevicesWorkspaceComponent, 
+                      value = => => 'DevicesWorkspaceComponent void
+                    }
+                  }
+                }, 
+                componentClass = DevicesWorkspaceComponent
+              }
+            }, 
+            second = 'WorkspaceSplitLayout 
+            {
+              ratio = 0.511853448276, 
+              first = 'WorkspaceLeaf 
+              {
+                content = 'WorkspaceLeafContextualEditor 
+                {
+                  state = 
+                  {
+                    {
+                      key = => 'ClassObject ElementTreeWorkspaceComponent, 
+                      value = => => 'ElementTreeWorkspaceComponent 
+                      {
+                        widget = 'AttachableWorkspaceComponentContextualEditor 
+                        {
+                          state = 
+                          {
+                            {
+                              key = => 'ObjectWeakPointer {"@instanceSpace", "root"}, 
+                              value = => => 'ElementTableEditor 
+                              {
+                                widget = 'ToolsAndContentLayout 
+                                {
+                                  content = 'ElementTableWidget 
+                                  {
+                                    state = 
+                                    {
+                                      header = => 'TableHeader 
+                                      {
+                                        stretchToFit = true, 
+                                        columns = 
+                                        {
+                                          => {name = "visualize", width = 22}, 
+                                          => {name = "elements", width = 220}, 
+                                          => {name = "status", width = 22}, 
+                                          => {name = "activation", width = 22}, 
+                                          => {name = "solo", width = 22}, 
+                                          => {name = "colorLabel", width = 22}, 
+                                          => {name = "editable", width = 22}, 
+                                          => {name = "value", width = 240}, 
+                                          => {name = "responsive", visible = false, width = 22}, 
+                                          => {name = "profile", visible = false, width = 180}, 
+                                          => {name = "activity", width = 22}, 
+                                          => {name = "loading", visible = false, width = 22}, 
+                                          => {name = "type", visible = false, width = 100}, 
+                                          => {name = "menu", visible = false, width = 22}
+                                        }
+                                      }, 
+                                      expandedRowTargets = {{"@instanceSpace", "root"}}
+                                    }
+                                  }
+                                }
+                              }
+                            }, 
+                            {
+                              key = => 'ObjectWeakPointer {"@instanceSpace", "root", "pipeline"}, 
+                              value = => => 'ElementTableEditor 
+                              {
+                                widget = 'ToolsAndContentLayout 
+                                {
+                                  content = 'ElementTableWidget 
+                                  {
+                                    state = 
+                                    {
+                                      header = => 'TableHeader 
+                                      {
+                                        stretchToFit = true, 
+                                        columns = 
+                                        {
+                                          => {name = "visualize", width = 22}, 
+                                          => {name = "elements", width = 220}, 
+                                          => {name = "status", width = 22}, 
+                                          => {name = "activation", width = 22}, 
+                                          => {name = "solo", width = 22}, 
+                                          => {name = "colorLabel", width = 22}, 
+                                          => {name = "editable", width = 22}, 
+                                          => {name = "value", width = 240}, 
+                                          => {name = "responsive", visible = false, width = 22}, 
+                                          => {name = "profile", visible = false, width = 180}, 
+                                          => {name = "activity", width = 22}, 
+                                          => {name = "loading", visible = false, width = 22}, 
+                                          => {name = "type", visible = false, width = 100}, 
+                                          => {name = "menu", visible = false, width = 22}
+                                        }
+                                      }, 
+                                      expandedRowTargets = {{"@instanceSpace", "root", "pipeline"}}
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }, 
+                componentClass = ElementTreeWorkspaceComponent
+              }, 
+              second = 'WorkspaceLeaf 
+              {
+                content = 'WorkspaceLeafContextualEditor 
+                {
+                  state = 
+                  {
+                    {
+                      key = => 'ClassObject ParametersWorkspaceComponent, 
+                      value = => => 'ParametersWorkspaceComponent 
+                      {
+                        widget = 'AttachableWorkspaceComponentContextualEditor 
+                        {
+                          state = 
+                          {
+                            {
+                              key = => 'ObjectWeakPointer {"@instanceSpace", "root"}, 
+                              value = => => 'ItemParametersEditor void
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }, 
+                componentClass = ParametersWorkspaceComponent
+              }
+            }
+          }, 
+          templateFilePath = "E-Pipeline.workspace", 
+          workspaceState = => 'DocumentWorkspaceState 
+          {
+            currentSelection = {{"@instanceSpace", "root"}}, 
+            currentElementTree = {"@instanceSpace", "root", "pipeline"}, 
+            currentVisualizedElement = {"@instanceSpace", "root", "masterScene"}, 
+            currentItem = {"@instanceSpace", "root"}, 
+            currentPipeline = {"@instanceSpace", "root", "pipeline"}
+          }
+        }, 
+        'Workspace 
+        {
+          caption = "Video Editing", 
+          content = 'WorkspaceSplitLayout 
+          {
+            orientation = "horizontal", 
+            ratio = 0.708814270724, 
+            first = 'WorkspaceSplitLayout 
+            {
+              ratio = 0.558189655172, 
+              first = 'WorkspaceLeaf 
+              {
+                content = 'WorkspaceLeafContextualEditor 
+                {
+                  state = 
+                  {
+                    {
+                      key = => 'ClassObject ViewportWorkspaceComponent, 
+                      value = => => 'ViewportWorkspaceComponent 
+                      {
+                        widget = 'AttachableWorkspaceComponentContextualEditor 
+                        {
+                          state = 
+                          {
+                            {
+                              key = => 'ObjectWeakPointer {"@instanceSpace", "root", "masterScene"}, 
+                              value = => => 'SceneViewportEditor 
+                              {
+                                widget = 'ElementViewportContent 
+                                {
+                                  rootViewport = 'ContentMapViewport 
+                                  {
+                                    widget = 'ViewportGizmoContainer 
+                                    {
+                                      gizmo = => 'Viewport2dGizmo 
+                                      {
+                                        target = 
+                                        {
+                                          "@engineSpace", 
+                                          -> @335b11a3-912e-492f-8f42-05b77f3bf77e, 
+                                          "instanceSpace", 
+                                          "root", 
+                                          "masterScene"
+                                        }, 
+                                        content = => 'ContentMapViewportView 
+                                        {
+                                          target = 
+                                          {
+                                            "@engineSpace", 
+                                            -> @335b11a3-912e-492f-8f42-05b77f3bf77e, 
+                                            "instanceSpace", 
+                                            "root", 
+                                            "masterScene"
+                                          }, 
+                                          rasterizer = 
+                                          {
+                                            "@engineSpace", 
+                                            -> @335b11a3-912e-492f-8f42-05b77f3bf77e, 
+                                            "instanceSpace", 
+                                            -> @0997117b-5aee-4886-a868-401db2a19e04, 
+                                            "rasterizer"
+                                          }
+                                        }, 
+                                        viewportCamera = 
+                                        {
+                                          activation = "activationRequested", 
+                                          placement = => 'TargetOrientationDistance3dPlacement 
+                                          {
+                                            activation = "activationRequested", 
+                                            orientation = {x = -0.785398185253, y = 0.785398185253}, 
+                                            distance = 20.
+                                          }, 
+                                          frustum = => 'FieldOfViewPerspectiveFrustum #2 
+                                          {
+                                            activation = "activationRequested", 
+                                            vertical = 1.047198383614
+                                          }
+                                        }, 
+                                        currentTool = => 'ManipulationTool void, 
+                                        showWireframe = false, 
+                                        viewCamera = 
+                                        {
+                                          activation = "activationRequested", 
+                                          placement = => 'TargetOrientationDistance3dPlacement 
+                                          {
+                                            activation = "activationRequested", 
+                                            orientation = {x = 3.141592741013}
+                                          }, 
+                                          frustum = => 'OrthographicFrustum #1 
+                                          {
+                                            activation = "activationRequested", 
+                                            clippingDistances = {invertible = false, automatic = false}, 
+                                            customAspectRatio = {value = {p = 16, q = 9}}, 
+                                            size = {width = 1.777777791023, height = 1., ratio = 1.777777791023}
+                                          }
+                                        }, 
+                                        viewCameraHelper = {target = {"@space", -> @07b75989-3965-4ab4-86d3-83b4cab5ecd6, "viewCamera"}}
+                                      }
+                                    }
+                                  }
+                                }, 
+                                state = 
+                                {
+                                  transformModeTranslate = true, 
+                                  currentView = => 'SceneViewportSelector 
+                                  {
+                                    source = {"@instanceSpace", -> @0997117b-5aee-4886-a868-401db2a19e04}
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }, 
+                componentClass = ViewportWorkspaceComponent
+              }, 
+              second = 'WorkspaceSplitLayout 
+              {
+                orientation = "horizontal", 
+                ratio = 0.38, 
+                first = 'WorkspaceTabbedLayout 
+                {
+                  widgets = 
+                  {
+                    'WorkspaceLeaf 
+                    {
+                      content = 'WorkspaceLeafContextualEditor 
+                      {
+                        state = 
+                        {
+                          {
+                            key = => 'ClassObject AssetLibrariesWorkspaceComponent, 
+                            value = => => 'AssetLibrariesWorkspaceComponent 
+                            {
+                              widget = 'WidgetSlot 
+                              {
+                                content = 'AssetLibraryEditorHost 
+                                {
+                                  state = 
+                                  {
+                                    currentCategory = 
+                                    {
+                                      "@engineSpace", 
+                                      "root", 
+                                      "assetClient", 
+                                      "serviceSpace", 
+                                      -> @00000000-001a-4000-8000-bcfdb7893993, 
+                                      "repositorySpace", 
+                                      "root", 
+                                      "database", 
+                                      "rootFolder"
+                                    }
+                                  }, 
+                                  widget = 'AssetDatabaseEditor {widget = 'ToolsAndContentLayout {content = 'SplitLayout {ratio = 0.4}}}
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }, 
+                      componentClass = AssetLibrariesWorkspaceComponent
+                    }, 
+                    'WorkspaceLeaf 
+                    {
+                      content = 'WorkspaceLeafContextualEditor 
+                      {
+                        state = 
+                        {
+                          {
+                            key = => 'ClassObject AssetInstancesWorkspaceComponent, 
+                            value = => => 'AssetInstancesWorkspaceComponent 
+                            {
+                              widget = 'ToolsAndContentLayout 
+                              {
+                                content = 'TableWidget 
+                                {
+                                  state = 
+                                  {
+                                    header = => 'TableHeader 
+                                    {
+                                      columns = 
+                                      {
+                                        => {name = "File"}, 
+                                        => {name = "status", width = 20}, 
+                                        => {name = "codec", width = 75}, 
+                                        => {name = "width", width = 50}, 
+                                        => {name = "height", width = 50}, 
+                                        => {name = "depth", visible = false, width = 50}, 
+                                        => {name = "length", width = 80}, 
+                                        => {name = "time base", width = 100}, 
+                                        => {name = "format", visible = false, width = 50}, 
+                                        => {name = "chunks", visible = false, width = 50}, 
+                                        => {name = "author", visible = false, width = 75}, 
+                                        => {name = "size", width = 95}, 
+                                        => {name = "referents", width = 75}, 
+                                        => {name = "artefacts"}, 
+                                        => {name = "path", visible = false, width = 80}
+                                      }
+                                    }, 
+                                    expandedRowTargets = {{"@engineSpace", "root", "instanceManager", "instances"}}
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }, 
+                      componentClass = AssetInstancesWorkspaceComponent
+                    }, 
+                    'WorkspaceLeaf 
+                    {
+                      content = 'WorkspaceLeafContextualEditor 
+                      {
+                        state = 
+                        {
+                          {
+                            key = => 'ClassObject AssetPreviewWorkspaceComponent, 
+                            value = => => 'AssetPreviewWorkspaceComponent 
+                            {
+                              widget = 'AttachableWorkspaceComponentContextualEditor 
+                              {
+                                state = 
+                                {
+                                  {
+                                    key = => 'ObjectWeakPointer 
+                                    {
+                                      "@engineSpace", 
+                                      "root", 
+                                      "assetClient", 
+                                      "serviceSpace", 
+                                      -> @00000000-001a-4000-8000-bcfdb7893993, 
+                                      "repositorySpace", 
+                                      "root", 
+                                      "database", 
+                                      "rootFolder"
+                                    }, 
+                                    value = => => 'AssetFolderPreviewHost 
+                                    {
+                                      state = 
+                                      {
+                                        viewType = "mosaic", 
+                                        normalizedZoom = 0.75, 
+                                        currentCategory = 
+                                        {
+                                          "@engineSpace", 
+                                          "root", 
+                                          "assetClient", 
+                                          "serviceSpace", 
+                                          -> @00000000-001a-4000-8000-bcfdb7893993, 
+                                          "repositorySpace", 
+                                          "root", 
+                                          "database", 
+                                          "rootFolder"
+                                        }, 
+                                        name = "Libraries Database", 
+                                        showHeader = false
+                                      }, 
+                                      widget = 'AssetDatabaseBrowserEditor 
+                                      {
+                                        widget = 'ToolsAndContentLayout {content = 'SplitLayout {ratio = 0.40000000596}}
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }, 
+                      componentClass = AssetPreviewWorkspaceComponent
+                    }, 
+                    'WorkspaceLeaf 
+                    {
+                      content = 'WorkspaceLeafContextualEditor 
+                      {
+                        state = 
+                        {
+                          {
+                            key = => 'ClassObject IssuesWorkspaceComponent, 
+                            value = => => 'IssuesWorkspaceComponent 
+                            {
+                              widget = 'ToolsAndContentLayout 
+                              {
+                                content = 'TableWidget 
+                                {
+                                  state = 
+                                  {
+                                    header = => 'TableHeader 
+                                    {
+                                      stretchToFit = true, 
+                                      columns = 
+                                      {
+                                        => {name = "time", width = 60}, 
+                                        => {name = "status", width = 22}, 
+                                        => {name = "message", width = 220}, 
+                                        => {name = "relatedObject", width = 22}
+                                      }
+                                    }, 
+                                    expandedRowTargets = {{"@engineSpace", "root", "issues", "group"}}
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }, 
+                      componentClass = IssuesWorkspaceComponent
+                    }
+                  }, 
+                  currentTabIndex = 0
+                }, 
+                second = 'WorkspaceLeaf 
+                {
+                  content = 'WorkspaceLeafContextualEditor 
+                  {
+                    state = 
+                    {
+                      {
+                        key = => 'ClassObject TimelineWorkspaceComponent, 
+                        value = => => 'TimelineWorkspaceComponent void
+                      }
+                    }
+                  }, 
+                  componentClass = TimelineWorkspaceComponent
+                }
+              }
+            }, 
+            second = 'WorkspaceTabbedLayout 
+            {
+              widgets = 
+              {
+                'WorkspaceSplitLayout 
+                {
+                  caption = "Element Tree", 
+                  first = 'WorkspaceLeaf 
+                  {
+                    content = 'WorkspaceLeafContextualEditor 
+                    {
+                      state = 
+                      {
+                        {
+                          key = => 'ClassObject ElementTreeWorkspaceComponent, 
+                          value = => => 'ElementTreeWorkspaceComponent 
+                          {
+                            widget = 'AttachableWorkspaceComponentContextualEditor 
+                            {
+                              state = 
+                              {
+                                {
+                                  key = => 'ObjectWeakPointer {"@instanceSpace", "root"}, 
+                                  value = => => 'ElementTableEditor 
+                                  {
+                                    widget = 'ToolsAndContentLayout 
+                                    {
+                                      content = 'ElementTableWidget 
+                                      {
+                                        state = 
+                                        {
+                                          header = => 'TableHeader 
+                                          {
+                                            stretchToFit = true, 
+                                            columns = 
+                                            {
+                                              => {name = "visualize", width = 22}, 
+                                              => {name = "elements", width = 220}, 
+                                              => {name = "status", width = 22}, 
+                                              => {name = "activation", width = 22}, 
+                                              => {name = "solo", width = 22}, 
+                                              => {name = "colorLabel", width = 22}, 
+                                              => {name = "editable", width = 22}, 
+                                              => {name = "value", width = 240}, 
+                                              => {name = "responsive", visible = false, width = 22}, 
+                                              => {name = "profile", visible = false, width = 180}, 
+                                              => {name = "activity", width = 22}, 
+                                              => {name = "loading", visible = false, width = 22}, 
+                                              => {name = "type", visible = false, width = 100}, 
+                                              => {name = "menu", visible = false, width = 22}
+                                            }
+                                          }, 
+                                          expandedRowTargets = {{"@instanceSpace", "root"}}
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }, 
+                    componentClass = ElementTreeWorkspaceComponent
+                  }, 
+                  second = 'WorkspaceLeaf 
+                  {
+                    content = 'WorkspaceLeafContextualEditor 
+                    {
+                      state = 
+                      {
+                        {
+                          key = => 'ClassObject ParametersWorkspaceComponent, 
+                          value = => => 'ParametersWorkspaceComponent 
+                          {
+                            widget = 'AttachableWorkspaceComponentContextualEditor 
+                            {
+                              state = 
+                              {
+                                {
+                                  key = => 'ObjectWeakPointer {"@instanceSpace", "root"}, 
+                                  value = => => 'ItemParametersEditor void
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }, 
+                    componentClass = ParametersWorkspaceComponent
+                  }
+                }, 
+                'WorkspaceLeaf 
+                {
+                  content = 'WorkspaceLeafContextualEditor 
+                  {
+                    state = 
+                    {
+                      {
+                        key = => 'ClassObject ParametersWorkspaceComponent, 
+                        value = => => 'ParametersWorkspaceComponent 
+                        {
+                          widget = 'AttachableWorkspaceComponentContextualEditor 
+                          {
+                            state = 
+                            {
+                              {
+                                key = => 'ObjectWeakPointer {"@instanceSpace", "root"}, 
+                                value = => => 'ItemParametersEditor void
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }, 
+                  componentClass = ParametersWorkspaceComponent
+                }, 
+                'WorkspaceLeaf 
+                {
+                  content = 'WorkspaceLeafContextualEditor 
+                  {
+                    state = 
+                    {
+                      {
+                        key = => 'ClassObject HistoryWorkspaceComponent, 
+                        value = => => 'HistoryWorkspaceComponent 
+                        {
+                          widget = 'HistoryEditor 
+                          {
+                            widget = 'ToolsAndContentLayout 
+                            {
+                              content = 'TableWidget 
+                              {
+                                state = 
+                                {
+                                  header = => 'TableHeader 
+                                  {
+                                    stretchToFit = true, 
+                                    columns = 
+                                    {
+                                      => {name = "name", width = 300}
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }, 
+                  componentClass = HistoryWorkspaceComponent
+                }
+              }, 
+              currentTabIndex = 0
+            }
+          }, 
+          templateFilePath = "G-Video Editing.workspace", 
+          workspaceState = => 'DocumentWorkspaceState 
+          {
+            currentSelection = {{"@instanceSpace", "root"}}, 
+            currentElementTree = {"@instanceSpace", "root"}, 
+            currentVisualizedElement = {"@instanceSpace", "root", "masterScene"}, 
+            currentItem = {"@instanceSpace", "root"}, 
+            currentPipeline = {"@instanceSpace", "root", "pipeline"}
+          }
+        }
+      }, 
+      visibleWidgetIndex = 0
+    }, 
+    templatesDefaultDirectory = "C:\\ProgramData\\Smode SDK\\SmodeGui\\Skin\\Workspace\\Project"
+  }, 
+  signature = {pro = "1b31b5d276e708e6", community = "5fb52746893ab8b0"}
 }
