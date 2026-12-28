@@ -42,10 +42,10 @@ Projet : `Tests/DepthZonesTest.project` (positions corrigées par toi le 28/12).
 
 ## B. Projets à ouvrir et réenregistrer dans Smode (chez toi)
 
-- [ ] **B1. Subkultur en R15.** Ouvre `Subkultur.project`, sauvegarde-le une fois. Ça efface les 3 lignes de Topology au format R14 (la seule erreur qui reste dans son test).
-- [ ] **B2. Tempo de MainReferenceProject.** Ouvre `MainReferenceProject`, retape le tempo manuel à **94** (il est à 156), sauvegarde.
-- [ ] **B3. GrandmaTest et TEST2 en R15.** Ouvre `Tests/GrandmaTest.project` puis `2026/GrandMa/TEST2.project`, sauvegarde chacun une fois.
-- [ ] **B4. Regarder le projet modèle une fois.** Ouvre `2027/ProjetModele.project`. Les 2 orchestrateurs allumés (« Led 16x40 - Numero 2 » et « 2D Modifier - Numero 3 ») tournent, l'audio est allumé (« Actif » coché), aucune erreur sauf les devices absents.
+- [x] **B1. Subkultur en R15.** Ouvre `Subkultur.project`, sauvegarde-le une fois. Ça efface les 3 lignes de Topology au format R14 (la seule erreur qui reste dans son test). (28/12)
+- [x] **B2. Tempo de MainReferenceProject.** Ouvre `MainReferenceProject`, retape le tempo manuel à **94** (il est à 156), sauvegarde. (28/12)
+- [x] **B3. GrandmaTest et TEST2 en R15.** Ouvre `Tests/GrandmaTest.project` puis `2026/GrandMa/TEST2.project`, sauvegarde chacun une fois. (28/12)
+- [x] **B4. Regarder le projet modèle une fois.** Ouvre `2027/ProjetModele.project`. Les 2 orchestrateurs allumés (« Led 16x40 - Numero 2 » et « 2D Modifier - Numero 3 ») tournent, l'audio est allumé (« Actif » coché), aucune erreur sauf les devices absents. (28/12)
 - [ ] **B5. La sortie vidéo du projet modèle sur une vraie sortie.** Avec un écran ou un projecteur branché, la sortie fait 4096 × 2160 et « Main » est en haut à gauche.
 
 ## C. Console grandMA3 (machine 192.168.1.199) : l'Ordonnanceur pilote la console
