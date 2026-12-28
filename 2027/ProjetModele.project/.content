@@ -2082,6 +2082,7 @@ Sortie GrandMaFixtureMapper : dans les devices de Smode, son Â« Fixture Config Â
                 generator = => 'MultiPointGradientTextureGenerator @172f7348-2aec-4bdc-992b-df13c4c0f206 
                 {
                   preset = {libraryName = "Default", presetName = "3 Points Gradient"}, 
+                  resolution = #1 {width = 2048, height = 1080}, 
                   points = 
                   {
                     => @fefb65f3-a267-4325-941b-6e61ac39774a 
@@ -2788,90 +2789,155 @@ Sortie GrandMaFixtureMapper : dans les devices de Smode, son Â« Fixture Config Â
               hopSize = 256, 
               numMfccBands = 20
             }, 
-            => 'AubioBands @92484194-aef4-459c-bb2b-92c3c87868fa
+            => 'AubioBands @92484194-aef4-459c-bb2b-92c3c87868fa 
             {
-              label = "Aubio Bands",
+              label = "Aubio Bands", 
               analyzer = {"@space", -> @47158a7e-4ba4-4898-a917-2a051e3b25e5}
-            },
-            => 'ListObjectStateUi @04f311c9-0774-49da-ae2e-cb924a54de72
+            }, 
+            => 'ListObjectStateUi @04f311c9-0774-49da-ae2e-cb924a54de72 
             {
-              label = "Report Bands",
-              entries =
+              label = "Report Bands", 
+              entries = 
               {
-                => @5241ab70-8988-438a-bc7f-2935ae7a0fd1 {target = {"@space", -> @92484194-aef4-459c-bb2b-92c3c87868fa, "graveEnergy"}, key = "Grave Energy"},
-                => @96b4b39d-c19f-42c8-8052-661b9621524f {target = {"@space", -> @92484194-aef4-459c-bb2b-92c3c87868fa, "gravePresence"}, key = "Grave Presence"},
-                => @975328b2-6bd2-4a7f-9227-249ded3793a9 {target = {"@space", -> @92484194-aef4-459c-bb2b-92c3c87868fa, "gravePhase"}, key = "Grave Phase"},
-                => @f1240820-a3c3-4980-97a4-1b3269edd93a {target = {"@space", -> @92484194-aef4-459c-bb2b-92c3c87868fa, "mediumEnergy"}, key = "Medium Energy"},
-                => @5161b5d8-5301-4b21-8396-9272eaf7cf01 {target = {"@space", -> @92484194-aef4-459c-bb2b-92c3c87868fa, "mediumPresence"}, key = "Medium Presence"},
-                => @7e58ae7c-c0a6-4858-9f1b-379b755e43a2 {target = {"@space", -> @92484194-aef4-459c-bb2b-92c3c87868fa, "mediumPhase"}, key = "Medium Phase"},
-                => @b8b0e33a-c217-4e7d-8cd0-b18c2b09c54f {target = {"@space", -> @92484194-aef4-459c-bb2b-92c3c87868fa, "aiguEnergy"}, key = "Aigu Energy"},
-                => @7718e3c0-508d-45cf-a40d-a47a8fc1a8e9 {target = {"@space", -> @92484194-aef4-459c-bb2b-92c3c87868fa, "aiguPresence"}, key = "Aigu Presence"},
-                => @fa234621-8829-40b6-b00a-6af0f3a067fc {target = {"@space", -> @92484194-aef4-459c-bb2b-92c3c87868fa, "aiguPhase"}, key = "Aigu Phase"}
-              },
-              autoUpdate = true
-            },
-            => 'OscPacketSender @6233bc4a-43f0-43ee-a3de-fe928983c61b
-            {
-              label = "Report Bands OSC Sender",
-              device = {factory = "Remote Osc Control", deviceName = "Osc sender"},
-              address = "/Smode/ReportBands",
-              type = "oscString",
-              send = {condition = "onChange"}
-            },
-            => 'LinkBank @fe408e77-a45a-4645-83ee-102cbdb9228a
-            {
-              label = "Audio Reports and Colors Links",
-              links =
-              {
-                => @8a05ab63-f3b6-4ebc-8858-a32cc4b4650f
+                => @5241ab70-8988-438a-bc7f-2935ae7a0fd1 
                 {
-                  label = "Report Bands -> /Smode/ReportBands",
-                  source = => 'ParameterLinkSource @da923475-5681-4a4d-b7b9-658a84678d1c
+                  target = {"@space", -> @92484194-aef4-459c-bb2b-92c3c87868fa, "graveEnergy"}, 
+                  key = "Grave Energy"
+                }, 
+                => @96b4b39d-c19f-42c8-8052-661b9621524f 
+                {
+                  target = {"@space", -> @92484194-aef4-459c-bb2b-92c3c87868fa, "gravePresence"}, 
+                  key = "Grave Presence"
+                }, 
+                => @975328b2-6bd2-4a7f-9227-249ded3793a9 
+                {
+                  target = {"@space", -> @92484194-aef4-459c-bb2b-92c3c87868fa, "gravePhase"}, 
+                  key = "Grave Phase"
+                }, 
+                => @f1240820-a3c3-4980-97a4-1b3269edd93a 
+                {
+                  target = {"@space", -> @92484194-aef4-459c-bb2b-92c3c87868fa, "mediumEnergy"}, 
+                  key = "Medium Energy"
+                }, 
+                => @5161b5d8-5301-4b21-8396-9272eaf7cf01 
+                {
+                  target = {"@space", -> @92484194-aef4-459c-bb2b-92c3c87868fa, "mediumPresence"}, 
+                  key = "Medium Presence"
+                }, 
+                => @7e58ae7c-c0a6-4858-9f1b-379b755e43a2 
+                {
+                  target = {"@space", -> @92484194-aef4-459c-bb2b-92c3c87868fa, "mediumPhase"}, 
+                  key = "Medium Phase"
+                }, 
+                => @b8b0e33a-c217-4e7d-8cd0-b18c2b09c54f 
+                {
+                  target = {"@space", -> @92484194-aef4-459c-bb2b-92c3c87868fa, "aiguEnergy"}, 
+                  key = "Aigu Energy"
+                }, 
+                => @7718e3c0-508d-45cf-a40d-a47a8fc1a8e9 
+                {
+                  target = {"@space", -> @92484194-aef4-459c-bb2b-92c3c87868fa, "aiguPresence"}, 
+                  key = "Aigu Presence"
+                }, 
+                => @fa234621-8829-40b6-b00a-6af0f3a067fc 
+                {
+                  target = {"@space", -> @92484194-aef4-459c-bb2b-92c3c87868fa, "aiguPhase"}, 
+                  key = "Aigu Phase"
+                }
+              }, 
+              autoUpdate = true
+            }, 
+            => 'OscPacketSender @6233bc4a-43f0-43ee-a3de-fe928983c61b 
+            {
+              label = "Report Bands OSC Sender", 
+              device = {factory = "Remote Osc Control", deviceName = "Osc sender"}, 
+              address = "/Smode/ReportBands", 
+              type = "oscString", 
+              send = {condition = "onChange"}
+            }, 
+            => 'LinkBank @fe408e77-a45a-4645-83ee-102cbdb9228a 
+            {
+              label = "Audio Reports and Colors Links", 
+              links = 
+              {
+                => @8a05ab63-f3b6-4ebc-8858-a32cc4b4650f 
+                {
+                  label = "Report Bands -> /Smode/ReportBands", 
+                  source = => 'ParameterLinkSource @da923475-5681-4a4d-b7b9-658a84678d1c 
                   {
                     target = {"@space", -> @04f311c9-0774-49da-ae2e-cb924a54de72, "state"}
-                  },
-                  targets =
+                  }, 
+                  targets = 
                   {
-                    => 'ParameterLinkTarget @03406a46-cbc0-48ce-b6ca-fbd2c06dde23
+                    => 'ParameterLinkTarget @03406a46-cbc0-48ce-b6ca-fbd2c06dde23 
                     {
                       target = {"@space", -> @6233bc4a-43f0-43ee-a3de-fe928983c61b, "stringValue"}
                     }
                   }
-                },
-                => @d0947d03-81a8-40b2-a963-27df4105713d
+                }, 
+                => @d0947d03-81a8-40b2-a963-27df4105713d 
                 {
-                  label = "Hue -> (to plug on a color modifier)",
-                  source = => 'ParameterLinkSource @f7a633a8-8eb8-402a-bf0d-e5647ffbd132
+                  label = "Hue -> (to plug on a color modifier)", 
+                  activation = "inactive", 
+                  source = => 'ParameterLinkSource @f7a633a8-8eb8-402a-bf0d-e5647ffbd132 
                   {
                     target = {"@space", -> @4e48b720-343d-4b39-baea-2f6f427b6ee5, "value"}
+                  }, 
+                  targets = 
+                  {
+                    => 'ParameterLinkTarget @4b5e7290-fa5b-494e-a14b-3a7e1b763b7a 
+                    {
+                      target = {"@space", -> @d243697a-49e3-45b0-8344-5854af891410, "hue"}
+                    }
                   }
-                },
-                => @c2a6d6ec-8f55-4516-a011-7d2da3d28fd8
+                }, 
+                => @c2a6d6ec-8f55-4516-a011-7d2da3d28fd8 
                 {
-                  label = "Saturation -> (to plug on a color modifier)",
-                  source = => 'ParameterLinkSource @910745f2-c011-4de1-bb2f-798acd4a2c3a
+                  label = "Saturation -> (to plug on a color modifier)", 
+                  source = => 'ParameterLinkSource @910745f2-c011-4de1-bb2f-798acd4a2c3a 
                   {
                     target = {"@space", -> @4e48b720-83ee-4b39-baea-9d0cec84e20c, "value"}
+                  }, 
+                  targets = 
+                  {
+                    => 'ParameterLinkTarget @189665d4-5350-458c-b438-7e40702ea93d 
+                    {
+                      target = {"@space", -> @d243697a-49e3-45b0-8344-5854af891410, "saturation"}
+                    }
                   }
-                },
-                => @1d9870d7-7ca3-4748-a312-3f589b2ada60
+                }, 
+                => @1d9870d7-7ca3-4748-a312-3f589b2ada60 
                 {
-                  label = "Contrast -> (to plug on a color modifier)",
-                  source = => 'ParameterLinkSource @9dc3aa80-b82e-41ff-a1e3-49a5c2e63c71
+                  label = "Contrast -> (to plug on a color modifier)", 
+                  source = => 'ParameterLinkSource @9dc3aa80-b82e-41ff-a1e3-49a5c2e63c71 
                   {
                     target = {"@space", -> @4e48b720-2d2f-4b39-baea-d9c93b57f244, "value"}
+                  }, 
+                  targets = 
+                  {
+                    => 'ParameterLinkTarget @32a0dffb-f05c-4742-bc03-c295eea1a119 
+                    {
+                      target = {"@space", -> @aba6edb0-5c3f-48c0-a313-7aa36063e70a, "contrast"}
+                    }
                   }
-                },
-                => @5b5b2a57-ffa1-4dce-b4c9-08c643ae307f
+                }, 
+                => @5b5b2a57-ffa1-4dce-b4c9-08c643ae307f 
                 {
-                  label = "Exposure -> (to plug on a color modifier)",
-                  source = => 'ParameterLinkSource @7ac7ad86-932a-469a-88ab-848e8965de56
+                  label = "Exposure -> (to plug on a color modifier)", 
+                  source = => 'ParameterLinkSource @7ac7ad86-932a-469a-88ab-848e8965de56 
                   {
                     target = {"@space", -> @4e48b720-23f4-4b39-baea-084131a07e29, "value"}
+                  }, 
+                  targets = 
+                  {
+                    => 'ParameterLinkTarget @3bf16428-b83b-460f-b9b4-c09fd7e83fde 
+                    {
+                      target = {"@space", -> @e6ff3e1c-efb3-4304-9295-77a4fc12c3cf, "exposure"}
+                    }
                   }
                 }
               }
-            },
+            }, 
             => 'OscPacketSender @45547d9d-0b9e-4d4d-82a4-c12e779409b9 
             {
               label = "GrandMaOSCSenderEnergy", 
@@ -3014,6 +3080,51 @@ Sortie GrandMaFixtureMapper : dans les devices de Smode, son Â« Fixture Config Â
                 placement = => 'Parametric2dPlacement @399b6c99-41a7-4b5f-b2c6-fbd023deb6a8 
                 {
                   scale = => 'ScaleFactorPlacement2dScale @d43b1dd5-89f0-4848-a2a0-929b16890d91 void
+                }, 
+                target = {"@space", -> @b312ad6f-bbdc-45a2-b977-edf4959d133d, "rootArea"}
+              }
+            }, 
+            => 'TextureLayer @3a37dde8-641f-4cd2-822a-b37d9228b7ec 
+            {
+              generator = => 'MultiPointGradientTextureGenerator @7ba136b6-8913-4f23-9dd1-e7d9ceec0a5d 
+              {
+                preset = {libraryName = "Default", presetName = "4 Points Gradient"}, 
+                modifiers = 
+                {
+                  => 'HueSaturationLuminanceTextureModifier @d243697a-49e3-45b0-8344-5854af891410 {saturation = -0.033}, 
+                  => 'ExposureTextureModifier @e6ff3e1c-efb3-4304-9295-77a4fc12c3cf #1 {exposure = -0.88}, 
+                  => 'BrightnessContrastGammaTextureModifier @aba6edb0-5c3f-48c0-a313-7aa36063e70a void, 
+                  => 'TemperatureTextureModifier @6492bf9c-15bf-4ade-b31a-39c0712f73a2 void
+                }, 
+                points = 
+                {
+                  => @2e52f466-70c7-47f6-9db9-f67868228b87 
+                  {
+                    position = {x = 0.25, y = 0.25}, 
+                    color = {green = 0., blue = 0., saturation = 1.}
+                  }, 
+                  => @6e691ede-19fb-43d3-9e21-a22cedd70b50 
+                  {
+                    position = {x = 0.25, y = 0.75}, 
+                    color = {red = 0., blue = 0., hue = 0.333333343267, saturation = 1.}
+                  }, 
+                  => @5e197ebe-8a56-4fa4-88ff-747c0fa4cd86 
+                  {
+                    position = {x = 0.75, y = 0.25}, 
+                    color = {red = 0., green = 0., hue = 0.666666686535, saturation = 1.}
+                  }, 
+                  => @8cf03a2a-bc9e-4bef-9e01-39dbe16b4862 
+                  {
+                    position = {x = 0.75, y = 0.75}, 
+                    color = {red = 0.639216, green = 0., blue = 0.584314, hue = 0.847648262978, saturation = 1., value = 0.639216005802}
+                  }
+                }
+              }, 
+              renderer = => 'SingleTextureRenderer @dc3181ed-0f3c-4e65-8955-72836130da23 
+              {
+                placement = => 'Parametric2dPlacement @db15b838-30ce-49f0-98f3-baf5304ecedc 
+                {
+                  scale = => 'ScaleFactorPlacement2dScale @96e91ef3-d31a-4d59-b62a-b46db3723028 void
                 }, 
                 target = {"@space", -> @b312ad6f-bbdc-45a2-b977-edf4959d133d, "rootArea"}
               }
@@ -3710,10 +3821,8 @@ Sortie GrandMaFixtureMapper : dans les devices de Smode, son Â« Fixture Config Â
                                   {
                                     content = 'TableWidget 
                                     {
-                                      widget = 'ToolsAndContentLayout {content = 'ViewportLayout {viewPosition = {y = 10720}}}, 
                                       state = 
                                       {
-                                        viewPosition = {y = 10720}, 
                                         header = => 'TableHeader 
                                         {
                                           stretchToFit = true, 
@@ -3748,14 +3857,17 @@ Sortie GrandMaFixtureMapper : dans les devices de Smode, son Â« Fixture Config Â
                       {
                         {
                           key = => 'ClassObject DevicesWorkspaceComponent, 
-                          value = => => 'DevicesWorkspaceComponent void
+                          value = => => 'DevicesWorkspaceComponent 
+                          {
+                            widget = 'StackLayout {widgets = {'ViewportLayout {viewPosition = {y = 1146}}}}
+                          }
                         }
                       }
                     }, 
                     componentClass = DevicesWorkspaceComponent
                   }
                 }, 
-                currentTabIndex = 0
+                currentTabIndex = 1
               }, 
               second = 'WorkspaceSplitLayout 
               {
@@ -3774,6 +3886,113 @@ Sortie GrandMaFixtureMapper : dans les devices de Smode, son Â« Fixture Config Â
                           {
                             state = 
                             {
+                              {
+                                key = => 'ObjectWeakPointer {"@instanceSpace", -> @7ba136b6-8913-4f23-9dd1-e7d9ceec0a5d}, 
+                                value = => => 'TextureGeneratorViewportEditor 
+                                {
+                                  widget = 'ElementViewportContent 
+                                  {
+                                    rootViewport = 'Leaf2dViewport 
+                                    {
+                                      widget = 'ViewportGizmoContainer 
+                                      {
+                                        gizmo = => 'Viewport2dGizmo 
+                                        {
+                                          target = 
+                                          {
+                                            "@engineSpace", 
+                                            -> @4e806a28-e586-4a4e-ae33-3edcb6b57180, 
+                                            "instanceSpace", 
+                                            -> @7ba136b6-8913-4f23-9dd1-e7d9ceec0a5d
+                                          }, 
+                                          content = => 'TextureGenerator2dViewportView 
+                                          {
+                                            target = 
+                                            {
+                                              "@engineSpace", 
+                                              -> @4e806a28-e586-4a4e-ae33-3edcb6b57180, 
+                                              "instanceSpace", 
+                                              -> @7ba136b6-8913-4f23-9dd1-e7d9ceec0a5d
+                                            }
+                                          }, 
+                                          viewportCamera = 
+                                          {
+                                            placement = => 'TargetOrientationDistance3dPlacement 
+                                            {
+                                              orientation = {x = -0.785398185253, y = 0.785398185253}, 
+                                              distance = 20.
+                                            }, 
+                                            frustum = => 'FieldOfViewPerspectiveFrustum #2 {vertical = 0.992226484603}
+                                          }, 
+                                          cameraHelper = 
+                                          {
+                                            helper = => 'PerspectiveCameraInteractiveGizmo 
+                                            {
+                                              target = {"@space", -> @e4f0a0d3-0c3d-4fdd-86d8-12bb0e445b47, "viewportCamera"}, 
+                                              orbitalMoveHelper = {target = {"@space", -> @bb125544-9c09-4509-a960-6f1d61258ce1}}, 
+                                              panningHelper = 
+                                              {
+                                                target = {"@space", -> @e4f0a0d3-0c3d-4fdd-86d8-12bb0e445b47, "viewportCamera"}
+                                              }, 
+                                              distanceHelper = {target = {"@space", -> @bb125544-9c09-4509-a960-6f1d61258ce1}}, 
+                                              fovHelper = {target = {"@space", -> @e60d9b8d-0f5e-4ec1-bb69-551950514e1b, "horizontal"}}
+                                            }
+                                          }, 
+                                          currentTool = => 'ManipulationTool void, 
+                                          showWireframe = false, 
+                                          currentSelection = 
+                                          {
+                                            {
+                                              "@engineSpace", 
+                                              -> @4e806a28-e586-4a4e-ae33-3edcb6b57180, 
+                                              "instanceSpace", 
+                                              -> @6492bf9c-15bf-4ade-b31a-39c0712f73a2
+                                            }
+                                          }, 
+                                          currentElementTree = 
+                                          {
+                                            "@engineSpace", 
+                                            -> @4e806a28-e586-4a4e-ae33-3edcb6b57180, 
+                                            "instanceSpace", 
+                                            "root"
+                                          }, 
+                                          viewCamera = 
+                                          {
+                                            placement = => 'TargetOrientationDistance3dPlacement 
+                                            {
+                                              target = {x = 1.024000048637, y = 0.539999961853, z = 1.}, 
+                                              orientation = {x = 3.141592741013}
+                                            }, 
+                                            frustum = => 'OrthographicFrustum #1 
+                                            {
+                                              clippingDistances = {invertible = false, automatic = false}, 
+                                              customAspectRatio = {value = {p = 256, q = 135}}, 
+                                              size = {width = 2.150399923325, height = 1.831655979156, ratio = 1.174019547227}
+                                            }
+                                          }, 
+                                          viewCameraHelper = 
+                                          {
+                                            target = {"@space", -> @e4f0a0d3-0c3d-4fdd-86d8-12bb0e445b47, "viewCamera"}, 
+                                            panningMoveHelper = 
+                                            {
+                                              target = {"@space", -> @e4f0a0d3-0c3d-4fdd-86d8-12bb0e445b47, "viewCamera"}
+                                            }, 
+                                            frustumSizeHelper = 
+                                            {
+                                              target = {"@space", -> @e4f0a0d3-0c3d-4fdd-86d8-12bb0e445b47, "viewCamera"}
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }, 
+                                  state = 
+                                  {
+                                    transformModeTranslate = true, 
+                                    currentView = => 'TextureGeneratorViewportSelector "twoDimensions"
+                                  }
+                                }
+                              }, 
                               {
                                 key = => 'ObjectWeakPointer {"@instanceSpace", -> @3728aab9-7c5d-40be-a9f9-fa5bc6e95218}, 
                                 value = => => 'TextureGeneratorViewportEditor 
@@ -3995,7 +4214,7 @@ Sortie GrandMaFixtureMapper : dans les devices de Smode, son Â« Fixture Config Â
                                             target = 
                                             {
                                               "@engineSpace", 
-                                              -> @d50408ac-9c3a-46d9-a088-6bb646b93960, 
+                                              -> @0977b209-9d9c-4cfe-92d9-b6775ffe30e9, 
                                               "instanceSpace", 
                                               "root", 
                                               "masterScene"
@@ -4005,7 +4224,7 @@ Sortie GrandMaFixtureMapper : dans les devices de Smode, son Â« Fixture Config Â
                                               target = 
                                               {
                                                 "@engineSpace", 
-                                                -> @d50408ac-9c3a-46d9-a088-6bb646b93960, 
+                                                -> @0977b209-9d9c-4cfe-92d9-b6775ffe30e9, 
                                                 "instanceSpace", 
                                                 "root", 
                                                 "masterScene"
@@ -4017,19 +4236,19 @@ Sortie GrandMaFixtureMapper : dans les devices de Smode, son Â« Fixture Config Â
                                               label = "Perspective", 
                                               placement = => 'TargetOrientationDistance3dPlacement 
                                               {
-                                                target = {y = 0.000000119209, z = -0.000000238419}, 
-                                                orientation = {x = -0.084159274101, y = -0.090840725899}, 
-                                                distance = 3.646737575531
+                                                target = {y = -0.000000059605, z = -0.000000119209}, 
+                                                orientation = {x = -0.344159274101, y = 0.159159274101}, 
+                                                distance = 2.051635742188
                                               }, 
-                                              focusParameters = {distance = 3.646737575531}, 
+                                              focusParameters = {distance = 2.051635742188}, 
                                               frustum = => 'FieldOfViewPerspectiveFrustum #2 
                                               {
                                                 clippingDistances = 
                                                 {
-                                                  center = 182.355112464428, 
-                                                  size = 364.637290177345, 
-                                                  begin = 0.036467375755, 
-                                                  end = 364.673757553101
+                                                  center = 102.592045288086, 
+                                                  size = 205.143057861328, 
+                                                  begin = 0.020516357422, 
+                                                  end = 205.16357421875
                                                 }, 
                                                 vertical = 1.596852347198
                                               }
@@ -4038,14 +4257,14 @@ Sortie GrandMaFixtureMapper : dans les devices de Smode, son Â« Fixture Config Â
                                             {
                                               helper = => 'PerspectiveCameraInteractiveGizmo 
                                               {
-                                                target = {"@space", -> @4ab4d7e1-0714-44af-8cf4-62c5300d993c, "viewportCamera"}, 
-                                                orbitalMoveHelper = {target = {"@space", -> @f40a5d60-4869-4614-b3be-8ebab82ff16a}}, 
+                                                target = {"@space", -> @97919504-d700-4be5-a2c0-0964e1f64178, "viewportCamera"}, 
+                                                orbitalMoveHelper = {target = {"@space", -> @94148fa6-1271-4655-a378-3c308e1a28f4}}, 
                                                 panningHelper = 
                                                 {
-                                                  target = {"@space", -> @4ab4d7e1-0714-44af-8cf4-62c5300d993c, "viewportCamera"}
+                                                  target = {"@space", -> @97919504-d700-4be5-a2c0-0964e1f64178, "viewportCamera"}
                                                 }, 
-                                                distanceHelper = {target = {"@space", -> @f40a5d60-4869-4614-b3be-8ebab82ff16a}}, 
-                                                fovHelper = {target = {"@space", -> @3afd499b-db34-4370-8699-084522c30ced, "horizontal"}}
+                                                distanceHelper = {target = {"@space", -> @94148fa6-1271-4655-a378-3c308e1a28f4}}, 
+                                                fovHelper = {target = {"@space", -> @0d556885-6157-4209-9004-198ac5fd5fdf, "horizontal"}}
                                               }
                                             }, 
                                             currentTool = => 'ManipulationTool void, 
@@ -4054,15 +4273,15 @@ Sortie GrandMaFixtureMapper : dans les devices de Smode, son Â« Fixture Config Â
                                             {
                                               {
                                                 "@engineSpace", 
-                                                -> @d50408ac-9c3a-46d9-a088-6bb646b93960, 
+                                                -> @0977b209-9d9c-4cfe-92d9-b6775ffe30e9, 
                                                 "instanceSpace", 
-                                                -> @7d586c88-d496-429d-af5f-4427af49b212
+                                                -> @aba6edb0-5c3f-48c0-a313-7aa36063e70a
                                               }
                                             }, 
                                             currentElementTree = 
                                             {
                                               "@engineSpace", 
-                                              -> @d50408ac-9c3a-46d9-a088-6bb646b93960, 
+                                              -> @0977b209-9d9c-4cfe-92d9-b6775ffe30e9, 
                                               "instanceSpace", 
                                               "root"
                                             }
@@ -4176,8 +4395,8 @@ Sortie GrandMaFixtureMapper : dans les devices de Smode, son Â« Fixture Config Â
                                                         "elementTracks"
                                                       }
                                                     }, 
-                                                    selectedRowTargets = {{"@instanceSpace", -> @7d586c88-d496-429d-af5f-4427af49b212}}, 
-                                                    lastSelectedRowTarget = {"@instanceSpace", -> @7d586c88-d496-429d-af5f-4427af49b212}
+                                                    selectedRowTargets = {{"@instanceSpace", -> @6492bf9c-15bf-4ade-b31a-39c0712f73a2}}, 
+                                                    lastSelectedRowTarget = {"@instanceSpace", -> @6492bf9c-15bf-4ade-b31a-39c0712f73a2}
                                                   }
                                                 }
                                               }
@@ -4192,10 +4411,10 @@ Sortie GrandMaFixtureMapper : dans les devices de Smode, son Â« Fixture Config Â
                                         {
                                           {
                                             key = => Seconds, 
-                                            value = => {range = {position = -3., scale = {scale = 0.165413533835}}}
+                                            value = => {range = {position = -3., scale = {scale = 0.251908396947}}}
                                           }
                                         }, 
-                                        selectedCurves = {{"@instanceSpace", -> @7d586c88-d496-429d-af5f-4427af49b212}}, 
+                                        selectedCurves = {{"@instanceSpace", -> @6492bf9c-15bf-4ade-b31a-39c0712f73a2}}, 
                                         currentCue = {"@instanceSpace", -> @a95b3b44-bc73-4ca7-ac96-edfafe99958f}, 
                                         currentCueTransport = {"@instanceSpace", -> @a95b3b44-bc73-4ca7-ac96-edfafe99958f, "transport"}
                                       }
@@ -4239,10 +4458,10 @@ Sortie GrandMaFixtureMapper : dans les devices de Smode, son Â« Fixture Config Â
                                 {
                                   content = 'ElementTableWidget 
                                   {
-                                    widget = 'ToolsAndContentLayout {content = 'ViewportLayout {viewPosition = {y = 282}}}, 
+                                    widget = 'ToolsAndContentLayout {content = 'ViewportLayout {viewPosition = {y = 881}}}, 
                                     state = 
                                     {
-                                      viewPosition = {y = 282}, 
+                                      viewPosition = {y = 881}, 
                                       header = => 'TableHeader 
                                       {
                                         stretchToFit = true, 
@@ -4268,23 +4487,23 @@ Sortie GrandMaFixtureMapper : dans les devices de Smode, son Â« Fixture Config Â
                                       {
                                         {"@instanceSpace", "root", "masterScene"}, 
                                         {"@instanceSpace", "root"}, 
-                                        {"@instanceSpace", "root", "pipeline"}, 
                                         {
                                           "@instanceSpace", 
-                                          -> @d3bcc2b9-4467-4cb1-b7cb-6ba408204d3b
+                                          -> @19de2ded-a0e2-4045-8153-bbc7ced5669f, 
+                                          "rootArea"
                                         }, 
+                                        {"@instanceSpace", "root", "pipeline"}, 
                                         {"@instanceSpace", "root", "masterScene", "tools"}, 
                                         {
                                           "@instanceSpace", 
-                                          -> @6bbe026b-5e4d-4c25-8947-aa9290df617b, 
-                                          "layers"
+                                          -> @afdbe9d2-7ebd-4e05-901f-c6f43d061f79, 
+                                          "rootArea", 
+                                          "areas"
                                         }, 
-                                        {"@instanceSpace", -> @c1e6415a-95f2-4e55-8fa6-961145f21e94}, 
+                                        {"@instanceSpace", "root", "pipeline", "contentMaps"}, 
                                         {
                                           "@instanceSpace", 
-                                          "root", 
-                                          "pipeline", 
-                                          "contentMaps"
+                                          -> @335082dc-8ad6-41c4-a5fe-3a1848e772ba
                                         }, 
                                         {"@instanceSpace", "root", "pipeline", "stage"}, 
                                         {
@@ -4293,65 +4512,115 @@ Sortie GrandMaFixtureMapper : dans les devices de Smode, son Â« Fixture Config Â
                                           "masterScene", 
                                           "layers"
                                         }, 
+                                        {"@instanceSpace", -> @335082dc-8ad6-41c4-a5fe-3a1848e772ba, "areas"}, 
+                                        {
+                                          "@instanceSpace", 
+                                          -> @19de2ded-a0e2-4045-8153-bbc7ced5669f, 
+                                          "rootArea", 
+                                          "areas"
+                                        }, 
+                                        {"@instanceSpace", -> @d3bcc2b9-4467-4cb1-b7cb-6ba408204d3b}, 
+                                        {
+                                          "@instanceSpace", 
+                                          -> @afdbe9d2-7ebd-4e05-901f-c6f43d061f79, 
+                                          "rootArea"
+                                        }, 
+                                        {"@instanceSpace", -> @1d9870d7-7ca3-4748-a312-3f589b2ada60}, 
+                                        {
+                                          "@instanceSpace", 
+                                          "root", 
+                                          "pipeline", 
+                                          "stage", 
+                                          "elements"
+                                        }, 
+                                        {"@instanceSpace", -> @427005f6-ca2e-4611-bbce-c85d2c1ffacc}, 
+                                        {
+                                          "@instanceSpace", 
+                                          -> @ed9140c0-5108-4deb-a710-b0e79f5904a6
+                                        }, 
+                                        {"@instanceSpace", -> @109ada70-932d-4488-a059-9249586ac6e6}, 
+                                        {
+                                          "@instanceSpace", 
+                                          -> @c1e6415a-95f2-4e55-8fa6-961145f21e94
+                                        }, 
                                         {"@instanceSpace", -> @92e38012-b3f2-413d-bed0-3c49c8b0da28, "links"}, 
                                         {
                                           "@instanceSpace", 
                                           -> @f0d36d98-d2ca-4031-a004-50b6b6d848fc, 
                                           "tools"
                                         }, 
-                                        {"@instanceSpace", -> @c9546b43-9f9d-4129-8a44-9ebe89d9bf02, "content"}, 
+                                        {"@instanceSpace", -> @d3bcc2b9-4467-4cb1-b7cb-6ba408204d3b, "targets"}, 
                                         {
                                           "@instanceSpace", 
-                                          -> @6bbe026b-5e4d-4c25-8947-aa9290df617b
+                                          -> @c9546b43-9f9d-4129-8a44-9ebe89d9bf02, 
+                                          "content"
+                                        }, 
+                                        {"@instanceSpace", -> @6bbe026b-5e4d-4c25-8947-aa9290df617b}, 
+                                        {
+                                          "@instanceSpace", 
+                                          -> @6bbe026b-5e4d-4c25-8947-aa9290df617b, 
+                                          "layers"
                                         }, 
                                         {"@instanceSpace", -> @40008e26-1722-4bbe-851e-07ea8646422c}, 
                                         {
                                           "@instanceSpace", 
-                                          -> @afdbe9d2-7ebd-4e05-901f-c6f43d061f79, 
-                                          "rootArea"
+                                          -> @546e197b-63c3-417c-b290-4d18a9bb6dcb
                                         }, 
-                                        {"@instanceSpace", -> @546e197b-63c3-417c-b290-4d18a9bb6dcb}, 
+                                        {"@instanceSpace", -> @1f2e490c-db0f-4126-ab82-ed5c7da5ad52}, 
                                         {
                                           "@instanceSpace", 
-                                          -> @d3bcc2b9-4467-4cb1-b7cb-6ba408204d3b, 
-                                          "targets"
+                                          -> @1f2e490c-db0f-4126-ab82-ed5c7da5ad52, 
+                                          "generator"
                                         }, 
-                                        {"@instanceSpace", -> @109ada70-932d-4488-a059-9249586ac6e6}, 
+                                        {"@instanceSpace", -> @f0d36d98-d2ca-4031-a004-50b6b6d848fc}, 
                                         {
                                           "@instanceSpace", 
-                                          -> @1f2e490c-db0f-4126-ab82-ed5c7da5ad52
+                                          -> @c2a6d6ec-8f55-4516-a011-7d2da3d28fd8
                                         }, 
-                                        {"@instanceSpace", -> @1f2e490c-db0f-4126-ab82-ed5c7da5ad52, "generator"}, 
+                                        {"@instanceSpace", -> @3a37dde8-641f-4cd2-822a-b37d9228b7ec}, 
                                         {
                                           "@instanceSpace", 
                                           -> @f0d36d98-d2ca-4031-a004-50b6b6d848fc, 
                                           "layers"
                                         }, 
-                                        {"@instanceSpace", -> @19de2ded-a0e2-4045-8153-bbc7ced5669f, "rootArea", "areas"}, 
+                                        {"@instanceSpace", -> @fe408e77-a45a-4645-83ee-102cbdb9228a}, 
                                         {
                                           "@instanceSpace", 
-                                          -> @19de2ded-a0e2-4045-8153-bbc7ced5669f, 
-                                          "rootArea"
+                                          -> @fe408e77-a45a-4645-83ee-102cbdb9228a, 
+                                          "links"
                                         }, 
-                                        {"@instanceSpace", -> @afdbe9d2-7ebd-4e05-901f-c6f43d061f79, "rootArea", "areas"}, 
+                                        {"@instanceSpace", -> @8a05ab63-f3b6-4ebc-8858-a32cc4b4650f}, 
                                         {
                                           "@instanceSpace", 
-                                          -> @335082dc-8ad6-41c4-a5fe-3a1848e772ba
+                                          -> @d0947d03-81a8-40b2-a963-27df4105713d
                                         }, 
-                                        {"@instanceSpace", "root", "pipeline", "stage", "elements"}, 
+                                        {"@instanceSpace", -> @5b5b2a57-ffa1-4dce-b4c9-08c643ae307f}, 
                                         {
                                           "@instanceSpace", 
-                                          -> @335082dc-8ad6-41c4-a5fe-3a1848e772ba, 
-                                          "areas"
+                                          -> @d0947d03-81a8-40b2-a963-27df4105713d, 
+                                          "targets"
                                         }, 
-                                        {"@instanceSpace", -> @427005f6-ca2e-4611-bbce-c85d2c1ffacc}, 
+                                        {"@instanceSpace", -> @c2a6d6ec-8f55-4516-a011-7d2da3d28fd8, "targets"}, 
                                         {
                                           "@instanceSpace", 
-                                          -> @ed9140c0-5108-4deb-a710-b0e79f5904a6
+                                          -> @1d9870d7-7ca3-4748-a312-3f589b2ada60, 
+                                          "targets"
+                                        }, 
+                                        {"@instanceSpace", -> @5b5b2a57-ffa1-4dce-b4c9-08c643ae307f, "targets"}, 
+                                        {
+                                          "@instanceSpace", 
+                                          -> @3a37dde8-641f-4cd2-822a-b37d9228b7ec, 
+                                          "generator"
+                                        }, 
+                                        {"@instanceSpace", -> @7ba136b6-8913-4f23-9dd1-e7d9ceec0a5d}, 
+                                        {
+                                          "@instanceSpace", 
+                                          -> @7ba136b6-8913-4f23-9dd1-e7d9ceec0a5d, 
+                                          "modifiers"
                                         }
                                       }, 
-                                      selectedRowTargets = {{"@instanceSpace", -> @7d586c88-d496-429d-af5f-4427af49b212}}, 
-                                      lastSelectedRowTarget = {"@instanceSpace", -> @7d586c88-d496-429d-af5f-4427af49b212}
+                                      selectedRowTargets = {{"@instanceSpace", -> @6492bf9c-15bf-4ade-b31a-39c0712f73a2}}, 
+                                      lastSelectedRowTarget = {"@instanceSpace", -> @6492bf9c-15bf-4ade-b31a-39c0712f73a2}
                                     }
                                   }
                                 }
@@ -4363,7 +4632,6 @@ Sortie GrandMaFixtureMapper : dans les devices de Smode, son Â« Fixture Config Â
                     }
                   }
                 }, 
-                headerTool = 'ViewportLayout {content = 'WorkspaceLeafToolbar {widgets = {'SearchWidget {query = "Layer"}}}}, 
                 componentClass = ElementTreeWorkspaceComponent
               }, 
               second = 'WorkspaceLeaf 
@@ -4673,6 +4941,74 @@ Sortie GrandMaFixtureMapper : dans les devices de Smode, son Â« Fixture Config Â
                               }
                             }, 
                             {
+                              key = => 'ObjectWeakPointer {"@instanceSpace", -> @40008e26-1722-4bbe-851e-07ea8646422c}, 
+                              value = => => 'ItemParametersEditor 
+                              {
+                                widget = 'WeakPointerContextualEditor 
+                                {
+                                  state = 
+                                  {
+                                    {
+                                      key = => 'ObjectWeakPointer {"@instanceSpace", -> @40008e26-1722-4bbe-851e-07ea8646422c, "generator"}, 
+                                      value = => => 'ParametersSectionEditor 
+                                      {
+                                        widget = 'ToolsAndContentLayout 
+                                        {
+                                          content = 'TableWidget 
+                                          {
+                                            state = 
+                                            {
+                                              header = => 'TableHeader 
+                                              {
+                                                stretchToFit = true, 
+                                                columns = 
+                                                {
+                                                  => {name = "name", width = 310}, 
+                                                  => {name = "pointerToSources", width = 22}, 
+                                                  => {name = "value", width = 467}
+                                                }
+                                              }, 
+                                              expandedRowTargets = 
+                                              {
+                                                {"@instanceSpace", -> @40008e26-1722-4bbe-851e-07ea8646422c, "generator"}, 
+                                                {
+                                                  "@instanceSpace", 
+                                                  -> @3f4ed95a-aaf3-4c2f-9cb2-84f8b6febc3a, 
+                                                  "referencer"
+                                                }, 
+                                                {
+                                                  "@instanceSpace", 
+                                                  -> @3f4ed95a-aaf3-4c2f-9cb2-84f8b6febc3a, 
+                                                  "referencer", 
+                                                  "dynamicVariables"
+                                                }
+                                              }, 
+                                              rowHeightByTarget = 
+                                              {
+                                                {
+                                                  key = => {"@instanceSpace", -> @40008e26-1722-4bbe-851e-07ea8646422c, "generator"}, 
+                                                  value = => 40
+                                                }, 
+                                                {
+                                                  key = => {"@instanceSpace", -> @3f4ed95a-aaf3-4c2f-9cb2-84f8b6febc3a, "resolution"}, 
+                                                  value = => 62
+                                                }, 
+                                                {
+                                                  key = => {"@instanceSpace", -> @3f4ed95a-aaf3-4c2f-9cb2-84f8b6febc3a, "referencer"}, 
+                                                  value = => 40
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }, 
+                                currentSection = {"@instanceSpace", -> @40008e26-1722-4bbe-851e-07ea8646422c, "generator"}
+                              }
+                            }, 
+                            {
                               key = => 'ObjectWeakPointer {"@instanceSpace", -> @55fdc401-6efa-483b-860f-923db0fa6216}, 
                               value = => => 'ItemParametersEditor 
                               {
@@ -4792,74 +5128,6 @@ Sortie GrandMaFixtureMapper : dans les devices de Smode, son Â« Fixture Config Â
                                   }
                                 }, 
                                 currentSection = {"@instanceSpace", -> @45547d9d-0b9e-4d4d-82a4-c12e779409b9}
-                              }
-                            }, 
-                            {
-                              key = => 'ObjectWeakPointer {"@instanceSpace", -> @40008e26-1722-4bbe-851e-07ea8646422c}, 
-                              value = => => 'ItemParametersEditor 
-                              {
-                                widget = 'WeakPointerContextualEditor 
-                                {
-                                  state = 
-                                  {
-                                    {
-                                      key = => 'ObjectWeakPointer {"@instanceSpace", -> @40008e26-1722-4bbe-851e-07ea8646422c, "generator"}, 
-                                      value = => => 'ParametersSectionEditor 
-                                      {
-                                        widget = 'ToolsAndContentLayout 
-                                        {
-                                          content = 'TableWidget 
-                                          {
-                                            state = 
-                                            {
-                                              header = => 'TableHeader 
-                                              {
-                                                stretchToFit = true, 
-                                                columns = 
-                                                {
-                                                  => {name = "name", width = 310}, 
-                                                  => {name = "pointerToSources", width = 22}, 
-                                                  => {name = "value", width = 467}
-                                                }
-                                              }, 
-                                              expandedRowTargets = 
-                                              {
-                                                {"@instanceSpace", -> @40008e26-1722-4bbe-851e-07ea8646422c, "generator"}, 
-                                                {
-                                                  "@instanceSpace", 
-                                                  -> @3f4ed95a-aaf3-4c2f-9cb2-84f8b6febc3a, 
-                                                  "referencer"
-                                                }, 
-                                                {
-                                                  "@instanceSpace", 
-                                                  -> @3f4ed95a-aaf3-4c2f-9cb2-84f8b6febc3a, 
-                                                  "referencer", 
-                                                  "dynamicVariables"
-                                                }
-                                              }, 
-                                              rowHeightByTarget = 
-                                              {
-                                                {
-                                                  key = => {"@instanceSpace", -> @40008e26-1722-4bbe-851e-07ea8646422c, "generator"}, 
-                                                  value = => 40
-                                                }, 
-                                                {
-                                                  key = => {"@instanceSpace", -> @3f4ed95a-aaf3-4c2f-9cb2-84f8b6febc3a, "resolution"}, 
-                                                  value = => 62
-                                                }, 
-                                                {
-                                                  key = => {"@instanceSpace", -> @3f4ed95a-aaf3-4c2f-9cb2-84f8b6febc3a, "referencer"}, 
-                                                  value = => 40
-                                                }
-                                              }
-                                            }
-                                          }
-                                        }
-                                      }
-                                    }
-                                  }
-                                }, 
-                                currentSection = {"@instanceSpace", -> @40008e26-1722-4bbe-851e-07ea8646422c, "generator"}
                               }
                             }, 
                             {
@@ -5186,6 +5454,52 @@ Sortie GrandMaFixtureMapper : dans les devices de Smode, son Â« Fixture Config Â
                                   }
                                 }, 
                                 currentSection = {"@instanceSpace", -> @04b15253-ab6f-47d5-8042-6a0ce5346059, "generator"}
+                              }
+                            }, 
+                            {
+                              key = => 'ObjectWeakPointer {"@instanceSpace", -> @c2a6d6ec-8f55-4516-a011-7d2da3d28fd8}, 
+                              value = => => 'ItemParametersEditor 
+                              {
+                                widget = 'WeakPointerContextualEditor 
+                                {
+                                  state = 
+                                  {
+                                    {
+                                      key = => 'ObjectWeakPointer {"@instanceSpace", -> @c2a6d6ec-8f55-4516-a011-7d2da3d28fd8, "source"}, 
+                                      value = => => 'ParametersSectionEditor 
+                                      {
+                                        widget = 'ToolsAndContentLayout 
+                                        {
+                                          content = 'TableWidget 
+                                          {
+                                            state = 
+                                            {
+                                              header = => 'TableHeader 
+                                              {
+                                                stretchToFit = true, 
+                                                columns = 
+                                                {
+                                                  => {name = "name", width = 310}, 
+                                                  => {name = "pointerToSources", width = 22}, 
+                                                  => {name = "value", width = 467}
+                                                }
+                                              }, 
+                                              expandedRowTargets = {{"@instanceSpace", -> @c2a6d6ec-8f55-4516-a011-7d2da3d28fd8, "source"}}, 
+                                              rowHeightByTarget = 
+                                              {
+                                                {
+                                                  key = => {"@instanceSpace", -> @c2a6d6ec-8f55-4516-a011-7d2da3d28fd8, "source"}, 
+                                                  value = => 40
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }, 
+                                currentSection = {"@instanceSpace", -> @c2a6d6ec-8f55-4516-a011-7d2da3d28fd8, "source"}
                               }
                             }, 
                             {
@@ -5517,6 +5831,54 @@ Sortie GrandMaFixtureMapper : dans les devices de Smode, son Â« Fixture Config Â
                               }
                             }, 
                             {
+                              key = => 'ObjectWeakPointer {"@instanceSpace", -> @92484194-aef4-459c-bb2b-92c3c87868fa}, 
+                              value = => => 'ItemParametersEditor 
+                              {
+                                widget = 'WeakPointerContextualEditor 
+                                {
+                                  state = 
+                                  {
+                                    {
+                                      key = => 'ObjectWeakPointer {"@instanceSpace", -> @92484194-aef4-459c-bb2b-92c3c87868fa}, 
+                                      value = => => 'ParametersSectionEditor 
+                                      {
+                                        widget = 'ToolsAndContentLayout 
+                                        {
+                                          content = 'TableWidget 
+                                          {
+                                            widget = 'ToolsAndContentLayout {content = 'ViewportLayout {viewPosition = {y = 29}}}, 
+                                            state = 
+                                            {
+                                              viewPosition = {y = 29}, 
+                                              header = => 'TableHeader 
+                                              {
+                                                stretchToFit = true, 
+                                                columns = 
+                                                {
+                                                  => {name = "name", width = 303}, 
+                                                  => {name = "pointerToSources", width = 22}, 
+                                                  => {name = "value", width = 456}
+                                                }
+                                              }, 
+                                              expandedRowTargets = {{"@instanceSpace", -> @92484194-aef4-459c-bb2b-92c3c87868fa}}, 
+                                              rowHeightByTarget = 
+                                              {
+                                                {
+                                                  key = => {"@instanceSpace", -> @92484194-aef4-459c-bb2b-92c3c87868fa}, 
+                                                  value = => 40
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }, 
+                                currentSection = {"@instanceSpace", -> @92484194-aef4-459c-bb2b-92c3c87868fa}
+                              }
+                            }, 
+                            {
                               key = => 'ObjectWeakPointer {"@instanceSpace", -> @7d586c88-d496-429d-af5f-4427af49b212}, 
                               value = => => 'ItemParametersEditor 
                               {
@@ -5563,7 +5925,7 @@ Sortie GrandMaFixtureMapper : dans les devices de Smode, son Â« Fixture Config Â
                               }
                             }, 
                             {
-                              key = => 'ObjectWeakPointer {"@instanceSpace", -> @92484194-aef4-459c-bb2b-92c3c87868fa}, 
+                              key = => 'ObjectWeakPointer {"@instanceSpace", -> @6492bf9c-15bf-4ade-b31a-39c0712f73a2}, 
                               value = => => 'ItemParametersEditor 
                               {
                                 widget = 'WeakPointerContextualEditor 
@@ -5571,32 +5933,30 @@ Sortie GrandMaFixtureMapper : dans les devices de Smode, son Â« Fixture Config Â
                                   state = 
                                   {
                                     {
-                                      key = => 'ObjectWeakPointer {"@instanceSpace", -> @92484194-aef4-459c-bb2b-92c3c87868fa}, 
+                                      key = => 'ObjectWeakPointer {"@instanceSpace", -> @6492bf9c-15bf-4ade-b31a-39c0712f73a2}, 
                                       value = => => 'ParametersSectionEditor 
                                       {
                                         widget = 'ToolsAndContentLayout 
                                         {
                                           content = 'TableWidget 
                                           {
-                                            widget = 'ToolsAndContentLayout {content = 'ViewportLayout {viewPosition = {y = 81}}}, 
                                             state = 
                                             {
-                                              viewPosition = {y = 81}, 
                                               header = => 'TableHeader 
                                               {
                                                 stretchToFit = true, 
                                                 columns = 
                                                 {
-                                                  => {name = "name", width = 303}, 
+                                                  => {name = "name", width = 310}, 
                                                   => {name = "pointerToSources", width = 22}, 
-                                                  => {name = "value", width = 456}
+                                                  => {name = "value", width = 467}
                                                 }
                                               }, 
-                                              expandedRowTargets = {{"@instanceSpace", -> @92484194-aef4-459c-bb2b-92c3c87868fa}}, 
+                                              expandedRowTargets = {{"@instanceSpace", -> @6492bf9c-15bf-4ade-b31a-39c0712f73a2}}, 
                                               rowHeightByTarget = 
                                               {
                                                 {
-                                                  key = => {"@instanceSpace", -> @92484194-aef4-459c-bb2b-92c3c87868fa}, 
+                                                  key = => {"@instanceSpace", -> @6492bf9c-15bf-4ade-b31a-39c0712f73a2}, 
                                                   value = => 40
                                                 }
                                               }
@@ -5607,7 +5967,7 @@ Sortie GrandMaFixtureMapper : dans les devices de Smode, son Â« Fixture Config Â
                                     }
                                   }
                                 }, 
-                                currentSection = {"@instanceSpace", -> @92484194-aef4-459c-bb2b-92c3c87868fa}
+                                currentSection = {"@instanceSpace", -> @6492bf9c-15bf-4ade-b31a-39c0712f73a2}
                               }
                             }, 
                             {
@@ -6238,54 +6598,6 @@ Sortie GrandMaFixtureMapper : dans les devices de Smode, son Â« Fixture Config Â
                               }
                             }, 
                             {
-                              key = => 'ObjectWeakPointer {"@instanceSpace", -> @47158a7e-4ba4-4898-a917-2a051e3b25e5}, 
-                              value = => => 'ItemParametersEditor 
-                              {
-                                widget = 'WeakPointerContextualEditor 
-                                {
-                                  state = 
-                                  {
-                                    {
-                                      key = => 'ObjectWeakPointer {"@instanceSpace", -> @47158a7e-4ba4-4898-a917-2a051e3b25e5}, 
-                                      value = => => 'ParametersSectionEditor 
-                                      {
-                                        widget = 'ToolsAndContentLayout 
-                                        {
-                                          content = 'TableWidget 
-                                          {
-                                            widget = 'ToolsAndContentLayout {content = 'ViewportLayout {viewPosition = {y = 612}}}, 
-                                            state = 
-                                            {
-                                              viewPosition = {y = 612}, 
-                                              header = => 'TableHeader 
-                                              {
-                                                stretchToFit = true, 
-                                                columns = 
-                                                {
-                                                  => {name = "name", width = 303}, 
-                                                  => {name = "pointerToSources", width = 22}, 
-                                                  => {name = "value", width = 456}
-                                                }
-                                              }, 
-                                              expandedRowTargets = {{"@instanceSpace", -> @47158a7e-4ba4-4898-a917-2a051e3b25e5}}, 
-                                              rowHeightByTarget = 
-                                              {
-                                                {
-                                                  key = => {"@instanceSpace", -> @47158a7e-4ba4-4898-a917-2a051e3b25e5}, 
-                                                  value = => 40
-                                                }
-                                              }
-                                            }
-                                          }
-                                        }
-                                      }
-                                    }
-                                  }
-                                }, 
-                                currentSection = {"@instanceSpace", -> @47158a7e-4ba4-4898-a917-2a051e3b25e5}
-                              }
-                            }, 
-                            {
                               key = => 'ObjectWeakPointer {"@instanceSpace", -> @e4b06ce6-0741-47a8-bce4-2c8218072e8c}, 
                               value = => => 'ItemParametersEditor 
                               {
@@ -6344,7 +6656,7 @@ Sortie GrandMaFixtureMapper : dans les devices de Smode, son Â« Fixture Config Â
                               }
                             }, 
                             {
-                              key = => 'ObjectWeakPointer {"@instanceSpace", -> @452959cf-69ee-4c3b-b224-2639261b5841}, 
+                              key = => 'ObjectWeakPointer {"@instanceSpace", -> @1d9870d7-7ca3-4748-a312-3f589b2ada60}, 
                               value = => => 'ItemParametersEditor 
                               {
                                 widget = 'WeakPointerContextualEditor 
@@ -6352,79 +6664,7 @@ Sortie GrandMaFixtureMapper : dans les devices de Smode, son Â« Fixture Config Â
                                   state = 
                                   {
                                     {
-                                      key = => 'ObjectWeakPointer {"@instanceSpace", -> @452959cf-69ee-4c3b-b224-2639261b5841, "generator"}, 
-                                      value = => => 'ParametersSectionEditor 
-                                      {
-                                        widget = 'ToolsAndContentLayout 
-                                        {
-                                          content = 'TableWidget 
-                                          {
-                                            widget = 'ToolsAndContentLayout {content = 'ViewportLayout {viewPosition = {y = 215}}}, 
-                                            state = 
-                                            {
-                                              viewPosition = {y = 215}, 
-                                              header = => 'TableHeader 
-                                              {
-                                                stretchToFit = true, 
-                                                columns = 
-                                                {
-                                                  => {name = "name", width = 303}, 
-                                                  => {name = "pointerToSources", width = 22}, 
-                                                  => {name = "value", width = 456}
-                                                }
-                                              }, 
-                                              expandedRowTargets = 
-                                              {
-                                                {"@instanceSpace", -> @4e48b720-b207-4b39-baea-e92e47a066e3, "referencer"}, 
-                                                {
-                                                  "@instanceSpace", 
-                                                  -> @452959cf-69ee-4c3b-b224-2639261b5841, 
-                                                  "generator"
-                                                }, 
-                                                {
-                                                  "@instanceSpace", 
-                                                  -> @4e48b720-b207-4b39-baea-e92e47a066e3, 
-                                                  "referencer", 
-                                                  "dynamicVariables"
-                                                }
-                                              }, 
-                                              selectedRowTargets = {{"@instanceSpace", -> @6e9d7077-dca1-484f-82f0-1b582c61cbec, "value"}}, 
-                                              lastSelectedRowTarget = {"@instanceSpace", -> @6e9d7077-dca1-484f-82f0-1b582c61cbec, "value"}, 
-                                              rowHeightByTarget = 
-                                              {
-                                                {
-                                                  key = => {"@instanceSpace", -> @4e48b720-b207-4b39-baea-e92e47a066e3, "referencer"}, 
-                                                  value = => 40
-                                                }, 
-                                                {
-                                                  key = => {"@instanceSpace", -> @452959cf-69ee-4c3b-b224-2639261b5841, "generator"}, 
-                                                  value = => 40
-                                                }, 
-                                                {
-                                                  key = => {"@instanceSpace", -> @4e48b720-b207-4b39-baea-e92e47a066e3, "resolution"}, 
-                                                  value = => 62
-                                                }
-                                              }
-                                            }
-                                          }
-                                        }
-                                      }
-                                    }
-                                  }
-                                }, 
-                                currentSection = {"@instanceSpace", -> @452959cf-69ee-4c3b-b224-2639261b5841, "generator"}
-                              }
-                            }, 
-                            {
-                              key = => 'ObjectWeakPointer {"@instanceSpace", -> @f0d36d98-d2ca-4031-a004-50b6b6d848fc}, 
-                              value = => => 'ItemParametersEditor 
-                              {
-                                widget = 'WeakPointerContextualEditor 
-                                {
-                                  state = 
-                                  {
-                                    {
-                                      key = => 'ObjectWeakPointer {"@instanceSpace", -> @f0d36d98-d2ca-4031-a004-50b6b6d848fc}, 
+                                      key = => 'ObjectWeakPointer {"@instanceSpace", -> @1d9870d7-7ca3-4748-a312-3f589b2ada60, "source"}, 
                                       value = => => 'ParametersSectionEditor 
                                       {
                                         widget = 'ToolsAndContentLayout 
@@ -6438,37 +6678,16 @@ Sortie GrandMaFixtureMapper : dans les devices de Smode, son Â« Fixture Config Â
                                                 stretchToFit = true, 
                                                 columns = 
                                                 {
-                                                  => {name = "name", width = 303}, 
+                                                  => {name = "name", width = 310}, 
                                                   => {name = "pointerToSources", width = 22}, 
-                                                  => {name = "value", width = 456}
+                                                  => {name = "value", width = 467}
                                                 }
                                               }, 
-                                              expandedRowTargets = 
-                                              {
-                                                {"@instanceSpace", -> @f0d36d98-d2ca-4031-a004-50b6b6d848fc}, 
-                                                {
-                                                  "@instanceSpace", 
-                                                  -> @f0d36d98-d2ca-4031-a004-50b6b6d848fc, 
-                                                  "placement"
-                                                }, 
-                                                {"@instanceSpace", -> @9d2587ee-044e-4960-a40b-cd2579926c22, "links"}, 
-                                                {
-                                                  "@instanceSpace", 
-                                                  -> @9957d215-f8db-4e1d-990d-7ddcda4ca33c
-                                                }
-                                              }, 
+                                              expandedRowTargets = {{"@instanceSpace", -> @1d9870d7-7ca3-4748-a312-3f589b2ada60, "source"}}, 
                                               rowHeightByTarget = 
                                               {
                                                 {
-                                                  key = => {"@instanceSpace", -> @f0d36d98-d2ca-4031-a004-50b6b6d848fc}, 
-                                                  value = => 40
-                                                }, 
-                                                {
-                                                  key = => {"@instanceSpace", -> @f0d36d98-d2ca-4031-a004-50b6b6d848fc, "placement"}, 
-                                                  value = => 40
-                                                }, 
-                                                {
-                                                  key = => {"@instanceSpace", -> @9d2587ee-044e-4960-a40b-cd2579926c22, "links"}, 
+                                                  key = => {"@instanceSpace", -> @1d9870d7-7ca3-4748-a312-3f589b2ada60, "source"}, 
                                                   value = => 40
                                                 }
                                               }
@@ -6479,7 +6698,7 @@ Sortie GrandMaFixtureMapper : dans les devices de Smode, son Â« Fixture Config Â
                                     }
                                   }
                                 }, 
-                                currentSection = {"@instanceSpace", -> @f0d36d98-d2ca-4031-a004-50b6b6d848fc}
+                                currentSection = {"@instanceSpace", -> @1d9870d7-7ca3-4748-a312-3f589b2ada60, "source"}
                               }
                             }, 
                             {
@@ -6841,6 +7060,56 @@ Sortie GrandMaFixtureMapper : dans les devices de Smode, son Â« Fixture Config Â
                               }
                             }, 
                             {
+                              key = => 'ObjectWeakPointer {"@instanceSpace", -> @04f311c9-0774-49da-ae2e-cb924a54de72}, 
+                              value = => => 'ItemParametersEditor 
+                              {
+                                widget = 'WeakPointerContextualEditor 
+                                {
+                                  state = 
+                                  {
+                                    {
+                                      key = => 'ObjectWeakPointer {"@instanceSpace", -> @04f311c9-0774-49da-ae2e-cb924a54de72}, 
+                                      value = => => 'ParametersSectionEditor 
+                                      {
+                                        widget = 'ToolsAndContentLayout 
+                                        {
+                                          content = 'TableWidget 
+                                          {
+                                            state = 
+                                            {
+                                              header = => 'TableHeader 
+                                              {
+                                                stretchToFit = true, 
+                                                columns = 
+                                                {
+                                                  => {name = "name", width = 310}, 
+                                                  => {name = "pointerToSources", width = 22}, 
+                                                  => {name = "value", width = 467}
+                                                }
+                                              }, 
+                                              expandedRowTargets = {{"@instanceSpace", -> @04f311c9-0774-49da-ae2e-cb924a54de72}}, 
+                                              rowHeightByTarget = 
+                                              {
+                                                {
+                                                  key = => {"@instanceSpace", -> @04f311c9-0774-49da-ae2e-cb924a54de72}, 
+                                                  value = => 40
+                                                }, 
+                                                {
+                                                  key = => {"@instanceSpace", -> @04f311c9-0774-49da-ae2e-cb924a54de72, "state"}, 
+                                                  value = => 100
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }, 
+                                currentSection = {"@instanceSpace", -> @04f311c9-0774-49da-ae2e-cb924a54de72}
+                              }
+                            }, 
+                            {
                               key = => 'ObjectWeakPointer {"@instanceSpace", -> @45cda949-5a45-4d23-919c-d4cc4c5ec38d}, 
                               value = => => 'ItemParametersEditor 
                               {
@@ -7050,6 +7319,774 @@ Sortie GrandMaFixtureMapper : dans les devices de Smode, son Â« Fixture Config Â
                                 }, 
                                 currentSection = {"@instanceSpace", -> @906704c3-65d6-4b6e-86e3-db95d4350b28}
                               }
+                            }, 
+                            {
+                              key = => 'ObjectWeakPointer {"@instanceSpace", -> @03406a46-cbc0-48ce-b6ca-fbd2c06dde23}, 
+                              value = => => 'ItemParametersEditor 
+                              {
+                                widget = 'WeakPointerContextualEditor 
+                                {
+                                  state = 
+                                  {
+                                    {
+                                      key = => 'ObjectWeakPointer {"@instanceSpace", -> @03406a46-cbc0-48ce-b6ca-fbd2c06dde23}, 
+                                      value = => => 'ParametersSectionEditor 
+                                      {
+                                        widget = 'ToolsAndContentLayout 
+                                        {
+                                          content = 'TableWidget 
+                                          {
+                                            state = 
+                                            {
+                                              header = => 'TableHeader 
+                                              {
+                                                stretchToFit = true, 
+                                                columns = 
+                                                {
+                                                  => {name = "name", width = 310}, 
+                                                  => {name = "pointerToSources", width = 22}, 
+                                                  => {name = "value", width = 467}
+                                                }
+                                              }, 
+                                              expandedRowTargets = {{"@instanceSpace", -> @03406a46-cbc0-48ce-b6ca-fbd2c06dde23}}, 
+                                              rowHeightByTarget = 
+                                              {
+                                                {
+                                                  key = => {"@instanceSpace", -> @03406a46-cbc0-48ce-b6ca-fbd2c06dde23}, 
+                                                  value = => 40
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }, 
+                                currentSection = {"@instanceSpace", -> @03406a46-cbc0-48ce-b6ca-fbd2c06dde23}
+                              }
+                            }, 
+                            {
+                              key = => 'ObjectWeakPointer {"@instanceSpace", -> @6233bc4a-43f0-43ee-a3de-fe928983c61b}, 
+                              value = => => 'ItemParametersEditor 
+                              {
+                                widget = 'WeakPointerContextualEditor 
+                                {
+                                  state = 
+                                  {
+                                    {
+                                      key = => 'ObjectWeakPointer {"@instanceSpace", -> @6233bc4a-43f0-43ee-a3de-fe928983c61b}, 
+                                      value = => => 'ParametersSectionEditor 
+                                      {
+                                        widget = 'ToolsAndContentLayout 
+                                        {
+                                          content = 'TableWidget 
+                                          {
+                                            widget = 'ToolsAndContentLayout {content = 'ViewportLayout {viewPosition = {y = 52}}}, 
+                                            state = 
+                                            {
+                                              viewPosition = {y = 52}, 
+                                              header = => 'TableHeader 
+                                              {
+                                                stretchToFit = true, 
+                                                columns = 
+                                                {
+                                                  => {name = "name", width = 303}, 
+                                                  => {name = "pointerToSources", width = 22}, 
+                                                  => {name = "value", width = 456}
+                                                }
+                                              }, 
+                                              expandedRowTargets = 
+                                              {
+                                                {"@instanceSpace", -> @6233bc4a-43f0-43ee-a3de-fe928983c61b}, 
+                                                {
+                                                  "@instanceSpace", 
+                                                  -> @6233bc4a-43f0-43ee-a3de-fe928983c61b, 
+                                                  "colorValue"
+                                                }
+                                              }, 
+                                              selectedRowTargets = 
+                                              {
+                                                {"@instanceSpace", -> @6233bc4a-43f0-43ee-a3de-fe928983c61b, "stringValue"}
+                                              }, 
+                                              lastSelectedRowTarget = 
+                                              {
+                                                "@instanceSpace", 
+                                                -> @6233bc4a-43f0-43ee-a3de-fe928983c61b, 
+                                                "stringValue"
+                                              }, 
+                                              rowHeightByTarget = 
+                                              {
+                                                {
+                                                  key = => {"@instanceSpace", -> @6233bc4a-43f0-43ee-a3de-fe928983c61b}, 
+                                                  value = => 40
+                                                }, 
+                                                {
+                                                  key = => {"@instanceSpace", -> @6233bc4a-43f0-43ee-a3de-fe928983c61b, "colorValue"}, 
+                                                  value = => 40
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }, 
+                                currentSection = {"@instanceSpace", -> @6233bc4a-43f0-43ee-a3de-fe928983c61b}
+                              }
+                            }, 
+                            {
+                              key = => 'ObjectWeakPointer {"@instanceSpace", -> @5b5b2a57-ffa1-4dce-b4c9-08c643ae307f}, 
+                              value = => => 'ItemParametersEditor 
+                              {
+                                widget = 'WeakPointerContextualEditor 
+                                {
+                                  state = 
+                                  {
+                                    {
+                                      key = => 'ObjectWeakPointer {"@instanceSpace", -> @5b5b2a57-ffa1-4dce-b4c9-08c643ae307f, "source"}, 
+                                      value = => => 'ParametersSectionEditor 
+                                      {
+                                        widget = 'ToolsAndContentLayout 
+                                        {
+                                          content = 'TableWidget 
+                                          {
+                                            state = 
+                                            {
+                                              header = => 'TableHeader 
+                                              {
+                                                stretchToFit = true, 
+                                                columns = 
+                                                {
+                                                  => {name = "name", width = 310}, 
+                                                  => {name = "pointerToSources", width = 22}, 
+                                                  => {name = "value", width = 467}
+                                                }
+                                              }, 
+                                              expandedRowTargets = {{"@instanceSpace", -> @5b5b2a57-ffa1-4dce-b4c9-08c643ae307f, "source"}}, 
+                                              rowHeightByTarget = 
+                                              {
+                                                {
+                                                  key = => {"@instanceSpace", -> @5b5b2a57-ffa1-4dce-b4c9-08c643ae307f, "source"}, 
+                                                  value = => 40
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }, 
+                                currentSection = {"@instanceSpace", -> @5b5b2a57-ffa1-4dce-b4c9-08c643ae307f, "source"}
+                              }
+                            }, 
+                            {
+                              key = => 'ObjectWeakPointer {"@instanceSpace", -> @4b5e7290-fa5b-494e-a14b-3a7e1b763b7a}, 
+                              value = => => 'ItemParametersEditor 
+                              {
+                                widget = 'WeakPointerContextualEditor 
+                                {
+                                  state = 
+                                  {
+                                    {
+                                      key = => 'ObjectWeakPointer {"@instanceSpace", -> @4b5e7290-fa5b-494e-a14b-3a7e1b763b7a}, 
+                                      value = => => 'ParametersSectionEditor 
+                                      {
+                                        widget = 'ToolsAndContentLayout 
+                                        {
+                                          content = 'TableWidget 
+                                          {
+                                            state = 
+                                            {
+                                              header = => 'TableHeader 
+                                              {
+                                                stretchToFit = true, 
+                                                columns = 
+                                                {
+                                                  => {name = "name", width = 310}, 
+                                                  => {name = "pointerToSources", width = 22}, 
+                                                  => {name = "value", width = 467}
+                                                }
+                                              }, 
+                                              expandedRowTargets = {{"@instanceSpace", -> @4b5e7290-fa5b-494e-a14b-3a7e1b763b7a}}, 
+                                              rowHeightByTarget = 
+                                              {
+                                                {
+                                                  key = => {"@instanceSpace", -> @4b5e7290-fa5b-494e-a14b-3a7e1b763b7a}, 
+                                                  value = => 40
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }, 
+                                currentSection = {"@instanceSpace", -> @4b5e7290-fa5b-494e-a14b-3a7e1b763b7a}
+                              }
+                            }, 
+                            {
+                              key = => 'ObjectWeakPointer {"@instanceSpace", -> @f0d36d98-d2ca-4031-a004-50b6b6d848fc}, 
+                              value = => => 'ItemParametersEditor 
+                              {
+                                widget = 'WeakPointerContextualEditor 
+                                {
+                                  state = 
+                                  {
+                                    {
+                                      key = => 'ObjectWeakPointer {"@instanceSpace", -> @f0d36d98-d2ca-4031-a004-50b6b6d848fc}, 
+                                      value = => => 'ParametersSectionEditor 
+                                      {
+                                        widget = 'ToolsAndContentLayout 
+                                        {
+                                          content = 'TableWidget 
+                                          {
+                                            state = 
+                                            {
+                                              header = => 'TableHeader 
+                                              {
+                                                stretchToFit = true, 
+                                                columns = 
+                                                {
+                                                  => {name = "name", width = 303}, 
+                                                  => {name = "pointerToSources", width = 22}, 
+                                                  => {name = "value", width = 456}
+                                                }
+                                              }, 
+                                              expandedRowTargets = 
+                                              {
+                                                {"@instanceSpace", -> @f0d36d98-d2ca-4031-a004-50b6b6d848fc}, 
+                                                {
+                                                  "@instanceSpace", 
+                                                  -> @f0d36d98-d2ca-4031-a004-50b6b6d848fc, 
+                                                  "placement"
+                                                }, 
+                                                {"@instanceSpace", -> @9d2587ee-044e-4960-a40b-cd2579926c22, "links"}, 
+                                                {
+                                                  "@instanceSpace", 
+                                                  -> @9957d215-f8db-4e1d-990d-7ddcda4ca33c
+                                                }
+                                              }, 
+                                              rowHeightByTarget = 
+                                              {
+                                                {
+                                                  key = => {"@instanceSpace", -> @f0d36d98-d2ca-4031-a004-50b6b6d848fc}, 
+                                                  value = => 40
+                                                }, 
+                                                {
+                                                  key = => {"@instanceSpace", -> @f0d36d98-d2ca-4031-a004-50b6b6d848fc, "placement"}, 
+                                                  value = => 40
+                                                }, 
+                                                {
+                                                  key = => {"@instanceSpace", -> @9d2587ee-044e-4960-a40b-cd2579926c22, "links"}, 
+                                                  value = => 40
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }, 
+                                currentSection = {"@instanceSpace", -> @f0d36d98-d2ca-4031-a004-50b6b6d848fc}
+                              }
+                            }, 
+                            {
+                              key = => 'ObjectWeakPointer {"@instanceSpace", -> @d243697a-49e3-45b0-8344-5854af891410}, 
+                              value = => => 'ItemParametersEditor 
+                              {
+                                widget = 'WeakPointerContextualEditor 
+                                {
+                                  state = 
+                                  {
+                                    {
+                                      key = => 'ObjectWeakPointer {"@instanceSpace", -> @d243697a-49e3-45b0-8344-5854af891410}, 
+                                      value = => => 'ParametersSectionEditor 
+                                      {
+                                        widget = 'ToolsAndContentLayout 
+                                        {
+                                          content = 'TableWidget 
+                                          {
+                                            state = 
+                                            {
+                                              header = => 'TableHeader 
+                                              {
+                                                stretchToFit = true, 
+                                                columns = 
+                                                {
+                                                  => {name = "name", width = 310}, 
+                                                  => {name = "pointerToSources", width = 22}, 
+                                                  => {name = "value", width = 467}
+                                                }
+                                              }, 
+                                              expandedRowTargets = {{"@instanceSpace", -> @d243697a-49e3-45b0-8344-5854af891410}}, 
+                                              rowHeightByTarget = 
+                                              {
+                                                {
+                                                  key = => {"@instanceSpace", -> @d243697a-49e3-45b0-8344-5854af891410}, 
+                                                  value = => 40
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }, 
+                                currentSection = {"@instanceSpace", -> @d243697a-49e3-45b0-8344-5854af891410}
+                              }
+                            }, 
+                            {
+                              key = => 'ObjectWeakPointer {"@instanceSpace", -> @3a37dde8-641f-4cd2-822a-b37d9228b7ec}, 
+                              value = => => 'ItemParametersEditor 
+                              {
+                                widget = 'WeakPointerContextualEditor 
+                                {
+                                  state = 
+                                  {
+                                    {
+                                      key = => 'ObjectWeakPointer {"@instanceSpace", -> @3a37dde8-641f-4cd2-822a-b37d9228b7ec, "generator"}, 
+                                      value = => => 'ParametersSectionEditor 
+                                      {
+                                        widget = 'ToolsAndContentLayout 
+                                        {
+                                          content = 'TableWidget 
+                                          {
+                                            state = 
+                                            {
+                                              header = => 'TableHeader 
+                                              {
+                                                stretchToFit = true, 
+                                                columns = 
+                                                {
+                                                  => {name = "name", width = 310}, 
+                                                  => {name = "pointerToSources", width = 22}, 
+                                                  => {name = "value", width = 467}
+                                                }
+                                              }, 
+                                              expandedRowTargets = 
+                                              {
+                                                {"@instanceSpace", -> @3a37dde8-641f-4cd2-822a-b37d9228b7ec, "generator"}
+                                              }, 
+                                              rowHeightByTarget = 
+                                              {
+                                                {
+                                                  key = => {"@instanceSpace", -> @3a37dde8-641f-4cd2-822a-b37d9228b7ec, "generator"}, 
+                                                  value = => 40
+                                                }, 
+                                                {
+                                                  key = => {"@instanceSpace", -> @7ba136b6-8913-4f23-9dd1-e7d9ceec0a5d, "resolution"}, 
+                                                  value = => 62
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }, 
+                                currentSection = {"@instanceSpace", -> @3a37dde8-641f-4cd2-822a-b37d9228b7ec, "generator"}
+                              }
+                            }, 
+                            {
+                              key = => 'ObjectWeakPointer {"@instanceSpace", -> @32a0dffb-f05c-4742-bc03-c295eea1a119}, 
+                              value = => => 'ItemParametersEditor 
+                              {
+                                widget = 'WeakPointerContextualEditor 
+                                {
+                                  state = 
+                                  {
+                                    {
+                                      key = => 'ObjectWeakPointer {"@instanceSpace", -> @32a0dffb-f05c-4742-bc03-c295eea1a119}, 
+                                      value = => => 'ParametersSectionEditor 
+                                      {
+                                        widget = 'ToolsAndContentLayout 
+                                        {
+                                          content = 'TableWidget 
+                                          {
+                                            state = 
+                                            {
+                                              header = => 'TableHeader 
+                                              {
+                                                stretchToFit = true, 
+                                                columns = 
+                                                {
+                                                  => {name = "name", width = 310}, 
+                                                  => {name = "pointerToSources", width = 22}, 
+                                                  => {name = "value", width = 467}
+                                                }
+                                              }, 
+                                              expandedRowTargets = {{"@instanceSpace", -> @32a0dffb-f05c-4742-bc03-c295eea1a119}}, 
+                                              rowHeightByTarget = 
+                                              {
+                                                {
+                                                  key = => {"@instanceSpace", -> @32a0dffb-f05c-4742-bc03-c295eea1a119}, 
+                                                  value = => 40
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }, 
+                                currentSection = {"@instanceSpace", -> @32a0dffb-f05c-4742-bc03-c295eea1a119}
+                              }
+                            }, 
+                            {
+                              key = => 'ObjectWeakPointer {"@instanceSpace", -> @d0947d03-81a8-40b2-a963-27df4105713d}, 
+                              value = => => 'ItemParametersEditor 
+                              {
+                                widget = 'WeakPointerContextualEditor 
+                                {
+                                  state = 
+                                  {
+                                    {
+                                      key = => 'ObjectWeakPointer {"@instanceSpace", -> @d0947d03-81a8-40b2-a963-27df4105713d, "source"}, 
+                                      value = => => 'ParametersSectionEditor 
+                                      {
+                                        widget = 'ToolsAndContentLayout 
+                                        {
+                                          content = 'TableWidget 
+                                          {
+                                            state = 
+                                            {
+                                              header = => 'TableHeader 
+                                              {
+                                                stretchToFit = true, 
+                                                columns = 
+                                                {
+                                                  => {name = "name", width = 310}, 
+                                                  => {name = "pointerToSources", width = 22}, 
+                                                  => {name = "value", width = 467}
+                                                }
+                                              }, 
+                                              expandedRowTargets = {{"@instanceSpace", -> @d0947d03-81a8-40b2-a963-27df4105713d, "source"}}, 
+                                              rowHeightByTarget = 
+                                              {
+                                                {
+                                                  key = => {"@instanceSpace", -> @d0947d03-81a8-40b2-a963-27df4105713d, "source"}, 
+                                                  value = => 40
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }, 
+                                currentSection = {"@instanceSpace", -> @d0947d03-81a8-40b2-a963-27df4105713d, "source"}
+                              }
+                            }, 
+                            {
+                              key = => 'ObjectWeakPointer {"@instanceSpace", -> @189665d4-5350-458c-b438-7e40702ea93d}, 
+                              value = => => 'ItemParametersEditor 
+                              {
+                                widget = 'WeakPointerContextualEditor 
+                                {
+                                  state = 
+                                  {
+                                    {
+                                      key = => 'ObjectWeakPointer {"@instanceSpace", -> @189665d4-5350-458c-b438-7e40702ea93d}, 
+                                      value = => => 'ParametersSectionEditor 
+                                      {
+                                        widget = 'ToolsAndContentLayout 
+                                        {
+                                          content = 'TableWidget 
+                                          {
+                                            state = 
+                                            {
+                                              header = => 'TableHeader 
+                                              {
+                                                stretchToFit = true, 
+                                                columns = 
+                                                {
+                                                  => {name = "name", width = 310}, 
+                                                  => {name = "pointerToSources", width = 22}, 
+                                                  => {name = "value", width = 467}
+                                                }
+                                              }, 
+                                              expandedRowTargets = {{"@instanceSpace", -> @189665d4-5350-458c-b438-7e40702ea93d}}, 
+                                              rowHeightByTarget = 
+                                              {
+                                                {
+                                                  key = => {"@instanceSpace", -> @189665d4-5350-458c-b438-7e40702ea93d}, 
+                                                  value = => 40
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }, 
+                                currentSection = {"@instanceSpace", -> @189665d4-5350-458c-b438-7e40702ea93d}
+                              }
+                            }, 
+                            {
+                              key = => 'ObjectWeakPointer {"@instanceSpace", -> @3bf16428-b83b-460f-b9b4-c09fd7e83fde}, 
+                              value = => => 'ItemParametersEditor 
+                              {
+                                widget = 'WeakPointerContextualEditor 
+                                {
+                                  state = 
+                                  {
+                                    {
+                                      key = => 'ObjectWeakPointer {"@instanceSpace", -> @3bf16428-b83b-460f-b9b4-c09fd7e83fde}, 
+                                      value = => => 'ParametersSectionEditor 
+                                      {
+                                        widget = 'ToolsAndContentLayout 
+                                        {
+                                          content = 'TableWidget 
+                                          {
+                                            state = 
+                                            {
+                                              header = => 'TableHeader 
+                                              {
+                                                stretchToFit = true, 
+                                                columns = 
+                                                {
+                                                  => {name = "name", width = 310}, 
+                                                  => {name = "pointerToSources", width = 22}, 
+                                                  => {name = "value", width = 467}
+                                                }
+                                              }, 
+                                              expandedRowTargets = {{"@instanceSpace", -> @3bf16428-b83b-460f-b9b4-c09fd7e83fde}}, 
+                                              rowHeightByTarget = 
+                                              {
+                                                {
+                                                  key = => {"@instanceSpace", -> @3bf16428-b83b-460f-b9b4-c09fd7e83fde}, 
+                                                  value = => 40
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }, 
+                                currentSection = {"@instanceSpace", -> @3bf16428-b83b-460f-b9b4-c09fd7e83fde}
+                              }
+                            }, 
+                            {
+                              key = => 'ObjectWeakPointer {"@instanceSpace", -> @47158a7e-4ba4-4898-a917-2a051e3b25e5}, 
+                              value = => => 'ItemParametersEditor 
+                              {
+                                widget = 'WeakPointerContextualEditor 
+                                {
+                                  state = 
+                                  {
+                                    {
+                                      key = => 'ObjectWeakPointer {"@instanceSpace", -> @47158a7e-4ba4-4898-a917-2a051e3b25e5}, 
+                                      value = => => 'ParametersSectionEditor 
+                                      {
+                                        widget = 'ToolsAndContentLayout 
+                                        {
+                                          content = 'TableWidget 
+                                          {
+                                            state = 
+                                            {
+                                              header = => 'TableHeader 
+                                              {
+                                                stretchToFit = true, 
+                                                columns = 
+                                                {
+                                                  => {name = "name", width = 303}, 
+                                                  => {name = "pointerToSources", width = 22}, 
+                                                  => {name = "value", width = 456}
+                                                }
+                                              }, 
+                                              expandedRowTargets = {{"@instanceSpace", -> @47158a7e-4ba4-4898-a917-2a051e3b25e5}}, 
+                                              rowHeightByTarget = 
+                                              {
+                                                {
+                                                  key = => {"@instanceSpace", -> @47158a7e-4ba4-4898-a917-2a051e3b25e5}, 
+                                                  value = => 40
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }, 
+                                currentSection = {"@instanceSpace", -> @47158a7e-4ba4-4898-a917-2a051e3b25e5}
+                              }
+                            }, 
+                            {
+                              key = => 'ObjectWeakPointer {"@instanceSpace", -> @452959cf-69ee-4c3b-b224-2639261b5841}, 
+                              value = => => 'ItemParametersEditor 
+                              {
+                                widget = 'WeakPointerContextualEditor 
+                                {
+                                  state = 
+                                  {
+                                    {
+                                      key = => 'ObjectWeakPointer {"@instanceSpace", -> @452959cf-69ee-4c3b-b224-2639261b5841, "generator"}, 
+                                      value = => => 'ParametersSectionEditor 
+                                      {
+                                        widget = 'ToolsAndContentLayout 
+                                        {
+                                          content = 'TableWidget 
+                                          {
+                                            widget = 'ToolsAndContentLayout {content = 'ViewportLayout {viewPosition = {y = 371}}}, 
+                                            state = 
+                                            {
+                                              viewPosition = {y = 371}, 
+                                              header = => 'TableHeader 
+                                              {
+                                                stretchToFit = true, 
+                                                columns = 
+                                                {
+                                                  => {name = "name", width = 303}, 
+                                                  => {name = "pointerToSources", width = 22}, 
+                                                  => {name = "value", width = 456}
+                                                }
+                                              }, 
+                                              expandedRowTargets = 
+                                              {
+                                                {"@instanceSpace", -> @4e48b720-b207-4b39-baea-e92e47a066e3, "referencer"}, 
+                                                {
+                                                  "@instanceSpace", 
+                                                  -> @452959cf-69ee-4c3b-b224-2639261b5841, 
+                                                  "generator"
+                                                }, 
+                                                {
+                                                  "@instanceSpace", 
+                                                  -> @4e48b720-b207-4b39-baea-e92e47a066e3, 
+                                                  "referencer", 
+                                                  "dynamicVariables"
+                                                }
+                                              }, 
+                                              selectedRowTargets = {{"@instanceSpace", -> @6e9d7077-dca1-484f-82f0-1b582c61cbec, "value"}}, 
+                                              lastSelectedRowTarget = {"@instanceSpace", -> @6e9d7077-dca1-484f-82f0-1b582c61cbec, "value"}, 
+                                              rowHeightByTarget = 
+                                              {
+                                                {
+                                                  key = => {"@instanceSpace", -> @4e48b720-b207-4b39-baea-e92e47a066e3, "referencer"}, 
+                                                  value = => 40
+                                                }, 
+                                                {
+                                                  key = => {"@instanceSpace", -> @452959cf-69ee-4c3b-b224-2639261b5841, "generator"}, 
+                                                  value = => 40
+                                                }, 
+                                                {
+                                                  key = => {"@instanceSpace", -> @4e48b720-b207-4b39-baea-e92e47a066e3, "resolution"}, 
+                                                  value = => 62
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }, 
+                                currentSection = {"@instanceSpace", -> @452959cf-69ee-4c3b-b224-2639261b5841, "generator"}
+                              }
+                            }, 
+                            {
+                              key = => 'ObjectWeakPointer {"@instanceSpace", -> @e6ff3e1c-efb3-4304-9295-77a4fc12c3cf}, 
+                              value = => => 'ItemParametersEditor 
+                              {
+                                widget = 'WeakPointerContextualEditor 
+                                {
+                                  state = 
+                                  {
+                                    {
+                                      key = => 'ObjectWeakPointer {"@instanceSpace", -> @e6ff3e1c-efb3-4304-9295-77a4fc12c3cf}, 
+                                      value = => => 'ParametersSectionEditor 
+                                      {
+                                        widget = 'ToolsAndContentLayout 
+                                        {
+                                          content = 'TableWidget 
+                                          {
+                                            state = 
+                                            {
+                                              header = => 'TableHeader 
+                                              {
+                                                stretchToFit = true, 
+                                                columns = 
+                                                {
+                                                  => {name = "name", width = 310}, 
+                                                  => {name = "pointerToSources", width = 22}, 
+                                                  => {name = "value", width = 467}
+                                                }
+                                              }, 
+                                              expandedRowTargets = {{"@instanceSpace", -> @e6ff3e1c-efb3-4304-9295-77a4fc12c3cf}}, 
+                                              rowHeightByTarget = 
+                                              {
+                                                {
+                                                  key = => {"@instanceSpace", -> @e6ff3e1c-efb3-4304-9295-77a4fc12c3cf}, 
+                                                  value = => 40
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }, 
+                                currentSection = {"@instanceSpace", -> @e6ff3e1c-efb3-4304-9295-77a4fc12c3cf}
+                              }
+                            }, 
+                            {
+                              key = => 'ObjectWeakPointer {"@instanceSpace", -> @aba6edb0-5c3f-48c0-a313-7aa36063e70a}, 
+                              value = => => 'ItemParametersEditor 
+                              {
+                                widget = 'WeakPointerContextualEditor 
+                                {
+                                  state = 
+                                  {
+                                    {
+                                      key = => 'ObjectWeakPointer {"@instanceSpace", -> @aba6edb0-5c3f-48c0-a313-7aa36063e70a}, 
+                                      value = => => 'ParametersSectionEditor 
+                                      {
+                                        widget = 'ToolsAndContentLayout 
+                                        {
+                                          content = 'TableWidget 
+                                          {
+                                            state = 
+                                            {
+                                              header = => 'TableHeader 
+                                              {
+                                                stretchToFit = true, 
+                                                columns = 
+                                                {
+                                                  => {name = "name", width = 310}, 
+                                                  => {name = "pointerToSources", width = 22}, 
+                                                  => {name = "value", width = 467}
+                                                }
+                                              }, 
+                                              expandedRowTargets = {{"@instanceSpace", -> @aba6edb0-5c3f-48c0-a313-7aa36063e70a}}, 
+                                              rowHeightByTarget = 
+                                              {
+                                                {
+                                                  key = => {"@instanceSpace", -> @aba6edb0-5c3f-48c0-a313-7aa36063e70a}, 
+                                                  value = => 40
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }, 
+                                currentSection = {"@instanceSpace", -> @aba6edb0-5c3f-48c0-a313-7aa36063e70a}
+                              }
                             }
                           }
                         }
@@ -7064,13 +8101,12 @@ Sortie GrandMaFixtureMapper : dans les devices de Smode, son Â« Fixture Config Â
           templateFilePath = "A-Default.workspace", 
           workspaceState = => 'DocumentWorkspaceState 
           {
-            currentSelection = {{"@instanceSpace", -> @7d586c88-d496-429d-af5f-4427af49b212}}, 
+            currentSelection = {{"@instanceSpace", -> @6492bf9c-15bf-4ade-b31a-39c0712f73a2}}, 
             currentElementTree = {"@instanceSpace", "root"}, 
-            currentVisualizedElement = {"@instanceSpace", "root", "masterScene"}, 
+            currentVisualizedElement = {"@instanceSpace", -> @7ba136b6-8913-4f23-9dd1-e7d9ceec0a5d}, 
             currentElementWithCurve = {"@instanceSpace", -> @92484194-aef4-459c-bb2b-92c3c87868fa}, 
-            currentItem = {"@instanceSpace", -> @7d586c88-d496-429d-af5f-4427af49b212}, 
+            currentItem = {"@instanceSpace", -> @6492bf9c-15bf-4ade-b31a-39c0712f73a2}, 
             currentTimeline = {"@instanceSpace", -> @a95b3b44-bc73-4ca7-ac96-edfafe99958f}, 
-            currentReferenceTarget = {"@instanceSpace", -> @6bbe026b-5e4d-4c25-8947-aa9290df617b}, 
             currentParameterBank = {"@instanceSpace", -> @e49df6bb-803a-4506-9136-bf628758ff4d}, 
             currentPipeline = {"@instanceSpace", "root", "pipeline"}
           }
@@ -7155,7 +8191,7 @@ Sortie GrandMaFixtureMapper : dans les devices de Smode, son Â« Fixture Config Â
                                           target = 
                                           {
                                             "@engineSpace", 
-                                            -> @d50408ac-9c3a-46d9-a088-6bb646b93960, 
+                                            -> @4e806a28-e586-4a4e-ae33-3edcb6b57180, 
                                             "instanceSpace", 
                                             "root", 
                                             "masterScene"
@@ -7165,7 +8201,7 @@ Sortie GrandMaFixtureMapper : dans les devices de Smode, son Â« Fixture Config Â
                                             target = 
                                             {
                                               "@engineSpace", 
-                                              -> @d50408ac-9c3a-46d9-a088-6bb646b93960, 
+                                              -> @4e806a28-e586-4a4e-ae33-3edcb6b57180, 
                                               "instanceSpace", 
                                               "root", 
                                               "masterScene"
@@ -7189,20 +8225,7 @@ Sortie GrandMaFixtureMapper : dans les devices de Smode, son Â« Fixture Config Â
                                             }
                                           }, 
                                           currentTool = => 'ManipulationTool void, 
-                                          showWireframe = false, 
-                                          currentSelection = 
-                                          {
-                                            {"@engineSpace", -> @d50408ac-9c3a-46d9-a088-6bb646b93960, "instanceSpace", "root"}
-                                          }, 
-                                          currentElementTree = 
-                                          {
-                                            "@engineSpace", 
-                                            -> @d50408ac-9c3a-46d9-a088-6bb646b93960, 
-                                            "instanceSpace", 
-                                            "root", 
-                                            "pipeline", 
-                                            "stage"
-                                          }
+                                          showWireframe = false
                                         }
                                       }
                                     }
@@ -7272,7 +8295,8 @@ Sortie GrandMaFixtureMapper : dans les devices de Smode, son Â« Fixture Config Â
                                           => {name = "menu", visible = false, width = 22}
                                         }
                                       }, 
-                                      expandedRowTargets = {{"@instanceSpace", "root", "pipeline", "stage"}}
+                                      expandedRowTargets = {{"@instanceSpace", "root", "pipeline", "stage"}}, 
+                                      selectedRowTargets = {{"@instanceSpace", "root", "pipeline", "stage"}}
                                     }
                                   }
                                 }
@@ -7338,6 +8362,52 @@ Sortie GrandMaFixtureMapper : dans les devices de Smode, son Â« Fixture Config Â
                           state = 
                           {
                             {
+                              key = => 'ObjectWeakPointer {"@instanceSpace", "root", "pipeline", "stage"}, 
+                              value = => => 'ItemParametersEditor 
+                              {
+                                widget = 'WeakPointerContextualEditor 
+                                {
+                                  state = 
+                                  {
+                                    {
+                                      key = => 'ObjectWeakPointer {"@instanceSpace", "root", "pipeline", "stage"}, 
+                                      value = => => 'ParametersSectionEditor 
+                                      {
+                                        widget = 'ToolsAndContentLayout 
+                                        {
+                                          content = 'TableWidget 
+                                          {
+                                            state = 
+                                            {
+                                              header = => 'TableHeader 
+                                              {
+                                                stretchToFit = true, 
+                                                columns = 
+                                                {
+                                                  => {name = "name", width = 200}, 
+                                                  => {name = "pointerToSources", width = 22}, 
+                                                  => {name = "value", width = 300}
+                                                }
+                                              }, 
+                                              expandedRowTargets = {{"@instanceSpace", "root", "pipeline", "stage"}}, 
+                                              rowHeightByTarget = 
+                                              {
+                                                {
+                                                  key = => {"@instanceSpace", "root", "pipeline", "stage"}, 
+                                                  value = => 40
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }, 
+                                currentSection = {"@instanceSpace", "root", "pipeline", "stage"}
+                              }
+                            }, 
+                            {
                               key = => 'ObjectWeakPointer {"@instanceSpace", "root"}, 
                               value = => => 'ItemParametersEditor void
                             }
@@ -7354,10 +8424,10 @@ Sortie GrandMaFixtureMapper : dans les devices de Smode, son Â« Fixture Config Â
           templateFilePath = "B-Stage.workspace", 
           workspaceState = => 'DocumentWorkspaceState 
           {
-            currentSelection = {{"@instanceSpace", "root"}}, 
+            currentSelection = {{"@instanceSpace", "root", "pipeline", "stage"}}, 
             currentElementTree = {"@instanceSpace", "root", "pipeline", "stage"}, 
             currentVisualizedElement = {"@instanceSpace", "root", "masterScene"}, 
-            currentItem = {"@instanceSpace", "root"}, 
+            currentItem = {"@instanceSpace", "root", "pipeline", "stage"}, 
             currentTimeline = {"@instanceSpace", -> @a95b3b44-bc73-4ca7-ac96-edfafe99958f}, 
             currentPipeline = {"@instanceSpace", "root", "pipeline"}
           }
@@ -7415,7 +8485,7 @@ Sortie GrandMaFixtureMapper : dans les devices de Smode, son Â« Fixture Config Â
                                         target = 
                                         {
                                           "@engineSpace", 
-                                          -> @d50408ac-9c3a-46d9-a088-6bb646b93960, 
+                                          -> @4e806a28-e586-4a4e-ae33-3edcb6b57180, 
                                           "instanceSpace", 
                                           "root", 
                                           "masterScene"
@@ -7425,7 +8495,7 @@ Sortie GrandMaFixtureMapper : dans les devices de Smode, son Â« Fixture Config Â
                                           target = 
                                           {
                                             "@engineSpace", 
-                                            -> @d50408ac-9c3a-46d9-a088-6bb646b93960, 
+                                            -> @4e806a28-e586-4a4e-ae33-3edcb6b57180, 
                                             "instanceSpace", 
                                             "root", 
                                             "masterScene"
@@ -7433,7 +8503,7 @@ Sortie GrandMaFixtureMapper : dans les devices de Smode, son Â« Fixture Config Â
                                           rasterizer = 
                                           {
                                             "@engineSpace", 
-                                            -> @d50408ac-9c3a-46d9-a088-6bb646b93960, 
+                                            -> @4e806a28-e586-4a4e-ae33-3edcb6b57180, 
                                             "instanceSpace", 
                                             -> @b312ad6f-bbdc-45a2-b977-edf4959d133d, 
                                             "rasterizer"
@@ -7474,9 +8544,9 @@ Sortie GrandMaFixtureMapper : dans les devices de Smode, son Â« Fixture Config Â
                                         }, 
                                         viewCameraHelper = 
                                         {
-                                          target = {"@space", -> @505135a1-a5aa-4087-be97-00daaceec41e, "viewCamera"}, 
-                                          panningMoveHelper = {target = {"@space", -> @505135a1-a5aa-4087-be97-00daaceec41e, "viewCamera"}}, 
-                                          frustumSizeHelper = {target = {"@space", -> @505135a1-a5aa-4087-be97-00daaceec41e, "viewCamera"}}
+                                          target = {"@space", -> @d9c9ea4c-fddb-47d8-84f9-4c3e1f9a71f4, "viewCamera"}, 
+                                          panningMoveHelper = {target = {"@space", -> @d9c9ea4c-fddb-47d8-84f9-4c3e1f9a71f4, "viewCamera"}}, 
+                                          frustumSizeHelper = {target = {"@space", -> @d9c9ea4c-fddb-47d8-84f9-4c3e1f9a71f4, "viewCamera"}}
                                         }
                                       }
                                     }
@@ -7553,7 +8623,8 @@ Sortie GrandMaFixtureMapper : dans les devices de Smode, son Â« Fixture Config Â
                                               => {name = "menu", visible = false, width = 22}
                                             }
                                           }, 
-                                          expandedRowTargets = {{"@instanceSpace", "root"}}
+                                          expandedRowTargets = {{"@instanceSpace", "root"}}, 
+                                          selectedRowTargets = {{"@instanceSpace", "root"}}
                                         }
                                       }
                                     }
@@ -7841,7 +8912,7 @@ Sortie GrandMaFixtureMapper : dans les devices de Smode, son Â« Fixture Config Â
                                             target = 
                                             {
                                               "@engineSpace", 
-                                              -> @d50408ac-9c3a-46d9-a088-6bb646b93960, 
+                                              -> @4e806a28-e586-4a4e-ae33-3edcb6b57180, 
                                               "instanceSpace", 
                                               "root", 
                                               "masterScene"
@@ -7851,7 +8922,7 @@ Sortie GrandMaFixtureMapper : dans les devices de Smode, son Â« Fixture Config Â
                                               target = 
                                               {
                                                 "@engineSpace", 
-                                                -> @d50408ac-9c3a-46d9-a088-6bb646b93960, 
+                                                -> @4e806a28-e586-4a4e-ae33-3edcb6b57180, 
                                                 "instanceSpace", 
                                                 "root", 
                                                 "masterScene"
@@ -7859,7 +8930,7 @@ Sortie GrandMaFixtureMapper : dans les devices de Smode, son Â« Fixture Config Â
                                               rasterizer = 
                                               {
                                                 "@engineSpace", 
-                                                -> @d50408ac-9c3a-46d9-a088-6bb646b93960, 
+                                                -> @4e806a28-e586-4a4e-ae33-3edcb6b57180, 
                                                 "instanceSpace", 
                                                 -> @b312ad6f-bbdc-45a2-b977-edf4959d133d, 
                                                 "rasterizer"
@@ -7900,15 +8971,7 @@ Sortie GrandMaFixtureMapper : dans les devices de Smode, son Â« Fixture Config Â
                                             }, 
                                             viewCameraHelper = 
                                             {
-                                              target = {"@space", -> @6434790c-7d04-4ce9-9bd6-53c28e776f8f, "viewCamera"}, 
-                                              panningMoveHelper = 
-                                              {
-                                                target = {"@space", -> @6434790c-7d04-4ce9-9bd6-53c28e776f8f, "viewCamera"}
-                                              }, 
-                                              frustumSizeHelper = 
-                                              {
-                                                target = {"@space", -> @6434790c-7d04-4ce9-9bd6-53c28e776f8f, "viewCamera"}
-                                              }
+                                              target = {"@space", -> @bd44cc36-8da9-44d5-ab13-49681d67ea7e, "viewCamera"}
                                             }
                                           }
                                         }
@@ -7961,7 +9024,7 @@ Sortie GrandMaFixtureMapper : dans les devices de Smode, son Â« Fixture Config Â
                                             target = 
                                             {
                                               "@engineSpace", 
-                                              -> @d50408ac-9c3a-46d9-a088-6bb646b93960, 
+                                              -> @4e806a28-e586-4a4e-ae33-3edcb6b57180, 
                                               "instanceSpace", 
                                               "root", 
                                               "masterScene"
@@ -7971,7 +9034,7 @@ Sortie GrandMaFixtureMapper : dans les devices de Smode, son Â« Fixture Config Â
                                               target = 
                                               {
                                                 "@engineSpace", 
-                                                -> @d50408ac-9c3a-46d9-a088-6bb646b93960, 
+                                                -> @4e806a28-e586-4a4e-ae33-3edcb6b57180, 
                                                 "instanceSpace", 
                                                 "root", 
                                                 "masterScene"
@@ -7979,7 +9042,7 @@ Sortie GrandMaFixtureMapper : dans les devices de Smode, son Â« Fixture Config Â
                                               rasterizer = 
                                               {
                                                 "@engineSpace", 
-                                                -> @d50408ac-9c3a-46d9-a088-6bb646b93960, 
+                                                -> @4e806a28-e586-4a4e-ae33-3edcb6b57180, 
                                                 "instanceSpace", 
                                                 -> @b312ad6f-bbdc-45a2-b977-edf4959d133d, 
                                                 "rasterizer"
@@ -8020,14 +9083,14 @@ Sortie GrandMaFixtureMapper : dans les devices de Smode, son Â« Fixture Config Â
                                             }, 
                                             viewCameraHelper = 
                                             {
-                                              target = {"@space", -> @52259921-25f7-4846-9e9c-78a29187db36, "viewCamera"}, 
+                                              target = {"@space", -> @cea874e9-aff0-4071-a989-3ac5d0530fa1, "viewCamera"}, 
                                               panningMoveHelper = 
                                               {
-                                                target = {"@space", -> @52259921-25f7-4846-9e9c-78a29187db36, "viewCamera"}
+                                                target = {"@space", -> @cea874e9-aff0-4071-a989-3ac5d0530fa1, "viewCamera"}
                                               }, 
                                               frustumSizeHelper = 
                                               {
-                                                target = {"@space", -> @52259921-25f7-4846-9e9c-78a29187db36, "viewCamera"}
+                                                target = {"@space", -> @cea874e9-aff0-4071-a989-3ac5d0530fa1, "viewCamera"}
                                               }
                                             }
                                           }
@@ -8218,7 +9281,8 @@ Sortie GrandMaFixtureMapper : dans les devices de Smode, son Â« Fixture Config Â
                                           => {name = "menu", visible = false, width = 22}
                                         }
                                       }, 
-                                      expandedRowTargets = {{"@instanceSpace", "root"}}
+                                      expandedRowTargets = {{"@instanceSpace", "root"}}, 
+                                      selectedRowTargets = {{"@instanceSpace", "root"}}
                                     }
                                   }
                                 }
@@ -8407,7 +9471,8 @@ Sortie GrandMaFixtureMapper : dans les devices de Smode, son Â« Fixture Config Â
                                           => {name = "menu", visible = false, width = 22}
                                         }
                                       }, 
-                                      expandedRowTargets = {{"@instanceSpace", "root", "pipeline"}}
+                                      expandedRowTargets = {{"@instanceSpace", "root", "pipeline"}}, 
+                                      selectedRowTargets = {{"@instanceSpace", "root", "pipeline"}}
                                     }
                                   }
                                 }
@@ -8438,6 +9503,10 @@ Sortie GrandMaFixtureMapper : dans les devices de Smode, son Â« Fixture Config Â
                             {
                               key = => 'ObjectWeakPointer {"@instanceSpace", "root"}, 
                               value = => => 'ItemParametersEditor void
+                            }, 
+                            {
+                              key = => 'ObjectWeakPointer {"@instanceSpace", "root", "pipeline"}, 
+                              value = => => 'ItemParametersEditor void
                             }
                           }
                         }
@@ -8452,10 +9521,10 @@ Sortie GrandMaFixtureMapper : dans les devices de Smode, son Â« Fixture Config Â
           templateFilePath = "E-Pipeline.workspace", 
           workspaceState = => 'DocumentWorkspaceState 
           {
-            currentSelection = {{"@instanceSpace", "root"}}, 
+            currentSelection = {{"@instanceSpace", "root", "pipeline"}}, 
             currentElementTree = {"@instanceSpace", "root", "pipeline"}, 
             currentVisualizedElement = {"@instanceSpace", "root", "masterScene"}, 
-            currentItem = {"@instanceSpace", "root"}, 
+            currentItem = {"@instanceSpace", "root", "pipeline"}, 
             currentTimeline = {"@instanceSpace", -> @a95b3b44-bc73-4ca7-ac96-edfafe99958f}, 
             currentPipeline = {"@instanceSpace", "root", "pipeline"}
           }
@@ -8499,7 +9568,7 @@ Sortie GrandMaFixtureMapper : dans les devices de Smode, son Â« Fixture Config Â
                                         target = 
                                         {
                                           "@engineSpace", 
-                                          -> @d50408ac-9c3a-46d9-a088-6bb646b93960, 
+                                          -> @4e806a28-e586-4a4e-ae33-3edcb6b57180, 
                                           "instanceSpace", 
                                           "root", 
                                           "masterScene"
@@ -8509,7 +9578,7 @@ Sortie GrandMaFixtureMapper : dans les devices de Smode, son Â« Fixture Config Â
                                           target = 
                                           {
                                             "@engineSpace", 
-                                            -> @d50408ac-9c3a-46d9-a088-6bb646b93960, 
+                                            -> @4e806a28-e586-4a4e-ae33-3edcb6b57180, 
                                             "instanceSpace", 
                                             "root", 
                                             "masterScene"
@@ -8517,7 +9586,7 @@ Sortie GrandMaFixtureMapper : dans les devices de Smode, son Â« Fixture Config Â
                                           rasterizer = 
                                           {
                                             "@engineSpace", 
-                                            -> @d50408ac-9c3a-46d9-a088-6bb646b93960, 
+                                            -> @4e806a28-e586-4a4e-ae33-3edcb6b57180, 
                                             "instanceSpace", 
                                             -> @b312ad6f-bbdc-45a2-b977-edf4959d133d, 
                                             "rasterizer"
@@ -8556,12 +9625,7 @@ Sortie GrandMaFixtureMapper : dans les devices de Smode, son Â« Fixture Config Â
                                             size = {width = 1.896296262741, height = 1., ratio = 1.896296262741}
                                           }
                                         }, 
-                                        viewCameraHelper = 
-                                        {
-                                          target = {"@space", -> @b7879cdd-19a5-447f-ad30-fc589fe6c165, "viewCamera"}, 
-                                          panningMoveHelper = {target = {"@space", -> @b7879cdd-19a5-447f-ad30-fc589fe6c165, "viewCamera"}}, 
-                                          frustumSizeHelper = {target = {"@space", -> @b7879cdd-19a5-447f-ad30-fc589fe6c165, "viewCamera"}}
-                                        }
+                                        viewCameraHelper = {target = {"@space", -> @a433621c-703e-453f-9d69-0184bb228fcc, "viewCamera"}}
                                       }
                                     }
                                   }
@@ -8915,7 +9979,8 @@ Sortie GrandMaFixtureMapper : dans les devices de Smode, son Â« Fixture Config Â
                                               => {name = "menu", visible = false, width = 22}
                                             }
                                           }, 
-                                          expandedRowTargets = {{"@instanceSpace", "root"}}
+                                          expandedRowTargets = {{"@instanceSpace", "root"}}, 
+                                          selectedRowTargets = {{"@instanceSpace", "root"}}
                                         }
                                       }
                                     }
@@ -9038,5 +10103,5 @@ Sortie GrandMaFixtureMapper : dans les devices de Smode, son Â« Fixture Config Â
     }, 
     templatesDefaultDirectory = "C:\\ProgramData\\Smode SDK\\SmodeGui\\Skin\\Workspace\\Project"
   }, 
-  signature = {pro = "f257a08f3b5eeb9f", community = "b6d3321bc4835bc9"}
+  signature = {pro = "af8fe12b4b933b95", community = "eb0b73bfb44e8bc3"}
 }
