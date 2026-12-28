@@ -2791,12 +2791,17 @@ Sortie GrandMaFixtureMapper : dans les devices de Smode, son Â« Fixture Config Â
             }, 
             => 'AubioBands @92484194-aef4-459c-bb2b-92c3c87868fa 
             {
-              label = "Aubio Bands", 
+              label = "Aubio Bands",
               analyzer = {"@space", -> @47158a7e-4ba4-4898-a917-2a051e3b25e5}
-            }, 
-            => 'ListObjectStateUi @04f311c9-0774-49da-ae2e-cb924a54de72 
+            },
+            => 'AubioColor @55489bf6-3efe-4353-9b6d-4c5bbff080d0
             {
-              label = "Report Bands", 
+              label = "Aubio Color",
+              analyzer = {"@space", -> @47158a7e-4ba4-4898-a917-2a051e3b25e5}
+            },
+            => 'ListObjectStateUi @04f311c9-0774-49da-ae2e-cb924a54de72
+            {
+              label = "Report Audio",
               entries = 
               {
                 => @5241ab70-8988-438a-bc7f-2935ae7a0fd1 
@@ -2841,17 +2846,22 @@ Sortie GrandMaFixtureMapper : dans les devices de Smode, son Â« Fixture Config Â
                 }, 
                 => @fa234621-8829-40b6-b00a-6af0f3a067fc 
                 {
-                  target = {"@space", -> @92484194-aef4-459c-bb2b-92c3c87868fa, "aiguPhase"}, 
+                  target = {"@space", -> @92484194-aef4-459c-bb2b-92c3c87868fa, "aiguPhase"},
                   key = "Aigu Phase"
-                }
-              }, 
+                },
+                => @6c0a043a-1967-4e00-97f2-187374f0f5bf {target = {"@space", -> @55489bf6-3efe-4353-9b6d-4c5bbff080d0, "temperature"}, key = "Temperature"},
+                => @f6fa74e8-4d46-4b4e-8513-1505dfb1575a {target = {"@space", -> @55489bf6-3efe-4353-9b6d-4c5bbff080d0, "key"}, key = "Key"},
+                => @4c25d241-7034-4d2e-8bb2-6fe1b6818a19 {target = {"@space", -> @55489bf6-3efe-4353-9b6d-4c5bbff080d0, "saturation"}, key = "Saturation"},
+                => @ceb2eb07-d775-4a91-a2e9-4f3af4354871 {target = {"@space", -> @55489bf6-3efe-4353-9b6d-4c5bbff080d0, "exposure"}, key = "Exposure"},
+                => @71bf7d28-e0ad-4822-8ae0-b0ddd1d0f384 {target = {"@space", -> @55489bf6-3efe-4353-9b6d-4c5bbff080d0, "contrast"}, key = "Contrast"}
+              },
               autoUpdate = true
             }, 
             => 'OscPacketSender @6233bc4a-43f0-43ee-a3de-fe928983c61b 
             {
-              label = "Report Bands OSC Sender", 
-              device = {factory = "Remote Osc Control", deviceName = "Osc sender"}, 
-              address = "/Smode/ReportBands", 
+              label = "Report Audio OSC Sender",
+              device = {factory = "Remote Osc Control", deviceName = "Osc sender"},
+              address = "/Smode/ReportAudio",
               type = "oscString", 
               send = {condition = "onChange"}
             }, 
@@ -2862,7 +2872,7 @@ Sortie GrandMaFixtureMapper : dans les devices de Smode, son Â« Fixture Config Â
               {
                 => @8a05ab63-f3b6-4ebc-8858-a32cc4b4650f 
                 {
-                  label = "Report Bands -> /Smode/ReportBands", 
+                  label = "Report Audio -> /Smode/ReportAudio",
                   source = => 'ParameterLinkSource @da923475-5681-4a4d-b7b9-658a84678d1c 
                   {
                     target = {"@space", -> @04f311c9-0774-49da-ae2e-cb924a54de72, "state"}
@@ -2877,26 +2887,18 @@ Sortie GrandMaFixtureMapper : dans les devices de Smode, son Â« Fixture Config Â
                 }, 
                 => @d0947d03-81a8-40b2-a963-27df4105713d 
                 {
-                  label = "Hue -> (to plug on a color modifier)", 
-                  activation = "inactive", 
-                  source = => 'ParameterLinkSource @f7a633a8-8eb8-402a-bf0d-e5647ffbd132 
+                  label = "Red -> Temperature modifier red (to plug)",
+                  source = => 'ParameterLinkSource @f7a633a8-8eb8-402a-bf0d-e5647ffbd132
                   {
-                    target = {"@space", -> @4e48b720-343d-4b39-baea-2f6f427b6ee5, "value"}
-                  }, 
-                  targets = 
-                  {
-                    => 'ParameterLinkTarget @4b5e7290-fa5b-494e-a14b-3a7e1b763b7a 
-                    {
-                      target = {"@space", -> @d243697a-49e3-45b0-8344-5854af891410, "hue"}
-                    }
+                    target = {"@space", -> @55489bf6-3efe-4353-9b6d-4c5bbff080d0, "red"}
                   }
-                }, 
+                },
                 => @c2a6d6ec-8f55-4516-a011-7d2da3d28fd8 
                 {
                   label = "Saturation -> (to plug on a color modifier)", 
                   source = => 'ParameterLinkSource @910745f2-c011-4de1-bb2f-798acd4a2c3a 
                   {
-                    target = {"@space", -> @4e48b720-83ee-4b39-baea-9d0cec84e20c, "value"}
+                    target = {"@space", -> @55489bf6-3efe-4353-9b6d-4c5bbff080d0, "saturation"}
                   }, 
                   targets = 
                   {
@@ -2911,7 +2913,7 @@ Sortie GrandMaFixtureMapper : dans les devices de Smode, son Â« Fixture Config Â
                   label = "Contrast -> (to plug on a color modifier)", 
                   source = => 'ParameterLinkSource @9dc3aa80-b82e-41ff-a1e3-49a5c2e63c71 
                   {
-                    target = {"@space", -> @4e48b720-2d2f-4b39-baea-d9c93b57f244, "value"}
+                    target = {"@space", -> @55489bf6-3efe-4353-9b6d-4c5bbff080d0, "contrast"}
                   }, 
                   targets = 
                   {
@@ -2924,20 +2926,28 @@ Sortie GrandMaFixtureMapper : dans les devices de Smode, son Â« Fixture Config Â
                 => @5b5b2a57-ffa1-4dce-b4c9-08c643ae307f 
                 {
                   label = "Exposure -> (to plug on a color modifier)", 
-                  source = => 'ParameterLinkSource @7ac7ad86-932a-469a-88ab-848e8965de56 
+                  source = => 'ParameterLinkSource @7ac7ad86-932a-469a-88ab-848e8965de56
                   {
-                    target = {"@space", -> @4e48b720-23f4-4b39-baea-084131a07e29, "value"}
-                  }, 
-                  targets = 
+                    target = {"@space", -> @55489bf6-3efe-4353-9b6d-4c5bbff080d0, "exposure"}
+                  },
+                  targets =
                   {
-                    => 'ParameterLinkTarget @3bf16428-b83b-460f-b9b4-c09fd7e83fde 
+                    => 'ParameterLinkTarget @3bf16428-b83b-460f-b9b4-c09fd7e83fde
                     {
                       target = {"@space", -> @e6ff3e1c-efb3-4304-9295-77a4fc12c3cf, "exposure"}
                     }
                   }
+                },
+                => @9fd9c3ec-16c5-42aa-91d4-ff6d41d75c25
+                {
+                  label = "Blue -> Temperature modifier blue (to plug)",
+                  source = => 'ParameterLinkSource @d127c48e-77fd-4b24-a53b-d537cb54f3bc
+                  {
+                    target = {"@space", -> @55489bf6-3efe-4353-9b6d-4c5bbff080d0, "blue"}
+                  }
                 }
               }
-            }, 
+            },
             => 'OscPacketSender @45547d9d-0b9e-4d4d-82a4-c12e779409b9 
             {
               label = "GrandMaOSCSenderEnergy", 
@@ -3031,26 +3041,6 @@ Sortie GrandMaFixtureMapper : dans les devices de Smode, son Â« Fixture Config Â
                     {
                       dynamicVariableSignature = {friendlyName = "Standard Deviation Factor"}, 
                       value = 3.
-                    }, 
-                    => 'DynamicVariable(Angle) @4e48b720-343d-4b39-baea-2f6f427b6ee5 
-                    {
-                      dynamicVariableSignature = {friendlyName = "Hue"}, 
-                      value = -2.637096261374
-                    }, 
-                    => 'DynamicVariable(Real) @4e48b720-83ee-4b39-baea-9d0cec84e20c 
-                    {
-                      dynamicVariableSignature = {friendlyName = "Saturation"}, 
-                      value = 0.010075697194
-                    }, 
-                    => 'DynamicVariable(Real) @4e48b720-2d2f-4b39-baea-d9c93b57f244 
-                    {
-                      dynamicVariableSignature = {friendlyName = "Contraste"}, 
-                      value = 0.005037848597
-                    }, 
-                    => 'DynamicVariable(Real) @4e48b720-23f4-4b39-baea-084131a07e29 
-                    {
-                      dynamicVariableSignature = {friendlyName = "Exposure"}, 
-                      value = 1.010075736385
                     }, 
                     => 'DynamicVariable(ActivationState) @874a9033-5375-4bd2-8102-a2410ee3b911 
                     {
