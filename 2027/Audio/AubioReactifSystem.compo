@@ -209,8 +209,8 @@
             targets = 
             {
               => 'ParameterLinkTarget @7fd6a1e1-42f2-4c71-9872-97a6b15572ed {target = {"data", -> @7e2fcd9b-0bc9-4f6d-b423-4c791c6a6cc6, "energyMode"}}
-            }, 
-            value = 0.1
+            },
+            value = 0.229
           }, 
           => 'Parameter(Percentage) @03e9bf99-178d-45d0-bc58-8649de3e6d93 
           {
@@ -404,11 +404,11 @@ IN Links:
                   }, 
                   => 'AubioEnergy @7e2fcd9b-0bc9-4f6d-b423-4c791c6a6cc6 
                   {
-                    label = "Energy Ordonnanceur", 
-                    activation = "inactive", 
-                    lowFrequency = 30., 
-                    highFrequency = 5000., 
-                    energyMode = 0.1, 
+                    label = "Energy Ordonnanceur",
+                    activation = "inactive",
+                    lowFrequency = 30.,
+                    highFrequency = 5000.,
+                    energyMode = 0.229,
                     attack = 158., 
                     release = 1658., 
                     maxForgetTime = 333., 

@@ -2878,10 +2878,11 @@ Sortie GrandMaFixtureMapper : dans les devices de Smode, son Â« Fixture Config Â
                 }, 
                 => @71bf7d28-e0ad-4822-8ae0-b0ddd1d0f384 
                 {
-                  target = {"@space", -> @55489bf6-3efe-4353-9b6d-4c5bbff080d0, "contrast"}, 
+                  target = {"@space", -> @55489bf6-3efe-4353-9b6d-4c5bbff080d0, "contrast"},
                   key = "Contrast"
-                }
-              }, 
+                },
+                => @27163b8c-00ce-4e3d-b1f8-cebd639c302e {target = {"@space", -> @92484194-aef4-459c-bb2b-92c3c87868fa, "energyModeName"}, key = "Bands Energy State"}
+              },
               autoUpdate = true
             }, 
             => 'OscPacketSender @6233bc4a-43f0-43ee-a3de-fe928983c61b 
