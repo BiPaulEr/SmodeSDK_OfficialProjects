@@ -579,22 +579,22 @@ IN Links:
                       },
                       => @957d61f9-bf18-4613-9e96-02d3315afc6d
                       {
-                        target = {"data", -> @e675f453-42d1-49c3-8165-9df44e3a22eb, "hueShift"},
+                        target = {"data", -> @aaafddeb-69fb-4240-b557-990ceb8bbd0c, "value"},
                         key = "Hue"
                       },
                       => @9fb757ee-c461-447a-bd38-41be4933bab1
                       {
-                        target = {"data", -> @e675f453-42d1-49c3-8165-9df44e3a22eb, "saturation"},
+                        target = {"data", -> @e31ec6e6-545d-4073-9491-8cc6f2eb7ffa, "value"},
                         key = "Saturation"
                       },
                       => @2d6c649a-ab71-4143-97ec-04d8f20e4469
                       {
-                        target = {"data", -> @e675f453-42d1-49c3-8165-9df44e3a22eb, "exposure"},
+                        target = {"data", -> @ee31d1bd-c42d-4d56-b962-d93932a3b468, "value"},
                         key = "Exposure"
                       },
                       => @cd51e63b-696c-4564-ae69-608ee8a61652
                       {
-                        target = {"data", -> @e675f453-42d1-49c3-8165-9df44e3a22eb, "contrast"},
+                        target = {"data", -> @d6e7491f-ac4a-489c-97c4-20f668ef85c1, "value"},
                         key = "Contrast"
                       }
                     },
