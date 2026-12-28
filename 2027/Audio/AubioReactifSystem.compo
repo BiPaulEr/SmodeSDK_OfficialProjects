@@ -564,10 +564,40 @@ IN Links:
                       }, 
                       => @7a8f385b-c84d-4000-83f0-7377a04d8651 
                       {
-                        target = {"data", -> @03e9bf99-7d2d-45d0-bc58-4a8a231dd50d, "energyModeName"}, 
+                        target = {"data", -> @03e9bf99-7d2d-45d0-bc58-4a8a231dd50d, "energyModeName"},
                         key = "Energy State"
+                      },
+                      => @d9e12e68-dff2-4bdd-bf26-c20894446a7c
+                      {
+                        target = {"data", -> @7e2fcd9b-0bc9-4f6d-b423-4c791c6a6cc6, "energy"},
+                        key = "Energy Ordonnanceur"
+                      },
+                      => @220405f8-e062-434e-9226-cf473d39ca76
+                      {
+                        target = {"data", -> @7e2fcd9b-0bc9-4f6d-b423-4c791c6a6cc6, "energyModeName"},
+                        key = "Energy Ordonnanceur State"
+                      },
+                      => @957d61f9-bf18-4613-9e96-02d3315afc6d
+                      {
+                        target = {"data", -> @e675f453-42d1-49c3-8165-9df44e3a22eb, "hueShift"},
+                        key = "Hue"
+                      },
+                      => @9fb757ee-c461-447a-bd38-41be4933bab1
+                      {
+                        target = {"data", -> @e675f453-42d1-49c3-8165-9df44e3a22eb, "saturation"},
+                        key = "Saturation"
+                      },
+                      => @2d6c649a-ab71-4143-97ec-04d8f20e4469
+                      {
+                        target = {"data", -> @e675f453-42d1-49c3-8165-9df44e3a22eb, "exposure"},
+                        key = "Exposure"
+                      },
+                      => @cd51e63b-696c-4564-ae69-608ee8a61652
+                      {
+                        target = {"data", -> @e675f453-42d1-49c3-8165-9df44e3a22eb, "contrast"},
+                        key = "Contrast"
                       }
-                    }, 
+                    },
                     autoUpdate = true, 
                     state = "{ \"Identifier\": \"Report Energy\",
 \"StandardDeviationFilter HZ Output Trig\": 0.065222763412,

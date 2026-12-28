@@ -2788,11 +2788,90 @@ Sortie GrandMaFixtureMapper : dans les devices de Smode, son Â« Fixture Config Â
               hopSize = 256, 
               numMfccBands = 20
             }, 
-            => 'AubioBands @92484194-aef4-459c-bb2b-92c3c87868fa 
+            => 'AubioBands @92484194-aef4-459c-bb2b-92c3c87868fa
             {
-              label = "Aubio Bands", 
+              label = "Aubio Bands",
               analyzer = {"@space", -> @47158a7e-4ba4-4898-a917-2a051e3b25e5}
-            }, 
+            },
+            => 'ListObjectStateUi @04f311c9-0774-49da-ae2e-cb924a54de72
+            {
+              label = "Report Bands",
+              entries =
+              {
+                => @5241ab70-8988-438a-bc7f-2935ae7a0fd1 {target = {"@space", -> @92484194-aef4-459c-bb2b-92c3c87868fa, "graveEnergy"}, key = "Grave Energy"},
+                => @96b4b39d-c19f-42c8-8052-661b9621524f {target = {"@space", -> @92484194-aef4-459c-bb2b-92c3c87868fa, "gravePresence"}, key = "Grave Presence"},
+                => @975328b2-6bd2-4a7f-9227-249ded3793a9 {target = {"@space", -> @92484194-aef4-459c-bb2b-92c3c87868fa, "gravePhase"}, key = "Grave Phase"},
+                => @f1240820-a3c3-4980-97a4-1b3269edd93a {target = {"@space", -> @92484194-aef4-459c-bb2b-92c3c87868fa, "mediumEnergy"}, key = "Medium Energy"},
+                => @5161b5d8-5301-4b21-8396-9272eaf7cf01 {target = {"@space", -> @92484194-aef4-459c-bb2b-92c3c87868fa, "mediumPresence"}, key = "Medium Presence"},
+                => @7e58ae7c-c0a6-4858-9f1b-379b755e43a2 {target = {"@space", -> @92484194-aef4-459c-bb2b-92c3c87868fa, "mediumPhase"}, key = "Medium Phase"},
+                => @b8b0e33a-c217-4e7d-8cd0-b18c2b09c54f {target = {"@space", -> @92484194-aef4-459c-bb2b-92c3c87868fa, "aiguEnergy"}, key = "Aigu Energy"},
+                => @7718e3c0-508d-45cf-a40d-a47a8fc1a8e9 {target = {"@space", -> @92484194-aef4-459c-bb2b-92c3c87868fa, "aiguPresence"}, key = "Aigu Presence"},
+                => @fa234621-8829-40b6-b00a-6af0f3a067fc {target = {"@space", -> @92484194-aef4-459c-bb2b-92c3c87868fa, "aiguPhase"}, key = "Aigu Phase"}
+              },
+              autoUpdate = true
+            },
+            => 'OscPacketSender @6233bc4a-43f0-43ee-a3de-fe928983c61b
+            {
+              label = "Report Bands OSC Sender",
+              device = {factory = "Remote Osc Control", deviceName = "Osc sender"},
+              address = "/Smode/ReportBands",
+              type = "oscString",
+              send = {condition = "onChange"}
+            },
+            => 'LinkBank @fe408e77-a45a-4645-83ee-102cbdb9228a
+            {
+              label = "Audio Reports and Colors Links",
+              links =
+              {
+                => @8a05ab63-f3b6-4ebc-8858-a32cc4b4650f
+                {
+                  label = "Report Bands -> /Smode/ReportBands",
+                  source = => 'ParameterLinkSource @da923475-5681-4a4d-b7b9-658a84678d1c
+                  {
+                    target = {"@space", -> @04f311c9-0774-49da-ae2e-cb924a54de72, "state"}
+                  },
+                  targets =
+                  {
+                    => 'ParameterLinkTarget @03406a46-cbc0-48ce-b6ca-fbd2c06dde23
+                    {
+                      target = {"@space", -> @6233bc4a-43f0-43ee-a3de-fe928983c61b, "stringValue"}
+                    }
+                  }
+                },
+                => @d0947d03-81a8-40b2-a963-27df4105713d
+                {
+                  label = "Hue -> (to plug on a color modifier)",
+                  source = => 'ParameterLinkSource @f7a633a8-8eb8-402a-bf0d-e5647ffbd132
+                  {
+                    target = {"@space", -> @4e48b720-343d-4b39-baea-2f6f427b6ee5, "value"}
+                  }
+                },
+                => @c2a6d6ec-8f55-4516-a011-7d2da3d28fd8
+                {
+                  label = "Saturation -> (to plug on a color modifier)",
+                  source = => 'ParameterLinkSource @910745f2-c011-4de1-bb2f-798acd4a2c3a
+                  {
+                    target = {"@space", -> @4e48b720-83ee-4b39-baea-9d0cec84e20c, "value"}
+                  }
+                },
+                => @1d9870d7-7ca3-4748-a312-3f589b2ada60
+                {
+                  label = "Contrast -> (to plug on a color modifier)",
+                  source = => 'ParameterLinkSource @9dc3aa80-b82e-41ff-a1e3-49a5c2e63c71
+                  {
+                    target = {"@space", -> @4e48b720-2d2f-4b39-baea-d9c93b57f244, "value"}
+                  }
+                },
+                => @5b5b2a57-ffa1-4dce-b4c9-08c643ae307f
+                {
+                  label = "Exposure -> (to plug on a color modifier)",
+                  source = => 'ParameterLinkSource @7ac7ad86-932a-469a-88ab-848e8965de56
+                  {
+                    target = {"@space", -> @4e48b720-23f4-4b39-baea-084131a07e29, "value"}
+                  }
+                }
+              }
+            },
             => 'OscPacketSender @45547d9d-0b9e-4d4d-82a4-c12e779409b9 
             {
               label = "GrandMaOSCSenderEnergy", 
