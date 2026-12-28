@@ -1,17 +1,55 @@
-# Tests à faire à la main — en suspens au 24/12/2026
+# Tests à faire à la main — liste complète au 28/12/2026
 
-Ces tests demandent du matériel, de la vraie musique ou la vraie console. Ils ne peuvent pas tourner sur ce PC aujourd'hui. Quand un test est fait, coche-le et note la date. Si quelque chose ne va pas, note ce que tu as vu : on corrige à partir de ça.
+Tout ce qui reste à tester ou à faire de ta main, regroupé par endroit. Coche chaque ligne et note la date. Si quelque chose ne va pas, note ce que tu vois et l'heure : les logs de Smode sont dans `%APPDATA%\Smode SDK\logs`.
 
-Les tests automatiques, eux, sont dans chaque dépôt (voir en bas).
+À savoir partout :
+- « Could not find device X » dans Smode n'est jamais une panne : les devices changent selon la machine et le spectacle.
+- Une seule instance de Smode à la fois.
+- Une sortie vidéo active est nécessaire pour qu'une content map soit rendue (le laser en dépend).
 
-## Ce soir
+Résumé par lieu :
 
-### 1. grandMA sur la machine 192.168.1.199 : l'Ordonnanceur pilote la console
+| Où | Sections |
+|---|---|
+| Chez toi, PC Smode seul | A (Depth Zones), B (projets à réenregistrer), K (réponses) |
+| Machine 192.168.1.199 (Ordonnanceur + grandMA3) | C (console), D (cues) |
+| Show complet, avec la musique | E (musique), F (Ordonnanceur en vrai), J (Depth Zones au show) |
+| Avec le matériel | G (laser), H (MIDI), I (LED et autres PC) |
 
-- [ ] **Adresse OSC de la console.** Menu → In & Out → OSC : la ligne OSC (port 8000, Receive et Receive Command à Yes) doit écouter sur la carte réseau qui reçoit l'Ordonnanceur. Sur le PC de test, l'interface affichait 0.0, parce que la préférence vise 10.0.0.0/8.
-- [ ] **Les commandes arrivent.** Lance l'Ordonnanceur (son main à jour : exécuteur 202 par défaut, Speed2 et Speed3) par un double-clic, puis regarde la ligne de commande de grandMA :
-  - `run_console.bat` pour la console 192.168.1.199:8000 ;
-  - `run.bat` pour grandMA3 onPC sur ton PC (127.0.0.1:8000).
+---
+
+## A. Depth Zones, chez toi (caméra du PC)
+
+Projet : `Tests/DepthZonesTest.project`. En haut à gauche, la profondeur. En haut à droite, la caméra inversée sur le fond. En bas à gauche, sur le milieu. En bas à droite, sur le devant. Une seule **Depth Estimation**, dans l'outil « Depth Estimation (shared) » à la racine, sert aux trois masques.
+
+- [ ] **A1. Le projet s'affiche.** Les 4 quarts sont visibles. Le quart « profondeur » est gris : proche = blanc, loin = noir.
+- [ ] **A2. Une seule inférence.** Sélectionne « Depth Estimation (shared) » : **Depth / s** et **Inference Time** ont les mêmes valeurs qu'avec un seul masque (environ 16/s et 55 ms chez toi le 27/12).
+- [ ] **A3. Chaque zone au bon endroit.** Approche ta main de la caméra : elle s'inverse dans le quart « devant », pas dans les autres. Recule : tu passes dans « milieu », puis le mur est dans « fond ».
+- [ ] **A4. Pas de saut.** Quand tu avances ou recules lentement, les zones glissent doucement, sans clignoter.
+- [ ] **A5. Flash.** Dans un masque, remets son Level à 0, puis clique sur son **Flash** (Back, Middle ou Front Flash) : la zone s'allume à 100 % et s'éteint en **Decay** (300 ms par défaut).
+- [ ] **A6. Balayage fond → avant.** Dans un masque : **Mode** = Sweep, **Direction** = Back to front, puis clique sur **Sweep**. Une bande part du fond, traverse et sort par l'avant en **Sweep Duration** (1 s), puis le masque est vide.
+- [ ] **A7. Balayage avant → fond.** Pareil avec **Direction** = Front to back. Un nouveau clic pendant un passage le relance depuis le début.
+- [ ] **A8. Sans source.** Supprime la **Depth Source** d'un masque dans l'arbre : il affiche « Missing depth source », son quart n'est plus inversé, Smode ne plante pas. (Annule ensuite avec Ctrl+Z, ou ne sauvegarde pas.)
+- [ ] **A9. Changement de caméra en direct.** Pendant que ça tourne, change la résolution ou les proportions de la caméra (16:9 → 4:3). La profondeur prend les nouvelles proportions, Smode ne plante pas, les zones se recalent en une ou deux secondes.
+- [ ] **A10. Objectif caché.** Mets la main sur l'objectif, ou éteins la lumière. Note ce que font les zones : une image presque uniforme peut être découpée en zones au hasard (point connu, pas encore corrigé).
+- [ ] **A11. 10 minutes d'endurance.** Laisse tourner 10 minutes (**Engine** = GPU, **Active Engine** = DirectML). Pas de gel, pas d'écran noir, **Depth / s** stable, **Inference Time** qui ne monte pas. En cas de gel : note l'heure, garde les logs.
+- [ ] **A12. L'écran comme source.** Dans « Depth Estimation (shared) », remplace la **Video Source** par une Reference vers une vidéo ou une compo. La profondeur suit l'image : pas de noir, pas de plantage. (Ne sauvegarde pas ce changement.)
+
+## B. Projets à ouvrir et réenregistrer dans Smode (chez toi)
+
+- [ ] **B1. Subkultur en R15.** Ouvre `Subkultur.project`, sauvegarde-le une fois. Ça efface les 3 lignes de Topology au format R14 (la seule erreur qui reste dans son test).
+- [ ] **B2. Tempo de MainReferenceProject.** Ouvre `MainReferenceProject`, retape le tempo manuel à **94** (il est à 156), sauvegarde.
+- [ ] **B3. GrandmaTest et TEST2 en R15.** Ouvre `Tests/GrandmaTest.project` puis `2026/GrandMa/TEST2.project`, sauvegarde chacun une fois.
+- [ ] **B4. Regarder le projet modèle une fois.** Ouvre `2027/ProjetModele.project`. Les 2 orchestrateurs allumés (« Led 16x40 - Numero 2 » et « 2D Modifier - Numero 3 ») tournent, l'audio est allumé (« Actif » coché), aucune erreur sauf les devices absents.
+- [ ] **B5. La sortie vidéo du projet modèle sur une vraie sortie.** Avec un écran ou un projecteur branché, la sortie fait 4096 × 2160 et « Main » est en haut à gauche.
+
+## C. Console grandMA3 (machine 192.168.1.199) : l'Ordonnanceur pilote la console
+
+Sur la machine 192.168.1.199 tournent l'Ordonnanceur et grandMA3. L'Ordonnanceur écoute Smode sur le port 9000 et envoie ses commandes à grandMA3 sur le port 8000.
+
+- [ ] **C1. Adresse OSC de grandMA3.** Menu → In & Out → OSC : la ligne OSC (port 8000, Receive et Receive Command à Yes) écoute sur la carte réseau 192.168.1.x. Si l'interface affiche 0.0, choisis la bonne carte (la préférence visait 10.0.0.0/8 sur le PC de test).
+- [ ] **C2. Lancer l'Ordonnanceur.** Double-clic sur `OrdonnanceurBridge\run_console.bat` (il envoie à 192.168.1.199:8000). La fenêtre s'ouvre sans erreur.
+- [ ] **C3. Les commandes arrivent.** Dans l'onglet Direct, change d'état, puis regarde la ligne de commande de grandMA3 :
 
 | L'Ordonnanceur envoie | Ce que tu dois voir |
 |---|---|
@@ -20,73 +58,90 @@ Les tests automatiques, eux, sont dans chaque dépôt (voir en bas).
 | `FaderMaster Page 1.210 At BPM <bpm>` | Speed1 prend le tempo |
 | `Master 3.2 At BPM <bpm÷2>` et `Master 3.3 At BPM <bpm÷4>` | Speed2 à la moitié, Speed3 au quart |
 
-- [ ] **L'onglet Direct** (ton onglet du 26/09) marche toujours après la fusion avec mes changements.
+- [ ] **C4. L'onglet Direct** (ton onglet du 26/09) marche toujours : chaque bouton d'état envoie sa cue.
+- [ ] **C5. « Speed by state ».** Allume le bouton dans la barre du haut. Speed1 (1.210) reçoit le tempo de l'état : ×1 en PEAK, ×½ en AMBIANCE, BUILD et BREAK, ×¼ en INTRO et SILENCE. Passe d'AMBIANCE à PEAK dans l'onglet Direct : le cercle double de vitesse.
 
-### 2. Tes cues, après modification
+## D. Tes cues grandMA3 (sur la console, c'est toi qui les modifies)
 
-- [ ] Énergie à 0 : les WASH restent visibles, à 30 % minimum, dans chaque état.
-- [ ] Le niveau de dimmer d'une cue de la Sequence 1 et le fader DIMMER (Sequence 12 sur 1.209) se combinent : la valeur la plus haute gagne. ⚠️ Dans le show, les 2 séquences sont en priorité **LTP** (lu dans l'export du 22/12). Pour que la plus haute gagne, mets **Priority = HTP** sur les Sequences 1 et 12 (réglages de la séquence), puis vérifie : énergie à 0, les WASH restent à 30 %.
-- [ ] **Le fader 202 (Séquence 1) est à 100 %.** Dans le show sauvegardé le 22/12, il est à 0 % : la Séquence 1 envoie bien ses couleurs et ses mouvements, mais son dimmer est multiplié par 0. Toute la lumière vient alors du fader DIMMER, et l'énergie à 0 donne le noir, même en HTP. Monte 202 à 100 %, laisse-le là (Auto Stop est actif : 202 ramené à 0 éteint la Séquence 1), puis sauvegarde le show.
-- [ ] **Dimmer master manuel = Grand Master (Master 2.1) sur le fader 208.** Assign, touche de l'exécuteur 208, Object, Master, groupe Grand, « Master ». (En ligne de commande : `Assign Master 2.1 At Page 1.208`, la forme du manuel grandMA3.) Vérifie : Grand Master à 0 = noir total, plancher compris ; à 100 % = rien ne change.
-- [ ] **Bouton « Speed by state »** (barre du haut de l'Ordonnanceur, éteint par défaut). Allumé, Speed1 (1.210) reçoit le tempo de l'état : ×1 au pic, ×½ en AMBIANCE, BUILD et BREAK, ×¼ en INTRO et SILENCE. Va sur AMBIANCE puis PEAK dans l'onglet Direct : le cercle doit doubler de vitesse.
-- [ ] (Plus tard, si un effet doit avoir sa propre vitesse) Les effets suivent la bonne vitesse : Speed3 (¼) en calme, Speed2 (½) en ambiance, Speed1 (tempo entier) au pic. La Sequence 1 entière suit Speed1 (réglage de la séquence), mais chaque effet peut aussi être lié à un autre speed master, cue par cue : dans le programmeur, page de layers « Phaser », layer « SpeedMaster ». Essai sur une seule cue d'abord (2.1 → Speed2), puis bouge le fader 211 : le cercle de la cue 2.1 doit changer de vitesse.
+- [ ] **D1. Priorité HTP.** Dans les réglages des Sequences 1 et 12, mets **Priority = HTP** (elles sont en LTP dans l'export du 22/12).
+- [ ] **D2. Fader 202 à 100 %.** Monte l'exécuteur 202 (Sequence 1) à 100 % et laisse-le là (Auto Stop : 202 à 0 éteint la Sequence 1). Sauvegarde le show.
+- [ ] **D3. Plancher des WASH.** Dans chaque cue de la Sequence 1, un dimmer WASH et LYRE à 30 % minimum.
+- [ ] **D4. Énergie à 0.** Dans l'onglet Direct, mets l'énergie à 0 : les WASH restent visibles à 30 % dans chaque état, la plus haute valeur gagne entre la cue et le fader DIMMER (1.209).
+- [ ] **D5. Grand Master sur le fader 208.** `Assign Master 2.1 At Page 1.208`. Grand Master à 0 = noir total, plancher compris ; à 100 % = rien ne change.
+- [ ] **D6. (Plus tard) Une vitesse par effet.** Dans le programmeur, page de layers « Phaser », layer « SpeedMaster » : lie la cue 2.1 à Speed2, puis bouge le fader 211 : le cercle de la cue 2.1 change de vitesse. Si ça marche : Speed3 en calme, Speed2 en ambiance, Speed1 au pic.
 
-### 3. StreamDiffusionBridge dans Smode
+## E. Vraie musique dans Smode (show, `Subkultur.project`)
 
-- [x] Le générateur StreamDiffusion démarre le serveur Python (port 4191), l'image sort et suit l'entrée (27/12, avec Acceleration = None : TensorRT donne une image floue qui ignore le prompt).
-- [x] **Format** (sous Seed) : Landscape 16:9, Portrait 9:16, Like the Video Source. L'image garde le nombre de pixels de 512 × 512 (16:9 = 680 × 384), elle reste nette et suit le prompt. Changer de format relance le serveur (20 à 30 s). (28/12)
-- [x] **Framing** : Fill recadre le centre de la webcam, Whole la montre entière avec des bandes noires. (28/12)
-- [x] **Flip Input / Flip Output** agissent tout de suite, sans relancer le serveur. (28/12)
-- [x] `SDBridgeTest.project` s'ouvre en Acceleration = None (28/12) : le fichier n'écrit pas l'accélération, il prend donc la nouvelle valeur par défaut.
-- [x] Fusion dans `master` du dépôt des plugins (28/12, commit 5627b62 : StreamDiffusionBridge, Depth Zones, tests e2e, builds uniformes).
+L'entrée audio de Smode est « System Virtual Line (MSI Sound Tune) » sur ce PC. Au show, choisis la carte son qui reçoit la table du DJ. Smode envoie `/audio/energy`, `/audio/bpm` et `/audio/section_change` par le device « OscGrandMa » vers 192.168.1.199:9000.
 
-## Plus tard : il faut du matériel
+- [ ] **E1. Le son arrive.** Lance un vrai morceau. Dans l'arbre, le device **« Aubio Analyzer »** bouge au rythme. S'il reste à 0, le son n'arrive pas : vérifie l'entrée audio de Smode avant la suite.
+- [ ] **E2. L'énergie suit le morceau.** Les valeurs Energy montent sur les passages forts, descendent sur les calmes.
+- [ ] **E3. Le BPM est juste.** Compare avec le BPM du DJ. Bloqué vers 123 = aubio n'entend rien (retour à E1).
+- [ ] **E4. L'OSC part.** « GrandMaOSCSenderEnergy » change en continu ; « GrandMaOSCSenderBPM » suit le BPM.
+- [ ] **E5. Les bandes.** Dans « Aubio Bands », **Grave / Medium / Aigu detected** clignotent sur les coups de grosse caisse, de caisse claire et de charleston.
+- [ ] **E6. Les visuels réagissent.** Les orchestrateurs (2D Modifier, Led 16x40) changent d'effet au rythme ; la vitesse suit le BPM.
 
-### 4. Vraie musique
+## F. L'Ordonnanceur en vrai, avec la musique (show)
 
-L'entrée audio de Smode est muette sur ce PC : l'énergie reste à 0, et aubio invente un tempo vers 123 BPM.
+- [ ] **F1. Réception.** Sur 192.168.1.199, dans l'Ordonnanceur, passe la source sur **« Source: Input »** : le bouton affiche **« (receiving) »**, en vert. En rouge « (no OSC in) » : vérifie le réseau 192.168.1.x et que le pare-feu de .199 laisse entrer l'UDP 9000.
+- [ ] **F2. Courbe et BPM.** La courbe d'énergie suit la musique, le BPM affiché est celui du morceau.
+- [ ] **F3. Les états suivent la musique.** INTRO ou AMBIANCE au calme, BUILD dans les montées, PEAK au drop, BREAK dans les coupures. Les cues de la console changent avec.
+- [ ] **F4. Le fader DIMMER est plus calme que les visuels.** Sinon, deux réglages : dans Smode, le paramètre exposé **« Energy Ordonnanceur Mode »** (0 à 0,25 = lissé, 0,25 à 0,5 = vu-mètre) ; dans l'Ordonnanceur, **« ENERGY SMOOTHING τ (S) »** (plus grand = plus lent).
+- [ ] **F5. (Plus tard)** Sur un morceau de référence que tu connais, note quand arrive chaque état et compare avec sa structure.
 
-- [ ] Envoie une vraie musique dans l'entrée audio de Smode. L'énergie (AubioEnergy) bouge, et le BPM suit la musique.
-- [ ] `/audio/energy`, `/audio/bpm` et `/audio/section_change` arrivent dans l'Ordonnanceur, et ses états changent avec la musique.
-- [ ] `/audio/energy` vient maintenant du 2e AubioEnergy, « Energy Ordonnanceur », en mode smooth. Les visuels gardent l'énergie rapide (ultra pulse). Le fader DIMMER (1.209) doit bouger plus calmement que les visuels. Pour régler, 2 endroits :
-  - dans Smode, le paramètre exposé « Energy Ordonnanceur Mode » (0 à 0,25 = smooth, 0,25 à 0,5 = uv meter) ;
-  - dans l'Ordonnanceur, le champ « ENERGY SMOOTHING τ (S) », pour un lissage en plus.
-- [ ] Plus tard, avec un morceau de référence plus simple : est-ce qu'on voit le bon état au bon moment ?
+## G. Laser avec le vrai DAC (`Subkultur.project`)
 
-### 5. Laser avec le vrai DAC
+- [ ] **G1. Le DAC est trouvé.** DAC Ether Dream allumé sur le réseau. Dans la Stage, l'outil **« Laser Output 1 »** vise le device **« LAser »** : son statut est OK, pas d'erreur.
+- [ ] **G2. La sortie vidéo est active.** « MainVideoOutput » est allumée. Sans elle, la content map du laser n'est pas rendue et le laser reste noir.
+- [ ] **G3. On Air.** Passe le laser On Air : le faisceau dessine le contenu de « Main » (aujourd'hui les LED).
+- [ ] **G4. Calibration.** Avec « Laser Projector » (le modèle optique du laser), cale l'image du laser sur la surface « MainSurface » (2,70 × 1,52 m).
+- [ ] **G5. Les effets Line.** Sur le vrai faisceau, essaie Line Color, Line Distort, Line Light, Line Stylize, Line Trail : **Strength** de 0 à 2, **Invert** change le sens. Pas de coupure du GPU (écran noir de quelques secondes).
+- [ ] **G6. Coupure propre.** Quitte On Air : le laser s'éteint tout de suite.
 
-- [ ] Subkultur : le laser passe par `2027/Laser/LaserBrique.compo`, « Laser Output 1 » sur le DAC « LAser ».
-- [ ] Une sortie vidéo active est nécessaire, sinon la content map du laser n'est pas rendue et le laser reste noir.
-- [ ] On Air, calibration, et les effets Line sur le vrai faisceau.
+## H. Contrôleurs MIDI : Pocket et MidiMix (`2027/ProjetModele.project`)
 
-### 6. Contrôleurs MIDI (Pocket, MidiMix)
+Le potard Menu est le **CC 11 de la Pocket** (device « Pocket Control ») : 5 zones, Menu 1 à 5. Seul l'orchestrateur dont le Numero = Menu écoute la Pocket et le MidiMix. Dans le projet modèle : « Led 16x40 » = Numero 2, « 2D Modifier » = Numero 3 (allumés) ; les versions « Bands » (1 et 4) sont éteintes.
 
-- [ ] Brique MIDI : le potard Menu choisit l'orchestrateur, et seul celui dont le Numéro correspond bouge.
-- [ ] OscSoftware : `Activation` passe à « active » sur l'orchestrateur sélectionné.
-- [ ] CC22 (Bank Selector), et les boutons CDP / CS / CBT en manuel.
-- [ ] L'interrupteur Parameters / Manual (en construction) : en Manual, plus aucun déclenchement automatique, mais les boutons marchent.
+- [ ] **H1. Les devices sont là.** « Pocket Control » et le MidiMix apparaissent dans les devices de Smode, sans erreur.
+- [ ] **H2. Le Menu choisit.** Tourne le CC 11 jusqu'à Menu 2, puis bouge les CC 6 / 7 / 8 (probas CDP / CS / CBT) : seule la Led bouge. Menu 3 : seul le 2D Modifier bouge. Les autres gardent leurs valeurs.
+- [ ] **H3. OscSoftware suit.** Lance OscSoftware : l'onglet de l'orchestrateur choisi affiche **Activation = « active »**, les autres non.
+- [ ] **H4. Les boutons.** Sur l'orchestrateur choisi : CC 26 CDP, 27 CS, 28 CBT, 29 Invert, 30 Shape, 31 Rep déclenchent chacun leur effet.
+- [ ] **H5. Bank Selector.** Le CC 22 change de banque, de 0 à 1, sur l'orchestrateur choisi.
+- [ ] **H6. Le MidiMix passe aussi par le Menu.** CC 56 (Aux 1), 58, 59, 60 (Aux 2 à 4) n'agissent que sur l'orchestrateur choisi.
+- [ ] **H7. Manual Mode.** Coche **« Manual Mode »** dans les paramètres d'un orchestrateur : plus aucun déclenchement automatique avec la musique, mais les boutons H4 marchent. OscSoftware affiche « Manual ». Décoche : tout repart.
+- [ ] **H8. Compteur Invert (non vérifié).** Déclenche Invert avec le bouton CC 29 : le compteur Invert du rapport dans OscSoftware augmente.
 
-### 7. LED et autres PC
+## I. LED et autres PC
 
-- [ ] Après la création du device Art-Net « LEDs » : les Cubes s'allument.
-- [ ] OscSoftware sur les autres PC : régénérer les fichiers `*Ui.py`, puis vérifier les onglets.
-- [ ] Le miroir web d'OscSoftware sur téléphone, si tu t'en sers : il faut ouvrir le port 8765 du pare-feu.
+- [ ] **I1. Créer le device « LEDs ».** Dans les devices de Smode, crée un device Art-Net nommé exactement **« LEDs »**, vers le node Art-Net des Cubes.
+- [ ] **I2. Les Cubes s'allument.** Dans la Stage, groupe « Cubes » : « Send Through DMX » sur « LEDs », coché. Cube1 (univers 0) et Cube2 (univers 5) s'allument et suivent l'image « Cube ».
+- [ ] **I3. L'erreur disparaît.** « Could not find device LEDs » n'apparaît plus dans le log.
+- [ ] **I4. OscSoftware sur les autres PC.** Mets à jour le dépôt, lance `auto_pyuic5.bat` (régénère les `*Ui.py`), puis `run.bat`. Les onglets apparaissent au premier rapport reçu, avec leurs couleurs par famille de valeurs.
+- [ ] **I5. (Si tu t'en sers) Le miroir web sur téléphone.** Lance `run_web.bat`, ouvre le port **8765** dans le pare-feu de ce PC, puis ouvre la page depuis le téléphone.
 
-### 8. Depth Zones (plugin VideoToGeometry, branche `feature/energy-band-grandma-log`)
+## J. Depth Zones au show
 
-Projet prêt : `Tests/DepthZonesTest.project`. Une seule **Depth Estimation**, dans un `SharedElement` à la racine, lit la caméra. Quatre quarts d'écran la référencent : la profondeur, puis la caméra inversée sur le fond, sur le milieu et sur le devant (un masque **Depth Zones** par zone, son niveau à 100 %). Un masque = un effet : pour trois effets, trois masques, qui référencent tous la même Depth Estimation. Mode d'emploi : `VideoToGeometry/README.md` du dépôt des plugins.
+- [ ] **J1. Caméra sur le public, le DJ et la scène.** Avec **Front Level** à 100 %, seul ce qui est proche de la caméra change ; **Middle Level**, le milieu ; **Back Level**, le fond.
+- [ ] **J2. Flashs sur la musique.** Relie `AubioBands` : **Grave detected** → **Back Flash**, **Medium detected** → **Middle Flash**, **Aigu detected** → **Front Flash**. Chaque coup allume sa zone, qui retombe ; aucune zone ne reste allumée entre les coups.
+- [ ] **J3. Balayage sur un changement de section.** Relie un trigger (section change, ou un coup de grave) à **Sweep** : la bande traverse la salle à chaque déclenchement.
+- [ ] **J4. L'écran LED comme source.** **Video Source** = une Reference vers le contenu des LED : la profondeur suit l'image affichée.
 
-- [x] Les zones marchent avec la caméra chez toi (27/12, DirectML, 16 profondeurs/s, 55 ms par image).
+## K. Réponses que j'attends de toi
 
-- [ ] **Caméra en direct sur le public, le DJ et la scène.** Dans la profondeur, ce qui est près de la caméra est blanc, le fond est noir. Avec **Front Level** à 100 %, seul ce qui est proche est modifié ; avec **Middle Level**, le milieu ; avec **Back Level**, le fond. Quand quelqu'un s'approche de la caméra, les zones glissent doucement, sans sauter d'un coup.
-- [ ] **Flashs sur la vraie musique.** Relie `AubioBands` : **Grave detected** → **Back Flash**, **Medium detected** → **Middle Flash**, **Aigu detected** → **Front Flash**. Chaque coup allume sa zone, qui retombe en **Decay** (300 ms par défaut). Aucune zone ne reste allumée entre les coups.
-- [ ] **Balayages dans les deux sens.** **Mode** = Sweep, relie un trigger à **Sweep**. En **Back to front**, la bande part du fond, traverse et sort par l'avant en **Sweep Duration** (1 s par défaut), puis le masque est vide. En **Front to back**, l'inverse. Un nouveau coup pendant un passage le relance depuis le début.
-- [ ] **Le contenu de l'écran comme source.** **Video Source** = une Reference vers le contenu des LED. La profondeur suit l'image affichée : pas de noir, pas de plantage.
-- [ ] **Changement de caméra 16:9 → 4:3 en direct.** Pendant que ça tourne, change de caméra (ou de résolution). L'image de profondeur prend les nouvelles proportions, Smode ne plante pas, et les zones se recalent en une ou deux secondes.
-- [ ] **10 minutes d'endurance sur DirectML.** **Engine** = GPU, **Active Engine** affiche DirectML. Laisse tourner 10 minutes avec la caméra et la musique. Smode ne gèle pas, l'écran ne passe pas au noir, **Depth / s** reste stable (environ 40 sur le PC de test) et **Inference Time** ne monte pas ; les zones ne sautent pas. En cas de gel, note l'heure et garde les logs (`%APPDATA%\Smode SDK\logs`).
-- [ ] **Sans source.** Dans l'arbre, supprime la **Depth Source** d'un masque : il affiche « Missing depth source », le modificateur n'a plus d'effet, et Smode ne plante pas.
-- [ ] **Objectif masqué ou noir complet.** Cache l'objectif de la caméra (ou passe la salle au noir). Note ce que deviennent les zones : une image presque uniforme peut être étirée en zones arbitraires (point connu, pas encore corrigé).
-- [ ] (Si tu utilises plusieurs masques) **Une seule inférence.** Le Depth Estimation dans un `SharedElement`, et dans chaque masque une `ReferenceTextureGenerator` vers lui avec **Shared** = true. **Depth / s** et **Inference Time** ne changent pas quand tu ajoutes un masque. Avec **Shared** = false, note si **Inference Time** monte : ce serait une deuxième inférence qui partage le GPU.
+- [ ] **K1. Manual Mode** : une case à cocher te va ? (Une vraie liste « Parameters | Manual » demande de recompiler un plugin.)
+- [ ] **K2. Activation** : elle peut arriver une image en retard (environ 30 ms) après un changement de Menu. Ça te va ?
+- [ ] **K3. Nom du projet de test laser** (`TESTLASER_R15`, aujourd'hui `Tests/LaserTest.project`) : on le garde ?
+- [ ] **K4. Depth Zones, si le GPU tombe** pendant le show : repasser tout seul sur le CPU (plus lent), ou s'arrêter avec une erreur visible ?
+- [ ] **K5. Depth Zones, source par défaut d'un nouveau masque** : une Depth Estimation neuve (aujourd'hui), ou rien, pour obliger à pointer vers la Depth Estimation partagée ?
+
+---
+
+## Déjà fait
+
+- 27/12 : StreamDiffusion démarre, l'image sort et suit le prompt (Acceleration = None ; TensorRT donne une image floue).
+- 28/12 : StreamDiffusion, Format (16:9, 9:16, comme la source), Framing (Fill, Whole), Flip en direct. `SDBridgeTest.project` s'ouvre en None.
+- 27/12 : Depth Zones marche avec la caméra du PC (DirectML, 16 profondeurs/s, 55 ms par image).
+- 28/12 : toutes les branches du dépôt des plugins sont fusionnées dans `master` (5627b62).
 
 ## Les tests automatiques, et où ils sont
 
@@ -94,5 +149,5 @@ Projet prêt : `Tests/DepthZonesTest.project`. Une seule **Depth Estimation**, d
 |---|---|---|
 | OrdonnanceurBridge | `tests/` (branche main) | `python -m pytest` |
 | OscSoftware | `test_orchestrator_reports.py`, `e2e_udp.py`, `startup_check.py` | voir le README du dépôt |
-| Plugins Smode | `tests/SmodeProjectTest.ps1`, et `<plugin>/tests/` pour chaque plugin (branche `feature/e2e-tests`) | `tests/SmodeProjectTest.ps1` ; un seul Smode à la fois |
+| Plugins Smode | `tests/SmodeProjectTest.ps1`, et `<plugin>/tests/` pour chaque plugin (branche `master`) | `tests/SmodeProjectTest.ps1` ; un seul Smode à la fois |
 | GrandMa3Project | `tests/` (branche main) | `tests/README.md` : pilote grandMA3 onPC sur ce PC, sans session réseau |
