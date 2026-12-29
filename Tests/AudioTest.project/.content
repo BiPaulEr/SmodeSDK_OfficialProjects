@@ -33,6 +33,7 @@
 - Aubio Analyzer (AubioAnalyzerDevice) and Aubio Bands (AubioBands) live here, in masterScene tools.
 - AubioReactifSystem.compo: Actif = active, BPM State = Aubio, and its 3 pointer inputs: Analyzer = the analyzer, Analyzer BPM = its variable bpm, Audio Bands Bar Phase = the AubioBands variable barPhase.
 - Led_160_400_Vertical_BandsOrchestrator.compo: Audio Bands = the AubioBands.
+- Aubio Color (AubioColor) reads the analyzer; the layer Aubio Color Test carries an Aubio Color Modifier pointed at it (warm / cold look of the music on a 4 points gradient).
 Without music the values may stay at 0: this project checks that everything loads and that the pointers arrive."
         },
         => 'AubioAnalyzerDevice @b23ad208-dbe5-4adc-8968-a01faf394e65
@@ -45,6 +46,11 @@ Without music the values may stay at 0: this project checks that everything load
         => 'AubioBands @172f2e05-ce8f-4a6f-95e0-87eb65d4876c
         {
           label = "Aubio Bands",
+          analyzer = {"data", -> @b23ad208-dbe5-4adc-8968-a01faf394e65}
+        },
+        => 'AubioColor @65002405-f7df-4bc2-b6b7-a3af0c345066
+        {
+          label = "Aubio Color",
           analyzer = {"data", -> @b23ad208-dbe5-4adc-8968-a01faf394e65}
         }
       },
@@ -128,6 +134,49 @@ Without music the values may stay at 0: this project checks that everything load
             placement = => 'Parametric2dPlacement @0e9d1ffb-bed8-4ec4-bfbf-8a456515a55e
             {
               scale = => 'ScaleFactorPlacement2dScale @0b2e2199-6cc2-4095-95fb-af41bf7dcda5 void
+            },
+            target = {"@space", -> @08498299-b932-42f2-8033-92dd7fafc306, "rootArea"}
+          }
+        },
+        => 'TextureLayer @fea66aba-5d67-4f0c-a81c-6c9db2b0d036
+        {
+          label = "Aubio Color Test",
+          generator = => 'MultiPointGradientTextureGenerator @908916e3-b589-4ce5-9ac4-2e9e2c49a46f
+          {
+            preset = {libraryName = "Default", presetName = "4 Points Gradient"},
+            modifiers =
+            {
+              => 'AubioColorModifier @26c92a27-6705-4118-914c-75855c1d82da {label = "Aubio Color Modifier", aubioColor = {"@space", -> @65002405-f7df-4bc2-b6b7-a3af0c345066}}
+            },
+            points =
+            {
+              => @b3759f0e-dacf-49ac-bf7e-cd9d0ed2abbe
+              {
+                position = {x = 0.25, y = 0.25},
+                color = {green = 0., blue = 0., saturation = 1.}
+              },
+              => @5ee09830-c797-4b2b-b93e-5c8e61705a9e
+              {
+                position = {x = 0.25, y = 0.75},
+                color = {red = 0., blue = 0., hue = 0.333333343267, saturation = 1.}
+              },
+              => @a15524e0-66b3-4dd5-a265-cbd2c346c529
+              {
+                position = {x = 0.75, y = 0.25},
+                color = {red = 0., green = 0., hue = 0.666666686535, saturation = 1.}
+              },
+              => @e726d454-ec43-4331-8151-ecf9820cf7dd
+              {
+                position = {x = 0.75, y = 0.75},
+                color = {red = 0.639216, green = 0., blue = 0.584314, hue = 0.847648262978, saturation = 1., value = 0.639216005802}
+              }
+            }
+          },
+          renderer = => 'SingleTextureRenderer @99a7282c-fb0d-4c90-acbc-1d3c12321ebc
+          {
+            placement = => 'Parametric2dPlacement @de06d6e8-5cc4-4c91-a82d-f2d459b71903
+            {
+              scale = => 'ScaleFactorPlacement2dScale @32ac6f1b-9000-4c16-8cf5-d9ff9bdf105c void
             },
             target = {"@space", -> @08498299-b932-42f2-8033-92dd7fafc306, "rootArea"}
           }

@@ -2912,81 +2912,6 @@ Sortie GrandMaFixtureMapper : dans les devices de Smode, son Â« Fixture Config Â
                       target = {"@space", -> @6233bc4a-43f0-43ee-a3de-fe928983c61b, "stringValue"}
                     }
                   }
-                }, 
-                => @d0947d03-81a8-40b2-a963-27df4105713d 
-                {
-                  label = "Red -> Temperature modifier red (to plug)", 
-                  source = => 'ParameterLinkSource @f7a633a8-8eb8-402a-bf0d-e5647ffbd132 
-                  {
-                    target = {"@space", -> @55489bf6-3efe-4353-9b6d-4c5bbff080d0, "red"}
-                  }, 
-                  targets = 
-                  {
-                    => 'ParameterLinkTarget @e3a3992d-b7e9-44c7-8ba4-1afffa8b80c7 
-                    {
-                      target = {"@space", -> @6492bf9c-15bf-4ade-b31a-39c0712f73a2, "red"}
-                    }
-                  }
-                }, 
-                => @c2a6d6ec-8f55-4516-a011-7d2da3d28fd8 
-                {
-                  label = "Saturation -> (to plug on a color modifier)", 
-                  source = => 'ParameterLinkSource @910745f2-c011-4de1-bb2f-798acd4a2c3a 
-                  {
-                    target = {"@space", -> @55489bf6-3efe-4353-9b6d-4c5bbff080d0, "saturation"}
-                  }, 
-                  targets = 
-                  {
-                    => 'ParameterLinkTarget @189665d4-5350-458c-b438-7e40702ea93d 
-                    {
-                      target = {"@space", -> @d243697a-49e3-45b0-8344-5854af891410, "saturation"}
-                    }
-                  }
-                }, 
-                => @1d9870d7-7ca3-4748-a312-3f589b2ada60 
-                {
-                  label = "Contrast -> (to plug on a color modifier)", 
-                  source = => 'ParameterLinkSource @9dc3aa80-b82e-41ff-a1e3-49a5c2e63c71 
-                  {
-                    target = {"@space", -> @55489bf6-3efe-4353-9b6d-4c5bbff080d0, "contrast"}
-                  }, 
-                  targets = 
-                  {
-                    => 'ParameterLinkTarget @32a0dffb-f05c-4742-bc03-c295eea1a119 
-                    {
-                      target = {"@space", -> @aba6edb0-5c3f-48c0-a313-7aa36063e70a, "contrast"}
-                    }
-                  }
-                }, 
-                => @5b5b2a57-ffa1-4dce-b4c9-08c643ae307f 
-                {
-                  label = "Exposure -> (to plug on a color modifier)", 
-                  source = => 'ParameterLinkSource @7ac7ad86-932a-469a-88ab-848e8965de56 
-                  {
-                    target = {"@space", -> @55489bf6-3efe-4353-9b6d-4c5bbff080d0, "exposure"}
-                  }, 
-                  targets = 
-                  {
-                    => 'ParameterLinkTarget @3bf16428-b83b-460f-b9b4-c09fd7e83fde 
-                    {
-                      target = {"@space", -> @e6ff3e1c-efb3-4304-9295-77a4fc12c3cf, "exposure"}
-                    }
-                  }
-                }, 
-                => @9fd9c3ec-16c5-42aa-91d4-ff6d41d75c25 
-                {
-                  label = "Blue -> Temperature modifier blue (to plug)", 
-                  source = => 'ParameterLinkSource @d127c48e-77fd-4b24-a53b-d537cb54f3bc 
-                  {
-                    target = {"@space", -> @55489bf6-3efe-4353-9b6d-4c5bbff080d0, "blue"}
-                  }, 
-                  targets = 
-                  {
-                    => 'ParameterLinkTarget @f5e9af36-96de-42cb-8e28-472dc3dd0086 
-                    {
-                      target = {"@space", -> @6492bf9c-15bf-4ade-b31a-39c0712f73a2, "blue"}
-                    }
-                  }
                 }
               }
             }, 
@@ -3123,10 +3048,7 @@ Sortie GrandMaFixtureMapper : dans les devices de Smode, son Â« Fixture Config Â
                 preset = {libraryName = "Default", presetName = "4 Points Gradient"}, 
                 modifiers = 
                 {
-                  => 'HueSaturationLuminanceTextureModifier @d243697a-49e3-45b0-8344-5854af891410 {saturation = -0.033}, 
-                  => 'ExposureTextureModifier @e6ff3e1c-efb3-4304-9295-77a4fc12c3cf #1 {exposure = -0.88}, 
-                  => 'BrightnessContrastGammaTextureModifier @aba6edb0-5c3f-48c0-a313-7aa36063e70a void, 
-                  => 'TemperatureTextureModifier @6492bf9c-15bf-4ade-b31a-39c0712f73a2 void
+                  => 'AubioColorModifier @02379528-551f-4ff0-9d85-3b41129dad34 {label = "Aubio Color Modifier", aubioColor = {"@space", -> @55489bf6-3efe-4353-9b6d-4c5bbff080d0}}
                 }, 
                 points = 
                 {
