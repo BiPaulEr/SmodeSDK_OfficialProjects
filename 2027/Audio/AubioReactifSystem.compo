@@ -24,7 +24,7 @@
           }, 
           => 'Parameter(Trigger) @03e9bf99-ec76-45d0-bc58-4195203ae2c0 
           {
-            label = "BPMx5Transport->Play", 
+            label = "Bar Phase Transport->Play", 
             targets = 
             {
               => 'ParameterLinkTarget @03e9bf99-03a4-45d0-bc58-f3ed5e918eff 
@@ -214,7 +214,7 @@
           }, 
           => 'Parameter(Percentage) @03e9bf99-178d-45d0-bc58-8649de3e6d93 
           {
-            label = "BPMx5", 
+            label = "Bar Phase", 
             targets = 
             {
               => 'ParameterLinkTarget @03e9bf99-a4a0-45d0-bc58-4568cbbb9995 
@@ -343,7 +343,7 @@
             => 'DescriptionTool @03e9bf99-f9b7-45d0-bc58-1799ebab94c7 
             {
               author = "Paul-Ernest Martin", 
-              documentation = "BPM System Enables to extract BPM. With that set a linear loop lentgh to have a parameter \"BPMx5\" that goes from zero to 100% with frequency 5 times sower that the BPM of the current music.
+              documentation = "BPM System Enables to extract BPM. With that set a linear loop lentgh to have a parameter \"Bar Phase\" that goes from zero to 100% once per bar (4 beats of the current music), in Aubio and in Manual mode.
 Connect in Shared Banks : 
 - Main Timeline Speed to the speed of the video
 - Percentage for current Energy for all system that requires to have the current energy of the song
@@ -837,14 +837,14 @@ IN Links:
                       }, 
                       => 'FunctionCue(Percentage) @03e9bf99-b4aa-45d0-bc58-8e84808942a5 
                       {
-                        label = "BPMx5", 
+                        label = "Bar Phase", 
                         transport = {state = "playing", position = 1.749999999976, length = 1.916666666667, timeBase = {value = {p = 50}}}, 
                         parameters = {launchMode = "restartWithActivation", out = {value = 1.916666666667}, looping = true}, 
                         targets = 
                         {
                           => 'ParameterLinkTarget @03e9bf99-96af-45d0-bc58-3e04ec203170 
                           {
-                            label = "BPMx5 ", 
+                            label = "Bar Phase ", 
                             target = {"data", -> @03e9bf99-178d-45d0-bc58-8649de3e6d93, "value"}
                           }
                         }, 
@@ -887,7 +887,7 @@ IN Links:
                       }, 
                       => 'Parameter(ActivationState) @5699da5b-10e4-43e8-a432-dcb923f0ba95 
                       {
-                        label = "BPMx5FromManual ", 
+                        label = "Bar Phase From Manual ", 
                         targets = 
                         {
                           => 'ParameterLinkTarget @6a98fd26-3ee5-45ef-a73d-a484396b5153 
@@ -923,7 +923,7 @@ IN Links:
                       }, 
                       => 'Parameter(ActivationState) @5bfc4fcb-fd20-4d04-88c0-0b1f6f430e49 
                       {
-                        label = "BPMx5FromAubio", 
+                        label = "Bar Phase From Aubio", 
                         targets = 
                         {
                           => 'ParameterLinkTarget @3140eef1-cf74-40a0-967f-2ece5ef8e464 
@@ -1024,7 +1024,7 @@ IN Links:
                     label = "Manual BPM Detector", 
                     BPM = 156, 
                     lastTimeBpmDetected = 1776809441263., 
-                    BpmToLengthFactor = 5, 
+                    BpmToLengthFactor = 4, 
                     linearLoopLength = 1.916666666667
                   }, 
                   => 'LinkBank @03e9bf99-4b81-45d0-bc58-402155f77a79 
@@ -1090,7 +1090,7 @@ IN Links:
                       }, 
                       => @03e9bf99-f167-45d0-bc58-316fd0f578d4 
                       {
-                        label = "C1C64->ManualBPMx5Restart", 
+                        label = "C1C64->Manual Bar Phase Restart", 
                         source = => 'SinglePrecisionDeviceLinkSource @03e9bf99-83f7-45d0-bc58-0c7e9c5d1c73 
                         {
                           modifiers = 
@@ -1210,7 +1210,7 @@ IN Links:
                       }, 
                       => 'Parameter(Trigger) @03e9bf99-d20a-45d0-bc58-483bee7482a2 
                       {
-                        label = "BPMx5_Restart", 
+                        label = "Bar Phase Restart", 
                         targets = 
                         {
                           => 'ParameterLinkTarget @03e9bf99-d8b1-45d0-bc58-cfa68f5257d9 
@@ -1404,7 +1404,7 @@ IN Links:
                       }, 
                       => @03e9bf99-edee-45d0-bc58-46d6e7dec878 
                       {
-                        label = "BPMx5 -> Speed", 
+                        label = "Bar Phase -> Speed", 
                         values = 
                         {
                           {
@@ -1484,7 +1484,7 @@ IN Links:
                       }, 
                       => 'Parameter(Percentage) @03e9bf99-d0e8-45d0-bc58-f7c1a461deab 
                       {
-                        label = "Speed BPMx5 inter", 
+                        label = "Speed Bar Phase inter", 
                         targets = 
                         {
                           => 'ParameterLinkTarget @03e9bf99-97ed-45d0-bc58-ca35426a1f0a 
@@ -1517,7 +1517,7 @@ IN Links:
                         {
                           => 'ParameterLinkTarget @03e9bf99-3ecd-45d0-bc58-381bd9538d28 
                           {
-                            label = "BPMx5 -> Repetitions", 
+                            label = "Bar Phase -> Repetitions", 
                             target = {"data", -> @03e9bf99-753b-45d0-bc58-66f9cca528df, "parameters.repetitions"}
                           }
                         }, 
@@ -1530,7 +1530,7 @@ IN Links:
                         {
                           => 'ParameterLinkTarget @03e9bf99-3773-45d0-bc58-fd69de66b003 
                           {
-                            label = "OutputVideo Speed from BPMx5", 
+                            label = "OutputVideo Speed from Bar Phase", 
                             target = {"data", -> @03e9bf99-276b-45d0-bc58-59cc08dad8ea, "value"}
                           }
                         }, 
@@ -1621,7 +1621,7 @@ IN Links:
                       => @db65f50b-a654-4165-be95-351f283f1a47 
                       {
                         target = {"data", -> @03e9bf99-753b-45d0-bc58-66f9cca528df, "parameters.repetitions"}, 
-                        key = "BPMx5 -> Repetitions"
+                        key = "Bar Phase -> Repetitions"
                       }, 
                       => @8b157787-7c21-4967-aecb-42db16922cdf 
                       {
@@ -1636,12 +1636,12 @@ IN Links:
                     }, 
                     autoUpdate = true, 
                     state = "{ \"Identifier\": \"Report Speed\",
-\"Video Speed State\": \"BPMx5 -> Speed\",
+\"Video Speed State\": \"Bar Phase -> Speed\",
 \"Main Timeline Speed\": 0.881691177468339,
 \"Speed From BPM\": 1.3,
 \"Speed Energy\": 0.282626215044133,
 \"Speed Manual\": 1.0,
-\"BPMx5 -> Repetitions\": 5,
+\"Bar Phase -> Repetitions\": 5,
 \"BPM  Speed Factor\": 1.0,
 \"Energy Speed Factor\": 1.0
 }
@@ -1655,12 +1655,12 @@ IN Links:
                     address = "/Smode/ReportSpeed", 
                     type = "oscString", 
                     stringValue = "{ \"Identifier\": \"Report Speed\",
-\"Video Speed State\": \"BPMx5 -> Speed\",
+\"Video Speed State\": \"Bar Phase -> Speed\",
 \"Main Timeline Speed\": 0.881691177468339,
 \"Speed From BPM\": 1.3,
 \"Speed Energy\": 0.282626215044133,
 \"Speed Manual\": 1.0,
-\"BPMx5 -> Repetitions\": 5,
+\"Bar Phase -> Repetitions\": 5,
 \"BPM  Speed Factor\": 1.0,
 \"Energy Speed Factor\": 1.0
 }
@@ -2242,7 +2242,7 @@ IN Links:
                                             => {name = "apply", width = 22}, 
                                             => {name = "state", width = 100}, 
                                             => {name = "RealTimeOfTheMainTimelineTransport->Play", width = 100}, 
-                                            => {name = "BPMx5Transport->Play", width = 100}, 
+                                            => {name = "Bar Phase Transport->Play", width = 100}, 
                                             => {name = "Menu Input", width = 100}
                                           }
                                         }, 
@@ -2303,7 +2303,7 @@ IN Links:
                                             => {name = "Speed From BPM", width = 100}, 
                                             => {name = "Energy", width = 100}, 
                                             => {name = "Speed from Energy", width = 100}, 
-                                            => {name = "Speed BPMx5 inter", width = 100}, 
+                                            => {name = "Speed Bar Phase inter", width = 100}, 
                                             => {name = "Speed Repetition MIDI", width = 100}, 
                                             => {name = "Speed From BPM x 5 ", width = 100}, 
                                             => {name = "ManualSpeed", width = 100}, 
@@ -2335,7 +2335,7 @@ IN Links:
                                             => {name = "apply", width = 22}, 
                                             => {name = "state", width = 100}, 
                                             => {name = "Energy", width = 100}, 
-                                            => {name = "BPMx5", width = 100}, 
+                                            => {name = "Bar Phase", width = 100}, 
                                             => {name = "EnergyChgtDetector", width = 100}, 
                                             => {name = "BPM ", width = 100}, 
                                             => {name = "Standard Deviation Factor", width = 100}, 
@@ -2392,7 +2392,7 @@ IN Links:
                                             => {name = "apply", width = 22}, 
                                             => {name = "state", width = 100}, 
                                             => {name = "Current Time", width = 100}, 
-                                            => {name = "BPMx5_Restart", width = 100}, 
+                                            => {name = "Bar Phase Restart", width = 100}, 
                                             => {name = "BpmManual", width = 100}
                                           }
                                         }, 
@@ -2474,7 +2474,7 @@ IN Links:
                                           {
                                             => {name = "apply", width = 22}, 
                                             => {name = "state"}, 
-                                            => {name = "OutputVideo Speed from BPMx5", width = 22}, 
+                                            => {name = "OutputVideo Speed from Bar Phase", width = 22}, 
                                             => {name = "OutputVideo Speed FRom BPM", width = 22}, 
                                             => {name = "OutputVideo Speed from Energy", width = 22}, 
                                             => {name = "Speed Manual", width = 22}
@@ -2506,10 +2506,10 @@ IN Links:
                                             => {name = "state"}, 
                                             => {name = "ManualActLoopLength", width = 22}, 
                                             => {name = "BPMManual->OutputBPM", width = 22}, 
-                                            => {name = "BPMx5FromManual ", width = 22}, 
-                                            => {name = "C1C64->ManualBPMx5Restart", width = 22}, 
+                                            => {name = "Bar Phase From Manual ", width = 22}, 
+                                            => {name = "C1C64->Manual Bar Phase Restart", width = 22}, 
                                             => {name = "BPMFromAubio ", width = 22}, 
-                                            => {name = "BPMx5FromAubio", width = 22}
+                                            => {name = "Bar Phase From Aubio", width = 22}
                                           }
                                         }, 
                                         expandedRowTargets = {{"data", -> @03e9bf99-b554-45d0-bc58-17884cec96b2}}, 

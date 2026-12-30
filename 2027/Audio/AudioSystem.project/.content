@@ -222,7 +222,7 @@
                   }, 
                   => 'DynamicVariable(Trigger) @3d9128d1-4e2e-45de-be22-172323a89432 
                   {
-                    dynamicVariableSignature = {friendlyName = "BPMx5Transport->Play"}
+                    dynamicVariableSignature = {friendlyName = "Bar Phase Transport->Play"}
                   }, 
                   => 'DynamicVariable(Percentage) @21806bd0-fc4a-4da2-8e0d-7befca049ba8 
                   {
@@ -251,7 +251,7 @@
                   }, 
                   => 'DynamicVariable(Percentage) @7c89553c-c754-4153-8f5d-82df355f5b44 
                   {
-                    dynamicVariableSignature = {friendlyName = "BPMx5"}, 
+                    dynamicVariableSignature = {friendlyName = "Bar Phase"}, 
                     value = 0.191280905782
                   }, 
                   => 'DynamicVariable(PositiveReal) @537f97c3-bcad-49d5-a4a1-bcc641fcae9a 

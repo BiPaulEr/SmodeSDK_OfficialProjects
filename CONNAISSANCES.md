@@ -144,7 +144,7 @@ Seulement ce qui ne se voit pas dans le code. Règles du dépôt : [C:\ProgramDa
 - Les variables XML de l'orchestrateur (`bankSelected`, `bankStateSelected`, `stateParameters`) sont des cibles de liens dans des fichiers MIDI et des widgets. Ne les renomme pas.
 - **Supprimer une banque source pendant que le pont tourne faisait planter Smode** (le pont gardait des pointeurs bruts). Le pont se reconstruit maintenant tout seul.
 - **CDP, CS, CBT** = Change Duo Parameter, Change State, Change Bank Trigger. Les déclenchements par probabilité et les boutons manuels restent tous utiles.
-- **« Manual Mode » est une case à cocher exposée** sur les 4 orchestrateurs. Elle coupe les deux entrées des déclenchements automatiques (Energy Chgt Detector et BPMx5) sans toucher aux probabilités ; les boutons MIDI marchent toujours.
+- **« Manual Mode » est une case à cocher exposée** sur les 4 orchestrateurs. Elle coupe les deux entrées des déclenchements automatiques (Energy Chgt Detector et Bar Phase) sans toucher aux probabilités ; les boutons MIDI marchent toujours.
 - Pas de framework de test pour ce plugin : un build propre, des tests C++ sur les calculs, puis une vérification à la main dans Smode. Pas la veille d'un show.
 
 **LiveControlTools**
@@ -406,7 +406,8 @@ Les projets de test faits à la main vont dans `Tests/` de la bibliothèque (Las
 | Le rapport OSC reste dans chaque orchestrateur (option B) | Une brique ne lit pas les valeurs de son parent. |
 | Bus audio par les liens d'AudioLinks, sans outil `AudioBusReceiver` | « Si ça fonctionne pour l'instant, c'est OK » : zéro code. |
 | AubioEnergy remplace `AudioEnergyExtractor` | La classe Smode n'existe plus en R15. |
-| BPMx5 lit `AubioBands.barPhase` (une mesure de 4 temps) | `beatPhaseSlow` n'existe plus. |
+| Bar Phase lit `AubioBands.barPhase` (une mesure de 4 temps) | `beatPhaseSlow` n'existe plus. |
+| « BPMx5 » s'appelle « Bar Phase » depuis le 30/12, et le mode Manuel boucle aussi sur 4 temps (avant : 5) | C'est la phase d'une mesure. Les autosaves, les snapshots et `Analyses/` gardent l'ancien nom. |
 | Couleur : une humeur chaud/froid, un seul modificateur | Les changements de couleur brusques étaient laids ; un seul endroit à régler. |
 | Human Pose en Auto par défaut (30/12, avant : CPU) | Le GPU marche depuis la fin du surcadençage de la VRAM. CUDA seulement si DirectML échoue partout (tu le trouves trop compliqué). |
 | Human Pose et StreamDiffusion séparés | « On pollue pas l'un avec l'autre. » |

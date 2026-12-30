@@ -83,8 +83,8 @@
           => 'Parameter(Percentage) @4cb8f62f-fb21-4cda-89ad-c8a78442990e {label = "Energy -> CDP Proba"}, 
           => 'Parameter(Percentage) @348081da-1199-40b6-81dd-6b10bd2d0395 {label = "Energy -> CS Proba"}, 
           => 'Parameter(Percentage) @6b8b4b48-6f06-4708-ac11-db83fb6789ec {label = "Energy -> CBT Proba"}, 
-          => 'Parameter(Percentage) @c6e82429-6acf-469e-809c-c1873fc10ff3 {label = "BPMx5 -> Shape Proba"}, 
-          => 'Parameter(Percentage) @5d838e06-fd07-4f51-8c53-4a9c54dfc719 {label = "BPMx5 -> Invert Proba"}, 
+          => 'Parameter(Percentage) @c6e82429-6acf-469e-809c-c1873fc10ff3 {label = "Bar Phase -> Shape Proba"}, 
+          => 'Parameter(Percentage) @5d838e06-fd07-4f51-8c53-4a9c54dfc719 {label = "Bar Phase -> Invert Proba"}, 
           => 'Parameter(Trigger) @4f438e56-e9bd-4240-b015-ba3c4822e869 {label = "CDP"}, 
           => 'Parameter(Trigger) @bb92e98c-8468-4da8-a362-ceaccff57fda {label = "CS"}, 
           => 'Parameter(Trigger) @42cc5fd6-a8d4-4753-83f6-44254663e3e6 {label = "CBT"}, 
@@ -240,7 +240,7 @@
           }, 
           => @d37f5070-350b-466b-a6bb-baab185479ab 
           {
-            label = "BPMx5 -> Shape Proba (Pocket CC9, 0..127 -> 0..1)", 
+            label = "Bar Phase -> Shape Proba (Pocket CC9, 0..127 -> 0..1)", 
             source = => 'SinglePrecisionDeviceLinkSource @de7f023a-afae-4ab0-8294-4584ead7b584 
             {
               modifiers = 
@@ -264,7 +264,7 @@
           }, 
           => @1fd190de-b33b-44b2-8d4c-7f0017dff8fd 
           {
-            label = "BPMx5 -> Invert Proba (Pocket CC10, 0..127 -> 0..1)", 
+            label = "Bar Phase -> Invert Proba (Pocket CC10, 0..127 -> 0..1)", 
             source = => 'SinglePrecisionDeviceLinkSource @267a62bb-05e3-45d3-81dd-d56f50a95209 
             {
               modifiers = 
@@ -567,7 +567,7 @@
       => 'DescriptionTool @2c74716e-8aaf-46c9-b33b-56b4f2fe3d5f 
       {
         documentation = "OrchestratorMidi: the shared MIDI brick of the orchestrators (OrchestratorMidi_Conception.md, sections 3 and 4).
-Only MIDI: the BPMx5 ramp, Inter, Rep and the OSC report stay in each orchestrator.
+Only MIDI: the Bar Phase ramp, Inter, Rep and the OSC report stay in each orchestrator.
 
 Inputs (set by the orchestrator that references this file):
   - Numero: number of the instance, typed in the project. 99 = not numbered (file default, master copies): always closed.
@@ -577,7 +577,7 @@ Gate: MenuGate = |Numero - Menu| x Numero, computed when Numero or Menu changes.
   MenuGate < 0.5 opens the LinkBank MIDI, otherwise it is closed: open when Menu = Numero, or Numero = 0.
 
 Outputs (exposed, read by the orchestrator with link-from links; the names are a contract):
-  Energy -> CDP / CS / CBT Proba (Pocket CC6 / 7 / 8), BPMx5 -> Shape Proba (CC9), BPMx5 -> Invert Proba (CC10): 0..1
+  Energy -> CDP / CS / CBT Proba (Pocket CC6 / 7 / 8), Bar Phase -> Shape Proba (CC9), Bar Phase -> Invert Proba (CC10): 0..1
   CDP / CS / CBT / Invert / Shape / Rep (Pocket CC26 to CC31 = 127): triggers
   Bank Selector (Pocket CC22): 0..1
   Aux 1 (MidiMix CC56): 0..1; Aux 2 / Aux 3 / Aux 4 (MidiMix CC58 / 59 / 60): raw 0..127

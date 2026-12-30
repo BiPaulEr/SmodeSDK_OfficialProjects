@@ -26,7 +26,7 @@ Complément : [MainReferenceProject_README.md](MainReferenceProject_README.md) e
 │ SMODE — Subkultur.project (enregistré avec le SDK 14.1015)                             │
 │                                                                                       │
 │  🎧 AubioReactifSystem.compo ── banque AudioLinks ──► 🎲 2DModifierOrchestrator.2dm ×3 │
-│     énergie, BPM, vitesse,      (Energy, BPMx5,       🟩 Led_160_400_Vertical_         │
+│     énergie, BPM, vitesse,      (Energy, Bar Phase,       🟩 Led_160_400_Vertical_         │
 │     rapports JSON               EnergyChgtDetector)      Orchestrator.compo            │
 │                                                                                       │
 │  📺 Vidéos (TimelineCue) → cartes Main / Mannequin1 / Mannequin2 → MainVideoOutput     │
@@ -108,17 +108,17 @@ Sorties vidéo : processeur « VideoOutput1 » 4096×2160 = Main + deux vidéopr
  │    └─ Energy ──► StandardDeviationLinkModifier ──► DetectionFilter (max 0,93 Hz) ──► EnergyChgtDetector
  ├─ AubioAnalyzerDevice (frame 1024, hop 256)
  │    ├─ bpm ──► « BPM » (si la banque « BPM State » = Aubio)
- │    ├─ beatPhaseSlow ──► BPMx5  ❌ cette variable n'existe plus dans le plugin
+ │    ├─ beatPhaseSlow ──► Bar Phase  ❌ cette variable n'existe plus dans le plugin
  │    └─ AubioColor ──► Hue / Exposure / Contraste / Saturation (exposés, 💤 non utilisés par Subkultur)
  ├─ ManualBPMDetector (tap tempo, Pocket CC1/CC2) ──► « BPM » (si « BPM State » = Manual)
- │    └─ longueur de boucle ──► FunctionCue « BPMx5 » ──► BPMx5
- └─ Vitesse : banque « VideoSpeedState » (Manual / Energy / BPM / BPMx5)
+ │    └─ longueur de boucle ──► FunctionCue « Bar Phase » ──► Bar Phase
+ └─ Vitesse : banque « VideoSpeedState » (Manual / Energy / BPM / Bar Phase)
       └─ Main Timeline Speed ──► pointeur exposé « Speed Target » ──► paramètre « Speed » de Subkultur (🔇 inactif) ──► TimelineCue
 ```
 
-- ✅ Subkultur choisit **« Aubio » pour le BPM** et **« BPMx5 -> Speed » pour la vitesse** (vérifié dans les fichiers le 22/12). Le choix ne se fait pas par un numéro d'état. Subkultur envoie 1, c'est-à-dire 100 %, aux paramètres exposés « BPM State Current State Index » et « VideoSpeedState Current State Index ». Dans la compo, une courbe transforme ce pourcentage en état : 0 % donne le premier état, 100 % le dernier.
+- ✅ Subkultur choisit **« Aubio » pour le BPM** et **« Bar Phase -> Speed » pour la vitesse** (vérifié dans les fichiers le 22/12). Le choix ne se fait pas par un numéro d'état. Subkultur envoie 1, c'est-à-dire 100 %, aux paramètres exposés « BPM State Current State Index » et « VideoSpeedState Current State Index ». Dans la compo, une courbe transforme ce pourcentage en état : 0 % donne le premier état, 100 % le dernier.
   - Banque « BPM State » : Manual, Aubio. 100 % donne Aubio.
-  - Banque « VideoSpeedState » : Manual SPeed, Energy -> Speed, BPM -> Speed, BPMx5 -> Speed. 100 % donne BPMx5 -> Speed.
+  - Banque « VideoSpeedState » : Manual SPeed, Energy -> Speed, BPM -> Speed, Bar Phase -> Speed. 100 % donne Bar Phase -> Speed.
   - En jeu, le CC4 du MIDI Mix (« Speed State ») peut changer l'état de la vitesse. Aujourd'hui le MIDI Mix ne s'ouvre pas, donc ce réglage reste.
 - **AubioBands et AubioEnergy ne sont pas dans le show.** On ne les trouve que dans `2DModifier/VideoModifierBandsOrchestrator.compo` (test du BandsParameterBankBridge).
 
@@ -128,7 +128,7 @@ La banque **AudioLinks** de Subkultur distribue les valeurs exposées par l'audi
 |---|---|
 | EnergyChgtDetector | 2DModifierOrchestrator ×3, Led_160_400_Vertical_Orchestrator, OSC `/audio/section_change` → Ordonnanceur ✅ |
 | Energy | 2DModifierOrchestrator ×3, Led_160_400_Vertical_Orchestrator, OSC `/audio/energy` → Ordonnanceur (✅ émetteur réactivé) |
-| BPMx5 | 2DModifierOrchestrator ×3, Led_160_400_Vertical_Orchestrator |
+| Bar Phase | 2DModifierOrchestrator ×3, Led_160_400_Vertical_Orchestrator |
 | « BPM » | OSC `/audio/bpm` → Ordonnanceur ✅ |
 | ❌ source disparue (@4cf69c4d…) | vitesse de la TimelineCue |
 
@@ -138,13 +138,13 @@ Chaque **2DModifierOrchestrator.2dm** (×3) et **Led_160_400_Vertical_Orchestrat
 
 ```
 Energy ──► ProbabilityTriggerLinkModifier ──► déclencheurs CDP / CS / CBT ─┐
-BPMx5  ──► TriggerProbabilityModifier     ──► déclencheurs Invert / Shape ─┤
+Bar Phase  ──► TriggerProbabilityModifier     ──► déclencheurs Invert / Shape ─┤
 MIDI Pocket (CC 6–10, 26–31) ─────────────────────────────────────────────┤
                                                                           ▼
           VirtualParameterBankOrchestrator « Orchestrator » (+ navigateurs aléatoires)
                  │ choisit le projet (banque), les slots qui bougent, leur intensité, l'état
                  ▼
-          BPMParameterBankBridge « Bridge » (phase = BPMx5) ──► paramètres des effets
+          BPMParameterBankBridge « Bridge » (phase = Bar Phase) ──► paramètres des effets
           BPMSlotFunction Invert / Shape ──► forme des courbes des slots
                  │
           ListObjectStateUi ──► OSC /Smode/ReportRandomSystem ──► OscSoftware
@@ -161,12 +161,12 @@ Subkultur lui-même n'a **aucun lien MIDI** : tout est dans les fichiers référ
 
 | Contrôleur | CC | Rôle | Où |
 |---|---|---|---|
-| Pocket | 1, 2, 64, 14 | tap tempo : start, record, restart BPMx5, valeur BPM | audio |
+| Pocket | 1, 2, 64, 14 | tap tempo : start, record, restart Bar Phase, valeur BPM | audio |
 | Pocket | 4 | choix de l'état de vitesse (MidiToActionModifier) | audio |
 | Pocket | 5, 15, 16, 23 | facteurs de vitesse, vitesse manuelle, répétitions | audio |
 | Pocket | 67 | « BPM System Reset » | audio ❌ pas de cible |
 | Pocket | 6, 7, 8 | probabilités Energy → CDP / CS / CBT | 2DModifierOrchestrator ×3 + Led_160_400_Vertical_Orchestrator |
-| Pocket | 9, 10 | probabilités BPMx5 → Invert / Modificator | 2DModifierOrchestrator ×3 + Led_160_400_Vertical_Orchestrator |
+| Pocket | 9, 10 | probabilités Bar Phase → Invert / Modificator | 2DModifierOrchestrator ×3 + Led_160_400_Vertical_Orchestrator |
 | Pocket | 26–31 | CDP, CS, CBT, Invert, Shape, répétitions | 2DModifierOrchestrator ×3 + Led_160_400_Vertical_Orchestrator |
 | MIDI Mix | 25, 50, 28 | détecteur d'énergie : Hz max, facteur d'écart type, mode | audio |
 | MIDI Mix | 56, 58, 59 | LED : proba de changement de couleur, StackBuffer | Led_160_400_Vertical_Orchestrator |
@@ -279,7 +279,7 @@ Liens entre plugins : BandsParameterBankBridge lit AubioBands **par nom** de var
 ### ❌ Cassé
 
 1. **Laser dans Subkultur** : ✅ corrigé le 22/12 (14fb0d3). Le Laser Renderer de `Laser2DModifier.2dm` est au format R15, les 5 paramètres morts sont supprimés, et un paramètre « Laser Output » (pointeur) attend d'être rempli. ✅ Depuis le 22/12 au soir (79a37ed), Subkultur passe par `2027/Laser/LaserBrique.compo`, avec « Laser Output 1 » dans le projet : plus de « Missing Laser Output ».
-2. **BPMx5 depuis Aubio** : ✅ corrigé le 22/12 (059eeac). BPMx5 lit `AubioBands.barPhase`, une mesure de 4 temps.
+2. **Bar Phase depuis Aubio** : ✅ corrigé le 22/12 (059eeac). Bar Phase lit `AubioBands.barPhase`, une mesure de 4 temps.
 3. **Vitesse de la timeline** : ✅ corrigé le 22/12 (fe01452, 14fb0d3). `AubioReactifSystem.compo` publie « Speed », et le lien d'AudioLinks la lit. Ce lien est **inactif**, comme avant : l'activer suffit pour que l'audio pilote la timeline.
 4. **Devices DMX** : ✅ « Control 2 » pointe sur « GrandMaArtNet » (d728f7e). ⏳ « Led » s'appelle maintenant « LEDs », et ce device reste à créer dans Smode.
 5. **Liens MIDI sans cible** : Pocket CC67, MIDI Mix CC22, et la banque « Led16x40 Pocket To RS » de Led_160_400_Vertical_Orchestrator (tous ses liens). ⏳ Ils partiront avec la brique MIDI partagée (A_valider.md, section 4).

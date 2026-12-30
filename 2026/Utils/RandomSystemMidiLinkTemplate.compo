@@ -60,7 +60,7 @@
         {
           => 'Parameter(Percentage) @00000000-d874-4000-8000-24e628006a6e 
           {
-            label = "BPMx5  -> Inter", 
+            label = "Bar Phase  -> Inter", 
             modifiers = 
             {
               => 'FunctionLinkModifier(Percentage, Percentage) @00000000-b420-4000-8000-3e3bfd5e7d84 
@@ -76,12 +76,12 @@
             {
               => 'ParameterLinkTarget @00000000-0008-4000-8000-24e2e596b9dc 
               {
-                label = "Modifier Inter BPMx5 Target", 
+                label = "Modifier Inter Bar Phase Target", 
                 target = {"data", -> @00000000-d64d-4000-8000-967031aa4e16, "value"}
               }, 
               => 'ParameterLinkTarget @00000000-1a04-4000-8000-52a42a420623 
               {
-                label = "Invert Inter BPMx5 Target", 
+                label = "Invert Inter Bar Phase Target", 
                 target = {"data", -> @00000000-e0c2-4000-8000-06bd8e49d775, "value"}
               }
             }, 
@@ -115,7 +115,7 @@
             {
               => 'ParameterLinkTarget @00000000-ddd0-4000-8000-a65bc993d9a7 
               {
-                label = "Modificator BPMx5 Target", 
+                label = "Modificator Bar Phase Target", 
                 target = {"data", -> @00000000-885d-4000-8000-9004ef574ce1, "value"}
               }
             }, 
@@ -133,7 +133,7 @@
             {
               => 'ParameterLinkTarget @00000000-04a9-4000-8000-faab74c8d0d0 
               {
-                label = "Invert BPMx5 Target", 
+                label = "Invert Bar Phase Target", 
                 target = {"data", -> @00000000-63d3-4000-8000-30cf8c65af96, "value"}
               }
             }, 
@@ -142,12 +142,12 @@
           }, 
           => 'Parameter(Percentage) @00000000-1712-4000-8000-3dd5999e6c62 
           {
-            label = "BPMx5 -> Invert Proba", 
+            label = "Bar Phase -> Invert Proba", 
             targets = 
             {
               => 'ParameterLinkTarget @00000000-ea0c-4000-8000-a37aeb33a237 
               {
-                label = "BPMx5 -> Invert Proba", 
+                label = "Bar Phase -> Invert Proba", 
                 target = {"data", -> @00000000-2286-4000-8000-397d61448289, "probability"}
               }
             }, 
@@ -155,12 +155,12 @@
           }, 
           => 'Parameter(Percentage) @00000000-f7c8-4000-8000-4f83ae8ff083 
           {
-            label = "BPMx5 -> Modificator Proba", 
+            label = "Bar Phase -> Modificator Proba", 
             targets = 
             {
               => 'ParameterLinkTarget @00000000-eae0-4000-8000-338dee425258 
               {
-                label = "BPMx5 -> Modificator Proba", 
+                label = "Bar Phase -> Modificator Proba", 
                 target = {"data", -> @00000000-28e5-4000-8000-058a01bd7e4a, "probability"}
               }
             }
@@ -267,7 +267,7 @@
         {
           => @00000000-70d2-4000-8000-0518b1b8ba06 
           {
-            label = "BPMx5 -> Invert Proba  C1C9", 
+            label = "Bar Phase -> Invert Proba  C1C9", 
             source = => 'SinglePrecisionDeviceLinkSource @00000000-4f7e-4000-8000-04ea54509899 
             {
               modifiers = 
@@ -287,7 +287,7 @@
           }, 
           => @00000000-f54f-4000-8000-01629578b223 
           {
-            label = "BPMx5 -> Modificator  C1C10", 
+            label = "Bar Phase -> Modificator  C1C10", 
             source = => 'SinglePrecisionDeviceLinkSource @00000000-1dbe-4000-8000-19b1a6b34af2 
             {
               modifiers = 
@@ -602,7 +602,7 @@ Organisation :
 
 N- > Bank : 
      - Midi Pocket Avtivation : enables to desactiavte links between midi to intern parameters
-     - BPMx5 : to link to BPMx5 to enabmes to this mode
+     - Bar Phase : to link to Bar Phase to enabmes to this mode
       - Energy Chgt Detcetor : to link to a Ernergy Chgt Detector to enable this mode.
 	   -  UI Trigger : to update description
    - WeakPointer to RS to fill enables to have complete description. 
@@ -630,8 +630,8 @@ Ui RS Report"
         }, 
         state = "{ \"Identifier\":\" Ui RS Report\",
 \"Repetitions\": 3,
-\"BPMx5 -> Invert Proba\": 0.00787402,
-\"BPMx5gy -> CDP Proba\": 0,
+\"Bar Phase -> Invert Proba\": 0.00787402,
+\"Bar Phasegy -> CDP Proba\": 0,
 \"Energy -> CS Proba\": 0,
 \"Energy -> CBT Proba\": 0
 }
@@ -644,8 +644,8 @@ Ui RS Report"
         address = "/Smode/ReportRandomSystem", 
         stringValue = "{ \"Identifier\":\" Ui RS Report\",
 \"Repetitions\": 3,
-\"BPMx5 -> Invert Proba\": 0.00787402,
-\"BPMx5gy -> CDP Proba\": 0,
+\"Bar Phase -> Invert Proba\": 0.00787402,
+\"Bar Phasegy -> CDP Proba\": 0,
 \"Energy -> CS Proba\": 0,
 \"Energy -> CBT Proba\": 0
 }

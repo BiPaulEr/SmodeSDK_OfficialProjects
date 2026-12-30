@@ -67,7 +67,7 @@ MainReferenceProject.project
 ```
 AudioReactifSystem.compo
   sa ParameterBank "MainParameters" publie :
-  Energy, EnergyUi, BPMx5, BPM, Speed, EnergyChgtDetector, List Report...
+  Energy, EnergyUi, Bar Phase, BPM, Speed, EnergyChgtDetector, List Report...
         │
         │  ces valeurs remontent dans le parent sous forme de Dynamic Variables
         ▼
@@ -76,12 +76,12 @@ LinkBank "AudioLinks" (dans le parent)
                       └─> VideoModifier.2dm          "Energy Chgt Detector"
   Energy ─────────────┬─> Led_16_40_Vertical.compo   "Energy"
                       └─> VideoModifier.2dm          "Energy"
-  BPMx5 ──────────────┬─> Led_16_40_Vertical.compo   "BPMx5"
-                      └─> VideoModifier.2dm          "BPMx5"
+  Bar Phase ──────────────┬─> Led_16_40_Vertical.compo   "Bar Phase"
+                      └─> VideoModifier.2dm          "Bar Phase"
   Speed ──────────────>  (lien inactif, sans cible)
 ```
 
-✅ Ce câblage a vraiment tourné : le lien BPMx5 compte 125 740 changements.
+✅ Ce câblage a vraiment tourné : le lien Bar Phase compte 125 740 changements.
 
 À noter : l'entrée `High Frequency -> ColorBank` (un pointeur vers une ParameterBank) de la référence audio est **vide**. Le rapport du système audio affiche d'ailleurs `"Error": "No Color Bank Link"`.
 

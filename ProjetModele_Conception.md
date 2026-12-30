@@ -26,8 +26,8 @@ Règles reprises telles quelles (décidées) :
 | Élément | Où | Relié à | Par défaut dans le modèle |
 |---|---|---|---|
 | « Aubio Analyzer » (AubioAnalyzerDevice) et « Aubio Bands » | projet, outils de « Show » | Aubio Bands lit l'analyseur | frame 1024, hop 256 (Subkultur) |
-| `2027/Audio/AubioReactifSystem.compo` | brique, calque « Audio » sur Main | pointeurs Analyzer, Analyzer BPM (bpm de l'analyseur), Audio Bands Bar Phase (barPhase d'Aubio Bands) | **Actif allumé**. BPM = Aubio, vitesse = BPMx5 -> Speed, Standard Deviation Factor 3 |
-| Banque de liens « AudioLinks » (option B, pas d'AudioBusReceiver) | projet | Energy, BPMx5, EnergyChgtDetector → les 3 entrées de chaque orchestrateur. Energy, BPM, EnergyChgtDetector → les 3 émetteurs `/audio/*`. Speed → vitesse de la timeline | tout allumé, sauf Speed → timeline (éteint, comme Subkultur) |
+| `2027/Audio/AubioReactifSystem.compo` | brique, calque « Audio » sur Main | pointeurs Analyzer, Analyzer BPM (bpm de l'analyseur), Audio Bands Bar Phase (barPhase d'Aubio Bands) | **Actif allumé**. BPM = Aubio, vitesse = Bar Phase -> Speed, Standard Deviation Factor 3 |
+| Banque de liens « AudioLinks » (option B, pas d'AudioBusReceiver) | projet | Energy, Bar Phase, EnergyChgtDetector → les 3 entrées de chaque orchestrateur. Energy, BPM, EnergyChgtDetector → les 3 émetteurs `/audio/*`. Speed → vitesse de la timeline | tout allumé, sauf Speed → timeline (éteint, comme Subkultur) |
 | Devices « Pocket Control » et « MidiMix » | config Engine de la machine | — | — |
 | Le Menu : banque « Menu » (Menu, Menu MIDI brut, états Menu 1 à 5) et banque de liens « Menu MIDI » | projet, outils de « Show » | **un seul lien** : Pocket CC 11 → 5 zones → Menu. Menu → « Menu » de chaque orchestrateur | Menu enregistré à 0 : personne n'écoute avant le 1er mouvement du potard |
 | `2027/Utility/OrchestratorMidi.compo` | brique, **dans** chaque orchestrateur, jamais dans le projet | reçoit Numero et Menu de son orchestrateur | Numero 99 dans le fichier |

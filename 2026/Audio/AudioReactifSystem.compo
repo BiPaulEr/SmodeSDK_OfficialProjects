@@ -79,7 +79,7 @@
 { \"Identifier\":\" Report Speed\",
 \"Video Speed State\": \"Energy -> Speed\",
 \"Speed Manual\": 0.96063,
-\"BPMx5 -> Repetitions\": 5,
+\"Bar Phase -> Repetitions\": 5,
 \"BPM  Speed Factor\": 0.401575,
 \"Speed From BPM\": 0.912992,
 \"Energy Speed Factor\": 0.519685,
@@ -123,7 +123,7 @@
           }, 
           => 'Parameter(Trigger) @00000000-dafb-4000-8000-8c4047643663 
           {
-            label = "BPMx5Transport->Play", 
+            label = "Bar Phase Transport->Play", 
             targets = 
             {
               => 'ParameterLinkTarget @00000000-3529-4000-8000-3e3839cf5a5c 
@@ -227,7 +227,7 @@
           => 'Parameter(Percentage) @00000000-f347-4000-8000-b58aa00d136b {label = "EnergyUi", value = 0.071189446603}, 
           => 'Parameter(Percentage) @00000000-2100-4000-8000-4b9cb960b930 
           {
-            label = "BPMx5", 
+            label = "Bar Phase", 
             targets = 
             {
               => 'ParameterLinkTarget @00000000-922d-4000-8000-88bdace54d36 
@@ -322,7 +322,7 @@
             => 'DescriptionTool @00000000-cf3a-4000-8000-da4c8cf54064 
             {
               author = "Paul-Ernest Martin", 
-              documentation = "BPM System Enables to extract BPM. With that set a linear loop lentgh to have a parameter \"BPMx5\" that goes from zero to 100% with frequency 5 times sower that the BPM of the current music.
+              documentation = "BPM System Enables to extract BPM. With that set a linear loop lentgh to have a parameter \"Bar Phase\" that goes from zero to 100% with frequency 5 times sower that the BPM of the current music.
 Connect in Shared Banks : 
 - Main Timeline Speed to the speed of the video
 - Percentage for current Energy for all system that requires to have the current energy of the song
@@ -1016,14 +1016,14 @@ IN Links:
                       }, 
                       => 'FunctionCue(Percentage) @00000000-8227-4000-8000-4351e7d79606 
                       {
-                        label = "BPMx5", 
+                        label = "Bar Phase", 
                         transport = {state = "playing", position = 0.455, length = 3.98, timeBase = {value = {p = 50}}}, 
                         parameters = {launchMode = "restartWithActivation", out = {value = 3.98}, looping = true}, 
                         targets = 
                         {
                           => 'ParameterLinkTarget @00000000-a022-4000-8000-f3d18b7ee5d3 
                           {
-                            label = "BPMx5 ", 
+                            label = "Bar Phase ", 
                             target = {"data", -> @00000000-2100-4000-8000-4b9cb960b930, "value"}
                           }
                         }, 
@@ -1714,7 +1714,7 @@ IN Links:
                       }, 
                       => @00000000-c7ea-4000-8000-fcbab7abac77 
                       {
-                        label = "C1C64->ManualBPMx5Restart", 
+                        label = "C1C64->Manual Bar Phase Restart", 
                         source = => 'SinglePrecisionDeviceLinkSource @00000000-b57a-4000-8000-c1abfb03c8d0 
                         {
                           modifiers = 
@@ -2292,7 +2292,7 @@ IN Links:
                       => 'Parameter(Seconds) @00000000-02c2-4000-8000-cc3256ef0040 {label = "Current Time", value = 394.875}, 
                       => 'Parameter(Trigger) @00000000-e487-4000-8000-85ee892a5601 
                       {
-                        label = "BPMx5_Restart", 
+                        label = "Bar Phase Restart", 
                         targets = 
                         {
                           => 'ParameterLinkTarget @00000000-ee3c-4000-8000-0273e80c837a 
@@ -2307,7 +2307,7 @@ IN Links:
                         expose = false
                       }, 
                       => 'Parameter(Trigger) @00000000-82ac-4000-8000-a738a20d56e3 {label = "BPmx5LinearVsMeanRestart"}, 
-                      => 'Parameter(Trigger) @00000000-4d48-4000-8000-47790c996bea {label = "BPMx5SDRestart"}
+                      => 'Parameter(Trigger) @00000000-4d48-4000-8000-47790c996bea {label = "Bar Phase SD Restart"}
                     }
                   }
                 }, 
@@ -2477,7 +2477,7 @@ IN Links:
                       }, 
                       => @00000000-db63-4000-8000-8b0380801cdb 
                       {
-                        label = "BPMx5 -> Speed", 
+                        label = "Bar Phase -> Speed", 
                         values = 
                         {
                           {
@@ -2597,7 +2597,7 @@ IN Links:
                         {
                           => 'ParameterLinkTarget @00000000-0840-4000-8000-f5cebe0d598b 
                           {
-                            label = "BPMx5 -> Repetitions", 
+                            label = "Bar Phase -> Repetitions", 
                             target = {"data", -> @00000000-43b6-4000-8000-ab2cabfbfc7c, "parameters.repetitions"}
                           }
                         }
@@ -2609,7 +2609,7 @@ IN Links:
                         {
                           => 'ParameterLinkTarget @00000000-01fe-4000-8000-30bcb93864a0 
                           {
-                            label = "OutputVideo Speed from BPMx5", 
+                            label = "OutputVideo Speed from Bar Phase", 
                             activation = "inactive", 
                             target = {"data", -> @00000000-11e6-4000-8000-94196f840c49, "value"}
                           }
@@ -2702,7 +2702,7 @@ IN Links:
                     state = "{ \"Identifier\":\" Report Speed\",
 \"Video Speed State\": \"Energy -> Speed\",
 \"Speed Manual\": 0.96063,
-\"BPMx5 -> Repetitions\": 5,
+\"Bar Phase -> Repetitions\": 5,
 \"BPM  Speed Factor\": 0.401575,
 \"Speed From BPM\": 0.912992,
 \"Energy Speed Factor\": 0.519685,
@@ -2720,7 +2720,7 @@ IN Links:
                     stringValue = "{ \"Identifier\":\" Report Speed\",
 \"Video Speed State\": \"Energy -> Speed\",
 \"Speed Manual\": 0.96063,
-\"BPMx5 -> Repetitions\": 5,
+\"Bar Phase -> Repetitions\": 5,
 \"BPM  Speed Factor\": 0.401575,
 \"Speed From BPM\": 0.912992,
 \"Energy Speed Factor\": 0.519685,

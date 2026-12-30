@@ -134,7 +134,7 @@
                               }, 
                               => 'DynamicVariable(Percentage) @00000000-4545-4000-8000-1c751059559f 
                               {
-                                dynamicVariableSignature = {friendlyName = "BPMx5"}, 
+                                dynamicVariableSignature = {friendlyName = "Bar Phase"}, 
                                 value = 0.041666666667
                               }, 
                               => 'DynamicVariable(ActivationState) @00000000-b9df-4000-8000-807758f12b9a 
@@ -159,12 +159,12 @@
                               }, 
                               => 'DynamicVariable(Percentage) @00000000-639a-4000-8000-96e747014d74 
                               {
-                                dynamicVariableSignature = {friendlyName = "BPMx5 -> Modificator Proba"}, 
+                                dynamicVariableSignature = {friendlyName = "Bar Phase -> Modificator Proba"}, 
                                 value = 0.
                               }, 
                               => 'DynamicVariable(Percentage) @00000000-4c21-4000-8000-9dc01409a498 
                               {
-                                dynamicVariableSignature = {friendlyName = "BPMx5 -> Invert Proba"}, 
+                                dynamicVariableSignature = {friendlyName = "Bar Phase -> Invert Proba"}, 
                                 value = 0.
                               }, 
                               => 'DynamicVariable(PositiveInteger) @00000000-bf40-4000-8000-00ec84889813 

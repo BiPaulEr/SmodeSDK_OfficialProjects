@@ -13,7 +13,7 @@
         {
           => @00000000-42c0-4000-8000-a65b3f6b78e7 
           {
-            label = "BPMx5 -> CDP Proba C1C6", 
+            label = "Bar Phase -> CDP Proba C1C6", 
             source = => 'SinglePrecisionDeviceLinkSource @00000000-ea92-4000-8000-2b6e48427566 
             {
               modifiers = 
@@ -33,7 +33,7 @@
           }, 
           => @00000000-0421-4000-8000-8f6882fc3ad8 
           {
-            label = "BPMx5 -> CS C1C7", 
+            label = "Bar Phase -> CS C1C7", 
             source = => 'SinglePrecisionDeviceLinkSource @00000000-15a2-4000-8000-747dabc64f03 
             {
               modifiers = 
@@ -53,7 +53,7 @@
           }, 
           => @00000000-7397-4000-8000-8fc7dc800ddd 
           {
-            label = "BPMx5 -> CBT Proba C1C8", 
+            label = "Bar Phase -> CBT Proba C1C8", 
             source = => 'SinglePrecisionDeviceLinkSource @00000000-1303-4000-8000-b1d01d839a24 
             {
               modifiers = 
@@ -307,12 +307,12 @@
           {
             => 'Parameter(Percentage) @00000000-46f6-4000-8000-3017b3f7ab43 
             {
-              label = "BPMx5 -> CS Proba", 
+              label = "Bar Phase -> CS Proba", 
               targets = 
               {
                 => 'ParameterLinkTarget @00000000-d7c0-4000-8000-9450ed82afc4 
                 {
-                  label = "BPMx5 -> CS Proba", 
+                  label = "Bar Phase -> CS Proba", 
                   modifiers = 
                   {
                     => 'FunctionLinkModifier(Percentage, PositiveReal) @00000000-bf00-4000-8000-58413d0df5fd 
@@ -343,24 +343,24 @@
             }, 
             => 'Parameter(Percentage) @00000000-8ac8-4000-8000-989e1c5e6bc1 
             {
-              label = "BPMx5 -> CBT Proba", 
+              label = "Bar Phase -> CBT Proba", 
               targets = 
               {
                 => 'ParameterLinkTarget @00000000-c324-4000-8000-d19ebc17c7c0 
                 {
-                  label = "BPMx5 -> CBT Proba", 
+                  label = "Bar Phase -> CBT Proba", 
                   target = {"data", -> @00000000-4813-4000-8000-dbf3edcaba8b, "probability"}
                 }
               }
             }, 
             => 'Parameter(Percentage) @00000000-ef2b-4000-8000-e9000ab9f084 
             {
-              label = "BPMx5 -> CDP Proba", 
+              label = "Bar Phase -> CDP Proba", 
               targets = 
               {
                 => 'ParameterLinkTarget @00000000-f90c-4000-8000-6fe0690dc2f5 
                 {
-                  label = "BPMx5 -> CDP Proba", 
+                  label = "Bar Phase -> CDP Proba", 
                   target = {"data", -> @00000000-f62a-4000-8000-d5c8a2665515, "probability"}
                 }
               }
@@ -424,12 +424,12 @@
             }, 
             => 'Parameter(Percentage) @00000000-d97e-4000-8000-4cfe00a3d89a 
             {
-              label = "BPMx5 -> Invert Proba", 
+              label = "Bar Phase -> Invert Proba", 
               targets = 
               {
                 => 'ParameterLinkTarget @00000000-2460-4000-8000-d251720e16cf 
                 {
-                  label = "BPMx5 -> Invert Proba", 
+                  label = "Bar Phase -> Invert Proba", 
                   target = {"data", -> @00000000-d966-4000-8000-6f44ef055809, "probability"}
                 }
               }, 
@@ -437,12 +437,12 @@
             }, 
             => 'Parameter(Percentage) @00000000-ee68-4000-8000-831d9114f320 
             {
-              label = "BPMx5 -> Modificator Proba", 
+              label = "Bar Phase -> Modificator Proba", 
               targets = 
               {
                 => 'ParameterLinkTarget @00000000-f340-4000-8000-ff13d1d951fb 
                 {
-                  label = "BPMx5 -> Modificator Proba", 
+                  label = "Bar Phase -> Modificator Proba", 
                   target = {"data", -> @00000000-d305-4000-8000-53b38ffca4ca, "probability"}
                 }
               }, 
@@ -499,7 +499,7 @@
         {
           => 'Parameter(Percentage) @00000000-ce3f-4000-8000-e915cad3c10e 
           {
-            label = "BPMx5", 
+            label = "Bar Phase", 
             targets = 
             {
               => 'ParameterLinkTarget @00000000-15e0-4000-8000-2f2add79c7cb 
@@ -598,12 +598,12 @@
           }, 
           => 'Parameter(Percentage) @00000000-680d-4000-8000-c279dd3f6095 
           {
-            label = "BPMx5 -> CS Proba", 
+            label = "Bar Phase -> CS Proba", 
             targets = 
             {
               => 'ParameterLinkTarget @00000000-f93b-4000-8000-663e834a6412 
               {
-                label = "BPMx5 -> CS Proba", 
+                label = "Bar Phase -> CS Proba", 
                 modifiers = 
                 {
                   => 'FunctionLinkModifier(Percentage, PositiveReal) @00000000-91fb-4000-8000-aa2f53c53e2b 
@@ -635,12 +635,12 @@
           }, 
           => 'Parameter(Percentage) @00000000-4229-4000-8000-350513b765e8 
           {
-            label = "BPMx5 -> CBT Proba", 
+            label = "Bar Phase -> CBT Proba", 
             targets = 
             {
               => 'ParameterLinkTarget @00000000-0bc5-4000-8000-7c05b3fec9e9 
               {
-                label = "BPMx5 -> CBT Proba", 
+                label = "Bar Phase -> CBT Proba", 
                 target = {"data", -> @00000000-4813-4000-8000-dbf3edcaba8b, "probability"}
               }
             }, 
@@ -648,24 +648,24 @@
           }, 
           => 'Parameter(Percentage) @00000000-f377-4000-8000-ae3ece062d04 
           {
-            label = "BPMx5 -> CDP Proba", 
+            label = "Bar Phase -> CDP Proba", 
             targets = 
             {
               => 'ParameterLinkTarget @00000000-e550-4000-8000-28deadb21f75 
               {
-                label = "BPMx5 -> CDP Proba", 
+                label = "Bar Phase -> CDP Proba", 
                 target = {"data", -> @00000000-f62a-4000-8000-d5c8a2665515, "probability"}
               }
             }
           }, 
           => 'Parameter(Percentage) @00000000-ecf2-4000-8000-6bec17dfb6e2 
           {
-            label = "BPMx5 -> Invert Proba", 
+            label = "Bar Phase -> Invert Proba", 
             targets = 
             {
               => 'ParameterLinkTarget @00000000-11ec-4000-8000-f543657278b7 
               {
-                label = "BPMx5 -> Invert Proba", 
+                label = "Bar Phase -> Invert Proba", 
                 target = {"data", -> @00000000-d966-4000-8000-6f44ef055809, "probability"}
               }
             }, 
@@ -673,12 +673,12 @@
           }, 
           => 'Parameter(Percentage) @00000000-0c28-4000-8000-19ba20ce2a03 
           {
-            label = "BPMx5 -> Modificator Proba", 
+            label = "Bar Phase -> Modificator Proba", 
             targets = 
             {
               => 'ParameterLinkTarget @00000000-1100-4000-8000-65b4600388d8 
               {
-                label = "BPMx5 -> Modificator Proba", 
+                label = "Bar Phase -> Modificator Proba", 
                 target = {"data", -> @00000000-d305-4000-8000-53b38ffca4ca, "probability"}
               }
             }, 
@@ -1567,11 +1567,11 @@ Important Video input To adjust for the Texture in Output
 \"Repetition\": 3}
 ],
 \"Repetitions\": 5,
-\"BPMx5 -> CDP Proba\": 0,
-\"BPMx5 -> CS Proba\": 0.4,
-\"BPMx5 -> CBT Proba\": 1,
-\"BPMx5 -> Invert Proba\": 0.5,
-\"BPMx5 -> Modificator Proba\": 0.5,
+\"Bar Phase -> CDP Proba\": 0,
+\"Bar Phase -> CS Proba\": 0.4,
+\"Bar Phase -> CBT Proba\": 1,
+\"Bar Phase -> Invert Proba\": 0.5,
+\"Bar Phase -> Modificator Proba\": 0.5,
 \"StackBuffer Exp Window Size\": 2,
 \"StackBuffer Float Buffer Size\": 40,
 \"CDP Trigger Count\": 0,
@@ -1603,11 +1603,11 @@ Important Video input To adjust for the Texture in Output
 \"Repetition\": 3}
 ],
 \"Repetitions\": 5,
-\"BPMx5 -> CDP Proba\": 0,
-\"BPMx5 -> CS Proba\": 0.4,
-\"BPMx5 -> CBT Proba\": 1,
-\"BPMx5 -> Invert Proba\": 0.5,
-\"BPMx5 -> Modificator Proba\": 0.5,
+\"Bar Phase -> CDP Proba\": 0,
+\"Bar Phase -> CS Proba\": 0.4,
+\"Bar Phase -> CBT Proba\": 1,
+\"Bar Phase -> Invert Proba\": 0.5,
+\"Bar Phase -> Modificator Proba\": 0.5,
 \"StackBuffer Exp Window Size\": 2,
 \"StackBuffer Float Buffer Size\": 40,
 \"CDP Trigger Count\": 0,
@@ -1817,8 +1817,8 @@ Important Video input To adjust for the Texture in Output
               {
                 => @00000000-31e5-4000-8000-a9bd0f1e1bda {label = "Mode : Manual Only -> RS"}, 
                 => @00000000-6efe-4000-8000-7f9abb86ad31 {label = "Mode : Energy Only"}, 
-                => @00000000-c4e4-4000-8000-f1597cf3db30 {label = "Mode : BPMx5 Only"}, 
-                => @00000000-cbec-4000-8000-601af4888baf {label = "Mode : Energy -> RS + BPMx5 -> IM "}
+                => @00000000-c4e4-4000-8000-f1597cf3db30 {label = "Mode : Bar Phase Only"}, 
+                => @00000000-cbec-4000-8000-601af4888baf {label = "Mode : Energy -> RS + Bar Phase -> IM "}
               }, 
               currentStateIndex = {value = 3, bound = 4}, 
               currentState = {"data", -> @00000000-cbec-4000-8000-601af4888baf}
@@ -1831,7 +1831,7 @@ Important Video input To adjust for the Texture in Output
                 => 'Parameter(PositiveReal) @00000000-6fc1-4000-8000-9d84e9329aaf {label = "Midi Input", expose = false, value = 120.}, 
                 => 'Parameter(Percentage) @00000000-2394-4000-8000-72dfa641b0ee 
                 {
-                  label = "BPMx5  -> Inter", 
+                  label = "Bar Phase  -> Inter", 
                   modifiers = 
                   {
                     => 'FunctionLinkModifier(Percentage, Percentage) @00000000-4fc0-4000-8000-6802731fa704 
@@ -1847,30 +1847,30 @@ Important Video input To adjust for the Texture in Output
                   {
                     => 'ParameterLinkTarget @00000000-4f00-4000-8000-9dffa4093510 
                     {
-                      label = "CDP Inter BPMx5 Target", 
+                      label = "CDP Inter Bar Phase Target", 
                       activation = "inactive", 
                       target = {"data", -> @00000000-3e3a-4000-8000-ee574b824de7, "value"}
                     }, 
                     => 'ParameterLinkTarget @00000000-6302-4000-8000-826971664284 
                     {
-                      label = "CBT Inter BPMx5 Target", 
+                      label = "CBT Inter Bar Phase Target", 
                       activation = "inactive", 
                       target = {"data", -> @00000000-35bb-4000-8000-ca2250c04e70, "value"}
                     }, 
                     => 'ParameterLinkTarget @00000000-f116-4000-8000-645009896c76 
                     {
-                      label = "CS Inter  BPMx5 Target", 
+                      label = "CS Inter  Bar Phase Target", 
                       activation = "inactive", 
                       target = {"data", -> @00000000-2a94-4000-8000-92f5c2befcbd, "value"}
                     }, 
                     => 'ParameterLinkTarget @00000000-fbe8-4000-8000-72db6bd7635c 
                     {
-                      label = "Modifier Inter BPMx5 Target", 
+                      label = "Modifier Inter Bar Phase Target", 
                       target = {"data", -> @00000000-2dad-4000-8000-c049bfeb9496, "value"}
                     }, 
                     => 'ParameterLinkTarget @00000000-e1e4-4000-8000-049da403dca3 
                     {
-                      label = "Invert Inter BPMx5 Target", 
+                      label = "Invert Inter Bar Phase Target", 
                       target = {"data", -> @00000000-1b22-4000-8000-508400080df5, "value"}
                     }
                   }, 
@@ -1904,7 +1904,7 @@ Important Video input To adjust for the Texture in Output
                   {
                     => 'ParameterLinkTarget @00000000-fdd4-4000-8000-3112901d8aa5 
                     {
-                      label = "CDP BPMx5 Target", 
+                      label = "CDP Bar Phase Target", 
                       target = {"data", -> @00000000-dd3f-4000-8000-6641fedac2e0, "value"}
                     }
                   }, 
@@ -1922,7 +1922,7 @@ Important Video input To adjust for the Texture in Output
                   {
                     => 'ParameterLinkTarget @00000000-5417-4000-8000-b1ab62c56028 
                     {
-                      label = "CS BPMx5 Target", 
+                      label = "CS Bar Phase Target", 
                       target = {"data", -> @00000000-2f0d-4000-8000-c6e766b0af0a, "value"}
                     }
                   }, 
@@ -1940,7 +1940,7 @@ Important Video input To adjust for the Texture in Output
                   {
                     => 'ParameterLinkTarget @00000000-76b8-4000-8000-582d4a8f06cd 
                     {
-                      label = "CBT BPMx5 Target", 
+                      label = "CBT Bar Phase Target", 
                       target = {"data", -> @00000000-f2fc-4000-8000-29518387fed8, "value"}
                     }
                   }, 
@@ -1958,7 +1958,7 @@ Important Video input To adjust for the Texture in Output
                   {
                     => 'ParameterLinkTarget @00000000-2630-4000-8000-f06247d20327 
                     {
-                      label = "Modificator BPMx5 Target", 
+                      label = "Modificator Bar Phase Target", 
                       target = {"data", -> @00000000-9833-4000-8000-66f602247516, "value"}
                     }
                   }, 
@@ -1976,7 +1976,7 @@ Important Video input To adjust for the Texture in Output
                   {
                     => 'ParameterLinkTarget @00000000-ff49-4000-8000-ac92fa890a50 
                     {
-                      label = "Invert BPMx5 Target", 
+                      label = "Invert Bar Phase Target", 
                       target = {"data", -> @00000000-73bd-4000-8000-c63d61169661, "value"}
                     }
                   }, 
@@ -2144,12 +2144,12 @@ Organisation :
 
 N- > Bank : 
      - Midi Pocket Avtivation : enables to desactiavte links between midi to intern parameters
-     - BPMx5 : to link to BPMx5 to enabmes to this mode
+     - Bar Phase : to link to Bar Phase to enabmes to this mode
       - Energy Chgt Detcetor : to link to a Ernergy Chgt Detector to enable this mode.
 	   -  UI Trigger : to update description
    - WeakPointer to RS to fill enables to have complete description. 
     
-Random System Inter State Mode : Eanbles to have a slider with the fours modes inside : MAnual Only, BPMx5 Only, Energy Only, BPmx5-> IM + Energy -> RS
+Random System Inter State Mode : Eanbles to have a slider with the fours modes inside : MAnual Only, Bar Phase Only, Energy Only, BPmx5-> IM + Energy -> RS
 
 Random System Inter Trigger : Intermediare Banks
 
@@ -7231,14 +7231,14 @@ Ui RS Report"
                                           {
                                             => {name = "apply", width = 22}, 
                                             => {name = "state", width = 100}, 
-                                            => {name = "BPMx5", width = 100}, 
+                                            => {name = "Bar Phase", width = 100}, 
                                             => {name = "Energy", width = 100}, 
                                             => {name = "Energy Chgt Detector", width = 100}, 
-                                            => {name = "BPMx5 -> CS Proba", width = 100}, 
-                                            => {name = "BPMx5 -> CBT Proba", width = 100}, 
-                                            => {name = "BPMx5 -> CDP Proba", width = 100}, 
-                                            => {name = "BPMx5 -> Invert Proba", width = 100}, 
-                                            => {name = "BPMx5 -> Modificator Proba", width = 100}, 
+                                            => {name = "Bar Phase -> CS Proba", width = 100}, 
+                                            => {name = "Bar Phase -> CBT Proba", width = 100}, 
+                                            => {name = "Bar Phase -> CDP Proba", width = 100}, 
+                                            => {name = "Bar Phase -> Invert Proba", width = 100}, 
+                                            => {name = "Bar Phase -> Modificator Proba", width = 100}, 
                                             => {name = "Led16x40 Pocket To RS", width = 22}, 
                                             => {name = "StackBuffer Exp Window Size", width = 100}, 
                                             => {name = "StackBuffer Float Buffer Size", width = 100}, 

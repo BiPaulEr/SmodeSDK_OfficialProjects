@@ -113,7 +113,7 @@ ProjetModele.project                       Smode 15.1618, 24 images/s
                       Points ou lignes = lignes ; Masque alpha coché
 ```
 
-Les 4 orchestrateurs ont les mêmes réglages : Energy -> CDP / CS / CBT Proba = 0,5 / 0,2 / 0,1, Manual Mode décoché, Menu = 0. Les deux versions Bands ont en plus le pointeur Audio Bands = "Aubio Bands". Le Menu 5 reste libre. L'audio : BPM = Aubio, vitesse = BPMx5 -> Speed, Standard Deviation Factor = 3.
+Les 4 orchestrateurs ont les mêmes réglages : Energy -> CDP / CS / CBT Proba = 0,5 / 0,2 / 0,1, Manual Mode décoché, Menu = 0. Les deux versions Bands ont en plus le pointeur Audio Bands = "Aubio Bands". Le Menu 5 reste libre. L'audio : BPM = Aubio, vitesse = Bar Phase -> Speed, Standard Deviation Factor = 3.
 
 ## 4. Les flux
 
@@ -125,12 +125,12 @@ Les 4 orchestrateurs ont les mêmes réglages : Energy -> CDP / CS / CBT Proba =
                                 ▼                    ▼
                      calque "Audio" = AubioReactifSystem.compo
                         │  ├─► /Smode/ReportEnergy, /Smode/ReportBPM, /Smode/ReportSpeed ─► « Osc sender »
-                        │  sorties : Energy, Energy Ordonnanceur, BPMx5, BPM, Speed, EnergyChgtDetector
+                        │  sorties : Energy, Energy Ordonnanceur, Bar Phase, BPM, Speed, EnergyChgtDetector
                         ▼
                      banque de liens "AudioLinks"
                         ├─ "EnergyChgtDetector -> 4 orchestrators + /audio/section_change"
                         ├─ "Energy -> 4 orchestrators"
-                        ├─ "BPMx5 -> 4 orchestrators"
+                        ├─ "Bar Phase -> 4 orchestrators"
                         ├─ "Energy Ordonnanceur -> /audio/energy"
                         ├─ "BPM -> /audio/bpm"
                         └─ "Speed -> main timeline speed (off, as in Subkultur)"   [éteint]

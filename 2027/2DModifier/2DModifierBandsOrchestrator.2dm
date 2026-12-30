@@ -183,12 +183,12 @@
           => 'Parameter(Percentage) @06994057-2fa2-4ff2-b80e-60505eafdda1 {label = "Energy", value = 1.}, 
           => 'Parameter(Percentage) @12b03f43-9f39-47a1-994a-cc4c7195d209 
           {
-            label = "BPMx5", 
+            label = "Bar Phase", 
             targets = 
             {
               => 'ParameterLinkTarget @795afb01-de88-4dae-80b1-a4acdd6e4df6 
               {
-                label = "BPMx5 -> N-> Bank (off in Manual Mode)", 
+                label = "Bar Phase -> N-> Bank (off in Manual Mode)", 
                 target = {"data", -> @e4ada7f2-bb06-483e-a5da-24f3fa87545d, "value"}
               }
             }, 
@@ -234,24 +234,24 @@
           }, 
           => 'Parameter(Percentage) @e4ada7f2-1a93-483e-a5da-1069b32db264 
           {
-            label = "BPMx5 -> Invert Proba", 
+            label = "Bar Phase -> Invert Proba", 
             targets = 
             {
               => 'ParameterLinkTarget @e4ada7f2-07bb-483e-a5da-6c67f3e010bf 
               {
-                label = "BPMx5 -> Invert Proba", 
+                label = "Bar Phase -> Invert Proba", 
                 target = {"data", -> @e4ada7f2-c5be-483e-a5da-5a601c1f3cad, "probability"}
               }
             }
           }, 
           => 'Parameter(Percentage) @e4ada7f2-fa49-483e-a5da-623f843c2e85 
           {
-            label = "BPMx5 -> Shape Proba", 
+            label = "Bar Phase -> Shape Proba", 
             targets = 
             {
               => 'ParameterLinkTarget @e4ada7f2-0757-483e-a5da-fc90f691e0d0 
               {
-                label = "BPMx5 -> Shape Proba", 
+                label = "Bar Phase -> Shape Proba", 
                 target = {"data", -> @e4ada7f2-cfdd-483e-a5da-66977ce6c06e, "probability"}
               }
             }
@@ -283,7 +283,7 @@
               }, 
               => 'ParameterLinkTarget @46d87890-cb8e-4fb4-82ee-9416770e463d 
               {
-                label = "Manual Mode on -> BPMx5 trigger off", 
+                label = "Manual Mode on -> Bar Phase trigger off", 
                 modifiers = 
                 {
                   => 'IfEqualLinkCondition @8e3ae033-017f-4825-8638-8da0cbbf7c80 {value = => 'Boolean @11156f1d-f6df-4899-8e79-11ba8aa9c4c9 true}, 
@@ -293,7 +293,7 @@
               }, 
               => 'ParameterLinkTarget @e4c0655f-e6fd-4a75-a47a-99f425cad0e2 
               {
-                label = "Manual Mode off -> BPMx5 trigger on", 
+                label = "Manual Mode off -> Bar Phase trigger on", 
                 modifiers = 
                 {
                   => 'IfEqualLinkCondition @f935862d-4401-4a80-8522-a440db8542e1 {value = => 'Boolean @79888387-bdb7-4275-9298-1da921177e95 false}, 
@@ -388,7 +388,7 @@
           }, 
           => @c36e2daf-fa73-47eb-9e53-09b213ac32f3 
           {
-            label = "BPMx5 -> Shape Proba (Pocket CC9)", 
+            label = "Bar Phase -> Shape Proba (Pocket CC9)", 
             source = => 'ParameterLinkSource @2d4801af-82b9-47cf-8f96-c55546c5108b 
             {
               target = {"data", -> @37b7e162-5d21-42b1-b8ef-aab8ed55a327, "value"}
@@ -403,7 +403,7 @@
           }, 
           => @69e87486-1271-475c-bb5b-bad9e1eaba1b 
           {
-            label = "BPMx5 -> Invert Proba (Pocket CC10)", 
+            label = "Bar Phase -> Invert Proba (Pocket CC10)", 
             source = => 'ParameterLinkSource @3551f1ee-e095-43ae-adcf-3ea50ed98158 
             {
               target = {"data", -> @3380644f-1fba-49c3-843a-129e256c0d00, "value"}
@@ -2102,12 +2102,12 @@
                 }, 
                 => 'DynamicVariable(Percentage) @37b7e162-5d21-42b1-b8ef-aab8ed55a327 
                 {
-                  dynamicVariableSignature = {friendlyName = "BPMx5 -> Shape Proba"}, 
+                  dynamicVariableSignature = {friendlyName = "Bar Phase -> Shape Proba"}, 
                   value = 0.
                 }, 
                 => 'DynamicVariable(Percentage) @3380644f-1fba-49c3-843a-129e256c0d00 
                 {
-                  dynamicVariableSignature = {friendlyName = "BPMx5 -> Invert Proba"}, 
+                  dynamicVariableSignature = {friendlyName = "Bar Phase -> Invert Proba"}, 
                   value = 0.
                 }, 
                 => 'DynamicVariable(Trigger) @88f5309f-a24f-47e9-bb64-da2da3127b16 
@@ -2187,7 +2187,7 @@
                 {
                   => 'Parameter(Percentage) @e4ada7f2-352f-483e-a5da-7b0c35a22889 
                   {
-                    label = "BPMx5  -> Inter", 
+                    label = "Bar Phase  -> Inter", 
                     modifiers = 
                     {
                       => 'FunctionLinkModifier(Percentage, Percentage) @e4ada7f2-597b-483e-a5da-61d1e0fc3f63 
@@ -2203,12 +2203,12 @@
                     {
                       => 'ParameterLinkTarget @e4ada7f2-ed53-483e-a5da-7b08f834fb3b 
                       {
-                        label = "Modifier Inter BPMx5 Target", 
+                        label = "Modifier Inter Bar Phase Target", 
                         target = {"data", -> @e4ada7f2-3b16-483e-a5da-c99a2c080cf1, "value"}
                       }, 
                       => 'ParameterLinkTarget @e4ada7f2-f75f-483e-a5da-0d4e37e044c4 
                       {
-                        label = "Invert Inter BPMx5 Target", 
+                        label = "Invert Inter Bar Phase Target", 
                         target = {"data", -> @e4ada7f2-0d99-483e-a5da-595793eb9592, "value"}
                       }
                     }, 
@@ -2242,7 +2242,7 @@
                     {
                       => 'ParameterLinkTarget @e4ada7f2-308b-483e-a5da-f9b1d4319b40 
                       {
-                        label = "Modificator BPMx5 Target", 
+                        label = "Modificator Bar Phase Target", 
                         target = {"data", -> @e4ada7f2-6506-483e-a5da-cfeef2f50e06, "value"}
                       }
                     }, 
@@ -2260,7 +2260,7 @@
                     {
                       => 'ParameterLinkTarget @e4ada7f2-e9f2-483e-a5da-a541696a9237 
                       {
-                        label = "Invert BPMx5 Target", 
+                        label = "Invert Bar Phase Target", 
                         target = {"data", -> @e4ada7f2-8e88-483e-a5da-6f2591c7ed71, "value"}
                       }
                     }, 
@@ -2334,7 +2334,7 @@ Organisation :
 
 N- > Bank : 
      - Midi Pocket Avtivation : enables to desactiavte links between midi to intern parameters
-     - BPMx5 : to link to BPMx5 to enabmes to this mode
+     - Bar Phase : to link to Bar Phase to enabmes to this mode
       - Energy Chgt Detcetor : to link to a Ernergy Chgt Detector to enable this mode.
 	   -  UI Trigger : to update description
    - WeakPointer to RS to fill enables to have complete description. 
@@ -2415,12 +2415,12 @@ Ui RS Report"
                   => @adb88de6-3f2e-4146-8c26-598dd0ce5970 
                   {
                     target = {"data", -> @e4ada7f2-1a93-483e-a5da-1069b32db264, "value"}, 
-                    key = "BPMx5 -> Invert Proba"
+                    key = "Bar Phase -> Invert Proba"
                   }, 
                   => @5b8ef74f-c02f-47d9-b754-848fd358ad23 
                   {
                     target = {"data", -> @e4ada7f2-fa49-483e-a5da-623f843c2e85, "value"}, 
-                    key = "BPMx5 -> Shape Proba"
+                    key = "Bar Phase -> Shape Proba"
                   }, 
                   => @6f8bf954-5f7d-47f2-aac5-7272d9363d4c 
                   {

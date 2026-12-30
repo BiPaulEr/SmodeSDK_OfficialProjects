@@ -6,7 +6,7 @@ Sections 1 à 3 : l'énergie Aubio, les tests niveau 1 et tes réponses sur la c
 
 ## 1. Énergie : remplacer `AudioEnergyExtractor` par `AubioEnergy`
 
-✅ **Appliqué le 22/12** (commit 059eeac), puis complété : bande 30–5000 Hz, CC28 sur les 5 modes, BPMx5 lu sur `AubioBands.barPhase`. Ce qui suit est la proposition d'origine.
+✅ **Appliqué le 22/12** (commit 059eeac), puis complété : bande 30–5000 Hz, CC28 sur les 5 modes, Bar Phase lu sur `AubioBands.barPhase`. Ce qui suit est la proposition d'origine.
 
 Fichiers de la proposition :
 - Rapport détaillé : `C:\Users\PaulE\AppData\Local\Temp\claude\3b3c463b21280e40\39d4fb2a-563b-4121-b897-609ffe9da8af\scratchpad\energie_aubio\rapport.md`
@@ -211,7 +211,7 @@ Il ne reste aucune question ouverte dans cette section.
 2. Corriger Subkultur tout de suite : un interrupteur « Actif » dans `AubioReactifSystem.compo`, éteint dans le fichier, allumé dans Subkultur et MainReferenceProject. *(Oui : plus de BPM qui alterne, plus de 2ᵉ analyse.)*
 
 **Brique MIDI**
-3. Portée : A = seulement le MIDI ; B = aussi la rampe BPMx5, Inter, Rep. *(A.)*
+3. Portée : A = seulement le MIDI ; B = aussi la rampe Bar Phase, Inter, Rep. *(A.)*
 4. Le potard Menu : lu une seule fois, dans le projet, puis passé à chaque brique. Quel contrôle ? *(MidiMix CC61, comme en 2025, en 5 zones : Menu 1 à 5. Menu 0 = aucune instance numérotée ne bouge.)*
 5. Les contrôles MidiMix des LED passent aussi par le Menu. *(Oui.)*
 6. CC22 (Bank Selector) devient une sortie 0..1 pour tous les orchestrateurs. *(Oui.)*
@@ -269,7 +269,7 @@ Il ne reste aucune question ouverte dans cette section.
 2. **Activation** : « active » quand Menu = Numero, ou quand Numero = 0. Un orchestrateur au Numero 0 envoie donc toujours « active ». Au chargement et à chaque changement de Menu, la valeur peut arriver une image en retard (environ 30 ms).
 3. ✅ Fusionné et poussé : le main de l'Ordonnanceur contient `feature/energy-fader-filter` et ton onglet Direct, plus le correctif d'un import manquant (406048b).
 4. ✅ Branche `feature/grandma-show-v1` supprimée. `feature/test-loop` est fusionnée dans le main de GrandMa3Project (a633217).
-5. ✅ Le Mode est un vrai interrupteur (87b3f76). C'est une case à cocher exposée, « Manual Mode », dans les paramètres principaux des 4 orchestrateurs. Décochée par défaut, elle donne Parameters, comme avant. Cochée, elle coupe les 2 entrées des déclenchements automatiques (Energy Chgt Detector et BPMx5), sans toucher aux probabilités ; les boutons MIDI marchent toujours. Le rapport OSC envoie « Parameters » ou « Manual ». Testé dans Smode : 0 déclenchement automatique en Manual, ils repartent au retour. À valider par toi :
+5. ✅ Le Mode est un vrai interrupteur (87b3f76). C'est une case à cocher exposée, « Manual Mode », dans les paramètres principaux des 4 orchestrateurs. Décochée par défaut, elle donne Parameters, comme avant. Cochée, elle coupe les 2 entrées des déclenchements automatiques (Energy Chgt Detector et Bar Phase), sans toucher aux probabilités ; les boutons MIDI marchent toujours. Le rapport OSC envoie « Parameters » ou « Manual ». Testé dans Smode : 0 déclenchement automatique en Manual, ils repartent au retour. À valider par toi :
    - Une case à cocher te va ? Une vraie liste « Parameters | Manual » demanderait un plugin à recompiler.
    - ❔ Non vérifié : quand « Invert » est déclenché depuis le projet, le compteur Invert du rapport n'a pas bougé (un outil interne porte aussi ce nom). Les boutons MIDI ne sont pas concernés.
 6. **Projet modèle** : à regarder une fois dans Smode.

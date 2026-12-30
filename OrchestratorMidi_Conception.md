@@ -48,7 +48,7 @@ source = => 'SinglePrecisionDeviceLinkSource
 
 ## 3. La brique `2027/Utility/OrchestratorMidi.compo`
 
-Elle ne fait **que le MIDI** (choix 3 = A). La rampe BPMx5, Inter, Rep et l'énergie restent dans chaque orchestrateur.
+Elle ne fait **que le MIDI** (choix 3 = A). La rampe Bar Phase, Inter, Rep et l'énergie restent dans chaque orchestrateur.
 
 **Entrées** (paramètres exposés) : « Numéro » (PositiveInteger, **99** dans le fichier) et « Menu » (Real, 0).
 
@@ -59,8 +59,8 @@ Elle ne fait **que le MIDI** (choix 3 = A). La rampe BPMx5, Inter, Rep et l'éne
 | Sortie | Type | Contrôle | Modificateur dans la brique |
 |---|---|---|---|
 | Energy -> CDP Proba / CS Proba / CBT Proba | Percentage | Pocket CC6 / 7 / 8 | ToPercentage 127 |
-| BPMx5 -> Shape Proba | Percentage | Pocket CC9 | ToPercentage 127 |
-| BPMx5 -> Invert Proba | Percentage | Pocket CC10 | ToPercentage 127 |
+| Bar Phase -> Shape Proba | Percentage | Pocket CC9 | ToPercentage 127 |
+| Bar Phase -> Invert Proba | Percentage | Pocket CC10 | ToPercentage 127 |
 | CDP / CS / CBT / Invert / Shape / Rep | Trigger | Pocket CC26 / 27 / 28 / 29 / 30 / 31 = 127 | IfEqual 127 + Trig |
 | Bank Selector | Percentage | Pocket CC22 | ToPercentage 127 (choix 6 : de 0 à 1, pour tous) |
 | Aux 1 | Percentage | MidiMix CC56 | ToPercentage 127 |
@@ -84,9 +84,9 @@ Les fichiers : `2027/2DModifier/2DModifierOrchestrator.2dm`, `2027/2DModifier/2D
   - Aux 4 garde son `MidiToActionModifier` « Led16x40 Color Effect State » : la banque de couleurs reste dans la Led.
 
 **Le rapport OSC** reste dans chaque fichier d'orchestrateur (option B, choisie le 22/12) :
-- Il garde sa place actuelle, dans la compo embarquée (« RandomSystemMidiLinkTemplate », « OrchestratorMidiLinkTemplate » dans la Led). Cette compo reste : elle porte la rampe BPMx5, les Inter et Rep (choix 3). On n'en retire que le MIDI.
+- Il garde sa place actuelle, dans la compo embarquée (« RandomSystemMidiLinkTemplate », « OrchestratorMidiLinkTemplate » dans la Led). Cette compo reste : elle porte la rampe Bar Phase, les Inter et Rep (choix 3). On n'en retire que le MIDI.
 - Une copie par type d'orchestrateur (4 fichiers), pas par instance : les instances d'un même fichier la partagent et se distinguent par leur Numéro.
-- **Les 13 clés communes sont le contrat**, mêmes noms partout : `Bank Selected`, `Bank State Selected`, `State Parameters`, `CDP`, `CBS`, `CBT`, `Invert`, `Shape`, `Energy -> CDP Proba`, `Energy -> CS Proba`, `Energy -> CBT Proba`, `BPMx5 -> Invert Proba`, `BPMx5 -> Shape Proba`. Plus `Numero`.
+- **Les 13 clés communes sont le contrat**, mêmes noms partout : `Bank Selected`, `Bank State Selected`, `State Parameters`, `CDP`, `CBS`, `CBT`, `Invert`, `Shape`, `Energy -> CDP Proba`, `Energy -> CS Proba`, `Energy -> CBT Proba`, `Bar Phase -> Invert Proba`, `Bar Phase -> Shape Proba`. Plus `Numero`.
 - **Clés custom** : toute entrée en plus dans la liste part dans le même message (la Led : ses 4 clés StackBuffer et couleur). OscSoftware les affiche tout seul (§6).
 - Envoi « si changement » (`send = {condition = "onChange"}`) : un message seulement quand une valeur bouge.
 - « Numéro » écrit le nom : ToString, puis AppendString(« 2D Modifier » ou « Led 16x40 », devant), vers le `label` du ListObjectStateUi.
@@ -94,8 +94,8 @@ Les fichiers : `2027/2DModifier/2DModifierOrchestrator.2dm`, `2027/2DModifier/2D
 - Nouvelle clé `"Numero"` (entier).
 - L'OscPacketSender est **enregistré éteint**. « Numéro » l'allume s'il est différent de 99 (IfNotEqual 99 → Enable, IfEqual 99 → Disable).
 - Les clés sont renommées comme les paramètres :
-  - `"BPMx5 -> Modificator Proba"` devient `"BPMx5 -> Invert Proba"` ;
-  - `"BPMx5 -> Invert Proba"` devient `"BPMx5 -> Shape Proba"`.
+  - `"Bar Phase -> Modificator Proba"` devient `"Bar Phase -> Invert Proba"` ;
+  - `"Bar Phase -> Invert Proba"` devient `"Bar Phase -> Shape Proba"`.
 - Son lien `state → stringValue` sort de la LinkBank MIDI, qui disparaît (`2DModifierOrchestrator.2dm:2128-2142`, Bands L2195, Led L4074).
 
 **On retire :**
@@ -112,7 +112,7 @@ Les fichiers : `2027/2DModifier/2DModifierOrchestrator.2dm`, `2027/2DModifier/2D
 ⚠️ C'est obligatoire : avec 99 dans les fichiers, ses 4 orchestrateurs deviendraient sourds au MIDI et muets en OSC.
 - Un Numéro par instance (question 1).
 - Le panneau Menu, son lien program change et le rapport General (§2).
-- Nettoyage des DV devenus orphelins, dont les valeurs sont à 0 (rien de perdu, `contrat.md` Q6) : les 4 « MidiPocket To RS Activation » et « BPMx5 -> Modificator Proba ».
+- Nettoyage des DV devenus orphelins, dont les valeurs sont à 0 (rien de perdu, `contrat.md` Q6) : les 4 « MidiPocket To RS Activation » et « Bar Phase -> Modificator Proba ».
 - Sauvegarde du `.content` avant d'écrire.
 
 ## 6. OscSoftware (master, dans la même passe : c'est un contrat OSC)
@@ -121,7 +121,7 @@ Les fichiers : `2027/2DModifier/2DModifierOrchestrator.2dm`, `2027/2DModifier/2D
 2. Clés custom (`:182-188`) : plus aucun test sur le nom. Toute clé reçue qui n'a pas de case s'en voit créer une dans la zone spécifique de l'onglet (un nombre dans un afficheur, un texte dans une étiquette). Les 4 clés de la Led, et celles de « Laser RS » ou « Mask Binaire RS », passent par là.
 3. ReportGeneral (`:134-140`, `:294-296`) : `"Menu"` → arrondi → l'onglet de ce Numéro. `"Current RS"` passe par `str()`, pour ne pas planter si un nombre arrive.
 4. « Tab Automatic » coché au démarrage (choix 11).
-5. `Widget\RandomSystemWidgetController.py:14-15` : la nouvelle clé « BPMx5 -> Shape Proba », et les étiquettes des deux afficheurs.
+5. `Widget\RandomSystemWidgetController.py:14-15` : la nouvelle clé « Bar Phase -> Shape Proba », et les étiquettes des deux afficheurs.
 
 OrdonnanceurBridge : rien ne change, aucune adresse `/audio/*` ne bouge.
 

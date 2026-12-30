@@ -6809,7 +6809,7 @@
                 }, 
                 => 'DynamicVariable(Trigger) @00000000-2ee5-4000-8000-fc6d903e2c46 
                 {
-                  dynamicVariableSignature = {friendlyName = "BPMx5Transport->Play"}
+                  dynamicVariableSignature = {friendlyName = "Bar Phase Transport->Play"}
                 }, 
                 => 'DynamicVariable(Percentage) @0b980739-837f-450f-95ee-4b7bc3334182 
                 {
@@ -6838,7 +6838,7 @@
                 }, 
                 => 'DynamicVariable(Percentage) @00000000-4545-4000-8000-1c751059559f 
                 {
-                  dynamicVariableSignature = {friendlyName = "BPMx5"}, 
+                  dynamicVariableSignature = {friendlyName = "Bar Phase"}, 
                   value = 0.411641541039
                 }, 
                 => 'DynamicVariable(PositiveReal) @00000000-9563-4000-8000-859169c31b95 
@@ -6992,7 +6992,7 @@
                       }, 
                       => 'DynamicVariable(Percentage) @00000000-4545-4000-8000-1c75105955a1 
                       {
-                        dynamicVariableSignature = {friendlyName = "BPMx5"}, 
+                        dynamicVariableSignature = {friendlyName = "Bar Phase"}, 
                         value = 0.401172529313
                       }, 
                       => 'DynamicVariable(Percentage) @00000000-75b2-4000-8000-a99881123aa4 
@@ -7006,27 +7006,27 @@
                       }, 
                       => 'DynamicVariable(Percentage) @00000000-0b4d-4000-8000-6c6f1a298887 
                       {
-                        dynamicVariableSignature = {friendlyName = "BPMx5 -> CS Proba"}, 
+                        dynamicVariableSignature = {friendlyName = "Bar Phase -> CS Proba"}, 
                         value = 0.4
                       }, 
                       => 'DynamicVariable(Percentage) @00000000-34d2-4000-8000-4c258fdbefd9 
                       {
-                        dynamicVariableSignature = {friendlyName = "BPMx5 -> CBT Proba"}, 
+                        dynamicVariableSignature = {friendlyName = "Bar Phase -> CBT Proba"}, 
                         value = 0.
                       }, 
                       => 'DynamicVariable(Percentage) @00000000-4d0f-4000-8000-10d402b00da7 
                       {
-                        dynamicVariableSignature = {friendlyName = "BPMx5 -> CDP Proba"}, 
+                        dynamicVariableSignature = {friendlyName = "Bar Phase -> CDP Proba"}, 
                         value = 1.
                       }, 
                       => 'DynamicVariable(Percentage) @00000000-4c21-4000-8000-9dc01409a498 
                       {
-                        dynamicVariableSignature = {friendlyName = "BPMx5 -> Invert Proba"}, 
+                        dynamicVariableSignature = {friendlyName = "Bar Phase -> Invert Proba"}, 
                         value = 0.5
                       }, 
                       => 'DynamicVariable(Percentage) @00000000-639a-4000-8000-96e747014d74 
                       {
-                        dynamicVariableSignature = {friendlyName = "BPMx5 -> Modificator Proba"}, 
+                        dynamicVariableSignature = {friendlyName = "Bar Phase -> Modificator Proba"}, 
                         value = 0.5
                       }, 
                       => 'DynamicVariable(ActivationState) @00000000-756e-4000-8000-87e559b11bf8 
@@ -7102,11 +7102,11 @@
 \"Repetition\": 5}
 ],
 \"Repetitions\": 5,
-\"BPMx5 -> CDP Proba\": 0,
-\"BPMx5 -> CS Proba\": 0.4,
-\"BPMx5 -> CBT Proba\": 1,
-\"BPMx5 -> Invert Proba\": 0.5,
-\"BPMx5 -> Modificator Proba\": 0.5,
+\"Bar Phase -> CDP Proba\": 0,
+\"Bar Phase -> CS Proba\": 0.4,
+\"Bar Phase -> CBT Proba\": 1,
+\"Bar Phase -> Invert Proba\": 0.5,
+\"Bar Phase -> Modificator Proba\": 0.5,
 \"StackBuffer Exp Window Size\": 2,
 \"StackBuffer Float Buffer Size\": 40,
 \"CDP Trigger Count\": 0,
@@ -7330,7 +7330,7 @@
                           }, 
                           => 'DynamicVariable(Percentage) @00000000-4545-4000-8000-1c75105955a0 
                           {
-                            dynamicVariableSignature = {friendlyName = "BPMx5"}, 
+                            dynamicVariableSignature = {friendlyName = "Bar Phase"}, 
                             value = 0.401172529313
                           }, 
                           => 'DynamicVariable(ActivationState) @00000000-b9df-4000-8000-807758f12b9a 
