@@ -414,6 +414,8 @@ Les projets de test faits à la main vont dans `Tests/` de la bibliothèque (Las
 | Tests : niveau 1 seulement ; niveau 2 (comparaison d'images), pilote laser et faux DAC abandonnés pour l'instant | « Ça s'ouvre, pas d'erreur, c'est déjà vraiment pas mal », et la capture est pénible. |
 | Les projets de test des plugins dans leur dépôt (`<Plugin>\tests\smode\`) ; les projets faits à la main dans `Tests/` | Ils servent aussi d'exemples minimaux pour comprendre comment les objets se branchent. |
 | On garde le nom `Tests/LaserTest.project` | Réponse K3 du 30/12. |
+| « Manual Mode » reste une case à cocher, pas une liste Parameters / Manual | Réponse K1 du 30/12 : plus simple, et une liste demanderait un plugin à recompiler. |
+| L'Activation peut arriver une image en retard (environ 30 ms) après un changement de Menu | Réponse K2 du 30/12 : imperceptible, plus rapide qu'un geste. |
 | Depth Zones : repli sur le CPU si le GPU tombe | Réponse K4 du 30/12 : Engine = Auto par défaut (1f16958). |
 | Depth Zones : un nouveau masque sans Depth Source par défaut | Réponse K5 du 30/12 : obliger à pointer vers la Depth Estimation partagée, une seule inférence (1f16958). |
 | PC Smode en 192.168.1.200 pour le show | Changer d'adresse demandait trop de travail. |
@@ -454,7 +456,6 @@ La liste complète, avec les gestes, est dans [TestsAFaireALaMain.md](TestsAFair
 - **H1 à H8 :** la Pocket et le MidiMix sur ProjetModele. La porte Menu/Numero a seulement été testée avec du MIDI simulé. Vérifie aussi que la Pocket envoie bien le CC 11 (son réglage est gardé dans la Pocket elle-même).
 - **I1 à I5 :** les LED et les autres PC. Mis de côté le 30/12. Il faudra créer le device Art-Net « LEDs » pour allumer les Cubes.
 - **J1 à J4 :** Depth Zones au show, avec la caméra sur le public.
-- **K1 et K2 :** tes réponses. Une case à cocher « Manual Mode » te va-t-elle ? Accepte-tu une « Activation » qui arrive une image en retard (environ 30 ms) après un changement de Menu ?
 
 ## 2.2 Projet modèle
 
