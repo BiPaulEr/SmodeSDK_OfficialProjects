@@ -50,7 +50,7 @@ Projet : `Tests/DepthZonesTest.project` (positions corrigées par toi le 28/12).
 
 ## C. Console grandMA3 (machine 192.168.1.199) : l'Ordonnanceur pilote la console
 
-30/12 : déjà vu marcher sur la console avant (l'Ordonnanceur envoie ses commandes, Master BPM ÷ 2 compris). Adresse de la console à confirmer (192.168.1.104 ?).
+30/12 : déjà vu marcher sur la console avant (l'Ordonnanceur envoie ses commandes, Master BPM ÷ 2 compris). Adresse de la console : 192.168.1.199 (confirmé le 30/12, le « .104 » était une erreur de dictée).
 
 Sur la machine 192.168.1.199 tournent l'Ordonnanceur et grandMA3. L'Ordonnanceur écoute Smode sur le port 9000 et envoie ses commandes à grandMA3 sur le port 8000.
 
@@ -142,7 +142,7 @@ Le potard Menu est le **CC 11 de la Pocket** (device « Pocket Control ») : 5 z
 - [ ] **K1. Manual Mode** : une case à cocher te va ? (Une vraie liste « Parameters | Manual » demande de recompiler un plugin.)
 - [ ] **K2. Activation** : elle peut arriver une image en retard (environ 30 ms) après un changement de Menu. Ça te va ?
 - [x] **K3. Nom du projet de test laser** (`TESTLASER_R15`, aujourd'hui `Tests/LaserTest.project`) : on le garde ? **Réponse : on garde `Tests/LaserTest.project`.** (30/12)
-- [x] **K4. Depth Zones, si le GPU tombe** pendant le show : repasser tout seul sur le CPU (plus lent), ou s'arrêter avec une erreur visible ? **Réponse : repasser tout seul sur le CPU.** C'est déjà le cas : la Depth Estimation bascule de DirectML vers le CPU et affiche un avertissement. (30/12)
+- [x] **K4. Depth Zones, si le GPU tombe** pendant le show : repasser tout seul sur le CPU (plus lent), ou s'arrêter avec une erreur visible ? **Réponse : repasser tout seul sur le CPU.** (30/12) Correction du 30/12 : le repli DirectML -> CPU n'existe qu'avec Engine = Auto, et la Depth Estimation est en GPU par défaut. À faire : passer le défaut sur Auto (plugin VideoToGeometry), ou régler Engine = Auto dans les projets.
 - [x] **K5. Depth Zones, source par défaut d'un nouveau masque** : une Depth Estimation neuve (aujourd'hui), ou rien, pour obliger à pointer vers la Depth Estimation partagée ? **Réponse : rien.** Un nouveau masque arrive sans Depth Source, à pointer vers la Depth Estimation partagée (modification du plugin à faire, Smode fermé). (30/12)
 
 ---
