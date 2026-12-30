@@ -469,7 +469,7 @@ La liste complète, avec les gestes, est dans [TestsAFaireALaMain.md](TestsAFair
 
 ## 2.3 Plugins
 
-- **Human Pose en Auto par défaut (ea3b2e3, 30/12) : à construire** quand Smode est fermé, puis refaire le test niveau 1 du projet de test de VideoToGeometry. Le GPU marche depuis la fin du surcadençage (1.4) : la piste CUDA n'est plus nécessaire pour l'instant.
+- **Human Pose en Auto par défaut (ea3b2e3, 30/12) : fait.** DLL construite et test niveau 1 du projet de test de VideoToGeometry passé le 30/12 (0 signal, aucune erreur Human Pose dans le log). Le GPU marche depuis la fin du surcadençage (1.4) : la piste CUDA n'est plus nécessaire pour l'instant.
 
   D'autres essais Smode de Human Pose restent ouverts (endurance), dont deux blocages au chargement en mode CPU jamais expliqués.
 - **Human Pose, détails reportés :** des membres sautent quand les mains sont cachées ; Thick Lines affiche « No Lines Adjacency ».

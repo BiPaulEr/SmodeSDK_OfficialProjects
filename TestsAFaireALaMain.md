@@ -92,6 +92,8 @@ L'entrée audio de Smode est « System Virtual Line (MSI Sound Tune) » sur ce P
 
 ## F. L'Ordonnanceur en vrai, avec la musique (show)
 
+30/12 : F3, F4 et F5 attendent la refonte de l'analyse musicale (énergie « niveau du morceau », Section Change, état du morceau), en cours. F1 et F2 restent valables : les adresses OSC actuelles ne changent pas.
+
 - [ ] **F1. Réception.** Sur 192.168.1.199, dans l'Ordonnanceur, passe la source sur **« Source: Input »** : le bouton affiche **« (receiving) »**, en vert. En rouge « (no OSC in) » : vérifie le réseau 192.168.1.x et que le pare-feu de .199 laisse entrer l'UDP 9000.
 - [ ] **F2. Courbe et BPM.** La courbe d'énergie suit la musique, le BPM affiché est celui du morceau.
 - [ ] **F3. Les états suivent la musique.** INTRO ou AMBIANCE au calme, BUILD dans les montées, PEAK au drop, BREAK dans les coupures. Les cues de la console changent avec.
