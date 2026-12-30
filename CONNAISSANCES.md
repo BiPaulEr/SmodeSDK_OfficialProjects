@@ -152,7 +152,7 @@ Seulement ce qui ne se voit pas dans le code. Règles du dépôt : [C:\ProgramDa
 - Dans un `variableChangedCallback`, vérifie `hasBeenPreloaded()`.
 
 **VideoToGeometry**
-- **Human Pose tourne sur le CPU par défaut.** DirectML, dans le processus de Smode, bloque le GPU dès qu'une personne est détectée (reproduit 5 fois le 20/12). Le CPU est stable : environ 30 ms et 20 résultats par seconde pour une personne, jugé fluide.
+- **Human Pose tourne en Auto par défaut** (GPU, CPU s'il plante ; ea3b2e3, 30/12). Le 20/12, DirectML bloquait le GPU dans Smode dès qu'une personne était détectée (reproduit 5 fois) ; la cause était très probablement la VRAM surcadencée par MSI Center en mode performance (même signature Xid 13). Le 30/12, en mode Balanced, Human Pose et Depth Estimation tournent ensemble sur le GPU sans problème. **Garde MSI Center en Balanced.** Le CPU reste un dépannage : environ 30 ms et 20 résultats par seconde pour une personne.
 - **Le NMS de YOLOX est sorti du modèle et refait en C++.** Avec lui, DirectML produisait des boîtes infinies, puis `DXGI_ERROR_DEVICE_HUNG`.
 - **ONNX Runtime et les modèles sont chargés depuis `Plugins\VideoToGeometry\`**, par un chemin calculé à partir de la DLL. Ça évite de prendre une autre copie présente sur la machine, et Smode démarre même si ce dossier manque.
 - **Depth Estimation tourne sur le GPU** (DirectML, environ 25 ms par image). Le CPU met plus d'une seconde par image : un dépannage, pas un mode de show.
@@ -408,7 +408,7 @@ Les projets de test faits à la main vont dans `Tests/` de la bibliothèque (Las
 | AubioEnergy remplace `AudioEnergyExtractor` | La classe Smode n'existe plus en R15. |
 | BPMx5 lit `AubioBands.barPhase` (une mesure de 4 temps) | `beatPhaseSlow` n'existe plus. |
 | Couleur : une humeur chaud/froid, un seul modificateur | Les changements de couleur brusques étaient laids ; un seul endroit à régler. |
-| Human Pose sur le CPU par défaut | DirectML bloque le GPU dans Smode. CUDA seulement si DirectML échoue partout (tu le trouves trop compliqué). |
+| Human Pose en Auto par défaut (30/12, avant : CPU) | Le GPU marche depuis la fin du surcadençage de la VRAM. CUDA seulement si DirectML échoue partout (tu le trouves trop compliqué). |
 | Human Pose et StreamDiffusion séparés | « On pollue pas l'un avec l'autre. » |
 | StreamDiffusion : notre plugin face au serveur officiel non modifié, Acceleration None | Pas dans l'édition SDK ; TensorRT donne du flou. |
 | Tests : niveau 1 seulement ; niveau 2 (comparaison d'images), pilote laser et faux DAC abandonnés pour l'instant | « Ça s'ouvre, pas d'erreur, c'est déjà vraiment pas mal », et la capture est pénible. |
@@ -469,9 +469,7 @@ La liste complète, avec les gestes, est dans [TestsAFaireALaMain.md](TestsAFair
 
 ## 2.3 Plugins
 
-- **Human Pose sur le GPU : à décider, c'est ton choix.** Les pistes :
-  - refaire un essai DirectML maintenant que la VRAM n'est plus surcadencée (la cause des blocages est peut-être là) ;
-  - ou apporter notre propre onnxruntime-gpu + CUDA 12 (ou TensorRT), dans le processus de Smode ou à part. Smode lui-même a choisi un processus à part pour StreamDiffusion.
+- **Human Pose en Auto par défaut (ea3b2e3, 30/12) : à construire** quand Smode est fermé, puis refaire le test niveau 1 du projet de test de VideoToGeometry. Le GPU marche depuis la fin du surcadençage (1.4) : la piste CUDA n'est plus nécessaire pour l'instant.
 
   D'autres essais Smode de Human Pose restent ouverts (endurance), dont deux blocages au chargement en mode CPU jamais expliqués.
 - **Human Pose, détails reportés :** des membres sautent quand les mains sont cachées ; Thick Lines affiche « No Lines Adjacency ».
@@ -549,7 +547,7 @@ La liste complète, avec les gestes, est dans [TestsAFaireALaMain.md](TestsAFair
 Les doutes trouvés en recoupant les sources. Chacun est à trancher par un test ou par toi.
 
 1. **Le repli de Depth Zones sur le CPU (réponse K4, réglé) :** il n'existe qu'avec Engine = Auto ; c'est le défaut depuis 1f16958 (30/12). Les deux projets de test Depth Zones passent le niveau 1 avec ce défaut. Pas encore vu : une vraie panne de DirectML qui bascule sur le CPU.
-2. **La cause des blocages DirectML de Human Pose :** DirectML dans le processus de Smode (le test du 20/12), ou la VRAM surcadencée (même signature, Xid 13, le 27/11) ? Pas tranché. Un essai DirectML de 10 minutes dans Smode, en mode Balanced, le dira.
+2. **La cause des blocages DirectML de Human Pose (réglé le 30/12) :** la VRAM surcadencée, très probablement. Ton essai du 30/12 (Human Pose + Depth Estimation sur le GPU dans Smode) passe. Reste à confirmer que MSI Center était bien en Balanced pendant l'essai.
 3. **Le coût CPU d'OscSoftware (réglé) :** le commit ca22351 dit 32 % parce que la mesure tournait sous le profileur (cProfile), qui gonfle le Python ; sans profileur, c'est 26 % d'un cœur sur l'onglet Energy.
 4. **L'adresse de la console grandMA3 (réglé) :** c'est bien 192.168.1.199, confirmé le 30/12 ; le « 192.168.1.104 ? » était une erreur de dictée.
 5. **« OscGrandMa » quand le PC n'a pas l'adresse .200 :** que le device ne s'ouvre pas est déduit, pas observé.
