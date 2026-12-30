@@ -142,8 +142,8 @@ Le potard Menu est le **CC 11 de la Pocket** (device « Pocket Control ») : 5 z
 - [ ] **K1. Manual Mode** : une case à cocher te va ? (Une vraie liste « Parameters | Manual » demande de recompiler un plugin.)
 - [ ] **K2. Activation** : elle peut arriver une image en retard (environ 30 ms) après un changement de Menu. Ça te va ?
 - [x] **K3. Nom du projet de test laser** (`TESTLASER_R15`, aujourd'hui `Tests/LaserTest.project`) : on le garde ? **Réponse : on garde `Tests/LaserTest.project`.** (30/12)
-- [x] **K4. Depth Zones, si le GPU tombe** pendant le show : repasser tout seul sur le CPU (plus lent), ou s'arrêter avec une erreur visible ? **Réponse : repasser tout seul sur le CPU.** (30/12) Correction du 30/12 : le repli DirectML -> CPU n'existe qu'avec Engine = Auto, et la Depth Estimation est en GPU par défaut. À faire : passer le défaut sur Auto (plugin VideoToGeometry), ou régler Engine = Auto dans les projets.
-- [x] **K5. Depth Zones, source par défaut d'un nouveau masque** : une Depth Estimation neuve (aujourd'hui), ou rien, pour obliger à pointer vers la Depth Estimation partagée ? **Réponse : rien.** Un nouveau masque arrive sans Depth Source, à pointer vers la Depth Estimation partagée (modification du plugin à faire, Smode fermé). (30/12)
+- [x] **K4. Depth Zones, si le GPU tombe** pendant le show : repasser tout seul sur le CPU (plus lent), ou s'arrêter avec une erreur visible ? **Réponse : repasser tout seul sur le CPU.** (30/12) Correction du 30/12 : le repli DirectML -> CPU n'existe qu'avec Engine = Auto, et la Depth Estimation est en GPU par défaut. Fait le 30/12 : Engine = Auto par défaut (plugin VideoToGeometry, 1f16958) ; les projets qui n'avaient pas changé ce réglage passent en Auto.
+- [x] **K5. Depth Zones, source par défaut d'un nouveau masque** : une Depth Estimation neuve (aujourd'hui), ou rien, pour obliger à pointer vers la Depth Estimation partagée ? **Réponse : rien.** Un nouveau masque arrive sans Depth Source, à pointer vers la Depth Estimation partagée Fait le 30/12 (plugin VideoToGeometry, 1f16958), test de niveau 1 de Depth Zones passé.
 
 ---
 

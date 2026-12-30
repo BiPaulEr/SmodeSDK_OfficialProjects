@@ -155,8 +155,8 @@ Seulement ce qui ne se voit pas dans le code. Règles du dépôt : [C:\ProgramDa
 - **Human Pose tourne sur le CPU par défaut.** DirectML, dans le processus de Smode, bloque le GPU dès qu'une personne est détectée (reproduit 5 fois le 20/12). Le CPU est stable : environ 30 ms et 20 résultats par seconde pour une personne, jugé fluide.
 - **Le NMS de YOLOX est sorti du modèle et refait en C++.** Avec lui, DirectML produisait des boîtes infinies, puis `DXGI_ERROR_DEVICE_HUNG`.
 - **ONNX Runtime et les modèles sont chargés depuis `Plugins\VideoToGeometry\`**, par un chemin calculé à partir de la DLL. Ça évite de prendre une autre copie présente sur la machine, et Smode démarre même si ce dossier manque.
-- **Depth Estimation tourne sur le GPU par défaut** (DirectML, environ 25 ms par image). Le CPU met plus d'une seconde par image : inutilisable en show.
-  - Le repli vers le CPU après une panne de DirectML n'existe qu'avec **Engine = Auto**. En GPU, le plugin s'arrête avec une erreur visible. Il ne réessaie jamais le GPU tout seul, parce qu'un nouvel essai peut faire retomber le GPU.
+- **Depth Estimation tourne sur le GPU** (DirectML, environ 25 ms par image). Le CPU met plus d'une seconde par image : un dépannage, pas un mode de show.
+  - Le repli vers le CPU après une panne de DirectML n'existe qu'avec **Engine = Auto**, le défaut depuis le 30/12 (1f16958, réponse K4). Réglé sur GPU, le plugin s'arrête avec une erreur visible. Il ne réessaie jamais le GPU tout seul, parce qu'un nouvel essai peut faire retomber le GPU.
 - **Une seule inférence pour plusieurs masques Depth Zones :** la Depth Estimation dans un `SharedElement`, et dans chaque masque une `ReferenceTextureGenerator` avec Shared = true. Montage prêt : `Tests/DepthZonesTest.project`.
 - **Depth Zones est tout en 0-100 %** depuis le 28/12. Flash, Decay et Sweep Duration sont retirés, Sweep Position est ajouté. À 0 % et 100 %, la bande est hors de la profondeur : une rampe qui boucle ne montre jamais de saut.
 - **La profondeur arrive avec environ une inférence de retard.** Pas de compensation, par choix (« on s'en fout pour l'instant »).
@@ -414,8 +414,8 @@ Les projets de test faits à la main vont dans `Tests/` de la bibliothèque (Las
 | Tests : niveau 1 seulement ; niveau 2 (comparaison d'images), pilote laser et faux DAC abandonnés pour l'instant | « Ça s'ouvre, pas d'erreur, c'est déjà vraiment pas mal », et la capture est pénible. |
 | Les projets de test des plugins dans leur dépôt (`<Plugin>\tests\smode\`) ; les projets faits à la main dans `Tests/` | Ils servent aussi d'exemples minimaux pour comprendre comment les objets se branchent. |
 | On garde le nom `Tests/LaserTest.project` | Réponse K3 du 30/12. |
-| Depth Zones : repli sur le CPU si le GPU tombe | Réponse K4 du 30/12 (voir 2.9 sur le réglage Engine). |
-| Depth Zones : un nouveau masque sans Depth Source par défaut | Réponse K5 du 30/12 : obliger à pointer vers la Depth Estimation partagée, une seule inférence. Pas encore codé (2.3). |
+| Depth Zones : repli sur le CPU si le GPU tombe | Réponse K4 du 30/12 : Engine = Auto par défaut (1f16958). |
+| Depth Zones : un nouveau masque sans Depth Source par défaut | Réponse K5 du 30/12 : obliger à pointer vers la Depth Estimation partagée, une seule inférence (1f16958). |
 | PC Smode en 192.168.1.200 pour le show | Changer d'adresse demandait trop de travail. |
 | 24 images/s partout | Une seule cadence, pas d'avertissement. |
 | OscSoftware reste un logiciel à part, organisé par modes | Qu'il dépende des noms envoyés par Smode n'est pas grave pour l'instant ; plus tard, une page web pour téléphone et tablette (PyQt ne sait pas le faire). |
@@ -468,7 +468,6 @@ La liste complète, avec les gestes, est dans [TestsAFaireALaMain.md](TestsAFair
 
 ## 2.3 Plugins
 
-- **K5, Depth Zones :** retirer le `default` de `generator` du masque Depth Zones dans `VideoToGeometry\src\VideoToGeometryLibrary.xml`, pour qu'un nouveau masque arrive sans Depth Source. Pourquoi : obliger à pointer vers la Depth Estimation partagée, et n'avoir qu'une inférence. Il faut fermer Smode pour le build. Ensuite, refaire le test niveau 1 de `Tests/DepthZonesTest.project` et du projet de test de VideoToGeometry.
 - **Human Pose sur le GPU : à décider, c'est ton choix.** Les pistes :
   - refaire un essai DirectML maintenant que la VRAM n'est plus surcadencée (la cause des blocages est peut-être là) ;
   - ou apporter notre propre onnxruntime-gpu + CUDA 12 (ou TensorRT), dans le processus de Smode ou à part. Smode lui-même a choisi un processus à part pour StreamDiffusion.
@@ -548,7 +547,7 @@ La liste complète, avec les gestes, est dans [TestsAFaireALaMain.md](TestsAFair
 
 Les doutes trouvés en recoupant les sources. Chacun est à trancher par un test ou par toi.
 
-1. **Le repli de Depth Zones sur le CPU (réponse K4).** `TestsAFaireALaMain.md` et la note du 30/12 disent que c'est « déjà le cas ». Dans le code (`VideoToGeometry\src\InferenceBackend.h`), le repli DirectML → CPU n'existe qu'avec **Engine = Auto**. Le défaut de Depth Estimation est GPU, et `Tests/DepthZonesTest.project` ne change pas ce réglage : une panne de DirectML y arrêterait la profondeur avec une erreur. Si tu veux le repli au show, mets Engine = Auto, ou change le défaut du plugin.
+1. **Le repli de Depth Zones sur le CPU (réponse K4, réglé) :** il n'existe qu'avec Engine = Auto ; c'est le défaut depuis 1f16958 (30/12). Les deux projets de test Depth Zones passent le niveau 1 avec ce défaut. Pas encore vu : une vraie panne de DirectML qui bascule sur le CPU.
 2. **La cause des blocages DirectML de Human Pose :** DirectML dans le processus de Smode (le test du 20/12), ou la VRAM surcadencée (même signature, Xid 13, le 27/11) ? Pas tranché. Un essai DirectML de 10 minutes dans Smode, en mode Balanced, le dira.
 3. **Le coût CPU d'OscSoftware (réglé) :** le commit ca22351 dit 32 % parce que la mesure tournait sous le profileur (cProfile), qui gonfle le Python ; sans profileur, c'est 26 % d'un cœur sur l'onglet Energy.
 4. **L'adresse de la console grandMA3 (réglé) :** c'est bien 192.168.1.199, confirmé le 30/12 ; le « 192.168.1.104 ? » était une erreur de dictée.
