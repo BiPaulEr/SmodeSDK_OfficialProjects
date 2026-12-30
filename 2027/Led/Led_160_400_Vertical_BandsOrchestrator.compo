@@ -11,6 +11,21 @@
         label = "Led16x40 Pocket To RS", 
         links = 
         {
+          => @3dc96203-678e-4322-8ced-ec8001f59493 
+          {
+            label = "Repetition Phase -> PositionBH (bars at the orchestrator speed)", 
+            source = => 'ParameterLinkSource @30df88c9-7258-4e85-8288-a15d53cbf0a3 
+            {
+              target = {"data", -> @a5d7d1a3-8b6b-487b-abd2-10f2c64476a0, "repetitionPhase"}
+            }, 
+            targets = 
+            {
+              => 'ParameterLinkTarget @7e725571-b0a4-4955-a727-553cce71806b 
+              {
+                target = {"data", -> @86ee25e0-e19f-4969-ab4e-8a7812094010, "value"}
+              }
+            }
+          }, 
           => @00389101-6076-49fd-91f5-4667d87bd5cd 
           {
             source = => 'ParameterLinkSource @6b6ab3c3-4c53-4947-bd41-189c47296700 
@@ -279,6 +294,7 @@
             {
               => 'ParameterLinkTarget @3b6f23ce-c638-491b-be86-571e373168f1 
               {
+                activation = "inactive", 
                 modifiers = 
                 {
                   => 'RemapLinkModifier @f9feec09-7d16-4ed1-ade4-8793bcb1105a {outputRange = {center = 2.5, size = 5., end = 5.}}
@@ -328,6 +344,7 @@
               }, 
               => 'ParameterLinkTarget @8ae71131-d170-4942-a052-d3bae23650cd 
               {
+                activation = "inactive", 
                 label = "PositionBH", 
                 modifiers = 
                 {
