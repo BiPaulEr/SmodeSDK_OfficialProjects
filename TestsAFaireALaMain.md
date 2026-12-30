@@ -36,9 +36,9 @@ Projet : `Tests/DepthZonesTest.project` (positions corrigées par toi le 28/12).
 - [x] **A10. Objectif caché.** Mets la main sur l'objectif, ou éteins la lumière. Note ce que font les zones : une image presque uniforme peut être découpée en zones au hasard (point connu, pas encore corrigé). (28/12)
 - [x] **A11. 10 minutes d'endurance.** Laisse tourner 10 minutes (**Engine** = GPU, **Active Engine** = DirectML). Pas de gel, pas d'écran noir, **Depth / s** stable, **Inference Time** qui ne monte pas. En cas de gel : note l'heure, garde les logs. (28/12)
 - [x] **A12. L'écran comme source.** Dans « Depth Estimation (shared) », remplace la **Video Source** par une Reference vers une vidéo ou une compo. La profondeur suit l'image : pas de noir, pas de plantage. (Ne sauvegarde pas ce changement.) (28/12)
-- [ ] **A13. Sweep Position à la main.** Dans un masque : **Mode** = Sweep, puis fais glisser **Sweep Position** de 0 à 100 %. À 0 % et à 100 %, rien n'est inversé ; entre les deux, la bande traverse du fond vers l'avant (**Direction** = Back to front), ou l'inverse.
-- [ ] **A14. Sweep calé sur le tempo.** Relie **Sweep Position** à **Grave phase** (ou **Beat phase**) d'`AubioBands` : la bande traverse une fois par cycle, sans saut visible quand la rampe repart de 0.
-- [ ] **A15. Plus de Flash.** Les masques n'ont plus Back/Middle/Front Flash ni Decay, ni Sweep Duration ; ton projet de test s'ouvre sans « Unknown variable ».
+- [x] **A13. Sweep Position à la main.** Dans un masque : **Mode** = Sweep, puis fais glisser **Sweep Position** de 0 à 100 %. À 0 % et à 100 %, rien n'est inversé ; entre les deux, la bande traverse du fond vers l'avant (**Direction** = Back to front), ou l'inverse. (30/12)
+- [x] **A14. Sweep calé sur le tempo.** Relie **Sweep Position** à **Grave phase** (ou **Beat phase**) d'`AubioBands` : la bande traverse une fois par cycle, sans saut visible quand la rampe repart de 0. (30/12)
+- [x] **A15. Plus de Flash.** Les masques n'ont plus Back/Middle/Front Flash ni Decay, ni Sweep Duration ; ton projet de test s'ouvre sans « Unknown variable ». (30/12)
 
 ## B. Projets à ouvrir et réenregistrer dans Smode (chez toi)
 
@@ -49,6 +49,8 @@ Projet : `Tests/DepthZonesTest.project` (positions corrigées par toi le 28/12).
 - [ ] **B5. La sortie vidéo du projet modèle sur une vraie sortie.** Avec un écran ou un projecteur branché, la sortie fait 4096 × 2160 et « Main » est en haut à gauche.
 
 ## C. Console grandMA3 (machine 192.168.1.199) : l'Ordonnanceur pilote la console
+
+30/12 : déjà vu marcher sur la console avant (l'Ordonnanceur envoie ses commandes, Master BPM ÷ 2 compris). Adresse de la console à confirmer (192.168.1.104 ?).
 
 Sur la machine 192.168.1.199 tournent l'Ordonnanceur et grandMA3. L'Ordonnanceur écoute Smode sur le port 9000 et envoie ses commandes à grandMA3 sur le port 8000.
 
@@ -68,6 +70,8 @@ Sur la machine 192.168.1.199 tournent l'Ordonnanceur et grandMA3. L'Ordonnanceur
 
 ## D. Tes cues grandMA3 (sur la console, c'est toi qui les modifies)
 
+30/12 : à finir côté grandMA3 quand tu as la console, éventuellement ensemble.
+
 - [ ] **D1. Priorité HTP.** Dans les réglages des Sequences 1 et 12, mets **Priority = HTP** (elles sont en LTP dans l'export du 22/12).
 - [ ] **D2. Fader 202 à 100 %.** Monte l'exécuteur 202 (Sequence 1) à 100 % et laisse-le là (Auto Stop : 202 à 0 éteint la Sequence 1). Sauvegarde le show.
 - [ ] **D3. Plancher des WASH.** Dans chaque cue de la Sequence 1, un dimmer WASH et LYRE à 30 % minimum.
@@ -79,12 +83,12 @@ Sur la machine 192.168.1.199 tournent l'Ordonnanceur et grandMA3. L'Ordonnanceur
 
 L'entrée audio de Smode est « System Virtual Line (MSI Sound Tune) » sur ce PC. Au show, choisis la carte son qui reçoit la table du DJ. Smode envoie `/audio/energy`, `/audio/bpm` et `/audio/section_change` par le device « OscGrandMa » vers 192.168.1.199:9000.
 
-- [ ] **E1. Le son arrive.** Lance un vrai morceau. Dans l'arbre, le device **« Aubio Analyzer »** bouge au rythme. S'il reste à 0, le son n'arrive pas : vérifie l'entrée audio de Smode avant la suite.
-- [ ] **E2. L'énergie suit le morceau.** Les valeurs Energy montent sur les passages forts, descendent sur les calmes.
-- [ ] **E3. Le BPM est juste.** Compare avec le BPM du DJ. Bloqué vers 123 = aubio n'entend rien (retour à E1).
-- [ ] **E4. L'OSC part.** « GrandMaOSCSenderEnergy » change en continu ; « GrandMaOSCSenderBPM » suit le BPM.
-- [ ] **E5. Les bandes.** Dans « Aubio Bands », **Grave / Medium / Aigu detected** clignotent sur les coups de grosse caisse, de caisse claire et de charleston.
-- [ ] **E6. Les visuels réagissent.** Les orchestrateurs (2D Modifier, Led 16x40) changent d'effet au rythme ; la vitesse suit le BPM.
+- [x] **E1. Le son arrive.** Lance un vrai morceau. Dans l'arbre, le device **« Aubio Analyzer »** bouge au rythme. S'il reste à 0, le son n'arrive pas : vérifie l'entrée audio de Smode avant la suite. (30/12)
+- [x] **E2. L'énergie suit le morceau.** Les valeurs Energy montent sur les passages forts, descendent sur les calmes. (30/12)
+- [x] **E3. Le BPM est juste.** Compare avec le BPM du DJ. Bloqué vers 123 = aubio n'entend rien (retour à E1). (30/12)
+- [x] **E4. L'OSC part.** « GrandMaOSCSenderEnergy » change en continu ; « GrandMaOSCSenderBPM » suit le BPM. (30/12)
+- [x] **E5. Les bandes.** Dans « Aubio Bands », **Grave / Medium / Aigu detected** clignotent sur les coups de grosse caisse, de caisse claire et de charleston. (30/12)
+- [x] **E6. Les visuels réagissent.** Les orchestrateurs (2D Modifier, Led 16x40) changent d'effet au rythme ; la vitesse suit le BPM. (30/12)
 
 ## F. L'Ordonnanceur en vrai, avec la musique (show)
 
@@ -118,6 +122,8 @@ Le potard Menu est le **CC 11 de la Pocket** (device « Pocket Control ») : 5 z
 
 ## I. LED et autres PC
 
+30/12 : mis de côté pour l'instant (trop lourd à faire maintenant).
+
 - [ ] **I1. Créer le device « LEDs ».** Dans les devices de Smode, crée un device Art-Net nommé exactement **« LEDs »**, vers le node Art-Net des Cubes.
 - [ ] **I2. Les Cubes s'allument.** Dans la Stage, groupe « Cubes » : « Send Through DMX » sur « LEDs », coché. Cube1 (univers 0) et Cube2 (univers 5) s'allument et suivent l'image « Cube ».
 - [ ] **I3. L'erreur disparaît.** « Could not find device LEDs » n'apparaît plus dans le log.
@@ -135,9 +141,9 @@ Le potard Menu est le **CC 11 de la Pocket** (device « Pocket Control ») : 5 z
 
 - [ ] **K1. Manual Mode** : une case à cocher te va ? (Une vraie liste « Parameters | Manual » demande de recompiler un plugin.)
 - [ ] **K2. Activation** : elle peut arriver une image en retard (environ 30 ms) après un changement de Menu. Ça te va ?
-- [ ] **K3. Nom du projet de test laser** (`TESTLASER_R15`, aujourd'hui `Tests/LaserTest.project`) : on le garde ?
-- [ ] **K4. Depth Zones, si le GPU tombe** pendant le show : repasser tout seul sur le CPU (plus lent), ou s'arrêter avec une erreur visible ?
-- [ ] **K5. Depth Zones, source par défaut d'un nouveau masque** : une Depth Estimation neuve (aujourd'hui), ou rien, pour obliger à pointer vers la Depth Estimation partagée ?
+- [x] **K3. Nom du projet de test laser** (`TESTLASER_R15`, aujourd'hui `Tests/LaserTest.project`) : on le garde ? **Réponse : on garde `Tests/LaserTest.project`.** (30/12)
+- [x] **K4. Depth Zones, si le GPU tombe** pendant le show : repasser tout seul sur le CPU (plus lent), ou s'arrêter avec une erreur visible ? **Réponse : repasser tout seul sur le CPU.** C'est déjà le cas : la Depth Estimation bascule de DirectML vers le CPU et affiche un avertissement. (30/12)
+- [x] **K5. Depth Zones, source par défaut d'un nouveau masque** : une Depth Estimation neuve (aujourd'hui), ou rien, pour obliger à pointer vers la Depth Estimation partagée ? **Réponse : rien.** Un nouveau masque arrive sans Depth Source, à pointer vers la Depth Estimation partagée (modification du plugin à faire, Smode fermé). (30/12)
 
 ---
 
