@@ -2812,6 +2812,8 @@ Sortie GrandMaFixtureMapper : dans les devices de Smode, son Â« Fixture Config Â
               label = "Aubio Structure", 
               analyzer = {"@space", -> @47158a7e-4ba4-4898-a917-2a051e3b25e5}, 
               videoSensitivity = "high", 
+              peakFrom = 0.9, 
+              buildFrom = 0.65, 
               buildClimb = 1.
             }, 
             => 'ListObjectStateUi @04f311c9-0774-49da-ae2e-cb924a54de72 
