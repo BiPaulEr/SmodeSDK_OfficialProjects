@@ -1959,6 +1959,38 @@ Sortie GrandMaFixtureMapper : dans les devices de Smode, son Â« Fixture Config Â
                 }
               }
             }, 
+            => @fb1e5824-873b-4857-9609-7d5efcf27f45 
+            {
+              label = "Video change of Aubio Structure -> 4 orchestrators (off: instead of EnergyChgtDetector)", 
+              activation = "inactive", 
+              source = => 'ParameterLinkSource @ec590caa-3549-4a18-9d77-501badb871b7 
+              {
+                target = {"@space", -> @ba0963a7-55a5-48a5-ae9a-b514e1c7ed15, "videoChange"}
+              }, 
+              targets = 
+              {
+                => 'ParameterLinkTarget @6e678d81-cd4f-441b-bd8c-6820d4867a9f 
+                {
+                  label = "-> Led 16x40 2 (LED16x400)", 
+                  target = {"@space", -> @400839a9-25fa-47dd-8771-48a52af4c782, "value"}
+                }, 
+                => 'ParameterLinkTarget @bcf5efdb-a2cd-4838-999c-56d3511da1bb 
+                {
+                  label = "-> Led 16x40 Bands 1 (LED16x400, off)", 
+                  target = {"@space", -> @c42dddc2-2f41-47cd-9cdd-ee9ce8247487, "value"}
+                }, 
+                => 'ParameterLinkTarget @e5f61018-7df2-4edd-9797-f9ff65e05a9a 
+                {
+                  label = "-> 2D Modifier 3 (MainSurfaceOutput)", 
+                  target = {"@space", -> @fa85459d-1966-43bb-8fcd-69020cd3aee8, "value"}
+                }, 
+                => 'ParameterLinkTarget @82621ed4-7cba-4213-b4e7-f4dd2934e6a8 
+                {
+                  label = "-> 2D Modifier Bands 4 (MainSurfaceOutput, off)", 
+                  target = {"@space", -> @11180cd9-42fe-4ca9-b44f-efe11b604336, "value"}
+                }
+              }
+            }, 
             => @cb517e6a-12a3-454b-9aeb-22a514185d06 
             {
               label = "Energy -> 4 orchestrators", 
@@ -2838,6 +2870,11 @@ Sortie GrandMaFixtureMapper : dans les devices de Smode, son Â« Fixture Config Â
               label = "Aubio Color", 
               analyzer = {"@space", -> @47158a7e-4ba4-4898-a917-2a051e3b25e5}
             }, 
+            => 'AubioStructure @ba0963a7-55a5-48a5-ae9a-b514e1c7ed15 
+            {
+              label = "Aubio Structure", 
+              analyzer = {"@space", -> @47158a7e-4ba4-4898-a917-2a051e3b25e5}
+            }, 
             => 'ListObjectStateUi @04f311c9-0774-49da-ae2e-cb924a54de72 
             {
               label = "Report Audio", 
@@ -2945,11 +2982,175 @@ Sortie GrandMaFixtureMapper : dans les devices de Smode, son Â« Fixture Config Â
               type = "oscInteger", 
               send = {condition = "onChange"}
             }, 
+            => 'OscPacketSender @777cf563-16de-49c8-90bf-c5a22b8585ab 
+            {
+              label = "GrandMaOSCSenderSection", 
+              device = {factory = "Remote Osc Control", deviceName = "OscGrandMaLocal"}, 
+              address = "/audio/section", 
+              type = "oscInteger", 
+              send = {condition = "onChange"}
+            }, 
+            => 'OscPacketSender @c72425a1-fcf5-4412-aed6-14fbe5c1199c 
+            {
+              label = "GrandMaOSCSenderState", 
+              device = {factory = "Remote Osc Control", deviceName = "OscGrandMaLocal"}, 
+              address = "/audio/state", 
+              type = "oscInteger"
+            }, 
+            => 'OscPacketSender @e0812b6f-4d8b-4283-a256-fe03652c0d86 
+            {
+              label = "GrandMaOSCSenderTrackEnergy", 
+              device = {factory = "Remote Osc Control", deviceName = "OscGrandMaLocal"}, 
+              address = "/audio/track_energy", 
+              type = "oscReal", 
+              send = {condition = "onChange"}
+            }, 
+            => 'ListObjectStateUi @0ffbd7c3-bc34-416b-81d9-f04001e099b2 
+            {
+              label = "Report Structure", 
+              entries = 
+              {
+                => @10033279-be7e-41af-b89b-4b015e769575 
+                {
+                  target = {"@space", -> @ba0963a7-55a5-48a5-ae9a-b514e1c7ed15, "stateName"}, 
+                  key = "Track State"
+                }, 
+                => @95f011af-c1b4-4e2c-99fd-ce4438fa49ef 
+                {
+                  target = {"@space", -> @ba0963a7-55a5-48a5-ae9a-b514e1c7ed15, "energy"}, 
+                  key = "Track Energy"
+                }, 
+                => @fff8d187-4c8f-4964-977e-9213a63b8506 
+                {
+                  target = {"@space", -> @ba0963a7-55a5-48a5-ae9a-b514e1c7ed15, "newPartCount"}, 
+                  key = "Section Change Count"
+                }, 
+                => @f1fc42f7-145e-49e5-bdcf-f10a2c25019c 
+                {
+                  target = {"@space", -> @ba0963a7-55a5-48a5-ae9a-b514e1c7ed15, "newPartName"}, 
+                  key = "Section Change Kind"
+                }, 
+                => @f6316ef6-125f-4fef-a999-06319468ac06 
+                {
+                  target = {"@space", -> @ba0963a7-55a5-48a5-ae9a-b514e1c7ed15, "forceChange"}, 
+                  key = "Force Change"
+                }, 
+                => @4a057018-e3fa-4ff6-86fe-a979dff9683c 
+                {
+                  target = {"@space", -> @ba0963a7-55a5-48a5-ae9a-b514e1c7ed15, "rhythmChange"}, 
+                  key = "Rhythm Change"
+                }, 
+                => @0775502a-c88e-4c1e-83dd-35cb78f10de6 
+                {
+                  target = {"@space", -> @ba0963a7-55a5-48a5-ae9a-b514e1c7ed15, "notesChange"}, 
+                  key = "Notes Change"
+                }, 
+                => @0db11f9d-dc2e-466c-8d94-3f4f20ab482f 
+                {
+                  target = {"@space", -> @ba0963a7-55a5-48a5-ae9a-b514e1c7ed15, "videoChangeCount"}, 
+                  key = "Video Change Count"
+                }, 
+                => @1cc66f58-a103-4bae-9031-8cd49b0f76ac 
+                {
+                  target = {"@space", -> @ba0963a7-55a5-48a5-ae9a-b514e1c7ed15, "videoChangeReason"}, 
+                  key = "Video Change Reason"
+                }
+              }, 
+              autoUpdate = true
+            }, 
+            => 'OscPacketSender @cf48bb53-a4f6-4bd9-946c-c1a780c0b6d1 
+            {
+              label = "Report Structure OSC Sender", 
+              device = {factory = "Remote Osc Control", deviceName = "Osc sender"}, 
+              address = "/Smode/ReportEnergy", 
+              type = "oscString", 
+              send = {condition = "onChange"}
+            }, 
             => 'LinkBank @fe408e77-a45a-4645-83ee-102cbdb9228a 
             {
               label = "Audio Reports and Colors Links", 
               links = 
               {
+                => @3510a632-0ebd-4d83-9f94-86988c1905f4 
+                {
+                  label = "New part -> /audio/section", 
+                  source = => 'ParameterLinkSource @d603bcbd-7abe-492c-9cee-1c3287b6c870 
+                  {
+                    target = {"@space", -> @ba0963a7-55a5-48a5-ae9a-b514e1c7ed15, "newPartKind"}
+                  }, 
+                  targets = 
+                  {
+                    => 'ParameterLinkTarget @01fb5ff3-774d-4d31-89f5-1816c0caba20 
+                    {
+                      label = "-> /audio/section", 
+                      target = {"@space", -> @777cf563-16de-49c8-90bf-c5a22b8585ab, "integerValue"}
+                    }
+                  }
+                }, 
+                => @a0aeb014-a76e-45f1-8d89-3f6cfcc4376d 
+                {
+                  label = "State -> /audio/state", 
+                  source = => 'ParameterLinkSource @802fede8-6c94-43b3-8b02-26cfc0c2d588 
+                  {
+                    target = {"@space", -> @ba0963a7-55a5-48a5-ae9a-b514e1c7ed15, "state"}
+                  }, 
+                  targets = 
+                  {
+                    => 'ParameterLinkTarget @147a541c-8ed3-40e1-b0ad-f93f4a7c1047 
+                    {
+                      label = "-> /audio/state", 
+                      target = {"@space", -> @c72425a1-fcf5-4412-aed6-14fbe5c1199c, "integerValue"}
+                    }
+                  }
+                }, 
+                => @6aadf989-58a1-45e3-bc64-75497241a00a 
+                {
+                  label = "Send state -> /audio/state", 
+                  source = => 'ParameterLinkSource @cdbe3246-64c4-4fd1-8f51-6b940520c9e9 
+                  {
+                    target = {"@space", -> @ba0963a7-55a5-48a5-ae9a-b514e1c7ed15, "sendState"}
+                  }, 
+                  targets = 
+                  {
+                    => 'ParameterLinkTarget @5f55f45d-e42e-4308-bc73-3349c46606ae 
+                    {
+                      label = "-> /audio/state", 
+                      target = {"@space", -> @c72425a1-fcf5-4412-aed6-14fbe5c1199c, "send", "trig"}
+                    }
+                  }
+                }, 
+                => @f83e9aff-41a4-46ac-8c81-e1a41e194980 
+                {
+                  label = "Track energy -> /audio/track_energy", 
+                  source = => 'ParameterLinkSource @c4376af9-0176-4e47-b967-fd22723bcbe5 
+                  {
+                    target = {"@space", -> @ba0963a7-55a5-48a5-ae9a-b514e1c7ed15, "energy"}
+                  }, 
+                  targets = 
+                  {
+                    => 'ParameterLinkTarget @96299dec-e1ae-4ce2-aaf7-083052370092 
+                    {
+                      label = "-> /audio/track_energy", 
+                      target = {"@space", -> @e0812b6f-4d8b-4283-a256-fe03652c0d86, "realValue"}
+                    }
+                  }
+                }, 
+                => @d4332425-41dd-41c4-9cd7-d3387c2db24f 
+                {
+                  label = "Report Structure -> /Smode/ReportEnergy", 
+                  source = => 'ParameterLinkSource @175e307e-8913-4ce0-8768-f1bb950b50d4 
+                  {
+                    target = {"@space", -> @0ffbd7c3-bc34-416b-81d9-f04001e099b2, "state"}
+                  }, 
+                  targets = 
+                  {
+                    => 'ParameterLinkTarget @e6d2146b-1290-4e39-914c-a1907ce68337 
+                    {
+                      label = "-> /Smode/ReportEnergy", 
+                      target = {"@space", -> @cf48bb53-a4f6-4bd9-946c-c1a780c0b6d1, "stringValue"}
+                    }
+                  }
+                }, 
                 => @8a05ab63-f3b6-4ebc-8858-a32cc4b4650f 
                 {
                   label = "Report Audio -> /Smode/ReportAudio", 

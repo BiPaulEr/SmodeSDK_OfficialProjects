@@ -70,6 +70,11 @@
             exposureRange = 0.5, 
             contrastRange = 0.
           }, 
+          => 'AubioStructure @29dd937d-0066-476f-b7d8-f21cdcb6bd65 
+          {
+            label = "Aubio Structure", 
+            analyzer = {"@space", -> @cb536761-5711-432b-8fa6-c4dafe78c965}
+          }, 
           => 'ListObjectStateUi @ae0b1621-32f0-48c3-8250-02cf674c93e4 
           {
             label = "Report Audio", 
@@ -162,6 +167,86 @@
             label = "Audio Reports and Colors Links", 
             links = 
             {
+              => @eb587c07-1290-4eb0-949d-411ac711e279 
+              {
+                label = "New part -> /audio/section", 
+                source = => 'ParameterLinkSource @474241c3-7684-478a-bfc0-458fe9bb0642 
+                {
+                  target = {"@space", -> @29dd937d-0066-476f-b7d8-f21cdcb6bd65, "newPartKind"}
+                }, 
+                targets = 
+                {
+                  => 'ParameterLinkTarget @0c31bd54-a9fb-465e-bf48-9d5c0aa6a9e4 
+                  {
+                    label = "-> /audio/section", 
+                    target = {"@space", -> @23c0dcb5-20ef-4f3a-b2f8-c582a9695ba1, "integerValue"}
+                  }
+                }
+              }, 
+              => @b3218be6-c19f-49c9-9f06-ef8cd47d21e4 
+              {
+                label = "State -> /audio/state", 
+                source = => 'ParameterLinkSource @6add137c-0db6-467e-9dd9-1ca442dceb79 
+                {
+                  target = {"@space", -> @29dd937d-0066-476f-b7d8-f21cdcb6bd65, "state"}
+                }, 
+                targets = 
+                {
+                  => 'ParameterLinkTarget @8ab8d288-0434-4d5d-8147-20284a7c5146 
+                  {
+                    label = "-> /audio/state", 
+                    target = {"@space", -> @1683a56c-865e-4b4c-8d44-0179319a1414, "integerValue"}
+                  }
+                }
+              }, 
+              => @4b38bee7-073b-4fe0-8385-c70828f2ea8a 
+              {
+                label = "Send state -> /audio/state", 
+                source = => 'ParameterLinkSource @ee71e1d1-077a-41b2-8e08-548a73b1ef23 
+                {
+                  target = {"@space", -> @29dd937d-0066-476f-b7d8-f21cdcb6bd65, "sendState"}
+                }, 
+                targets = 
+                {
+                  => 'ParameterLinkTarget @deed30a1-63c1-450d-ba26-0f486908d5ef 
+                  {
+                    label = "-> /audio/state", 
+                    target = {"@space", -> @1683a56c-865e-4b4c-8d44-0179319a1414, "send", "trig"}
+                  }
+                }
+              }, 
+              => @7e6a3286-ca5d-47e8-ad33-35333ab892b8 
+              {
+                label = "Track energy -> /audio/track_energy", 
+                source = => 'ParameterLinkSource @eee55de4-96c3-494f-bf02-48a35da4b852 
+                {
+                  target = {"@space", -> @29dd937d-0066-476f-b7d8-f21cdcb6bd65, "energy"}
+                }, 
+                targets = 
+                {
+                  => 'ParameterLinkTarget @af9460bb-bdea-4665-8478-d89f93ff71a6 
+                  {
+                    label = "-> /audio/track_energy", 
+                    target = {"@space", -> @462134c8-d08d-4aa4-b48f-eb8daade0252, "realValue"}
+                  }
+                }
+              }, 
+              => @0dc3b845-1c62-4da0-acb5-2d8d12645569 
+              {
+                label = "Report Structure -> /Smode/ReportEnergy", 
+                source = => 'ParameterLinkSource @979caa80-f443-432a-be69-283d770647ea 
+                {
+                  target = {"@space", -> @6bce9757-f791-4fdd-9bcd-4eb9af8f8fcf, "state"}
+                }, 
+                targets = 
+                {
+                  => 'ParameterLinkTarget @402f2eb2-ad8b-4b14-961b-835f6ba292a3 
+                  {
+                    label = "-> /Smode/ReportEnergy", 
+                    target = {"@space", -> @e8ed79a6-95e4-428e-8093-45a9b27cc603, "stringValue"}
+                  }
+                }
+              }, 
               => @25e02306-13f5-46da-9485-aabf998d7975 
               {
                 label = "Report Audio -> /Smode/ReportAudio", 
@@ -193,6 +278,90 @@
             device = {factory = "Remote Osc Control", deviceName = "OscGrandMa"}, 
             address = "/audio/bpm", 
             type = "oscInteger", 
+            send = {condition = "onChange"}
+          }, 
+          => 'OscPacketSender @23c0dcb5-20ef-4f3a-b2f8-c582a9695ba1 
+          {
+            label = "GrandMaOSCSenderSection", 
+            device = {factory = "Remote Osc Control", deviceName = "OscGrandMaLocal"}, 
+            address = "/audio/section", 
+            type = "oscInteger", 
+            send = {condition = "onChange"}
+          }, 
+          => 'OscPacketSender @1683a56c-865e-4b4c-8d44-0179319a1414 
+          {
+            label = "GrandMaOSCSenderState", 
+            device = {factory = "Remote Osc Control", deviceName = "OscGrandMaLocal"}, 
+            address = "/audio/state", 
+            type = "oscInteger"
+          }, 
+          => 'OscPacketSender @462134c8-d08d-4aa4-b48f-eb8daade0252 
+          {
+            label = "GrandMaOSCSenderTrackEnergy", 
+            device = {factory = "Remote Osc Control", deviceName = "OscGrandMaLocal"}, 
+            address = "/audio/track_energy", 
+            type = "oscReal", 
+            send = {condition = "onChange"}
+          }, 
+          => 'ListObjectStateUi @6bce9757-f791-4fdd-9bcd-4eb9af8f8fcf 
+          {
+            label = "Report Structure", 
+            entries = 
+            {
+              => @6fb89cf1-53de-48a9-82ba-7b850bcb96c6 
+              {
+                target = {"@space", -> @29dd937d-0066-476f-b7d8-f21cdcb6bd65, "stateName"}, 
+                key = "Track State"
+              }, 
+              => @27ff3b4b-05f3-449d-aa1f-a5275f3281e5 
+              {
+                target = {"@space", -> @29dd937d-0066-476f-b7d8-f21cdcb6bd65, "energy"}, 
+                key = "Track Energy"
+              }, 
+              => @394d070f-f5d5-4eaa-87ee-fb823259cf68 
+              {
+                target = {"@space", -> @29dd937d-0066-476f-b7d8-f21cdcb6bd65, "newPartCount"}, 
+                key = "Section Change Count"
+              }, 
+              => @116de6de-6bc9-4632-8bd3-2b8a94504efe 
+              {
+                target = {"@space", -> @29dd937d-0066-476f-b7d8-f21cdcb6bd65, "newPartName"}, 
+                key = "Section Change Kind"
+              }, 
+              => @bba41e9f-00cc-47ef-962b-300b9f303d35 
+              {
+                target = {"@space", -> @29dd937d-0066-476f-b7d8-f21cdcb6bd65, "forceChange"}, 
+                key = "Force Change"
+              }, 
+              => @b51d16d1-843c-433d-95af-74ae7f9691d9 
+              {
+                target = {"@space", -> @29dd937d-0066-476f-b7d8-f21cdcb6bd65, "rhythmChange"}, 
+                key = "Rhythm Change"
+              }, 
+              => @4ef6a201-eddd-4320-9d81-f3ffb67b3ec4 
+              {
+                target = {"@space", -> @29dd937d-0066-476f-b7d8-f21cdcb6bd65, "notesChange"}, 
+                key = "Notes Change"
+              }, 
+              => @077a22a6-6e72-4023-ac1d-81f7fd5b89c2 
+              {
+                target = {"@space", -> @29dd937d-0066-476f-b7d8-f21cdcb6bd65, "videoChangeCount"}, 
+                key = "Video Change Count"
+              }, 
+              => @4d8af524-dedf-4cf0-9967-22795332a424 
+              {
+                target = {"@space", -> @29dd937d-0066-476f-b7d8-f21cdcb6bd65, "videoChangeReason"}, 
+                key = "Video Change Reason"
+              }
+            }, 
+            autoUpdate = true
+          }, 
+          => 'OscPacketSender @e8ed79a6-95e4-428e-8093-45a9b27cc603 
+          {
+            label = "Report Structure OSC Sender", 
+            device = {factory = "Remote Osc Control", deviceName = "Osc sender"}, 
+            address = "/Smode/ReportEnergy", 
+            type = "oscString", 
             send = {condition = "onChange"}
           }
         }, 

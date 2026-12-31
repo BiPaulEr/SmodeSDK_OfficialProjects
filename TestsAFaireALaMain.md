@@ -1,4 +1,4 @@
-# Tests à faire à la main — liste complète au 28/12/2026
+# Tests à faire à la main — liste complète au 31/12/2026
 
 Tout ce qui reste à tester ou à faire de ta main, regroupé par endroit. Coche chaque ligne et note la date. Si quelque chose ne va pas, note ce que tu vois et l'heure : les logs de Smode sont dans `%APPDATA%\Smode SDK\logs`.
 
@@ -92,11 +92,15 @@ L'entrée audio de Smode est « System Virtual Line (MSI Sound Tune) » sur ce P
 
 ## F. L'Ordonnanceur en vrai, avec la musique (show)
 
-30/12 : F3, F4 et F5 attendent la refonte de l'analyse musicale (énergie « niveau du morceau », Section Change, état du morceau), en cours. F1 et F2 restent valables : les adresses OSC actuelles ne changent pas.
+31/12 : la nouvelle analyse est dans Smode. L'Ordonnanceur ne calcule plus l'état, il suit celui d'« Aubio Structure ». Pour ces tests : `2027/ProjetModele.project`, le plugin AubioAnalyzer reconstruit sur ce PC, et la nouvelle version de l'Ordonnanceur. Chez toi, tout tient sur un seul PC : le projet envoie vers 127.0.0.1:9000. La première minute de musique après le lancement de Smode, le programme apprend le niveau de l'entrée : juge les états après.
 
 - [ ] **F1. Réception.** Sur 192.168.1.199, dans l'Ordonnanceur, passe la source sur **« Source: Input »** : le bouton affiche **« (receiving) »**, en vert. En rouge « (no OSC in) » : vérifie le réseau 192.168.1.x et que le pare-feu de .199 laisse entrer l'UDP 9000.
 - [ ] **F2. Courbe et BPM.** La courbe d'énergie suit la musique, le BPM affiché est celui du morceau.
-- [ ] **F3. Les états suivent la musique.** INTRO ou AMBIANCE au calme, BUILD dans les montées, PEAK au drop, BREAK dans les coupures. Les cues de la console changent avec.
+- [ ] **F3. Les états suivent la musique.** Dans le groupe Audio, clique sur « Aubio Structure » : **State name** dit intro au début du morceau, ambiance au calme, build quand ça grimpe, peak quand le kick et la basse sont à fond. L'Ordonnanceur affiche le même état, 2 mesures au minimum. Il manquera des montées : note lesquelles.
+- [ ] **F3b. Le pic trop long.** Sur un pic de plus de 16 mesures (32 s à 120 BPM), les lumières passent en BREAK, puis reprennent. C'est l'Ordonnanceur qui le décide : Smode affiche toujours peak.
+- [ ] **F3c. La vidéo sur les nouveaux changements.** Dans AudioLinks, éteins « EnergyChgtDetector -> 4 orchestrators » et allume « Video change of Aubio Structure -> 4 orchestrators ». Compare. **Video sensitivity** : Low ou Normal. Attention : le lien éteint envoie aussi `/audio/section_change`, que l'Ordonnanceur ne fait plus que noter.
+- [ ] **F3d. Entre deux morceaux.** Laisse 10 s de silence, puis lance un morceau très différent : silence, puis intro, et les pics du nouveau morceau sont vus même s'il a moins de basse.
+- [ ] **F3e. Les 3 courbes dans OscSoftware.** Onglet Energy, ligne « Video changes » : **Force**, **Rhythm** et **Notes** montent quand la musique change. Au-dessus de 100 %, un changement vidéo part, avec une épingle de la couleur de la cause. La ligne n'apparaît que si le projet les envoie (ProjetModele).
 - [ ] **F4. Le fader DIMMER est plus calme que les visuels.** Sinon, deux réglages : dans Smode, le paramètre exposé **« Energy Ordonnanceur Mode »** (0 à 0,25 = lissé, 0,25 à 0,5 = vu-mètre) ; dans l'Ordonnanceur, **« ENERGY SMOOTHING τ (S) »** (plus grand = plus lent).
 - [ ] **F5. (Plus tard)** Sur un morceau de référence que tu connais, note quand arrive chaque état et compare avec sa structure.
 

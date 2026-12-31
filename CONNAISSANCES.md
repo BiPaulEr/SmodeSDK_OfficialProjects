@@ -1,4 +1,4 @@
-# Connaissances du système — état au 30/12/2026
+# Connaissances du système — état au 31/12/2026
 
 Ce que le code ne dit pas : les raisons, les pièges, les décisions, et comment tester. Pour toi, et pour qui travaillera sur le système après toi, une personne ou une IA.
 
@@ -44,7 +44,7 @@ La carte complète (machines, ports, flux OSC, MIDI, DMX, audit) est dans [Carte
 
 - **Le projet de travail est `2027/ProjetModele.project`.** Subkultur, Festival et MainReferenceProject sont d'anciennes versions, abandonnées : n'y passe plus de temps. Ils pointent quand même vers les briques de `2027/`, donc ils s'ouvrent encore. Le modèle est décrit dans [2027/README.md](2027/README.md) et [ProjetModele_Conception.md](ProjetModele_Conception.md).
 - **Les deux PC.** Le PC Smode « MSI » est en 192.168.1.200. Le PC du show, en 192.168.1.199, fait tourner l'Ordonnanceur et grandMA3. Les rôles peuvent changer de PC : seules les adresses changent alors. À la maison, le MSI est en Wi-Fi 192.168.1.96, pas en .200 (voir 1.9).
-- **Le sens des flux.** Smode ne reçoit aucun OSC, il ne fait qu'envoyer : des rapports JSON à OscSoftware (127.0.0.1:13000), trois valeurs `/audio/*` à l'Ordonnanceur (192.168.1.199:9000), les couleurs en Art-Net à grandMA3 (192.168.1.199:6454), et les points au DAC laser Ether Dream. L'Ordonnanceur envoie des commandes `/cmd` à grandMA3 (port 8000).
+- **Le sens des flux.** Smode ne reçoit aucun OSC, il ne fait qu'envoyer : des rapports JSON à OscSoftware (127.0.0.1:13000), six valeurs `/audio/*` à l'Ordonnanceur (192.168.1.199:9000), les couleurs en Art-Net à grandMA3 (192.168.1.199:6454), et les points au DAC laser Ether Dream. L'Ordonnanceur envoie des commandes `/cmd` à grandMA3 (port 8000).
 - **Les devices vivent dans la config Engine du PC** (`%APPDATA%\Smode SDK\configurations\Engine_15_1618.configuration`), pas dans les projets : MIDI, OSC, Art-Net, DAC, caméra, sorties. Un même projet se comporte donc différemment sur un autre PC.
 - **La configuration matérielle change à chaque spectacle.** Nodes Art-Net, Cubes, barres LED : ils ne sont pas toujours là, donc un device absent n'est pas une panne (voir 1.11).
 - **Les tests à la main, par lieu**, sont dans [TestsAFaireALaMain.md](TestsAFaireALaMain.md).
@@ -108,7 +108,7 @@ Détails et preuves : [MainReferenceProject_README.md](MainReferenceProject_READ
   - En 2026, Subkultur envoyait des rapports fantômes : un BPM qui alternait Aubio / Manual, 97 % de ReportSpeed venant de la copie maître.
 - **`AubioReactifSystem.compo` a un interrupteur « Actif », éteint dans le fichier.** Un projet qui l'utilise doit l'allumer, sinon son audio reste éteint.
 - **Un Parameter String relié au `label` d'un rapport ne s'applique pas dans la copie maître.** Celui qui part d'un entier passé par ToString s'applique. Écris donc aussi le nom par défaut dans le label lui-même (« 2D Modifier 99 »).
-- **Un pointeur ne peut pas viser un objet qui vit dans une autre instance de référence.** L'UUID est perdu sans message, et un pointeur exposé plus un lien échoue aussi. Seul un objet à la racine du projet se passe à une brique. C'est pourquoi « Aubio Analyzer », « Aubio Bands » et « Aubio Color » sont dans le groupe Audio du projet, pas dans la compo audio.
+- **Un pointeur ne peut pas viser un objet qui vit dans une autre instance de référence.** L'UUID est perdu sans message, et un pointeur exposé plus un lien échoue aussi. Seul un objet à la racine du projet se passe à une brique. C'est pourquoi « Aubio Analyzer », « Aubio Bands », « Aubio Color » et « Aubio Structure » sont dans le groupe Audio du projet, pas dans la compo audio.
 - **Règle de passage, décidée le 22/12 :**
   - une valeur calculée remonte par un paramètre exposé, relié par le parent (« link from ») ;
   - un pointeur exposé sert seulement pour un objet : Laser Output, Line Field, AubioBands ;
@@ -124,7 +124,7 @@ Détails et preuves : [MainReferenceProject_README.md](MainReferenceProject_READ
 - **Le device MIDI s'appelle « Pocket Control » en R15** (avec un espace), et non plus « PocketControl » comme en 2025. Avec l'ancien nom, Smode ne trouve pas le device.
 - **Projet modèle : un nouveau spectacle = copier, élaguer, régler.** Les réglages d'un spectacle vivent dans sa copie, jamais dans les briques. Quand tu supprimes un orchestrateur, retire aussi ses 3 cibles dans « AudioLinks » et sa cible du Menu : un oubli se voit, avec des lignes « Disconnected ». Marche à suivre : [2027/README.md](2027/README.md), §5.
 - **Les émetteurs `/audio/*` sont dans le projet, jamais dans une brique.** Sinon la copie maître doublerait les messages.
-- **`2027/Audio/AudioSystem.project` est une copie du groupe « Audio » de ProjetModele, avec de nouveaux UUID,** à coller dans un nouveau projet. Il contient Aubio Analyzer, Bands, Color, Report Audio, les émetteurs grandMA, la référence AubioReactifSystem et un dégradé avec l'Aubio Color Modifier. Il est à refaire chaque fois que ce groupe change dans ProjetModele.
+- **`2027/Audio/AudioSystem.project` est une copie du groupe « Audio » de ProjetModele, avec de nouveaux UUID,** à coller dans un nouveau projet. Il contient Aubio Analyzer, Bands, Color, Structure, Report Audio, Report Structure, les émetteurs grandMA, la référence AubioReactifSystem et un dégradé avec l'Aubio Color Modifier. Il est à refaire chaque fois que ce groupe change dans ProjetModele.
 
 ## 1.4 Les plugins
 
@@ -188,6 +188,7 @@ Seulement ce qui ne se voit pas dans le code. Règles du dépôt : [C:\ProgramDa
   - AubioEnergy ignore tout ce qui est sous -50 dB.
   - **aubio annonce quand même un tempo stable vers 121-124 BPM sur du silence.** Un BPM qui bouge ne prouve donc pas que le son arrive.
   - Tout test d'énergie ou d'audio demande de la vraie musique sur cette entrée. Changer le routage est un réglage de la machine : demande avant.
+  - **Ce que joue la sortie Windows par défaut, « Speaker (MSI Sound Tune) », arrive sur cette entrée,** copié tel quel, 11,8 dB plus bas (mesuré le 31/12). Le même son part aussi dans le casque (« Realtek HD Audio 2nd output ») : il n'y a pas de chemin silencieux sur ce PC.
 - **Ne baisse pas le seuil bas (-50 dB) d'AubioEnergy dans la compo.** À -120 dB, l'énergie balaie 0 à 0,99 sur du simple bruit, et l'Ordonnanceur ne verrait plus jamais le silence.
 - **AubioEnergy publie sa valeur dès son activation** (31f78c4). Avant, une énergie enregistrée dans le fichier restait figée, parce qu'un lien ne part que sur un changement.
 - **AubioEnergy est la seule énergie globale.** AubioBands n'en calcule pas.
@@ -196,7 +197,15 @@ Seulement ce qui ne se voit pas dans le code. Règles du dépôt : [C:\ProgramDa
   - Level max est à 0 dB parce que l'ancien -17,5 dB collait l'énergie à 1 sur 83 % du temps des 16 morceaux du banc.
   - La bande de l'énergie de la compo audio est 30-5000 Hz : tu voulais garder l'ancienne bande, et le spectre de l'analyseur commence à 30 Hz.
   - AubioEnergy lit tous les blocs d'analyse depuis l'image précédente, pas seulement le dernier : un pic bref entre deux images n'est jamais perdu.
-- **Trois énergies coexistent :** celle des visuels, celle de l'Ordonnanceur (« Energy Ordonnanceur », plus lente, envoyée sur `/audio/energy`), et celles des 3 bandes. Le fader DIMMER de grandMA doit être plus calme que les visuels.
+- **Aubio Structure dit ce que fait la musique** (31/12) : silence, intro, ambiance, montée, pic. Il donne aussi le début d'une nouvelle partie et les changements pour la vidéo. Le détail des réglages est dans le README d'AubioAnalyzer.
+  - Tes définitions : intro = début du morceau, très calme ; ambiance = musique calme ; montée = ça grimpe vraiment ; pic = kick **et** basse à fond (un kick seul n'est pas un pic).
+  - **Il ne dit jamais « break ».** Pour toi, le break est la pause après un pic trop long : c'est une règle de lumière, elle est dans l'Ordonnanceur (1.7).
+  - Tout est mesuré par rapport aux passages forts du morceau lui-même. **Le gain d'entrée est appris pendant la première minute de musique après le lancement de Smode :** avant, une entrée basse est lue plus calme qu'elle n'est. Après, 98 % des états sont les mêmes à 0 et à -12 dB.
+  - Un arrêt de moins de 7 s environ fait partie du morceau. Après un arrêt plus long, le nouveau morceau est d'abord comparé au précédent (8 dB plus bas), pour qu'un début calme mais rythmé ne soit pas un pic. C'est oublié en moins d'une minute.
+  - **Un lien Smode ne part que sur un changement de valeur.** Pour répéter l'état toutes les secondes, « Send state » déclenche l'envoi (`send.trig`) du sender `/audio/state`.
+  - Réglé sur 84 vrais morceaux (électro, techno, rock), vérifié sur 46 autres. Point faible : les montées, une sur trois environ est vue.
+  - La vidéo peut suivre ses changements : le lien « Video change of Aubio Structure » d'AudioLinks est prêt mais **éteint**. L'ancien détecteur (EnergyChgtDetector) reste branché. N'allume pas les deux à la fois.
+- **Quatre énergies coexistent :** celle des visuels, celle de l'Ordonnanceur (« Energy Ordonnanceur », plus lente, envoyée sur `/audio/energy`), celle d'Aubio Structure (elle suit l'état, envoyée sur `/audio/track_energy`), et celles des 3 bandes. Le fader DIMMER de grandMA doit être plus calme que les visuels.
 - **AubioBands a une horloge commune par analyseur.** Elle tourne sur un second chemin d'analyse, toujours en 2048/512, quels que soient les réglages du device (les projets sont en 1024/256).
   - L'horloge ignore 30 s les erreurs typiques d'aubio (×½, ×2, ×⅔…), suit un vrai changement de tempo après 4 s, et met le temps du côté où la basse est la plus forte.
   - Mesuré sur 16 morceaux techno et house : tempo à moins de 1 % sur 15 morceaux sur 16, 62 % des temps sur un vrai kick (aubio seul : 55 %).
@@ -276,9 +285,12 @@ Fiche : [LaserBrique_Conception.md](LaserBrique_Conception.md). Projets de test 
 
 **L'Ordonnanceur** (`C:\Users\PaulE\Documents\CompanyLTD\OrdonnanceurBridge`)
 - **Il n'utilise les `/audio/*` que si sa source est sur « Input » et qu'un message est arrivé dans la dernière seconde.** Sinon il joue un scénario JSON ou ses curseurs.
-- **États :** SILENCE sous 5 %, INTRO de 5 à 10 %, AMBIANCE de 10 à 45 %, BUILD à partir de 45 %.
-  - Sans `section_change`, l'énergie doit tenir 2 s dans la bande suivante, et l'état bouge d'une bande à la fois. Avant, BUILD pouvait rester bloqué.
-  - PEAK demande un `section_change`, une énergie au-dessus de 0,75 et la fin du délai depuis le dernier PEAK. Il dure 8 mesures au plus.
+- **Il ne décide plus l'état : il suit celui de Smode** (`/audio/state`, 31/12). Les anciens seuils d'énergie n'existent plus. Smode dit ce que fait la musique, l'Ordonnanceur dit combien de temps les lumières y restent :
+  - **2 mesures au minimum pour chaque état, break compris.** Tu l'as dit : pas négociable, il faut éviter de changer trop souvent. Seul le silence est immédiat. À 120 BPM, 2 mesures = 4 s.
+  - **Pic : 16 mesures au plus, puis BREAK.** C'est le seul chemin vers BREAK.
+  - **Break : 16 mesures au plus.** Il finit plus tôt si une nouvelle partie commence ou si la musique a quitté le pic. Ensuite, les lumières reprennent l'état de la musique, pic compris.
+  - Ces durées se règlent dans l'onglet Config, carte « States ».
+  - Smode s'arrête : le dernier état reste, et la carte State l'écrit après 3 s. Rien ne passe au noir tout seul.
   - Les durées sont figées à l'entrée de l'état, pas recalculées sur un BPM qui tremble.
 - **Lissage de l'énergie (τ 1,75 s)**, appliqué seulement au fader. Sans lui, dimmer et phasers tremblaient à chaque image.
 - **Filtre d'envoi du fader :** 25 commandes par seconde remplissaient l'historique de la console. Une valeur ne part maintenant que pour un mouvement d'au moins 2 points, 5 fois par seconde au plus, et jamais deux fois la même.
@@ -299,6 +311,9 @@ Fiche : [LaserBrique_Conception.md](LaserBrique_Conception.md). Projets de test 
 Dépôt : `C:\Users\PaulE\Documents\CompanyLTD\OscSoftware`. Il reçoit les rapports `/Smode/Report*` sur 127.0.0.1:13000.
 
 - **Le format :** OscSoftware attend une **chaîne JSON** et ignore les nombres. L'Ordonnanceur, lui, attend des nombres OSC.
+- **`/Smode/ReportEnergy` arrive en deux rapports** depuis le 31/12 : « Report Energy » (la brique audio) et « Report Structure » (le groupe Audio du projet), avec les clés `Track State`, `Track Energy`, `Section Change Count` et `Section Change Kind` (`confirmed` ou `fast`). La carte Energies les réunit.
+- **Les 3 courbes « Video changes »** (31/12) montrent ce qui change dans la musique : `Force Change`, `Rhythm Change`, `Notes Change`. 1 (la ligne à 100 %) est le seuil d'un changement vidéo. `Video Change Count` compte les changements et `Video Change Reason` dit la cause (`force`, `rhythm`, `notes`, ou `energy` pour un saut d'énergie) : c'est la couleur de l'épingle.
+- **Le gel à l'ouverture d'un projet (corrigé le 31/12).** Smode envoie une vitesse de 1e-16, puis 1. Qt calculait les graduations de la nouvelle échelle avec l'intervalle de l'ancienne : des milliards. Règle : sur un axe à graduations dynamiques, change l'intervalle avant d'agrandir l'échelle (`setYRange`).
 - **Les onglets se créent au premier rapport reçu.** Un rapport avec `Numero == 99` ne crée pas d'onglet. `/Smode/ReportGeneral` porte `Menu`, qui fait passer devant l'onglet de ce Numero. Toute clé inconnue s'affiche toute seule dans la zone spécifique de l'onglet.
 - **Le gel du 29/12 et sa correction.** Smode envoie Report Audio, Energy et Speed à environ 36 Hz chacun, soit environ 110 messages/s en tout. Le ruban de température et la trace de tonalité gardaient un échantillon par message et redessinaient tout à chaque message : la fenêtre gelait au bout d'environ 30 s sur l'onglet Energy. Correctifs :
   - un échantillon toutes les 0,25 s ;
@@ -320,6 +335,16 @@ Dépôt : `C:\Users\PaulE\Documents\CompanyLTD\OscSoftware`. Il reçoit les rapp
 
 ## 1.9 Le réseau (OSC / UDP)
 
+- **Ce que Smode envoie à l'Ordonnanceur** (adresses `/audio/...`, port 9000) :
+
+  | Adresse | Valeur | Ce que l'Ordonnanceur en fait |
+  |---|---|---|
+  | `state` | 0 silence, 1 intro, 2 ambiance, 3 montée, 4 pic (5 break : réservé). Au changement, et répété chaque seconde | l'état des lumières |
+  | `section` | 1 = la musique change, 2 = elle monte d'un coup, 0 = fin de l'impulsion (ignoré) | fondu court, ou nouvelle variante du même état |
+  | `energy` | 0 à 1 | fader d'énergie |
+  | `bpm` | entier | vitesses |
+  | `track_energy` | 0 à 1 | journal seulement |
+  | `section_change` | ancien détecteur vidéo | journal seulement |
 - **Celui qui envoie en UDP ne sait jamais si quelqu'un reçoit.** « Ça reçoit » se lit toujours du côté de celui qui écoute (le bouton « (receiving) » de l'Ordonnanceur, les onglets d'OscSoftware).
 - **Celui qui écoute accepte tous les expéditeurs et les mélange.** Un deuxième Smode qui envoie vers le même port fausse l'énergie sans aucun message. Une copie maître fait la même chose (1.3).
 - **Un seul programme par PC peut écouter sur un port.** Le deuxième reçoit « Bind failed ».
@@ -367,6 +392,19 @@ Dépôt : `C:\Users\PaulE\Documents\CompanyLTD\OscSoftware`. Il reçoit les rapp
 | OscSoftware | `tests\` | `localenv\Scripts\python.exe tests\test_audio_monitoring.py`, `tests\test_orchestrator_reports.py`, `-m unittest tests.test_network_bar` ; `tests\e2e_udp.py` (mets `E2E_PORT` si 13000 est pris) ; hors écran avec `QT_QPA_PLATFORM=offscreen` |
 | OrdonnanceurBridge | `tests\` | `.venv\Scripts\python.exe -m pytest` |
 | grandMA3 onPC | `GrandMa3Project\tests\` | `pwsh -File tests\GrandMAShowTest.ps1 -Show <show> -Commands tests\commands.bridge.txt` ; lis `tests\README.md` d'abord |
+
+**Tester l'analyse de musique (états, énergie), sur tes morceaux**
+
+L'outil est `AubioAnalyzer\tests\bench\check_states.py` (dépôt des plugins). Il compare jusqu'à trois réponses : tes étiquettes, le banc (le même code que le plugin, hors de Smode) et ce que Smode envoie vraiment.
+
+1. **Pose le morceau dans `tests\bench\data\perso\`** (mp3, wav, flac…) : il est dans la base. Ce dossier n'est jamais commité (musique protégée). `data\venv\Scripts\python.exe check_states.py --list` montre toute la base, par groupe : `perso` (les tiens), `techno` (16 morceaux, sans étiquettes), `edm` et `rock` (publics, annotés).
+2. **Annote-le dans Audacity :** une étiquette au début de chaque partie (Ctrl+B), puis Fichier > Exporter > Exporter les étiquettes, sous le même nom : `morceau.txt`. Les mots : silence, intro, ambiance, montée, pic. Pas de break : c'est une règle de l'Ordonnanceur. Note ce que tu veux voir aux lumières, pas la structure théorique.
+3. **Sur le banc, quelques secondes :** `data\venv\Scripts\python.exe check_states.py out\perso perso`. À la place de `perso`, choisis ce que tu veux : un groupe, un bout de nom (`Yezz`, `Polyhymnia`), un fichier, ou plusieurs à la suite. La fin donne, pour chaque étiquette, la part du temps vue dans chaque état.
+4. **Dans Smode, en temps réel :** la même commande avec `--smode`. Ferme Smode avant. Il ouvre `2027/ProjetModele.project`, joue la musique (tu l'entends dans le casque), enregistre l'entrée et l'OSC, puis compare Smode et le banc. Rien ne part vers OscSoftware, l'Ordonnanceur ou la console, et la configuration Engine est remise à l'octet près.
+
+- **La première minute après l'ouverture du projet sert à apprendre le niveau de l'entrée.** Le test joue donc une minute de techno avant tes morceaux. En vrai, c'est pareil : ne juge pas les états avant une minute de musique.
+- **Attendu entre Smode et le banc :** 91 % du temps en techno et 99 % en électro sur des morceaux entiers (94 % et 100 % à une seconde près), mesuré le 31/12. Moins que cela : cherche d'abord un son coupé ou un Smode très lent.
+- **Après un changement de l'analyse :** les tests C++ d'AubioAnalyzer, puis le corpus public (`tests\bench\structure\README.md`, électro et rock annotés), puis tes morceaux. Ne règle jamais sur les morceaux gardés pour vérifier (`heldout`) : garde aussi un tiers des tiens de côté.
 
 Les projets de test faits à la main vont dans `Tests/` de la bibliothèque (LaserTest, LaserPoseTest, LedTest, AudioTest, DepthZonesTest, GrandmaTest, SDBridgeTest). Les projets automatiques des plugins restent dans le dépôt des plugins.
 
@@ -480,6 +518,16 @@ La liste complète, avec les gestes, est dans [TestsAFaireALaMain.md](TestsAFair
 - **AudioReactiveStructureTool :** vérifier qu'écrire un Percentage source à chaque image ne relance pas une reconstruction du pont à chaque image.
 - **GrandmaFixtureMapper :** les canaux « fine » 16 bits ne sont plus gérés. Une fixture avec des canaux grossier et fin entrelacés aurait ses canaux G et B mal adressés : vérifier qu'aucune fixture réelle n'a cette disposition.
 - **AubioAnalyzer :** « Onset detected » rate environ un tiers des coups. Pas corrigé.
+- **Aubio Structure sur tes morceaux techno :** annote 5 à 10 morceaux de ta vraie utilisation, et passe-les dans le test de 1.11.
+- **Un petit modèle appris pour choisir l'état, plus tard.** Essai du 31/12, sur 52 morceaux (jamais testé sur un morceau vu à l'apprentissage), note de séparation sur 100 (50 = hasard) :
+
+  | Question | Les 2 mesures de la règle | 14 mesures | 30 mesures (tout aubio) |
+  |---|---|---|---|
+  | À fond ou non, techno | 88 | 84 | 86 |
+  | À fond ou non, électro | 79 | 82 | 82 |
+  | Montée ou pause, électro | 80 | 81 | 81 |
+
+  En techno, plus de mesures n'apporte rien ; en électro, 3 points. La limite, c'est le nombre de morceaux annotés, pas le calcul (un tel modèle coûte presque rien à Smode, 2 décisions par seconde). À reprendre avec 30 morceaux à toi au moins, d'abord pour les **montées** (le point faible), avec l'évolution sur 8 à 16 mesures. En choix de plus dans Smode, à côté de la règle, jamais à sa place.
 
 ## 2.4 Laser
 
@@ -536,9 +584,8 @@ La liste complète, avec les gestes, est dans [TestsAFaireALaMain.md](TestsAFair
 
 ## 2.8 Documents à remettre à jour
 
-- `C:\ProgramData\Smode SDK\src\Plugins\AubioAnalyzer\README.md` : sa section AubioColor décrit l'ancienne version (Hue shift, Exposure 0,8 → 1,2). Il ne parle ni de l'humeur chaud/froid ni de l'Aubio Color Modifier.
 - `C:\ProgramData\Smode SDK\src\Plugins\EtherDreamLaser\README.md` : il décrit encore le Line Field et les effets, passés dans VideoFX.
-- `C:\Users\PaulE\Documents\CompanyLTD\OrdonnanceurBridge\README.md` : il parle encore de l'exécuteur 1.101 et d'un envoi de `/audio/energy`. Il dit aussi que les réglages réseau ne sont pas retenus.
+- `C:\Users\PaulE\Documents\CompanyLTD\OrdonnanceurBridge\README.md` : il parle encore de l'exécuteur 1.101 et d'un envoi de `/audio/energy`.
 - Le `CLAUDE.md` d'OscSoftware (ta note, non suivie) : pas de `/Smode/ReportAudio`, pas de roue dentée.
 - `C:\ProgramData\Smode SDK\src\Plugins\AudioReactiveStructureTool\CLAUDE.md` (ta note) : il dit d'ajouter des déclarations dans `AudioReactiveStructureToolLibrary.h`, alors que ce fichier est généré, et il cite des Detection Filters retirés.
 - [CarteDuSysteme.md](CarteDuSysteme.md) : elle décrit Subkultur au 22/12. [ProjetModele_Conception.md](ProjetModele_Conception.md), §4, liste ses retards.

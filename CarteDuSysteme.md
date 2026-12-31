@@ -8,6 +8,8 @@ Ce document décrit **le système tel qu'il est aujourd'hui** : le show `Subkult
 
 > 📁 **Rangement du 23/12.** Le travail nouveau est dans `2027/` : le projet modèle `2027/ProjetModele.project` et ses briques (`2027/Audio`, `2027/2DModifier`, `2027/Laser`, `2027/Led`, `2027/Utility`, `2027/GrandMa`). Subkultur pointe aussi vers ces briques : les chemins `2026/...` de cette carte qui les citent ont été mis à jour. Les projets de test sont dans `Tests/`. Subkultur, Festival et MainReferenceProject sont d'anciennes versions.
 
+> 🎵 **Mise à jour du 31/12, projet modèle seulement.** Dans `2027/ProjetModele.project`, l'outil « Aubio Structure » dit ce que fait la musique, et l'Ordonnanceur suit cet état au lieu de le calculer. Trois adresses de plus partent vers lui : `/audio/state`, `/audio/section` et `/audio/track_energy` (tableau OSC, section 4). Subkultur n'a pas changé : avec la nouvelle version de l'Ordonnanceur, il ne lui envoie pas d'état.
+
 Sources : les graphes Graphify des plugins, d'OrdonnanceurBridge et d'OscSoftware, le code, les fichiers de projet (lus, pas ouverts dans Smode) et la configuration Smode (`%APPDATA%\Smode SDK\configurations\Engine_15_1618.configuration`). Le graphe du SDK était en cours de régénération.
 
 Légende : ✅ branché et actif · ⚠️ incohérent ou à vérifier · ❌ cassé · 🔇 éteint ou muet · 💤 jamais utilisé · ❔ déduit, pas vérifié
@@ -182,6 +184,7 @@ Aucun projet ne **reçoit** d'OSC : Smode ne fait qu'envoyer.
 | Adresse | Envoyé par | Vers | Lu par | État |
 |---|---|---|---|---|
 | `/Smode/ReportEnergy` (JSON) | audio, « Report Energy » | 127.0.0.1:13000 | OscSoftware, onglet Energy | ✅ |
+| `/Smode/ReportEnergy` (JSON) : état, énergie du morceau, les 3 courbes des changements vidéo (force, rythme, notes) | ProjetModele : groupe Audio, « Report Structure » | 127.0.0.1:13000 | OscSoftware, onglet Energy | ✅ depuis le 31/12, absent de Subkultur |
 | `/Smode/ReportBPM` (JSON) | audio, « Report BPM » | 127.0.0.1:13000 | OscSoftware, onglet BPM | ✅ |
 | `/Smode/ReportSpeed` (JSON) | audio, « Report Speed » | 127.0.0.1:13000 | OscSoftware, onglet Speed | ✅ |
 | `/Smode/ReportRandomSystem` (JSON) | 2DModifierOrchestrator ×3 et Led_160_400_Vertical_Orchestrator (pareil pour leurs variantes Bands), chacun avec son Identifier, son Numero, et les clés Mode (« Parameters » / « Manual ») et Activation (« active » / « inactive ») | 127.0.0.1:13000 | OscSoftware, un onglet par Identifier | ✅ |
@@ -190,6 +193,7 @@ Aucun projet ne **reçoit** d'OSC : Smode ne fait qu'envoyer.
 | `/audio/bpm` (entier) | AudioLinks « BPM » | 192.168.1.199:9000 | Ordonnanceur | ✅ |
 | `/audio/section_change` | AudioLinks EnergyChgtDetector | 192.168.1.199:9000 | Ordonnanceur | ✅ |
 | `/audio/energy` (réel) | AudioLinks Energy | 192.168.1.199:9000 | Ordonnanceur | ✅ |
+| `/audio/state` (entier, 0 à 4), `/audio/section` (1 ou 2), `/audio/track_energy` (réel) | ProjetModele : groupe Audio, « Aubio Structure » | 127.0.0.1:9000 (OscGrandMaLocal) | Ordonnanceur | ✅ depuis le 31/12, absents de Subkultur |
 | `/cmd` « Goto Cue x.y Fade f Page 1 Executor 202 » | Ordonnanceur, à chaque changement d'état | 127.0.0.1:8000 | GrandMA3 | ✅ |
 | `/cmd` « FaderMaster Page 1.209 At \<énergie\> » | Ordonnanceur, 25 fois/s | 127.0.0.1:8000 | GrandMA3 | ✅ |
 | `/cmd` « FaderMaster Page 1.210 At BPM \<bpm\> » | Ordonnanceur, quand le BPM change | 127.0.0.1:8000 | GrandMA3 (Speed1, tempo entier) | ✅ |
@@ -197,7 +201,7 @@ Aucun projet ne **reçoit** d'OSC : Smode ne fait qu'envoyer.
 
 Formats différents : OscSoftware attend une **chaîne JSON** (il ignore les nombres), l'Ordonnanceur attend des **nombres OSC**.
 
-L'Ordonnanceur n'utilise les `/audio/*` que si sa source est sur « Input » et qu'un message est arrivé dans la dernière seconde ; sinon il joue un scénario JSON ou ses curseurs. États → cues GrandMA3 :
+L'Ordonnanceur n'utilise les `/audio/*` que si sa source est sur « Input ». États → cues GrandMA3 (la colonne « Entrée » décrit la version du 22/12 ; depuis le 31/12, l'état vient de Smode, et BREAK suit un PEAK de plus de 16 mesures) :
 
 | État | Cues | Entrée |
 |---|---|---|
