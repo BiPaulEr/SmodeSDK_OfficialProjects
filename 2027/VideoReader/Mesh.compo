@@ -1,0 +1,1371 @@
+{
+  softwareVersion = {programName = "Smode SDK", branchName = "master", majorVersion = 15, patch = 1618, commitHash = "12b31ae16a"},
+  content = => 'Compo @3a737a4c-9859-4b4d-a09d-4e5f3e4ce416
+  {
+    rasterizer = #1 {resolution = #1 {preset = "custom", width = 2560, height = 1440}},
+    mainAnimation = => 'TimelineCue @3e0a5919-c7b9-4f42-8fad-796e0414d4ec
+    {
+      transport = {length = 2182.583333333333, timeBase = {value = {p = 24}}},
+      parameters = {out = {value = 2182.583333333333}, looping = true},
+      timeCode = {clock = {factory = "Remote Clock"}},
+      elementTracks =
+      {
+        {
+          key = => @f7d3505a-1f37-47bf-bf8b-b4c8cc48f6da {"data", -> @43a35094-cd9b-493a-a95f-5437dc771197},
+          value = => @6d95944c-662f-4088-935e-55371a3e8650
+          {
+            blocks =
+            {
+              => @7126f4e5-fba7-4426-89d1-3c371fc0534d #1
+              {
+                length = 99.208333333333,
+                footage =
+                {
+                  position = {shape = -> @00000000-0000-0000-0000-000000000000},
+                  intensity =
+                  {
+                    fadeIn =
+                    {
+                      value =
+                      {
+                        shape = => 'LinearRampFunctionShape @79195e0a-d6ee-4436-8853-2050dd82bed7 void
+                      }
+                    },
+                    fadeOut =
+                    {
+                      value =
+                      {
+                        shape = => 'LinearRampFunctionShape @6ce3c7be-ccdc-467d-b489-9a08eb6a2cba void
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }, 
+        {
+          key = => @8378833a-1adb-434c-8777-e85d182e0bdd {"data", -> @c93d0d52-5246-4fef-89d8-f263f5ac3390},
+          value = => @d18d861c-3071-4997-ae8e-e9f098b0ca6b
+          {
+            blocks =
+            {
+              => @037c44da-5113-42af-b14f-5f5098e03155 #1
+              {
+                position = 99.208333333333, 
+                length = 99.208333333333,
+                footage =
+                {
+                  position = {shape = -> @00000000-0000-0000-0000-000000000000},
+                  intensity =
+                  {
+                    fadeIn =
+                    {
+                      value =
+                      {
+                        shape = => 'LinearRampFunctionShape @80188b74-24fb-4eab-93db-bb0c2170d731 void
+                      }
+                    },
+                    fadeOut =
+                    {
+                      value =
+                      {
+                        shape = => 'LinearRampFunctionShape @0f817d6a-a4c1-469d-8927-829a40fd172a void
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }, 
+        {
+          key = => @f7a440d4-817c-4c3f-af9f-bd78e1655de2 {"data", -> @7cb9443d-9311-4691-bfd1-5b960d304347},
+          value = => @98af6284-5eee-42d8-ade4-73d5714669de
+          {
+            blocks =
+            {
+              => @64112ddb-3b27-4fca-916c-771b604a0443 #1
+              {
+                position = 198.416666666667, 
+                length = 99.208333333333,
+                footage =
+                {
+                  position = {shape = -> @00000000-0000-0000-0000-000000000000},
+                  intensity =
+                  {
+                    fadeIn =
+                    {
+                      value =
+                      {
+                        shape = => 'LinearRampFunctionShape @50a1ae14-44e3-4e89-8d8f-1f7927b78d50 void
+                      }
+                    },
+                    fadeOut =
+                    {
+                      value =
+                      {
+                        shape = => 'LinearRampFunctionShape @5b00d1db-302f-4f06-9a2e-45f17d6b572b void
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }, 
+        {
+          key = => @c82aefcd-12c2-4b96-8fa6-fc3e8cc60b94 {"data", -> @ae1a8997-295b-4505-afeb-bac7f54982c1},
+          value = => @ef453b12-a011-4634-83b5-ae0d7885f0a6
+          {
+            blocks =
+            {
+              => @643d82ad-2312-4028-a8d7-4347a350b936 #1
+              {
+                position = 297.625, 
+                length = 99.208333333333,
+                footage =
+                {
+                  position = {shape = -> @00000000-0000-0000-0000-000000000000},
+                  intensity =
+                  {
+                    fadeIn =
+                    {
+                      value =
+                      {
+                        shape = => 'LinearRampFunctionShape @f014bfe8-aafe-40b2-ba68-63f2cdd4409e void
+                      }
+                    },
+                    fadeOut =
+                    {
+                      value =
+                      {
+                        shape = => 'LinearRampFunctionShape @0bd0e580-ed2f-47d7-9ba3-b35d3928681b void
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }, 
+        {
+          key = => @af0d7687-729d-43a4-914a-43872d4a5852 {"data", -> @72d48353-9dc6-41ba-b114-ef4a624c96cf},
+          value = => @823fc621-25bc-446c-8f91-aa7821fdd9d6
+          {
+            blocks =
+            {
+              => @0a181c10-395c-434b-b233-0b8faa1df3bb #1
+              {
+                position = 396.833333333333, 
+                length = 99.208333333333,
+                footage =
+                {
+                  position = {shape = -> @00000000-0000-0000-0000-000000000000},
+                  intensity =
+                  {
+                    fadeIn =
+                    {
+                      value =
+                      {
+                        shape = => 'LinearRampFunctionShape @d6525e88-f989-451e-b362-da7b8d5e82e3 void
+                      }
+                    },
+                    fadeOut =
+                    {
+                      value =
+                      {
+                        shape = => 'LinearRampFunctionShape @54b1307a-e8c3-4576-a318-210b02f34a08 void
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }, 
+        {
+          key = => @45e3e2d0-48f8-4d1d-8b2c-b18f5c44df87 {"data", -> @e3712cbc-dd17-444e-9ad4-a6d92576a4e9},
+          value = => @569b981f-6999-4dbc-942d-a28b7fe0252d
+          {
+            blocks =
+            {
+              => @63e465e0-e9d8-4642-8132-dc977b7ee43c #1
+              {
+                position = 496.041666666667, 
+                length = 99.208333333333,
+                footage =
+                {
+                  position = {shape = -> @00000000-0000-0000-0000-000000000000},
+                  intensity =
+                  {
+                    fadeIn =
+                    {
+                      value =
+                      {
+                        shape = => 'LinearRampFunctionShape @554cff65-4fc9-4071-9beb-d74a4a80d861 void
+                      }
+                    },
+                    fadeOut =
+                    {
+                      value =
+                      {
+                        shape = => 'LinearRampFunctionShape @21789042-bc00-446e-9d05-36ad0d2ac8dc void
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }, 
+        {
+          key = => @8b8227a3-c3c0-425b-b77e-8f4eaf5227d4 {"data", -> @26451b64-8f9c-47a7-b837-a10176f0c524},
+          value = => @8fba5276-e9c4-4daa-aad8-0e30448f5e3f
+          {
+            blocks =
+            {
+              => @ff79ef57-65f1-4d47-83f9-798205599f7f #1
+              {
+                position = 595.25, 
+                length = 99.208333333333,
+                footage =
+                {
+                  position = {shape = -> @00000000-0000-0000-0000-000000000000},
+                  intensity =
+                  {
+                    fadeIn =
+                    {
+                      value =
+                      {
+                        shape = => 'LinearRampFunctionShape @4335b5e8-81e3-457e-a53a-396ef7bfe34a void
+                      }
+                    },
+                    fadeOut =
+                    {
+                      value =
+                      {
+                        shape = => 'LinearRampFunctionShape @2d1bd667-70cf-4cac-aa3b-e0dcb1a0a26e void
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }, 
+        {
+          key = => @eadbea44-9a65-41ec-8a4e-f6022c3c29c9 {"data", -> @75c4be25-0183-42dc-92ba-66872dc07064},
+          value = => @91715ca0-2273-4e30-bddb-4c1ee8ea7ee1
+          {
+            blocks =
+            {
+              => @9b779304-7a7c-4f20-869e-e25f9d0b5c9a #1
+              {
+                position = 694.458333333333, 
+                length = 99.208333333333,
+                footage =
+                {
+                  position = {shape = -> @00000000-0000-0000-0000-000000000000},
+                  intensity =
+                  {
+                    fadeIn =
+                    {
+                      value =
+                      {
+                        shape = => 'LinearRampFunctionShape @06dd01a3-bb5d-476b-80e7-56a758feea75 void
+                      }
+                    },
+                    fadeOut =
+                    {
+                      value =
+                      {
+                        shape = => 'LinearRampFunctionShape @2afbd0a9-903e-4b0c-a082-fb17a1b279bd void
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }, 
+        {
+          key = => @0d1d93a7-706e-48cd-bbcf-8ec1495226a0 {"data", -> @77eb3502-1c0f-4fff-9a4e-fd7ebfc323d7},
+          value = => @0ba8fa70-3b96-48cf-8532-d93495f555ca
+          {
+            blocks =
+            {
+              => @57226e9d-4de1-471a-ae4f-4ab810f222c0 #1
+              {
+                position = 793.666666666667, 
+                length = 99.208333333333,
+                footage =
+                {
+                  position = {shape = -> @00000000-0000-0000-0000-000000000000},
+                  intensity =
+                  {
+                    fadeIn =
+                    {
+                      value =
+                      {
+                        shape = => 'LinearRampFunctionShape @22c8a1d0-e3c5-4e74-9e52-2c59614ac1be void
+                      }
+                    },
+                    fadeOut =
+                    {
+                      value =
+                      {
+                        shape = => 'LinearRampFunctionShape @4a410035-7b8f-44b0-a682-6b3e5c078212 void
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }, 
+        {
+          key = => @21e05bc8-4fc5-4b67-982e-44aac7d98c81 {"data", -> @dfaf4026-da82-43c4-b30c-5f9b616bb6cf},
+          value = => @1d7adfb1-e77a-4368-b4cd-9facc8c1e3ee
+          {
+            blocks =
+            {
+              => @3ec491f5-8a1b-4cee-a00a-c7a5a390e09e #1
+              {
+                position = 892.875, 
+                length = 99.208333333333,
+                footage =
+                {
+                  position = {shape = -> @00000000-0000-0000-0000-000000000000},
+                  intensity =
+                  {
+                    fadeIn =
+                    {
+                      value =
+                      {
+                        shape = => 'LinearRampFunctionShape @2f2d6868-372f-4ca6-aeab-ba9a486d2f09 void
+                      }
+                    },
+                    fadeOut =
+                    {
+                      value =
+                      {
+                        shape = => 'LinearRampFunctionShape @6628d46a-c39b-444f-8264-ed4f0c6656d2 void
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }, 
+        {
+          key = => @483e4de2-f566-4c38-8edc-2e5cad1b8a10 {"data", -> @4d08a8b5-daf9-4ce0-ada9-f2615395faa7},
+          value = => @b860c123-4790-4b96-aef9-90113ad2937d
+          {
+            blocks =
+            {
+              => @96557d24-9e5d-4411-9a99-1a62ab3429a3 #1
+              {
+                position = 992.083333333333, 
+                length = 99.208333333333,
+                footage =
+                {
+                  position = {shape = -> @00000000-0000-0000-0000-000000000000},
+                  intensity =
+                  {
+                    fadeIn =
+                    {
+                      value =
+                      {
+                        shape = => 'LinearRampFunctionShape @201022aa-8f54-49b9-90c4-e52111df4cb3 void
+                      }
+                    },
+                    fadeOut =
+                    {
+                      value =
+                      {
+                        shape = => 'LinearRampFunctionShape @ac236cf7-9fc8-4127-9fcf-fb8c7e62d56a void
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }, 
+        {
+          key = => @94ceaf28-dc0c-4f4d-8222-39f6f89788a9 {"data", -> @a7352d04-5b49-4483-b885-02aab8cacbe8},
+          value = => @8e6b1c89-8427-4cbe-91bd-4d938f3e532c
+          {
+            blocks =
+            {
+              => @94f7f3ec-63ec-4740-8f2f-ffda50323272 #1
+              {
+                position = 1091.291666666667, 
+                length = 99.208333333333,
+                footage =
+                {
+                  position = {shape = -> @00000000-0000-0000-0000-000000000000},
+                  intensity =
+                  {
+                    fadeIn =
+                    {
+                      value =
+                      {
+                        shape = => 'LinearRampFunctionShape @2e79eb19-8181-4e80-b90e-fb98b7cf2c92 void
+                      }
+                    },
+                    fadeOut =
+                    {
+                      value =
+                      {
+                        shape = => 'LinearRampFunctionShape @77679540-72ce-4137-b2ec-d0d974ba1258 void
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }, 
+        {
+          key = => @dc8206a1-cf7c-4b0a-b011-dd446b14cccf {"data", -> @97894480-14df-4cf8-a5c6-d40628cfdcc5},
+          value = => @c95ad6ce-e461-4ad9-9c13-9d11a82d5adc
+          {
+            blocks =
+            {
+              => @f4c496ac-dfc6-466b-8831-d1445c255f4d #1
+              {
+                position = 1190.5, 
+                length = 99.208333333333,
+                footage =
+                {
+                  position = {shape = -> @00000000-0000-0000-0000-000000000000},
+                  intensity =
+                  {
+                    fadeIn =
+                    {
+                      value =
+                      {
+                        shape = => 'LinearRampFunctionShape @44199c2f-a3a1-4687-bc8b-c390e5ebff7e void
+                      }
+                    },
+                    fadeOut =
+                    {
+                      value =
+                      {
+                        shape = => 'LinearRampFunctionShape @ea5c538e-db2a-4a39-b266-e4f7b13f44ec void
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }, 
+        {
+          key = => @362123b5-5a7b-4b00-8cdf-ee89dada7e96 {"data", -> @91c36a57-4cae-4885-941b-84d53a5f4e61},
+          value = => @baccd935-d50a-4827-9dc3-450756eff131
+          {
+            blocks =
+            {
+              => @77e4caca-c62f-469e-88d3-cefe7cbbeae6 #1
+              {
+                position = 1289.708333333333, 
+                length = 99.208333333333,
+                footage =
+                {
+                  position = {shape = -> @00000000-0000-0000-0000-000000000000},
+                  intensity =
+                  {
+                    fadeIn =
+                    {
+                      value =
+                      {
+                        shape = => 'LinearRampFunctionShape @f3544e6f-9287-4007-bf33-ffbc85fb8207 void
+                      }
+                    },
+                    fadeOut =
+                    {
+                      value =
+                      {
+                        shape = => 'LinearRampFunctionShape @f00982a3-8488-498f-972c-459989180d21 void
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }, 
+        {
+          key = => @d8076ce5-de59-4432-8972-b78703b652dc {"data", -> @0f19f62c-f375-4e01-9e78-ab2918432f41},
+          value = => @a6a942a1-433f-4459-9488-46f7155ed1c8
+          {
+            blocks =
+            {
+              => @a0365947-f063-44f6-ada1-31fd48d67e99 #1
+              {
+                position = 1388.916666666667, 
+                length = 99.208333333333,
+                footage =
+                {
+                  position = {shape = -> @00000000-0000-0000-0000-000000000000},
+                  intensity =
+                  {
+                    fadeIn =
+                    {
+                      value =
+                      {
+                        shape = => 'LinearRampFunctionShape @dd41711f-1227-4711-8697-2c72a9c278b8 void
+                      }
+                    },
+                    fadeOut =
+                    {
+                      value =
+                      {
+                        shape = => 'LinearRampFunctionShape @ae7e02c9-ec0d-4160-a550-798b0f0994ad void
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }, 
+        {
+          key = => @647c8b50-aed9-4578-9049-d0a80cdcc571 {"data", -> @7509807b-a807-4a75-95df-10433bcf7169},
+          value = => @2c9dd26b-1cc0-4169-9572-b22e09decaff
+          {
+            blocks =
+            {
+              => @19c95be3-58dd-4902-8b52-3de9a45cdd2e #1
+              {
+                position = 1488.125, 
+                length = 99.208333333333,
+                footage =
+                {
+                  position = {shape = -> @00000000-0000-0000-0000-000000000000},
+                  intensity =
+                  {
+                    fadeIn =
+                    {
+                      value =
+                      {
+                        shape = => 'LinearRampFunctionShape @be908473-0ace-4e7f-8d99-0ac6d666c7f9 void
+                      }
+                    },
+                    fadeOut =
+                    {
+                      value =
+                      {
+                        shape = => 'LinearRampFunctionShape @672c2f8c-049e-4684-beac-4f422e802b80 void
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }, 
+        {
+          key = => @b1ac9cb3-7058-4eca-871c-0fbacec931ae {"data", -> @8e8ab499-702d-4fcb-b6a0-a92d0be6d96d},
+          value = => @d7a59a9d-1050-4871-9ba1-d2f9eb09b602
+          {
+            blocks =
+            {
+              => @36d1fc8a-425b-4cb6-bdf3-6c77ddfe6c9e #1
+              {
+                position = 1587.333333333333, 
+                length = 99.208333333333,
+                footage =
+                {
+                  position = {shape = -> @00000000-0000-0000-0000-000000000000},
+                  intensity =
+                  {
+                    fadeIn =
+                    {
+                      value =
+                      {
+                        shape = => 'LinearRampFunctionShape @c34c6275-0a48-423a-80ba-172a3fd8751c void
+                      }
+                    },
+                    fadeOut =
+                    {
+                      value =
+                      {
+                        shape = => 'LinearRampFunctionShape @1b8a555a-a1d3-4b2c-9d13-4b4309c0ce6a void
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }, 
+        {
+          key = => @7fce4bab-e0a3-4535-9416-b0bb79137188 {"data", -> @c49d8c4e-70ab-4a42-802a-9e009d7eec19},
+          value = => @ce68d9fe-bffe-4d8b-999e-89bafd7eac6d
+          {
+            blocks =
+            {
+              => @0dd61a13-9b48-4d10-bd24-e89383831002 #1
+              {
+                position = 1686.541666666667, 
+                length = 99.208333333333,
+                footage =
+                {
+                  position = {shape = -> @00000000-0000-0000-0000-000000000000},
+                  intensity =
+                  {
+                    fadeIn =
+                    {
+                      value =
+                      {
+                        shape = => 'LinearRampFunctionShape @8a064be6-9907-4c1f-9a31-5ace41d9f419 void
+                      }
+                    },
+                    fadeOut =
+                    {
+                      value =
+                      {
+                        shape = => 'LinearRampFunctionShape @3a2c111d-5900-446c-8a2e-c045a920e014 void
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }, 
+        {
+          key = => @1a59395f-469a-4814-bd83-bce1c3110f92 {"data", -> @43bc2046-26e6-491f-ac1c-a7bd118a549a},
+          value = => @d54ecb58-7bca-4ac2-a719-6d81a2d50496
+          {
+            blocks =
+            {
+              => @93687066-5439-46f1-a650-251b1dba16d0 #1
+              {
+                position = 1785.75, 
+                length = 99.208333333333,
+                footage =
+                {
+                  position = {shape = -> @00000000-0000-0000-0000-000000000000},
+                  intensity =
+                  {
+                    fadeIn =
+                    {
+                      value =
+                      {
+                        shape = => 'LinearRampFunctionShape @cf46ddac-3c1d-48ce-b28a-eee27564edbd void
+                      }
+                    },
+                    fadeOut =
+                    {
+                      value =
+                      {
+                        shape = => 'LinearRampFunctionShape @2d2074b1-63ba-4985-9a47-04b2748e028a void
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }, 
+        {
+          key = => @cbe6a862-30b1-4ef9-af86-90806724486d {"data", -> @123b3a74-0754-4715-875d-c39190eae1f3},
+          value = => @97174faf-13c2-41c6-a4c8-d32e61e3210d
+          {
+            blocks =
+            {
+              => @417a4057-7b09-492c-8486-334e37bbdf90 #1
+              {
+                position = 1884.958333333333, 
+                length = 99.208333333333,
+                footage =
+                {
+                  position = {shape = -> @00000000-0000-0000-0000-000000000000},
+                  intensity =
+                  {
+                    fadeIn =
+                    {
+                      value =
+                      {
+                        shape = => 'LinearRampFunctionShape @588f7632-6702-4d94-8afa-16d33f480a26 void
+                      }
+                    },
+                    fadeOut =
+                    {
+                      value =
+                      {
+                        shape = => 'LinearRampFunctionShape @634ff23c-ae0a-4e25-987a-ac3bae294507 void
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }, 
+        {
+          key = => @c7983ce4-1203-416c-a86e-5a713b616f7a {"data", -> @3e43c0a5-8a64-40f5-87b9-7e4205a32c36},
+          value = => @1e372461-1518-473f-bfb3-a0bb79410458
+          {
+            blocks =
+            {
+              => @b9af3c95-3cf5-47b7-8d97-2bf74c4126bc #1
+              {
+                position = 1984.166666666667, 
+                length = 99.208333333333,
+                footage =
+                {
+                  position = {shape = -> @00000000-0000-0000-0000-000000000000},
+                  intensity =
+                  {
+                    fadeIn =
+                    {
+                      value =
+                      {
+                        shape = => 'LinearRampFunctionShape @104c3436-f4ac-4b52-99a2-4e26b76af212 void
+                      }
+                    },
+                    fadeOut =
+                    {
+                      value =
+                      {
+                        shape = => 'LinearRampFunctionShape @070dd268-16a7-4543-b8e1-37cd8143cb46 void
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }, 
+        {
+          key = => @b5cd3b48-548a-43d8-b9d6-f4d42177bbdf {"data", -> @bcb2b033-002f-40bd-a19e-c2bb529e50a3},
+          value = => @397a794e-93ce-48f4-bc8e-b144f64a5374
+          {
+            blocks =
+            {
+              => @7fc6cec1-4194-4a4e-a380-defd11c92929 #1
+              {
+                position = 2083.375, 
+                length = 99.208333333333,
+                footage =
+                {
+                  position = {shape = -> @00000000-0000-0000-0000-000000000000},
+                  intensity =
+                  {
+                    fadeIn =
+                    {
+                      value =
+                      {
+                        shape = => 'LinearRampFunctionShape @2a47b0d9-25c1-4703-b20e-59a40cca471c void
+                      }
+                    },
+                    fadeOut =
+                    {
+                      value =
+                      {
+                        shape = => 'LinearRampFunctionShape @f87a0422-d99b-4a3d-bbdb-85fb514473f9 void
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    defaultCamera =
+    {
+      placement = => 'TargetOrientationDistance3dPlacement @a243349e-8a70-4322-9952-00db540f0802
+      {
+        orientation = {x = -0.785398185253, y = 0.785398185253},
+        distance = 20.
+      },
+      focusParameters = {distance = 20.},
+      frustum = => 'FieldOfViewPerspectiveFrustum @8a2c1664-10b7-4041-9d5c-e6d2f0409c40 #2
+      {
+        clippingDistances = {center = 1000.1, size = 1999.8, begin = 0.2, end = 2000.},
+        customAspectRatio = {value = {p = 16, q = 9}},
+        vertical = 1.047198383614
+      }
+    },
+    layers =
+    {
+      => 'TextureLayer @43a35094-cd9b-493a-a95f-5437dc771197
+      {
+        generator = => 'VideoFileTextureGenerator @de5cb412-81f0-4f9e-bfc2-e93aaf739a0a
+        {
+          extractor = => 'Parametric2dPlacement @bbbc6fe6-9ed4-4a43-a94c-236f1f986124
+          {
+            scale = => 'SizePlacement2dScale @78511ece-303b-4d0d-b472-fd23627a603c {size = {width = 1., height = 1., ratio = 1.}}
+          },
+          file = {path = "SmodeVideo/Mesh/HAP/cosmic_fractal_tunnel.hap.mov"},
+          transport = {length = 99.208333333333, timeBase = {value = {p = 24}}},
+          threadCount = {value = 2},
+          streamer = {file = {fileBuffer = {value = 2}, fileBackBuffer = {value = 3}}}
+        },
+        renderer = => 'SingleTextureRenderer @0c4fc455-b214-407a-95da-c8a9369f36d3
+        {
+          placement = => 'Parametric2dPlacement @2f17fdb0-6338-4961-8cf6-025077c425c8
+          {
+            scale = => 'ScaleFactorPlacement2dScale @fbc79b59-23c0-4955-a39d-e73e01b201bf void
+          }
+        }
+      }, 
+      => 'TextureLayer @c93d0d52-5246-4fef-89d8-f263f5ac3390
+      {
+        activation = "inactive", 
+        generator = => 'VideoFileTextureGenerator @ede0f1d3-2f25-4e03-9bbb-89e0746649eb
+        {
+          activation = "activationRequested", 
+          extractor = => 'Parametric2dPlacement @e52bf1e9-be97-4954-9dde-00583410e6d6
+          {
+            activation = "activationRequested", 
+            scale = => 'SizePlacement2dScale @05c50438-9c7c-42c9-80b9-30398d60f94a {size = {width = 1., height = 1., ratio = 1.}}
+          },
+          file = {path = "SmodeVideo/Mesh/HAP/digital_mesh_wave_horizon.hap.mov"},
+          transport = {length = 99.208333333333, timeBase = {value = {p = 24}}},
+          threadCount = {value = 2},
+          streamer = {file = {fileBuffer = {value = 2}, fileBackBuffer = {value = 3}}}
+        },
+        renderer = => 'SingleTextureRenderer @94019e70-ab6b-41a4-84a7-6c8ed7139590
+        {
+          activation = "activationRequested", 
+          placement = => 'Parametric2dPlacement @94358faa-acdc-449c-8aeb-b6ff425e80fd
+          {
+            activation = "activationRequested", 
+            scale = => 'ScaleFactorPlacement2dScale @b8a291cd-c37e-440d-a8fd-096156663eaf void
+          }
+        }
+      }, 
+      => 'TextureLayer @7cb9443d-9311-4691-bfd1-5b960d304347
+      {
+        activation = "inactive", 
+        generator = => 'VideoFileTextureGenerator @398ca406-c98d-45ce-801d-510165d86fe8
+        {
+          activation = "activationRequested", 
+          extractor = => 'Parametric2dPlacement @86ce2776-ca86-494d-8d7b-ca6dc44ae8a3
+          {
+            activation = "activationRequested", 
+            scale = => 'SizePlacement2dScale @5f33aecc-8e90-40df-b8db-76340d127b6a {size = {width = 1., height = 1., ratio = 1.}}
+          },
+          file = {path = "SmodeVideo/Mesh/HAP/digital_wave_dimension.hap.mov"},
+          transport = {length = 99.208333333333, timeBase = {value = {p = 24}}},
+          threadCount = {value = 2},
+          streamer = {file = {fileBuffer = {value = 2}, fileBackBuffer = {value = 3}}}
+        },
+        renderer = => 'SingleTextureRenderer @f10e8792-488b-46b5-80df-da69d9dadcff
+        {
+          activation = "activationRequested", 
+          placement = => 'Parametric2dPlacement @6e6a891a-6a39-47ac-bbf1-d73f6dc1f55e
+          {
+            activation = "activationRequested", 
+            scale = => 'ScaleFactorPlacement2dScale @61237100-f6f2-42ce-b21c-dfb293779ffe void
+          }
+        }
+      }, 
+      => 'TextureLayer @ae1a8997-295b-4505-afeb-bac7f54982c1
+      {
+        activation = "inactive", 
+        generator = => 'VideoFileTextureGenerator @f2b90dd3-0ce9-49aa-bfac-218aff9a1cc3
+        {
+          activation = "activationRequested", 
+          extractor = => 'Parametric2dPlacement @42c0b926-e01d-49c1-9ab6-695049738f8e
+          {
+            activation = "activationRequested", 
+            scale = => 'SizePlacement2dScale @64ed9661-6707-4fa0-a4e4-67c18b88fc6b {size = {width = 1., height = 1., ratio = 1.}}
+          },
+          file = {path = "SmodeVideo/Mesh/HAP/floating_mesh_islands_dimension.hap.mov"},
+          transport = {length = 99.208333333333, timeBase = {value = {p = 24}}},
+          threadCount = {value = 2},
+          streamer = {file = {fileBuffer = {value = 2}, fileBackBuffer = {value = 3}}}
+        },
+        renderer = => 'SingleTextureRenderer @5ba94ba1-8831-4e0a-a2b9-4af66096289c
+        {
+          activation = "activationRequested", 
+          placement = => 'Parametric2dPlacement @c390262c-671b-433b-bcd7-855a48fc2a7c
+          {
+            activation = "activationRequested", 
+            scale = => 'ScaleFactorPlacement2dScale @a44e290b-d660-4c7b-9774-32e665928de7 void
+          }
+        }
+      }, 
+      => 'TextureLayer @72d48353-9dc6-41ba-b114-ef4a624c96cf
+      {
+        activation = "inactive", 
+        generator = => 'VideoFileTextureGenerator @0bd5dbaa-bef5-45ff-9822-52243bccc87d
+        {
+          activation = "activationRequested", 
+          extractor = => 'Parametric2dPlacement @90df88c2-4775-46af-be67-2cf73d999e2c
+          {
+            activation = "activationRequested", 
+            scale = => 'SizePlacement2dScale @9e0a52c2-c785-47d4-8512-113e79b9395b {size = {width = 1., height = 1., ratio = 1.}}
+          },
+          file = {path = "SmodeVideo/Mesh/HAP/hyper_mesh_light_bridge.hap.mov"},
+          transport = {length = 99.208333333333, timeBase = {value = {p = 24}}},
+          threadCount = {value = 2},
+          streamer = {file = {fileBuffer = {value = 2}, fileBackBuffer = {value = 3}}}
+        },
+        renderer = => 'SingleTextureRenderer @6821459b-c22d-4a94-901b-33beaa8c2b1c
+        {
+          activation = "activationRequested", 
+          placement = => 'Parametric2dPlacement @9b2741ca-4072-41ac-b010-0de79724e1d7
+          {
+            activation = "activationRequested", 
+            scale = => 'ScaleFactorPlacement2dScale @b684eccc-06e2-4fec-853c-07d9c29c4153 void
+          }
+        }
+      }, 
+      => 'TextureLayer @e3712cbc-dd17-444e-9ad4-a6d92576a4e9
+      {
+        activation = "inactive", 
+        generator = => 'VideoFileTextureGenerator @e4e3a4e5-bd76-4fb3-8ea4-3bc3988af373
+        {
+          activation = "activationRequested", 
+          extractor = => 'Parametric2dPlacement @80348667-578c-4b63-96cf-f22525d5acf0
+          {
+            activation = "activationRequested", 
+            scale = => 'SizePlacement2dScale @84071889-e8c5-4ca3-bff7-01c7672829df {size = {width = 1., height = 1., ratio = 1.}}
+          },
+          file = {path = "SmodeVideo/Mesh/HAP/hypergrid_energy_field.hap.mov"},
+          transport = {length = 99.208333333333, timeBase = {value = {p = 24}}},
+          threadCount = {value = 2},
+          streamer = {file = {fileBuffer = {value = 2}, fileBackBuffer = {value = 3}}}
+        },
+        renderer = => 'SingleTextureRenderer @e6357b70-e5de-455a-8552-8f509ee4ef3d
+        {
+          activation = "activationRequested", 
+          placement = => 'Parametric2dPlacement @2584d216-b55b-45a6-ad13-4b2098e2d2cb
+          {
+            activation = "activationRequested", 
+            scale = => 'ScaleFactorPlacement2dScale @783f3b84-7353-4a0f-9d90-ee7dafa0e3d8 void
+          }
+        }
+      }, 
+      => 'TextureLayer @26451b64-8f9c-47a7-b837-a10176f0c524
+      {
+        activation = "inactive", 
+        generator = => 'VideoFileTextureGenerator @b66fccfc-06a9-4652-a105-7764b733df26
+        {
+          activation = "activationRequested", 
+          extractor = => 'Parametric2dPlacement @2412e19a-6250-42ae-8600-c290c01d2313
+          {
+            activation = "activationRequested", 
+            scale = => 'SizePlacement2dScale @08ac490a-aa2a-4077-9a65-9127e5bd103c {size = {width = 1., height = 1., ratio = 1.}}
+          },
+          file = {path = "SmodeVideo/Mesh/HAP/infinite_mesh_horizon.hap.mov"},
+          transport = {length = 99.208333333333, timeBase = {value = {p = 24}}},
+          threadCount = {value = 2},
+          streamer = {file = {fileBuffer = {value = 2}, fileBackBuffer = {value = 3}}}
+        },
+        renderer = => 'SingleTextureRenderer @55663741-2703-4a1b-a429-e569d720b9af
+        {
+          activation = "activationRequested", 
+          placement = => 'Parametric2dPlacement @d6fedbeb-fbd3-47d3-9610-3d187ee8b8db
+          {
+            activation = "activationRequested", 
+            scale = => 'ScaleFactorPlacement2dScale @a58cc73e-2b78-4024-af8d-712f1849d66f void
+          }
+        }
+      }, 
+      => 'TextureLayer @75c4be25-0183-42dc-92ba-66872dc07064
+      {
+        activation = "inactive", 
+        generator = => 'VideoFileTextureGenerator @039229be-7a5d-4bd5-b7be-3a43d2e48036
+        {
+          activation = "activationRequested", 
+          extractor = => 'Parametric2dPlacement @f9205fe8-b708-40d0-a47a-bf01ff04b8e0
+          {
+            activation = "activationRequested", 
+            scale = => 'SizePlacement2dScale @75ae306f-3a4f-40d0-a741-695e6c009599 {size = {width = 1., height = 1., ratio = 1.}}
+          },
+          file = {path = "SmodeVideo/Mesh/HAP/infinite_mesh_stairway.hap.mov"},
+          transport = {length = 99.208333333333, timeBase = {value = {p = 24}}},
+          threadCount = {value = 2},
+          streamer = {file = {fileBuffer = {value = 2}, fileBackBuffer = {value = 3}}}
+        },
+        renderer = => 'SingleTextureRenderer @c960c314-556b-4957-a761-b6eca15a8e37
+        {
+          activation = "activationRequested", 
+          placement = => 'Parametric2dPlacement @1c59e5ed-cc30-4f98-9f4d-5ce8a7f4b0a4
+          {
+            activation = "activationRequested", 
+            scale = => 'ScaleFactorPlacement2dScale @8107c9bc-2816-4285-ae4a-8484826e5f2a void
+          }
+        }
+      }, 
+      => 'TextureLayer @77eb3502-1c0f-4fff-9a4e-fd7ebfc323d7
+      {
+        activation = "inactive", 
+        generator = => 'VideoFileTextureGenerator @73999c50-a0a0-46f3-9eb0-a7d232cabf59
+        {
+          activation = "activationRequested", 
+          extractor = => 'Parametric2dPlacement @dd033323-280f-401a-8385-3998fea2cd30
+          {
+            activation = "activationRequested", 
+            scale = => 'SizePlacement2dScale @f5ee848c-9b6e-4112-8852-a60073d51f6f {size = {width = 1., height = 1., ratio = 1.}}
+          },
+          file = {path = "SmodeVideo/Mesh/HAP/liquid_geometry_ocean.hap.mov"},
+          transport = {length = 99.208333333333, timeBase = {value = {p = 24}}},
+          threadCount = {value = 2},
+          streamer = {file = {fileBuffer = {value = 2}, fileBackBuffer = {value = 3}}}
+        },
+        renderer = => 'SingleTextureRenderer @3743004c-0749-447d-b289-2d4a49fbc8e0
+        {
+          activation = "activationRequested", 
+          placement = => 'Parametric2dPlacement @234c1b2b-6422-4b92-b8a2-dff7158d4428
+          {
+            activation = "activationRequested", 
+            scale = => 'ScaleFactorPlacement2dScale @180261f5-8ca4-4de7-aa7f-959708c352a6 void
+          }
+        }
+      }, 
+      => 'TextureLayer @dfaf4026-da82-43c4-b30c-5f9b616bb6cf
+      {
+        activation = "inactive", 
+        generator = => 'VideoFileTextureGenerator @811206e5-0aa5-4879-9b71-7e1b4e39b9d6
+        {
+          activation = "activationRequested", 
+          extractor = => 'Parametric2dPlacement @76663fc3-3a41-48a4-bf69-cf92121f18ee
+          {
+            activation = "activationRequested", 
+            scale = => 'SizePlacement2dScale @b8e8977b-2ab4-406c-883d-74894f80f9e0 {size = {width = 1., height = 1., ratio = 1.}}
+          },
+          file = {path = "SmodeVideo/Mesh/HAP/neon_grid_desert.hap.mov"},
+          transport = {length = 99.208333333333, timeBase = {value = {p = 24}}},
+          threadCount = {value = 2},
+          streamer = {file = {fileBuffer = {value = 2}, fileBackBuffer = {value = 3}}}
+        },
+        renderer = => 'SingleTextureRenderer @6eba0fea-185f-4a1d-bc58-beee5650a178
+        {
+          activation = "activationRequested", 
+          placement = => 'Parametric2dPlacement @87c4886a-d5c9-439a-8019-096d73166f39
+          {
+            activation = "activationRequested", 
+            scale = => 'ScaleFactorPlacement2dScale @b1b732b2-64b6-4e70-8fe8-500960b93fab void
+          }
+        }
+      }, 
+      => 'TextureLayer @4d08a8b5-daf9-4ce0-ada9-f2615395faa7
+      {
+        activation = "inactive", 
+        generator = => 'VideoFileTextureGenerator @a2962b10-abf6-46c6-a489-53e1a255070e
+        {
+          activation = "activationRequested", 
+          extractor = => 'Parametric2dPlacement @b306a5a0-4a20-49b7-94e2-107a137dade1
+          {
+            activation = "activationRequested", 
+            scale = => 'SizePlacement2dScale @35e8d88c-3330-4f81-bbe8-79ff44b8e4bc {size = {width = 1., height = 1., ratio = 1.}}
+          },
+          file = {path = "SmodeVideo/Mesh/HAP/neon_mesh_energy_corridor.hap.mov"},
+          transport = {length = 99.208333333333, timeBase = {value = {p = 24}}},
+          threadCount = {value = 2},
+          streamer = {file = {fileBuffer = {value = 2}, fileBackBuffer = {value = 3}}}
+        },
+        renderer = => 'SingleTextureRenderer @0543a4d8-73cc-4e24-8a65-74379dce820e
+        {
+          activation = "activationRequested", 
+          placement = => 'Parametric2dPlacement @45f69ea3-9136-4cb0-82ae-35027988ed78
+          {
+            activation = "activationRequested", 
+            scale = => 'ScaleFactorPlacement2dScale @9fc2b1c9-5ee1-4f1c-8201-de392cca4b5b void
+          }
+        }
+      }, 
+      => 'TextureLayer @a7352d04-5b49-4483-b885-02aab8cacbe8
+      {
+        activation = "inactive", 
+        generator = => 'VideoFileTextureGenerator @02c61a2e-d916-4ceb-8892-19a0eb6dd79f
+        {
+          activation = "activationRequested", 
+          extractor = => 'Parametric2dPlacement @e9834d9d-eb16-4438-8565-ae549dfe4097
+          {
+            activation = "activationRequested", 
+            scale = => 'SizePlacement2dScale @f407d3ba-6dee-4be3-9c75-a52eecf2f607 {size = {width = 1., height = 1., ratio = 1.}}
+          },
+          file = {path = "SmodeVideo/Mesh/HAP/neon_mesh_spiral_galaxy.hap.mov"},
+          transport = {length = 99.208333333333, timeBase = {value = {p = 24}}},
+          threadCount = {value = 2},
+          streamer = {file = {fileBuffer = {value = 2}, fileBackBuffer = {value = 3}}}
+        },
+        renderer = => 'SingleTextureRenderer @41ab34e8-8751-4b6c-a4aa-1dce0e6c4da4
+        {
+          activation = "activationRequested", 
+          placement = => 'Parametric2dPlacement @c734c586-8dbc-4d19-90e6-1607cb75acec
+          {
+            activation = "activationRequested", 
+            scale = => 'ScaleFactorPlacement2dScale @d918443e-cae2-4b6e-a75c-d89ed9571ed1 void
+          }
+        }
+      }, 
+      => 'TextureLayer @97894480-14df-4cf8-a5c6-d40628cfdcc5
+      {
+        activation = "inactive", 
+        generator = => 'VideoFileTextureGenerator @515b8052-6f4a-4a7d-be6f-2447aeec73c6
+        {
+          activation = "activationRequested", 
+          extractor = => 'Parametric2dPlacement @a9f3fd6a-47e2-4c17-a634-26a9cc6491ac
+          {
+            activation = "activationRequested", 
+            scale = => 'SizePlacement2dScale @d1112fb1-a80b-4056-a9a4-7a90b25d7eb5 {size = {width = 1., height = 1., ratio = 1.}}
+          },
+          file = {path = "SmodeVideo/Mesh/HAP/neon_mesh_wave_city.hap.mov"},
+          transport = {length = 99.208333333333, timeBase = {value = {p = 24}}},
+          threadCount = {value = 2},
+          streamer = {file = {fileBuffer = {value = 2}, fileBackBuffer = {value = 3}}}
+        },
+        renderer = => 'SingleTextureRenderer @da2f9d2b-2c30-427b-9d54-5978df84f2c5
+        {
+          activation = "activationRequested", 
+          placement = => 'Parametric2dPlacement @0354a358-7853-4fc4-be3a-af623c731348
+          {
+            activation = "activationRequested", 
+            scale = => 'ScaleFactorPlacement2dScale @f81d65c1-7d04-4374-a1b4-89b281e88255 void
+          }
+        }
+      }, 
+      => 'TextureLayer @91c36a57-4cae-4885-941b-84d53a5f4e61
+      {
+        activation = "inactive", 
+        generator = => 'VideoFileTextureGenerator @6fcfb7f1-7ad3-4933-b128-7144d6681d16
+        {
+          activation = "activationRequested", 
+          extractor = => 'Parametric2dPlacement @2bada8f1-3f54-45fc-a648-a7fd39c43d14
+          {
+            activation = "activationRequested", 
+            scale = => 'SizePlacement2dScale @123de107-bccc-4638-90c2-2fb6de003f8f {size = {width = 1., height = 1., ratio = 1.}}
+          },
+          file = {path = "SmodeVideo/Mesh/HAP/neon_topographic_dream.hap.mov"},
+          transport = {length = 99.208333333333, timeBase = {value = {p = 24}}},
+          threadCount = {value = 2},
+          streamer = {file = {fileBuffer = {value = 2}, fileBackBuffer = {value = 3}}}
+        },
+        renderer = => 'SingleTextureRenderer @1b1a4504-0934-4085-8cdb-abd52448ebd0
+        {
+          activation = "activationRequested", 
+          placement = => 'Parametric2dPlacement @a9e5106a-cb4a-457e-9e07-03cafd2bc603
+          {
+            activation = "activationRequested", 
+            scale = => 'ScaleFactorPlacement2dScale @b982698a-6f0a-49f9-960e-52057f57621c void
+          }
+        }
+      }, 
+      => 'TextureLayer @0f19f62c-f375-4e01-9e78-ab2918432f41
+      {
+        activation = "inactive", 
+        generator = => 'VideoFileTextureGenerator @7043a076-b21c-4069-b978-ef2172db9a10
+        {
+          activation = "activationRequested", 
+          extractor = => 'Parametric2dPlacement @0a20a262-90da-4793-ba85-3fb5841920c9
+          {
+            activation = "activationRequested", 
+            scale = => 'SizePlacement2dScale @828b9dfc-7823-4a2b-99a5-7bead5a826af {size = {width = 1., height = 1., ratio = 1.}}
+          },
+          file = {path = "SmodeVideo/Mesh/HAP/psychedelic_data_valley.hap.mov"},
+          transport = {length = 99.208333333333, timeBase = {value = {p = 24}}},
+          threadCount = {value = 2},
+          streamer = {file = {fileBuffer = {value = 2}, fileBackBuffer = {value = 3}}}
+        },
+        renderer = => 'SingleTextureRenderer @3635632e-4341-40d6-8b0a-b2e7a1152458
+        {
+          activation = "activationRequested", 
+          placement = => 'Parametric2dPlacement @32cc385c-8980-4e94-8bb3-4b1e6df7757c
+          {
+            activation = "activationRequested", 
+            scale = => 'ScaleFactorPlacement2dScale @0d347d41-315f-49b3-92ca-d09cc3b3c9c2 void
+          }
+        }
+      }, 
+      => 'TextureLayer @7509807b-a807-4a75-95df-10433bcf7169
+      {
+        activation = "inactive", 
+        generator = => 'VideoFileTextureGenerator @0d346f55-bf90-4577-a35f-e2fda378984f
+        {
+          activation = "activationRequested", 
+          extractor = => 'Parametric2dPlacement @e03aa1eb-a1b7-44d9-9d4c-092aa1eec2c0
+          {
+            activation = "activationRequested", 
+            scale = => 'SizePlacement2dScale @5d3312d2-65ac-41dc-b0cc-6cd7dddc7987 {size = {width = 1., height = 1., ratio = 1.}}
+          },
+          file = {path = "SmodeVideo/Mesh/HAP/psychedelic_mesh_canyon.hap.mov"},
+          transport = {length = 99.208333333333, timeBase = {value = {p = 24}}},
+          threadCount = {value = 2},
+          streamer = {file = {fileBuffer = {value = 2}, fileBackBuffer = {value = 3}}}
+        },
+        renderer = => 'SingleTextureRenderer @ae1331dc-8e10-46db-85a6-4038d8ba8a12
+        {
+          activation = "activationRequested", 
+          placement = => 'Parametric2dPlacement @76abb57b-da1a-43f7-8268-7d3171be9108
+          {
+            activation = "activationRequested", 
+            scale = => 'ScaleFactorPlacement2dScale @5446f0bb-ce26-4472-b875-b504d0ee1efe void
+          }
+        }
+      }, 
+      => 'TextureLayer @8e8ab499-702d-4fcb-b6a0-a92d0be6d96d
+      {
+        activation = "inactive", 
+        generator = => 'VideoFileTextureGenerator @c341cce1-2a0f-4b32-8585-801f9ad9aa4e
+        {
+          activation = "activationRequested", 
+          extractor = => 'Parametric2dPlacement @6e5915c6-cb12-4aa7-af5f-f21782aa93e2
+          {
+            activation = "activationRequested", 
+            scale = => 'SizePlacement2dScale @40ffaf46-f2ee-40a4-808c-3cb22cdd2d56 {size = {width = 1., height = 1., ratio = 1.}}
+          },
+          file = {path = "SmodeVideo/Mesh/HAP/psychedelic_mesh_mountain_range.hap.mov"},
+          transport = {length = 99.208333333333, timeBase = {value = {p = 24}}},
+          threadCount = {value = 2},
+          streamer = {file = {fileBuffer = {value = 2}, fileBackBuffer = {value = 3}}}
+        },
+        renderer = => 'SingleTextureRenderer @386fc941-f805-4f71-8aa9-2f9a6aa204a5
+        {
+          activation = "activationRequested", 
+          placement = => 'Parametric2dPlacement @3fc66139-4761-42ca-916c-d2fa1e1ae361
+          {
+            activation = "activationRequested", 
+            scale = => 'ScaleFactorPlacement2dScale @f9f09e7c-339a-4ef7-a8d3-46d94e7394ce void
+          }
+        }
+      }, 
+      => 'TextureLayer @c49d8c4e-70ab-4a42-802a-9e009d7eec19
+      {
+        activation = "inactive", 
+        generator = => 'VideoFileTextureGenerator @2af76dc4-5c3f-4392-b7d5-61f1e1ee493c
+        {
+          activation = "activationRequested", 
+          extractor = => 'Parametric2dPlacement @548ddd24-c05d-4ae0-a6ae-3528afed2c47
+          {
+            activation = "activationRequested", 
+            scale = => 'SizePlacement2dScale @5bd66e8a-9edb-40fe-9e87-f299af8a6ebc {size = {width = 1., height = 1., ratio = 1.}}
+          },
+          file = {path = "SmodeVideo/Mesh/HAP/psychedelic_mesh_ripple_dimension.hap.mov"},
+          transport = {length = 99.208333333333, timeBase = {value = {p = 24}}},
+          threadCount = {value = 2},
+          streamer = {file = {fileBuffer = {value = 2}, fileBackBuffer = {value = 3}}}
+        },
+        renderer = => 'SingleTextureRenderer @6ad735c6-c573-4c60-8906-533acc9822f4
+        {
+          activation = "activationRequested", 
+          placement = => 'Parametric2dPlacement @d8f44cd5-c18d-45e9-8782-6839cb9abcb1
+          {
+            activation = "activationRequested", 
+            scale = => 'ScaleFactorPlacement2dScale @74a7cc7e-539d-46e2-a384-030dbe9256da void
+          }
+        }
+      }, 
+      => 'TextureLayer @43bc2046-26e6-491f-ac1c-a7bd118a549a
+      {
+        activation = "inactive", 
+        generator = => 'VideoFileTextureGenerator @6b63a2a1-9ac3-4ee3-92ec-3c28cc20e67e
+        {
+          activation = "activationRequested", 
+          extractor = => 'Parametric2dPlacement @ff48f98d-edaf-4c4a-a5f1-46c2483db3f8
+          {
+            activation = "activationRequested", 
+            scale = => 'SizePlacement2dScale @0944ed88-aa03-4cc8-84fd-384e994e4da0 {size = {width = 1., height = 1., ratio = 1.}}
+          },
+          file = {path = "SmodeVideo/Mesh/HAP/psychedelic_mesh_sphere_field.hap.mov"},
+          transport = {length = 99.208333333333, timeBase = {value = {p = 24}}},
+          threadCount = {value = 2},
+          streamer = {file = {fileBuffer = {value = 2}, fileBackBuffer = {value = 3}}}
+        },
+        renderer = => 'SingleTextureRenderer @09b27459-bbe6-412a-a83f-bc2bf606e160
+        {
+          activation = "activationRequested", 
+          placement = => 'Parametric2dPlacement @51060752-f8c2-4d3c-8b1a-fc1ccee88464
+          {
+            activation = "activationRequested", 
+            scale = => 'ScaleFactorPlacement2dScale @06f11c06-409a-418a-8dbf-a6d323ccc510 void
+          }
+        }
+      }, 
+      => 'TextureLayer @123b3a74-0754-4715-875d-c39190eae1f3
+      {
+        activation = "inactive", 
+        generator = => 'VideoFileTextureGenerator @5afff501-4ffa-455a-be62-e019cf6bf867
+        {
+          activation = "activationRequested", 
+          extractor = => 'Parametric2dPlacement @5814e21a-4a70-4650-b183-7864aeffd870
+          {
+            activation = "activationRequested", 
+            scale = => 'SizePlacement2dScale @4f31ba15-93c1-4036-9a9a-f88df60d3e5f {size = {width = 1., height = 1., ratio = 1.}}
+          },
+          file = {path = "SmodeVideo/Mesh/HAP/psychedelic_mesh_tunnel_wave.hap.mov"},
+          transport = {length = 99.208333333333, timeBase = {value = {p = 24}}},
+          threadCount = {value = 2},
+          streamer = {file = {fileBuffer = {value = 2}, fileBackBuffer = {value = 3}}}
+        },
+        renderer = => 'SingleTextureRenderer @f626a0f0-02d5-43ad-bc65-4b09ed4877cd
+        {
+          activation = "activationRequested", 
+          placement = => 'Parametric2dPlacement @183530c8-848d-4a19-8446-1d92516040d5
+          {
+            activation = "activationRequested", 
+            scale = => 'ScaleFactorPlacement2dScale @4e66e807-a215-408a-9bb0-cdf8a58ad5eb void
+          }
+        }
+      }, 
+      => 'TextureLayer @3e43c0a5-8a64-40f5-87b9-7e4205a32c36
+      {
+        activation = "inactive", 
+        generator = => 'VideoFileTextureGenerator @84194abd-4d38-42f9-881f-e237c5c8ebad
+        {
+          activation = "activationRequested", 
+          extractor = => 'Parametric2dPlacement @c8c0d159-40d4-49f4-84e6-1b2f8901c81c
+          {
+            activation = "activationRequested", 
+            scale = => 'SizePlacement2dScale @1e65b998-e986-4bee-8ec2-c49cea24b468 {size = {width = 1., height = 1., ratio = 1.}}
+          },
+          file = {path = "SmodeVideo/Mesh/HAP/psychedelic_wave_grid_world.hap.mov"},
+          transport = {length = 99.208333333333, timeBase = {value = {p = 24}}},
+          threadCount = {value = 2},
+          streamer = {file = {fileBuffer = {value = 2}, fileBackBuffer = {value = 3}}}
+        },
+        renderer = => 'SingleTextureRenderer @2bfbc9c8-e152-48f0-adb5-7c1f83e7bf31
+        {
+          activation = "activationRequested", 
+          placement = => 'Parametric2dPlacement @c7885300-4b37-41f3-986e-3c91c38c1936
+          {
+            activation = "activationRequested", 
+            scale = => 'ScaleFactorPlacement2dScale @ec763992-293c-452f-a925-1c0be326c513 void
+          }
+        }
+      }, 
+      => 'TextureLayer @bcb2b033-002f-40bd-a19e-c2bb529e50a3
+      {
+        activation = "inactive", 
+        generator = => 'VideoFileTextureGenerator @1711d38d-19b5-417e-95c2-c789a4bfa4cb
+        {
+          activation = "activationRequested", 
+          extractor = => 'Parametric2dPlacement @8712ac98-60e9-46ec-a7bc-73feb61c9141
+          {
+            activation = "activationRequested", 
+            scale = => 'SizePlacement2dScale @337d357f-c107-4655-a187-46b818500c53 {size = {width = 1., height = 1., ratio = 1.}}
+          },
+          file = {path = "SmodeVideo/Mesh/HAP/quantum_grid_void.hap.mov"},
+          transport = {length = 99.208333333333, timeBase = {value = {p = 24}}},
+          threadCount = {value = 2},
+          streamer = {file = {fileBuffer = {value = 2}, fileBackBuffer = {value = 3}}}
+        },
+        renderer = => 'SingleTextureRenderer @6c7702c8-3d6f-4528-b6b4-c5a61bf7052f
+        {
+          activation = "activationRequested", 
+          placement = => 'Parametric2dPlacement @80d2dee8-7cc6-42d2-99fb-8dd9db34ff38
+          {
+            activation = "activationRequested", 
+            scale = => 'ScaleFactorPlacement2dScale @07084687-879c-4d5d-a66b-f3ff2de17088 void
+          }
+        }
+      }
+    }
+  },
+  uiState = void
+}
