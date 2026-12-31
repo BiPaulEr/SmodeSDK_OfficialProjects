@@ -4,7 +4,7 @@
   content = => 'Compo @602e2bb4-5990-4b29-ac09-776cf9561194 
   {
     label = "Live_V2_Ignare_album_1", 
-    rasterizer = #1 {resolution = #1 {width = 2048, height = 1080}}, 
+    rasterizer = #1 {resolution = #1 {preset = "custom", width = 1280, height = 720}}, 
     mainAnimation = => 'TimelineCue @b462a13c-a22b-46d3-a2f3-6e23805935f4 
     {
       transport = {length = 1847.791666666667, timeBase = {value = {p = 24}}}, 
@@ -3209,8 +3209,8 @@
       frustum = => 'FieldOfViewPerspectiveFrustum @10ba7e3b-48d8-4706-b409-9ea021c4756f #2 
       {
         clippingDistances = {center = 1000.1, size = 1999.8, begin = 0.2, end = 2000.}, 
-        customAspectRatio = {value = {p = 256, q = 135}}, 
-        vertical = 0.992226484603
+        customAspectRatio = {value = {p = 16, q = 9}}, 
+        vertical = 1.047198383614
       }
     }, 
     layers = 
@@ -3252,10 +3252,7 @@
           placement = => 'Parametric2dPlacement @5ab3dc12-e16e-48c2-a9fc-e1b6530b25e7 
           {
             activation = "activationRequested", 
-            scale = => 'ScaleFactorPlacement2dScale @1df717ac-0dab-46c5-b5e7-b9dfb964d172 
-            {
-              scaleFactor = {width = 1.6, height = 1.5, linked = false, ratio = 1.066666666667}
-            }
+            scale = => 'ScaleFactorPlacement2dScale @1df717ac-0dab-46c5-b5e7-b9dfb964d172 void
           }
         }
       }, 
@@ -3296,10 +3293,7 @@
           placement = => 'Parametric2dPlacement @52f89931-30ab-49fb-a887-85e0f2d0d0c4 
           {
             activation = "activationRequested", 
-            scale = => 'ScaleFactorPlacement2dScale @c1695f45-5e0b-42e2-8f14-0d9ea01c94c9 
-            {
-              scaleFactor = {width = 1.6, height = 1.5, linked = false, ratio = 1.066666666667}
-            }
+            scale = => 'ScaleFactorPlacement2dScale @c1695f45-5e0b-42e2-8f14-0d9ea01c94c9 void
           }
         }
       }, 
@@ -3340,10 +3334,7 @@
           placement = => 'Parametric2dPlacement @c930192f-4d37-48a9-913a-370aef273002 
           {
             activation = "activationRequested", 
-            scale = => 'ScaleFactorPlacement2dScale @d14ed430-b40d-4051-bd72-5a992cb35187 
-            {
-              scaleFactor = {width = 1.6, height = 1.5, linked = false, ratio = 1.066666666667}
-            }
+            scale = => 'ScaleFactorPlacement2dScale @d14ed430-b40d-4051-bd72-5a992cb35187 void
           }
         }
       }, 
@@ -3384,10 +3375,7 @@
           placement = => 'Parametric2dPlacement @bb884a84-d89d-4c5d-849b-2ee02d1ee2de 
           {
             activation = "activationRequested", 
-            scale = => 'ScaleFactorPlacement2dScale @fce6789c-e2f2-4a2e-81e9-11b23e6abbfb 
-            {
-              scaleFactor = {width = 1.6, height = 1.5, linked = false, ratio = 1.066666666667}
-            }
+            scale = => 'ScaleFactorPlacement2dScale @fce6789c-e2f2-4a2e-81e9-11b23e6abbfb void
           }
         }
       }, 
@@ -3428,10 +3416,7 @@
           placement = => 'Parametric2dPlacement @a6d280d3-2341-4502-a00c-84c7297b1cb5 
           {
             activation = "activationRequested", 
-            scale = => 'ScaleFactorPlacement2dScale @d524470e-2434-4d4d-beb9-4e105d7bf202 
-            {
-              scaleFactor = {width = 1.6, height = 1.5, linked = false, ratio = 1.066666666667}
-            }
+            scale = => 'ScaleFactorPlacement2dScale @d524470e-2434-4d4d-beb9-4e105d7bf202 void
           }
         }
       }, 
@@ -3472,10 +3457,7 @@
           placement = => 'Parametric2dPlacement @62bf24ef-ad4b-4716-9065-86dd60ae7adc 
           {
             activation = "activationRequested", 
-            scale = => 'ScaleFactorPlacement2dScale @3eb561e3-5422-4d31-b965-0f62fe7bd0bd 
-            {
-              scaleFactor = {width = 1.6, height = 1.5, linked = false, ratio = 1.066666666667}
-            }
+            scale = => 'ScaleFactorPlacement2dScale @3eb561e3-5422-4d31-b965-0f62fe7bd0bd void
           }
         }
       }, 
@@ -3516,10 +3498,7 @@
           placement = => 'Parametric2dPlacement @81da743d-999b-4307-80aa-cdeef9ae329e 
           {
             activation = "activationRequested", 
-            scale = => 'ScaleFactorPlacement2dScale @f5622685-7243-41e7-ad37-96523aa4182d 
-            {
-              scaleFactor = {width = 1.6, height = 1.5, linked = false, ratio = 1.066666666667}
-            }
+            scale = => 'ScaleFactorPlacement2dScale @f5622685-7243-41e7-ad37-96523aa4182d void
           }
         }
       }, 
@@ -3560,10 +3539,7 @@
           placement = => 'Parametric2dPlacement @27d0c4e1-07ef-473b-abd7-c7b8a9d11ca5 
           {
             activation = "activationRequested", 
-            scale = => 'ScaleFactorPlacement2dScale @d423603c-c785-4d14-955d-8fb7005a41db 
-            {
-              scaleFactor = {width = 1.6, height = 1.5, linked = false, ratio = 1.066666666667}
-            }
+            scale = => 'ScaleFactorPlacement2dScale @d423603c-c785-4d14-955d-8fb7005a41db void
           }
         }
       }, 
@@ -3604,10 +3580,7 @@
           placement = => 'Parametric2dPlacement @5bb33d10-eef2-432a-a14e-cc758d96ea85 
           {
             activation = "activationRequested", 
-            scale = => 'ScaleFactorPlacement2dScale @97982de1-044c-43c4-a86d-d960dc8e3de0 
-            {
-              scaleFactor = {width = 1.6, height = 1.5, linked = false, ratio = 1.066666666667}
-            }
+            scale = => 'ScaleFactorPlacement2dScale @97982de1-044c-43c4-a86d-d960dc8e3de0 void
           }
         }
       }, 
@@ -3648,10 +3621,7 @@
           placement = => 'Parametric2dPlacement @dac129f2-4eed-43a8-bed6-6ec6490e4c31 
           {
             activation = "activationRequested", 
-            scale = => 'ScaleFactorPlacement2dScale @68db724d-3349-43d2-8abc-fc359e9afb60 
-            {
-              scaleFactor = {width = 1.6, height = 1.5, linked = false, ratio = 1.066666666667}
-            }
+            scale = => 'ScaleFactorPlacement2dScale @68db724d-3349-43d2-8abc-fc359e9afb60 void
           }
         }
       }, 
@@ -3692,10 +3662,7 @@
           placement = => 'Parametric2dPlacement @5ba280b7-790d-491d-9022-831a28f8b765 
           {
             activation = "activationRequested", 
-            scale = => 'ScaleFactorPlacement2dScale @cc403328-19d3-4086-81b6-ec1d5ffd61b6 
-            {
-              scaleFactor = {width = 1.6, height = 1.5, linked = false, ratio = 1.066666666667}
-            }
+            scale = => 'ScaleFactorPlacement2dScale @cc403328-19d3-4086-81b6-ec1d5ffd61b6 void
           }
         }
       }, 
@@ -3736,10 +3703,7 @@
           placement = => 'Parametric2dPlacement @4ed1c86f-1d64-441d-90c9-15a9aeb5e5fc 
           {
             activation = "activationRequested", 
-            scale = => 'ScaleFactorPlacement2dScale @b2dc19c8-2a12-487c-a93f-cbafca591d8f 
-            {
-              scaleFactor = {width = 1.6, height = 1.5, linked = false, ratio = 1.066666666667}
-            }
+            scale = => 'ScaleFactorPlacement2dScale @b2dc19c8-2a12-487c-a93f-cbafca591d8f void
           }
         }
       }, 
@@ -3780,10 +3744,7 @@
           placement = => 'Parametric2dPlacement @f34f94d9-79f2-43f8-8d95-229b8d5b77b4 
           {
             activation = "activationRequested", 
-            scale = => 'ScaleFactorPlacement2dScale @7a779076-3bd8-4963-9046-78f9ebf856a3 
-            {
-              scaleFactor = {width = 1.6, height = 1.5, linked = false, ratio = 1.066666666667}
-            }
+            scale = => 'ScaleFactorPlacement2dScale @7a779076-3bd8-4963-9046-78f9ebf856a3 void
           }
         }
       }, 
@@ -3824,10 +3785,7 @@
           placement = => 'Parametric2dPlacement @61d70f86-8635-4c67-af77-566ff55db793 
           {
             activation = "activationRequested", 
-            scale = => 'ScaleFactorPlacement2dScale @51a5b08f-475e-4f5a-99f1-d0a63137059d 
-            {
-              scaleFactor = {width = 1.6, height = 1.5, linked = false, ratio = 1.066666666667}
-            }
+            scale = => 'ScaleFactorPlacement2dScale @51a5b08f-475e-4f5a-99f1-d0a63137059d void
           }
         }
       }, 
@@ -3868,10 +3826,7 @@
           placement = => 'Parametric2dPlacement @030af9b0-ed6b-4914-a861-4f249f285f56 
           {
             activation = "activationRequested", 
-            scale = => 'ScaleFactorPlacement2dScale @01520f72-6deb-41d6-8378-f57e310c41d8 
-            {
-              scaleFactor = {width = 1.6, height = 1.5, linked = false, ratio = 1.066666666667}
-            }
+            scale = => 'ScaleFactorPlacement2dScale @01520f72-6deb-41d6-8378-f57e310c41d8 void
           }
         }
       }, 
@@ -3893,10 +3848,7 @@
         {
           placement = => 'Parametric2dPlacement @b859b18f-5581-4fb8-be4c-a83e1c46eb81 
           {
-            scale = => 'ScaleFactorPlacement2dScale @b839d00c-6e73-4aeb-a76b-fbbba35dea9c 
-            {
-              scaleFactor = {width = 1.6, height = 1.5, linked = false, ratio = 1.066666666667}
-            }
+            scale = => 'ScaleFactorPlacement2dScale @b839d00c-6e73-4aeb-a76b-fbbba35dea9c void
           }
         }
       }, 
@@ -3937,10 +3889,7 @@
           placement = => 'Parametric2dPlacement @853e8a30-6f4d-4b05-882d-3f1115a46103 
           {
             activation = "activationRequested", 
-            scale = => 'ScaleFactorPlacement2dScale @de8bc4d5-75a6-4abf-a5e2-283933cf4b1a 
-            {
-              scaleFactor = {width = 1.6, height = 1.5, linked = false, ratio = 1.066666666667}
-            }
+            scale = => 'ScaleFactorPlacement2dScale @de8bc4d5-75a6-4abf-a5e2-283933cf4b1a void
           }
         }
       }, 
@@ -3981,10 +3930,7 @@
           placement = => 'Parametric2dPlacement @6a9fc658-9644-499d-8bd1-70689dc9c24f 
           {
             activation = "activationRequested", 
-            scale = => 'ScaleFactorPlacement2dScale @48c582bc-39d0-4482-a3db-34a7d7105b05 
-            {
-              scaleFactor = {width = 1.6, height = 1.5, linked = false, ratio = 1.066666666667}
-            }
+            scale = => 'ScaleFactorPlacement2dScale @48c582bc-39d0-4482-a3db-34a7d7105b05 void
           }
         }
       }, 
@@ -4025,10 +3971,7 @@
           placement = => 'Parametric2dPlacement @1f1ffbb6-85de-4742-a113-476e9e3554f6 
           {
             activation = "activationRequested", 
-            scale = => 'ScaleFactorPlacement2dScale @f82f4610-cfaa-43dc-b65b-b252c2a13754 
-            {
-              scaleFactor = {width = 1.6, height = 1.5, linked = false, ratio = 1.066666666667}
-            }
+            scale = => 'ScaleFactorPlacement2dScale @f82f4610-cfaa-43dc-b65b-b252c2a13754 void
           }
         }
       }, 
@@ -4069,10 +4012,7 @@
           placement = => 'Parametric2dPlacement @fff8b92d-ec1a-4600-87bf-3d863a070073 
           {
             activation = "activationRequested", 
-            scale = => 'ScaleFactorPlacement2dScale @9f81efe7-78de-4bab-8f98-18740888e5da 
-            {
-              scaleFactor = {width = 1.6, height = 1.5, linked = false, ratio = 1.066666666667}
-            }
+            scale = => 'ScaleFactorPlacement2dScale @9f81efe7-78de-4bab-8f98-18740888e5da void
           }
         }
       }, 
@@ -4113,10 +4053,7 @@
           placement = => 'Parametric2dPlacement @e75ebe83-4c11-4a7d-93b1-8c3a03986069 
           {
             activation = "activationRequested", 
-            scale = => 'ScaleFactorPlacement2dScale @ced654b0-c584-479c-8e7d-8cbd2f529c92 
-            {
-              scaleFactor = {width = 1.6, height = 1.5, linked = false, ratio = 1.066666666667}
-            }
+            scale = => 'ScaleFactorPlacement2dScale @ced654b0-c584-479c-8e7d-8cbd2f529c92 void
           }
         }
       }, 
@@ -4157,10 +4094,7 @@
           placement = => 'Parametric2dPlacement @410a6c10-a8db-4840-a2ff-1ba6ae3a9307 
           {
             activation = "activationRequested", 
-            scale = => 'ScaleFactorPlacement2dScale @3bff08fe-eda0-4d7c-b685-fa7567bcd019 
-            {
-              scaleFactor = {width = 1.6, height = 1.5, linked = false, ratio = 1.066666666667}
-            }
+            scale = => 'ScaleFactorPlacement2dScale @3bff08fe-eda0-4d7c-b685-fa7567bcd019 void
           }
         }
       }, 
@@ -4201,10 +4135,7 @@
           placement = => 'Parametric2dPlacement @1f4975b7-1de7-4ab9-813f-0a551a648b60 
           {
             activation = "activationRequested", 
-            scale = => 'ScaleFactorPlacement2dScale @282b8763-8ac0-434c-9902-73c3d48c6f4f 
-            {
-              scaleFactor = {width = 1.6, height = 1.5, linked = false, ratio = 1.066666666667}
-            }
+            scale = => 'ScaleFactorPlacement2dScale @282b8763-8ac0-434c-9902-73c3d48c6f4f void
           }
         }
       }, 
@@ -4245,10 +4176,7 @@
           placement = => 'Parametric2dPlacement @17a9567a-0bdc-4bc6-b3af-7002010f691b 
           {
             activation = "activationRequested", 
-            scale = => 'ScaleFactorPlacement2dScale @05ab5a3d-16af-4ae3-ad8a-db1ec974a2c3 
-            {
-              scaleFactor = {width = 1.6, height = 1.5, linked = false, ratio = 1.066666666667}
-            }
+            scale = => 'ScaleFactorPlacement2dScale @05ab5a3d-16af-4ae3-ad8a-db1ec974a2c3 void
           }
         }
       }, 
@@ -4289,10 +4217,7 @@
           placement = => 'Parametric2dPlacement @993e66d4-3757-46f4-9ee4-fa146f8e3628 
           {
             activation = "activationRequested", 
-            scale = => 'ScaleFactorPlacement2dScale @41a2be47-40ed-444f-a9cf-ee840bc5cc27 
-            {
-              scaleFactor = {width = 1.6, height = 1.5, linked = false, ratio = 1.066666666667}
-            }
+            scale = => 'ScaleFactorPlacement2dScale @41a2be47-40ed-444f-a9cf-ee840bc5cc27 void
           }
         }
       }, 
@@ -4333,10 +4258,7 @@
           placement = => 'Parametric2dPlacement @9a1e4707-49b7-4a64-9071-db47de9a200f 
           {
             activation = "activationRequested", 
-            scale = => 'ScaleFactorPlacement2dScale @2721a45e-014f-4e82-86ff-8295e73e8e22 
-            {
-              scaleFactor = {width = 1.6, height = 1.5, linked = false, ratio = 1.066666666667}
-            }
+            scale = => 'ScaleFactorPlacement2dScale @2721a45e-014f-4e82-86ff-8295e73e8e22 void
           }
         }
       }, 
@@ -4377,10 +4299,7 @@
           placement = => 'Parametric2dPlacement @1756f045-0aac-42b2-97ec-856469b3ba20 
           {
             activation = "activationRequested", 
-            scale = => 'ScaleFactorPlacement2dScale @4c707fb9-a787-4850-bcad-d8bb6dfad4e4 
-            {
-              scaleFactor = {width = 1.6, height = 1.5, linked = false, ratio = 1.066666666667}
-            }
+            scale = => 'ScaleFactorPlacement2dScale @4c707fb9-a787-4850-bcad-d8bb6dfad4e4 void
           }
         }
       }, 
@@ -4421,10 +4340,7 @@
           placement = => 'Parametric2dPlacement @69dba652-0b50-4576-9124-434921f8aea4 
           {
             activation = "activationRequested", 
-            scale = => 'ScaleFactorPlacement2dScale @84353246-5492-4e4a-930c-c753d8a1b09b 
-            {
-              scaleFactor = {width = 1.6, height = 1.5, linked = false, ratio = 1.066666666667}
-            }
+            scale = => 'ScaleFactorPlacement2dScale @84353246-5492-4e4a-930c-c753d8a1b09b void
           }
         }
       }, 
@@ -4465,10 +4381,7 @@
           placement = => 'Parametric2dPlacement @393cd0e7-d0c9-4b28-93cd-db0feffd5afb 
           {
             activation = "activationRequested", 
-            scale = => 'ScaleFactorPlacement2dScale @ff044953-db9f-41bf-b9c5-55de22e808f4 
-            {
-              scaleFactor = {width = 1.6, height = 1.5, linked = false, ratio = 1.066666666667}
-            }
+            scale = => 'ScaleFactorPlacement2dScale @ff044953-db9f-41bf-b9c5-55de22e808f4 void
           }
         }
       }, 
@@ -4509,10 +4422,7 @@
           placement = => 'Parametric2dPlacement @941a4ad0-8238-4e9d-b8fc-e913869a36f8 
           {
             activation = "activationRequested", 
-            scale = => 'ScaleFactorPlacement2dScale @f5ff845b-4626-4de5-a3b7-d8341a401713 
-            {
-              scaleFactor = {width = 1.6, height = 1.5, linked = false, ratio = 1.066666666667}
-            }
+            scale = => 'ScaleFactorPlacement2dScale @f5ff845b-4626-4de5-a3b7-d8341a401713 void
           }
         }
       }, 
@@ -4553,10 +4463,7 @@
           placement = => 'Parametric2dPlacement @9102c8b1-7aa4-490e-8493-0cc356cd6dc2 
           {
             activation = "activationRequested", 
-            scale = => 'ScaleFactorPlacement2dScale @2cd3657c-98f9-4abe-af91-15de60bc0500 
-            {
-              scaleFactor = {width = 1.6, height = 1.5, linked = false, ratio = 1.066666666667}
-            }
+            scale = => 'ScaleFactorPlacement2dScale @2cd3657c-98f9-4abe-af91-15de60bc0500 void
           }
         }
       }, 
@@ -4597,10 +4504,7 @@
           placement = => 'Parametric2dPlacement @fb325cc8-0c0b-4f55-b4b1-ef0000535a56 
           {
             activation = "activationRequested", 
-            scale = => 'ScaleFactorPlacement2dScale @1d067426-fb11-4973-b18d-301571dcb11f 
-            {
-              scaleFactor = {width = 1.6, height = 1.5, linked = false, ratio = 1.066666666667}
-            }
+            scale = => 'ScaleFactorPlacement2dScale @1d067426-fb11-4973-b18d-301571dcb11f void
           }
         }
       }, 
@@ -4641,10 +4545,7 @@
           placement = => 'Parametric2dPlacement @019458fe-51c4-4621-8071-0f27ff19c61e 
           {
             activation = "activationRequested", 
-            scale = => 'ScaleFactorPlacement2dScale @76e95394-dad5-4a07-82fd-ca6278c387d0 
-            {
-              scaleFactor = {width = 1.6, height = 1.5, linked = false, ratio = 1.066666666667}
-            }
+            scale = => 'ScaleFactorPlacement2dScale @76e95394-dad5-4a07-82fd-ca6278c387d0 void
           }
         }
       }, 
@@ -4685,10 +4586,7 @@
           placement = => 'Parametric2dPlacement @f1aee81e-e46e-40ab-a528-e6b8809a9a16 
           {
             activation = "activationRequested", 
-            scale = => 'ScaleFactorPlacement2dScale @07f7e565-b8db-4732-9439-fb339eddbb63 
-            {
-              scaleFactor = {width = 1.6, height = 1.5, linked = false, ratio = 1.066666666667}
-            }
+            scale = => 'ScaleFactorPlacement2dScale @07f7e565-b8db-4732-9439-fb339eddbb63 void
           }
         }
       }, 
@@ -4729,10 +4627,7 @@
           placement = => 'Parametric2dPlacement @cc3b4cfb-8d5c-4c27-bda0-4f87d56fdb92 
           {
             activation = "activationRequested", 
-            scale = => 'ScaleFactorPlacement2dScale @bbc22895-66b5-4fd0-b528-9b6528d0eab7 
-            {
-              scaleFactor = {width = 1.6, height = 1.5, linked = false, ratio = 1.066666666667}
-            }
+            scale = => 'ScaleFactorPlacement2dScale @bbc22895-66b5-4fd0-b528-9b6528d0eab7 void
           }
         }
       }, 
@@ -4773,10 +4668,7 @@
           placement = => 'Parametric2dPlacement @e4812083-a79f-4acc-974b-d4a57fe9fec6 
           {
             activation = "activationRequested", 
-            scale = => 'ScaleFactorPlacement2dScale @328e4c78-b88a-4fe0-a714-649d496fb641 
-            {
-              scaleFactor = {width = 1.6, height = 1.5, linked = false, ratio = 1.066666666667}
-            }
+            scale = => 'ScaleFactorPlacement2dScale @328e4c78-b88a-4fe0-a714-649d496fb641 void
           }
         }
       }, 
@@ -4817,10 +4709,7 @@
           placement = => 'Parametric2dPlacement @9f501f11-15a6-4438-8ece-6c303c142fee 
           {
             activation = "activationRequested", 
-            scale = => 'ScaleFactorPlacement2dScale @a35ec958-6170-4428-bd71-480b819179b0 
-            {
-              scaleFactor = {width = 1.6, height = 1.5, linked = false, ratio = 1.066666666667}
-            }
+            scale = => 'ScaleFactorPlacement2dScale @a35ec958-6170-4428-bd71-480b819179b0 void
           }
         }
       }, 
@@ -4861,10 +4750,7 @@
           placement = => 'Parametric2dPlacement @c16f43aa-d39b-49a1-bee1-00c69999d61e 
           {
             activation = "activationRequested", 
-            scale = => 'ScaleFactorPlacement2dScale @b0241f85-1184-4842-9ea1-5976ae63964c 
-            {
-              scaleFactor = {width = 1.6, height = 1.5, linked = false, ratio = 1.066666666667}
-            }
+            scale = => 'ScaleFactorPlacement2dScale @b0241f85-1184-4842-9ea1-5976ae63964c void
           }
         }
       }, 
@@ -4905,10 +4791,7 @@
           placement = => 'Parametric2dPlacement @63aacefe-1f6b-46ed-8288-d7524b7afbdd 
           {
             activation = "activationRequested", 
-            scale = => 'ScaleFactorPlacement2dScale @de1d13b8-fb66-4928-963e-609839d47d32 
-            {
-              scaleFactor = {width = 1.6, height = 1.5, linked = false, ratio = 1.066666666667}
-            }
+            scale = => 'ScaleFactorPlacement2dScale @de1d13b8-fb66-4928-963e-609839d47d32 void
           }
         }
       }, 
@@ -4949,10 +4832,7 @@
           placement = => 'Parametric2dPlacement @e1bc1feb-31ac-406c-8e2c-7daf87302de6 
           {
             activation = "activationRequested", 
-            scale = => 'ScaleFactorPlacement2dScale @388aec29-588f-41f6-a192-8d9edf37cc4e 
-            {
-              scaleFactor = {width = 1.6, height = 1.5, linked = false, ratio = 1.066666666667}
-            }
+            scale = => 'ScaleFactorPlacement2dScale @388aec29-588f-41f6-a192-8d9edf37cc4e void
           }
         }
       }, 
@@ -4993,10 +4873,7 @@
           placement = => 'Parametric2dPlacement @c93299b0-2a46-4389-93e6-757918c00a35 
           {
             activation = "activationRequested", 
-            scale = => 'ScaleFactorPlacement2dScale @8479ab2c-f31c-4ceb-aee4-be11ebc39525 
-            {
-              scaleFactor = {width = 1.6, height = 1.5, linked = false, ratio = 1.066666666667}
-            }
+            scale = => 'ScaleFactorPlacement2dScale @8479ab2c-f31c-4ceb-aee4-be11ebc39525 void
           }
         }
       }, 
@@ -5037,10 +4914,7 @@
           placement = => 'Parametric2dPlacement @bcc90004-b926-4e04-af25-bde197577b52 
           {
             activation = "activationRequested", 
-            scale = => 'ScaleFactorPlacement2dScale @f31624fd-ffa2-40ba-bea8-11b1bf9392cc 
-            {
-              scaleFactor = {width = 1.6, height = 1.5, linked = false, ratio = 1.066666666667}
-            }
+            scale = => 'ScaleFactorPlacement2dScale @f31624fd-ffa2-40ba-bea8-11b1bf9392cc void
           }
         }
       }, 
@@ -5081,10 +4955,7 @@
           placement = => 'Parametric2dPlacement @25a6c690-1756-4646-8f70-033e41962a3d 
           {
             activation = "activationRequested", 
-            scale = => 'ScaleFactorPlacement2dScale @04350bf9-de61-42bd-b557-ef16faef8f90 
-            {
-              scaleFactor = {width = 1.6, height = 1.5, linked = false, ratio = 1.066666666667}
-            }
+            scale = => 'ScaleFactorPlacement2dScale @04350bf9-de61-42bd-b557-ef16faef8f90 void
           }
         }
       }, 
@@ -5125,10 +4996,7 @@
           placement = => 'Parametric2dPlacement @c39fbed6-5b4c-4cd3-9689-6e220cccc525 
           {
             activation = "activationRequested", 
-            scale = => 'ScaleFactorPlacement2dScale @be1a8c95-1d72-43a4-863f-5eaba2886e58 
-            {
-              scaleFactor = {width = 1.6, height = 1.5, linked = false, ratio = 1.066666666667}
-            }
+            scale = => 'ScaleFactorPlacement2dScale @be1a8c95-1d72-43a4-863f-5eaba2886e58 void
           }
         }
       }, 
@@ -5169,10 +5037,7 @@
           placement = => 'Parametric2dPlacement @27ca75c5-d719-4085-afa1-64460c8d8bfe 
           {
             activation = "activationRequested", 
-            scale = => 'ScaleFactorPlacement2dScale @80565933-d179-425b-a2e3-e5ab7fbd6e01 
-            {
-              scaleFactor = {width = 1.6, height = 1.5, linked = false, ratio = 1.066666666667}
-            }
+            scale = => 'ScaleFactorPlacement2dScale @80565933-d179-425b-a2e3-e5ab7fbd6e01 void
           }
         }
       }, 
@@ -5213,10 +5078,7 @@
           placement = => 'Parametric2dPlacement @f6e23776-99f0-42fe-94aa-1eb1925aacae 
           {
             activation = "activationRequested", 
-            scale = => 'ScaleFactorPlacement2dScale @3768957e-047f-46a0-a34f-3f9032befcf7 
-            {
-              scaleFactor = {width = 1.6, height = 1.5, linked = false, ratio = 1.066666666667}
-            }
+            scale = => 'ScaleFactorPlacement2dScale @3768957e-047f-46a0-a34f-3f9032befcf7 void
           }
         }
       }, 
@@ -5257,10 +5119,7 @@
           placement = => 'Parametric2dPlacement @dcf600ab-a2ac-4e4c-8f8b-ca549b6bfe75 
           {
             activation = "activationRequested", 
-            scale = => 'ScaleFactorPlacement2dScale @356a8158-02bb-4d97-a366-3033237b345d 
-            {
-              scaleFactor = {width = 1.6, height = 1.5, linked = false, ratio = 1.066666666667}
-            }
+            scale = => 'ScaleFactorPlacement2dScale @356a8158-02bb-4d97-a366-3033237b345d void
           }
         }
       }, 
@@ -5301,10 +5160,7 @@
           placement = => 'Parametric2dPlacement @22a81f74-0ea5-48b2-b9ee-42613979910f 
           {
             activation = "activationRequested", 
-            scale = => 'ScaleFactorPlacement2dScale @0e5cf2c4-2c66-4e0a-9c21-c0c4ca758795 
-            {
-              scaleFactor = {width = 1.6, height = 1.5, linked = false, ratio = 1.066666666667}
-            }
+            scale = => 'ScaleFactorPlacement2dScale @0e5cf2c4-2c66-4e0a-9c21-c0c4ca758795 void
           }
         }
       }, 
@@ -5345,10 +5201,7 @@
           placement = => 'Parametric2dPlacement @5b3109da-6d2d-4580-8a76-43c48b50206c 
           {
             activation = "activationRequested", 
-            scale = => 'ScaleFactorPlacement2dScale @681ed7f8-b647-4862-aa44-d7f418f294b2 
-            {
-              scaleFactor = {width = 1.6, height = 1.5, linked = false, ratio = 1.066666666667}
-            }
+            scale = => 'ScaleFactorPlacement2dScale @681ed7f8-b647-4862-aa44-d7f418f294b2 void
           }
         }
       }, 
@@ -5389,10 +5242,7 @@
           placement = => 'Parametric2dPlacement @1215312f-cf5b-495e-99d6-073a11799bef 
           {
             activation = "activationRequested", 
-            scale = => 'ScaleFactorPlacement2dScale @821f2f72-e7ab-4564-8486-5882fff8951b 
-            {
-              scaleFactor = {width = 1.6, height = 1.5, linked = false, ratio = 1.066666666667}
-            }
+            scale = => 'ScaleFactorPlacement2dScale @821f2f72-e7ab-4564-8486-5882fff8951b void
           }
         }
       }, 
@@ -5433,10 +5283,7 @@
           placement = => 'Parametric2dPlacement @293fb5d7-992d-4f88-93b1-9345c2ba577d 
           {
             activation = "activationRequested", 
-            scale = => 'ScaleFactorPlacement2dScale @b40eecc5-2147-4dbe-ad2d-d46e12d13196 
-            {
-              scaleFactor = {width = 1.6, height = 1.5, linked = false, ratio = 1.066666666667}
-            }
+            scale = => 'ScaleFactorPlacement2dScale @b40eecc5-2147-4dbe-ad2d-d46e12d13196 void
           }
         }
       }, 
@@ -5477,10 +5324,7 @@
           placement = => 'Parametric2dPlacement @6ac9b2cc-a630-4d2b-8887-6cbd23daabab 
           {
             activation = "activationRequested", 
-            scale = => 'ScaleFactorPlacement2dScale @89ab184c-0d00-4f67-9f3b-967e784e58b6 
-            {
-              scaleFactor = {width = 1.6, height = 1.5, linked = false, ratio = 1.066666666667}
-            }
+            scale = => 'ScaleFactorPlacement2dScale @89ab184c-0d00-4f67-9f3b-967e784e58b6 void
           }
         }
       }, 
@@ -5521,10 +5365,7 @@
           placement = => 'Parametric2dPlacement @dbe3b4ce-0504-4eee-8434-49c165121074 
           {
             activation = "activationRequested", 
-            scale = => 'ScaleFactorPlacement2dScale @6f39c9f5-e73b-43cd-a084-f54aa59a4f43 
-            {
-              scaleFactor = {width = 1.6, height = 1.5, linked = false, ratio = 1.066666666667}
-            }
+            scale = => 'ScaleFactorPlacement2dScale @6f39c9f5-e73b-43cd-a084-f54aa59a4f43 void
           }
         }
       }, 
@@ -5565,10 +5406,7 @@
           placement = => 'Parametric2dPlacement @a584b743-2e0f-423a-b5ba-37bd4644433b 
           {
             activation = "activationRequested", 
-            scale = => 'ScaleFactorPlacement2dScale @07de3643-51a0-477a-9651-e56264c18f7e 
-            {
-              scaleFactor = {width = 1.6, height = 1.5, linked = false, ratio = 1.066666666667}
-            }
+            scale = => 'ScaleFactorPlacement2dScale @07de3643-51a0-477a-9651-e56264c18f7e void
           }
         }
       }, 
@@ -5609,10 +5447,7 @@
           placement = => 'Parametric2dPlacement @ba8d8a4f-1c0f-4f4a-b6eb-90715a158d7f 
           {
             activation = "activationRequested", 
-            scale = => 'ScaleFactorPlacement2dScale @0a0abfb5-7e53-4563-8c06-9923c8e84c0e 
-            {
-              scaleFactor = {width = 1.6, height = 1.5, linked = false, ratio = 1.066666666667}
-            }
+            scale = => 'ScaleFactorPlacement2dScale @0a0abfb5-7e53-4563-8c06-9923c8e84c0e void
           }
         }
       }, 
@@ -5653,10 +5488,7 @@
           placement = => 'Parametric2dPlacement @3108778d-b2a4-4b99-9267-e6ad4d47c907 
           {
             activation = "activationRequested", 
-            scale = => 'ScaleFactorPlacement2dScale @adfcc50b-ef1b-4828-b5a2-15b52d3c7413 
-            {
-              scaleFactor = {width = 1.6, height = 1.5, linked = false, ratio = 1.066666666667}
-            }
+            scale = => 'ScaleFactorPlacement2dScale @adfcc50b-ef1b-4828-b5a2-15b52d3c7413 void
           }
         }
       }, 
@@ -5697,10 +5529,7 @@
           placement = => 'Parametric2dPlacement @6c86b9bd-b86b-485f-9af7-2e1396edd76d 
           {
             activation = "activationRequested", 
-            scale = => 'ScaleFactorPlacement2dScale @981e4e12-5bfe-4d6e-bc97-a9868944145e 
-            {
-              scaleFactor = {width = 1.6, height = 1.5, linked = false, ratio = 1.066666666667}
-            }
+            scale = => 'ScaleFactorPlacement2dScale @981e4e12-5bfe-4d6e-bc97-a9868944145e void
           }
         }
       }, 
@@ -5741,10 +5570,7 @@
           placement = => 'Parametric2dPlacement @9c11a20d-665c-4f82-805a-85e8065d9250 
           {
             activation = "activationRequested", 
-            scale = => 'ScaleFactorPlacement2dScale @df9ca1e8-2ce9-4d3e-863e-ae3789cd7511 
-            {
-              scaleFactor = {width = 1.6, height = 1.5, linked = false, ratio = 1.066666666667}
-            }
+            scale = => 'ScaleFactorPlacement2dScale @df9ca1e8-2ce9-4d3e-863e-ae3789cd7511 void
           }
         }
       }, 
@@ -5785,10 +5611,7 @@
           placement = => 'Parametric2dPlacement @01192b47-b8d9-46cf-bfc3-936b9b180319 
           {
             activation = "activationRequested", 
-            scale = => 'ScaleFactorPlacement2dScale @f0059e6f-6589-4d65-a90b-c1e02cc4a620 
-            {
-              scaleFactor = {width = 1.6, height = 1.5, linked = false, ratio = 1.066666666667}
-            }
+            scale = => 'ScaleFactorPlacement2dScale @f0059e6f-6589-4d65-a90b-c1e02cc4a620 void
           }
         }
       }, 
@@ -5829,10 +5652,7 @@
           placement = => 'Parametric2dPlacement @b5662146-19ea-4966-862f-5624dba634ca 
           {
             activation = "activationRequested", 
-            scale = => 'ScaleFactorPlacement2dScale @fb05b0eb-0620-43a2-b9e3-ee1599dad136 
-            {
-              scaleFactor = {width = 1.6, height = 1.5, linked = false, ratio = 1.066666666667}
-            }
+            scale = => 'ScaleFactorPlacement2dScale @fb05b0eb-0620-43a2-b9e3-ee1599dad136 void
           }
         }
       }, 
@@ -5873,10 +5693,7 @@
           placement = => 'Parametric2dPlacement @91e07bf1-48ff-420c-aab3-799af29c40f5 
           {
             activation = "activationRequested", 
-            scale = => 'ScaleFactorPlacement2dScale @f89ef4b6-80f7-4e3c-93c3-9c7d6950c1a9 
-            {
-              scaleFactor = {width = 1.6, height = 1.5, linked = false, ratio = 1.066666666667}
-            }
+            scale = => 'ScaleFactorPlacement2dScale @f89ef4b6-80f7-4e3c-93c3-9c7d6950c1a9 void
           }
         }
       }, 
@@ -5917,10 +5734,7 @@
           placement = => 'Parametric2dPlacement @b52fa962-a7f3-42e3-b328-c28805fbfcab 
           {
             activation = "activationRequested", 
-            scale = => 'ScaleFactorPlacement2dScale @3b8a9a88-bbef-448d-9001-b6121346ded9 
-            {
-              scaleFactor = {width = 1.6, height = 1.5, linked = false, ratio = 1.066666666667}
-            }
+            scale = => 'ScaleFactorPlacement2dScale @3b8a9a88-bbef-448d-9001-b6121346ded9 void
           }
         }
       }, 
@@ -5961,10 +5775,7 @@
           placement = => 'Parametric2dPlacement @3fca117e-5a70-4f2d-9bf0-aa12c1b44f76 
           {
             activation = "activationRequested", 
-            scale = => 'ScaleFactorPlacement2dScale @1c82a961-4ef9-479e-ae22-d96c457beadf 
-            {
-              scaleFactor = {width = 1.6, height = 1.5, linked = false, ratio = 1.066666666667}
-            }
+            scale = => 'ScaleFactorPlacement2dScale @1c82a961-4ef9-479e-ae22-d96c457beadf void
           }
         }
       }, 
@@ -6005,10 +5816,7 @@
           placement = => 'Parametric2dPlacement @b90e3762-6af5-47bc-9e5d-48a22fac06c8 
           {
             activation = "activationRequested", 
-            scale = => 'ScaleFactorPlacement2dScale @7978729c-ec5f-44ba-98d2-ffae6ab0c982 
-            {
-              scaleFactor = {width = 1.6, height = 1.5, linked = false, ratio = 1.066666666667}
-            }
+            scale = => 'ScaleFactorPlacement2dScale @7978729c-ec5f-44ba-98d2-ffae6ab0c982 void
           }
         }
       }, 
@@ -6049,10 +5857,7 @@
           placement = => 'Parametric2dPlacement @a77a53a1-31a1-4b0a-89b3-5f172399bf78 
           {
             activation = "activationRequested", 
-            scale = => 'ScaleFactorPlacement2dScale @5991e4a6-2cbd-4661-ab98-6012c375031c 
-            {
-              scaleFactor = {width = 1.6, height = 1.5, linked = false, ratio = 1.066666666667}
-            }
+            scale = => 'ScaleFactorPlacement2dScale @5991e4a6-2cbd-4661-ab98-6012c375031c void
           }
         }
       }, 
@@ -6093,10 +5898,7 @@
           placement = => 'Parametric2dPlacement @7faf0d39-4165-415e-b327-92d6bb54e76a 
           {
             activation = "activationRequested", 
-            scale = => 'ScaleFactorPlacement2dScale @f4632e42-37e1-4545-a6b7-6ec0684f52ea 
-            {
-              scaleFactor = {width = 1.6, height = 1.5, linked = false, ratio = 1.066666666667}
-            }
+            scale = => 'ScaleFactorPlacement2dScale @f4632e42-37e1-4545-a6b7-6ec0684f52ea void
           }
         }
       }, 
@@ -6137,10 +5939,7 @@
           placement = => 'Parametric2dPlacement @4f13876e-2ce7-4e5c-935b-f2dba51c7b8b 
           {
             activation = "activationRequested", 
-            scale = => 'ScaleFactorPlacement2dScale @dbb46599-0878-45e2-9717-52232ec78b92 
-            {
-              scaleFactor = {width = 1.6, height = 1.5, linked = false, ratio = 1.066666666667}
-            }
+            scale = => 'ScaleFactorPlacement2dScale @dbb46599-0878-45e2-9717-52232ec78b92 void
           }
         }
       }, 
@@ -6181,10 +5980,7 @@
           placement = => 'Parametric2dPlacement @4de68aea-c23b-4cf2-a229-94fd64d08b24 
           {
             activation = "activationRequested", 
-            scale = => 'ScaleFactorPlacement2dScale @8298e380-19f9-45e0-891e-36ee66197cba 
-            {
-              scaleFactor = {width = 1.6, height = 1.5, linked = false, ratio = 1.066666666667}
-            }
+            scale = => 'ScaleFactorPlacement2dScale @8298e380-19f9-45e0-891e-36ee66197cba void
           }
         }
       }, 
@@ -6225,10 +6021,7 @@
           placement = => 'Parametric2dPlacement @7751c5ee-9c35-4855-b0d9-ddb81b20f1e6 
           {
             activation = "activationRequested", 
-            scale = => 'ScaleFactorPlacement2dScale @752cfecd-8685-4051-9673-dd763e5798c6 
-            {
-              scaleFactor = {width = 1.6, height = 1.5, linked = false, ratio = 1.066666666667}
-            }
+            scale = => 'ScaleFactorPlacement2dScale @752cfecd-8685-4051-9673-dd763e5798c6 void
           }
         }
       }, 
@@ -6269,10 +6062,7 @@
           placement = => 'Parametric2dPlacement @969b2cd6-e15f-4d32-8cc9-501f3acefd7c 
           {
             activation = "activationRequested", 
-            scale = => 'ScaleFactorPlacement2dScale @2885acc0-d66d-4582-984d-d13d7aa07040 
-            {
-              scaleFactor = {width = 1.6, height = 1.5, linked = false, ratio = 1.066666666667}
-            }
+            scale = => 'ScaleFactorPlacement2dScale @2885acc0-d66d-4582-984d-d13d7aa07040 void
           }
         }
       }, 
@@ -6313,10 +6103,7 @@
           placement = => 'Parametric2dPlacement @4f71352d-f466-4470-bacc-9632fdf99a4d 
           {
             activation = "activationRequested", 
-            scale = => 'ScaleFactorPlacement2dScale @ea76cd3a-1915-40b5-b124-93c884e0a9bd 
-            {
-              scaleFactor = {width = 1.6, height = 1.5, linked = false, ratio = 1.066666666667}
-            }
+            scale = => 'ScaleFactorPlacement2dScale @ea76cd3a-1915-40b5-b124-93c884e0a9bd void
           }
         }
       }, 
@@ -6357,10 +6144,7 @@
           placement = => 'Parametric2dPlacement @a8c634d2-0d9e-4790-a6f2-dfcfbb5156c0 
           {
             activation = "activationRequested", 
-            scale = => 'ScaleFactorPlacement2dScale @0cedbb05-5803-4f54-a5d6-43ff996b1efb 
-            {
-              scaleFactor = {width = 1.6, height = 1.5, linked = false, ratio = 1.066666666667}
-            }
+            scale = => 'ScaleFactorPlacement2dScale @0cedbb05-5803-4f54-a5d6-43ff996b1efb void
           }
         }
       }, 
@@ -6401,10 +6185,7 @@
           placement = => 'Parametric2dPlacement @45e810af-b330-493b-ac81-3321491de28e 
           {
             activation = "activationRequested", 
-            scale = => 'ScaleFactorPlacement2dScale @c3fd89aa-21a3-4cda-8b93-5cf1fb69d0a1 
-            {
-              scaleFactor = {width = 1.6, height = 1.5, linked = false, ratio = 1.066666666667}
-            }
+            scale = => 'ScaleFactorPlacement2dScale @c3fd89aa-21a3-4cda-8b93-5cf1fb69d0a1 void
           }
         }
       }, 
@@ -6445,10 +6226,7 @@
           placement = => 'Parametric2dPlacement @195c13df-4a2c-472e-8faf-ac128a5297f7 
           {
             activation = "activationRequested", 
-            scale = => 'ScaleFactorPlacement2dScale @8cc8d168-5619-4d95-84d9-2ec2c4842994 
-            {
-              scaleFactor = {width = 1.6, height = 1.5, linked = false, ratio = 1.066666666667}
-            }
+            scale = => 'ScaleFactorPlacement2dScale @8cc8d168-5619-4d95-84d9-2ec2c4842994 void
           }
         }
       }, 
@@ -6489,10 +6267,7 @@
           placement = => 'Parametric2dPlacement @10deffca-7b5b-4d6d-b18d-59af12a7baa7 
           {
             activation = "activationRequested", 
-            scale = => 'ScaleFactorPlacement2dScale @2b73a0d7-f1af-4e11-8a4b-45451b2712b9 
-            {
-              scaleFactor = {width = 1.6, height = 1.5, linked = false, ratio = 1.066666666667}
-            }
+            scale = => 'ScaleFactorPlacement2dScale @2b73a0d7-f1af-4e11-8a4b-45451b2712b9 void
           }
         }
       }, 
@@ -6533,10 +6308,7 @@
           placement = => 'Parametric2dPlacement @dea5f695-7a54-4045-9d59-5899d586619c 
           {
             activation = "activationRequested", 
-            scale = => 'ScaleFactorPlacement2dScale @0c42f85e-f4db-4960-a582-c6c9d25e75e5 
-            {
-              scaleFactor = {width = 1.6, height = 1.5, linked = false, ratio = 1.066666666667}
-            }
+            scale = => 'ScaleFactorPlacement2dScale @0c42f85e-f4db-4960-a582-c6c9d25e75e5 void
           }
         }
       }, 
@@ -6577,10 +6349,7 @@
           placement = => 'Parametric2dPlacement @54f294b5-7794-48c6-930a-f7478b52a1b6 
           {
             activation = "activationRequested", 
-            scale = => 'ScaleFactorPlacement2dScale @a8b18d8a-2d58-497d-a2cf-1a89d72311dc 
-            {
-              scaleFactor = {width = 1.6, height = 1.5, linked = false, ratio = 1.066666666667}
-            }
+            scale = => 'ScaleFactorPlacement2dScale @a8b18d8a-2d58-497d-a2cf-1a89d72311dc void
           }
         }
       }, 
@@ -6621,10 +6390,7 @@
           placement = => 'Parametric2dPlacement @feb259d2-8236-41bd-a7d5-bcd38e8e2cbb 
           {
             activation = "activationRequested", 
-            scale = => 'ScaleFactorPlacement2dScale @76f6c585-c19b-4976-aaa1-7d019e0b53c1 
-            {
-              scaleFactor = {width = 1.6, height = 1.5, linked = false, ratio = 1.066666666667}
-            }
+            scale = => 'ScaleFactorPlacement2dScale @76f6c585-c19b-4976-aaa1-7d019e0b53c1 void
           }
         }
       }, 
@@ -6665,10 +6431,7 @@
           placement = => 'Parametric2dPlacement @3a82d3b8-df2f-41fb-a763-4823b6771869 
           {
             activation = "activationRequested", 
-            scale = => 'ScaleFactorPlacement2dScale @9bb7ad01-6667-4c75-bafe-37361c797dee 
-            {
-              scaleFactor = {width = 1.6, height = 1.5, linked = false, ratio = 1.066666666667}
-            }
+            scale = => 'ScaleFactorPlacement2dScale @9bb7ad01-6667-4c75-bafe-37361c797dee void
           }
         }
       }, 
@@ -6709,10 +6472,7 @@
           placement = => 'Parametric2dPlacement @29d057fd-1d4b-4449-be5a-fa4356ed5849 
           {
             activation = "activationRequested", 
-            scale = => 'ScaleFactorPlacement2dScale @5ebebf3e-1874-460a-81ad-2faded95eced 
-            {
-              scaleFactor = {width = 1.6, height = 1.5, linked = false, ratio = 1.066666666667}
-            }
+            scale = => 'ScaleFactorPlacement2dScale @5ebebf3e-1874-460a-81ad-2faded95eced void
           }
         }
       }, 
@@ -6753,10 +6513,7 @@
           placement = => 'Parametric2dPlacement @53fb0795-2a2c-4e1c-bf04-f879b650ed08 
           {
             activation = "activationRequested", 
-            scale = => 'ScaleFactorPlacement2dScale @556a2d17-6093-48cc-a282-69cfd3ae890c 
-            {
-              scaleFactor = {width = 1.6, height = 1.5, linked = false, ratio = 1.066666666667}
-            }
+            scale = => 'ScaleFactorPlacement2dScale @556a2d17-6093-48cc-a282-69cfd3ae890c void
           }
         }
       }, 
@@ -6797,10 +6554,7 @@
           placement = => 'Parametric2dPlacement @4d19e3f2-0797-415e-b37e-75cc6d141a54 
           {
             activation = "activationRequested", 
-            scale = => 'ScaleFactorPlacement2dScale @fa280407-5d88-418e-9bbf-198b9cb62230 
-            {
-              scaleFactor = {width = 1.6, height = 1.5, linked = false, ratio = 1.066666666667}
-            }
+            scale = => 'ScaleFactorPlacement2dScale @fa280407-5d88-418e-9bbf-198b9cb62230 void
           }
         }
       }, 
@@ -6841,10 +6595,7 @@
           placement = => 'Parametric2dPlacement @860e3f31-050b-44c3-bc14-df4c24525547 
           {
             activation = "activationRequested", 
-            scale = => 'ScaleFactorPlacement2dScale @58a69785-2f14-4cc9-8963-e7479814a2f3 
-            {
-              scaleFactor = {width = 1.6, height = 1.5, linked = false, ratio = 1.066666666667}
-            }
+            scale = => 'ScaleFactorPlacement2dScale @58a69785-2f14-4cc9-8963-e7479814a2f3 void
           }
         }
       }, 
@@ -6885,10 +6636,7 @@
           placement = => 'Parametric2dPlacement @ff5a53d2-9321-45e7-9eeb-ce1dd123d95c 
           {
             activation = "activationRequested", 
-            scale = => 'ScaleFactorPlacement2dScale @116eecbf-0470-4f45-a7ba-b50c3a0e888b 
-            {
-              scaleFactor = {width = 1.6, height = 1.5, linked = false, ratio = 1.066666666667}
-            }
+            scale = => 'ScaleFactorPlacement2dScale @116eecbf-0470-4f45-a7ba-b50c3a0e888b void
           }
         }
       }, 
@@ -6929,10 +6677,7 @@
           placement = => 'Parametric2dPlacement @3ae9bf0c-df95-4f46-a3ef-ddf4088bcc80 
           {
             activation = "activationRequested", 
-            scale = => 'ScaleFactorPlacement2dScale @0a801399-3f3b-4370-a1ee-9b82de867d2c 
-            {
-              scaleFactor = {width = 1.6, height = 1.5, linked = false, ratio = 1.066666666667}
-            }
+            scale = => 'ScaleFactorPlacement2dScale @0a801399-3f3b-4370-a1ee-9b82de867d2c void
           }
         }
       }, 
@@ -6973,10 +6718,7 @@
           placement = => 'Parametric2dPlacement @39aa1136-ccba-46ab-932f-0a7e8278b879 
           {
             activation = "activationRequested", 
-            scale = => 'ScaleFactorPlacement2dScale @8e2f5712-8473-4ce4-a32a-8038e003a866 
-            {
-              scaleFactor = {width = 1.6, height = 1.5, linked = false, ratio = 1.066666666667}
-            }
+            scale = => 'ScaleFactorPlacement2dScale @8e2f5712-8473-4ce4-a32a-8038e003a866 void
           }
         }
       }, 
@@ -7017,10 +6759,7 @@
           placement = => 'Parametric2dPlacement @9560d2fe-16a9-42c0-b84d-b9d7273f1fc3 
           {
             activation = "activationRequested", 
-            scale = => 'ScaleFactorPlacement2dScale @7f134301-23fe-4aa2-979d-a06bf8fe422e 
-            {
-              scaleFactor = {width = 1.6, height = 1.5, linked = false, ratio = 1.066666666667}
-            }
+            scale = => 'ScaleFactorPlacement2dScale @7f134301-23fe-4aa2-979d-a06bf8fe422e void
           }
         }
       }, 
@@ -7061,10 +6800,7 @@
           placement = => 'Parametric2dPlacement @83e70790-91fd-40cf-8e2e-cc48e917c722 
           {
             activation = "activationRequested", 
-            scale = => 'ScaleFactorPlacement2dScale @37b6cccf-e7de-427b-b2a0-86bc10ed978b 
-            {
-              scaleFactor = {width = 1.6, height = 1.5, linked = false, ratio = 1.066666666667}
-            }
+            scale = => 'ScaleFactorPlacement2dScale @37b6cccf-e7de-427b-b2a0-86bc10ed978b void
           }
         }
       }, 
@@ -7105,10 +6841,7 @@
           placement = => 'Parametric2dPlacement @9e06a560-aa24-4c85-ad02-bee421880943 
           {
             activation = "activationRequested", 
-            scale = => 'ScaleFactorPlacement2dScale @7c37a9bc-9c15-46b7-8fd9-97b6fd81dc1e 
-            {
-              scaleFactor = {width = 1.6, height = 1.5, linked = false, ratio = 1.066666666667}
-            }
+            scale = => 'ScaleFactorPlacement2dScale @7c37a9bc-9c15-46b7-8fd9-97b6fd81dc1e void
           }
         }
       }, 
@@ -7149,10 +6882,7 @@
           placement = => 'Parametric2dPlacement @786fe6a0-cac2-4ad3-b082-2a5c4eb8f950 
           {
             activation = "activationRequested", 
-            scale = => 'ScaleFactorPlacement2dScale @64db7cd0-cfff-417a-9d8f-985ecd64581a 
-            {
-              scaleFactor = {width = 1.6, height = 1.5, linked = false, ratio = 1.066666666667}
-            }
+            scale = => 'ScaleFactorPlacement2dScale @64db7cd0-cfff-417a-9d8f-985ecd64581a void
           }
         }
       }, 
@@ -7193,10 +6923,7 @@
           placement = => 'Parametric2dPlacement @4089339d-836a-4dee-a814-af7b168fd763 
           {
             activation = "activationRequested", 
-            scale = => 'ScaleFactorPlacement2dScale @f0fec104-f284-4d50-bc73-162c60c339f3 
-            {
-              scaleFactor = {width = 1.6, height = 1.5, linked = false, ratio = 1.066666666667}
-            }
+            scale = => 'ScaleFactorPlacement2dScale @f0fec104-f284-4d50-bc73-162c60c339f3 void
           }
         }
       }
