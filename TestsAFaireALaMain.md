@@ -84,6 +84,7 @@ Sur la machine 192.168.1.199 tournent l'Ordonnanceur et grandMA3. L'Ordonnanceur
 L'entrée audio de Smode est « System Virtual Line (MSI Sound Tune) » sur ce PC. Au show, choisis la carte son qui reçoit la table du DJ. Smode envoie `/audio/energy`, `/audio/bpm` et `/audio/section_change` par le device « OscGrandMa » vers 192.168.1.199:9000.
 
 - [x] **E1. Le son arrive.** Lance un vrai morceau. Dans l'arbre, le device **« Aubio Analyzer »** bouge au rythme. S'il reste à 0, le son n'arrive pas : vérifie l'entrée audio de Smode avant la suite. (30/12)
+- [ ] **E1b. L'entrée est en « Windows Audio », pas en « DirectSound ».** Dans les préférences de Smode, entrée audio, choisis la même carte dans la liste « Windows Audio ». Mesuré le 31/12 sur ce PC : en DirectSound, 16 % des morceaux de 10 ms arrivent en double et d'autres sont perdus, ce qui fausse les états. À refaire sur chaque PC et chaque carte son.
 - [x] **E2. L'énergie suit le morceau.** Les valeurs Energy montent sur les passages forts, descendent sur les calmes. (30/12)
 - [x] **E3. Le BPM est juste.** Compare avec le BPM du DJ. Bloqué vers 123 = aubio n'entend rien (retour à E1). (30/12)
 - [x] **E4. L'OSC part.** « GrandMaOSCSenderEnergy » change en continu ; « GrandMaOSCSenderBPM » suit le BPM. (30/12)
