@@ -7,3 +7,8 @@ export/
 # Added by update-skills — graphify artifacts, do not commit
 graphify-out/
 .graphifyignore
+
+# Written again by Smode at each opening or save
+snapshots/
+.smode/
+repository.data
