@@ -313,6 +313,19 @@
                 target = {"data", -> @969515ce-b912-4a65-bedb-03bf1cbc1796, "target"}
               }
             }
+          }, 
+          => 'Parameter(Percentage) @189c71be-49ab-4a68-a1d2-1e2994636e3b 
+          {
+            label = "Speed Energy", 
+            targets = 
+            {
+              => 'ParameterLinkTarget @03e9bf99-0dc8-45d0-bc58-512e97dba911 
+              {
+                label = "Energy For Video Speed", 
+                target = {"data", -> @03e9bf99-ff5c-45d0-bc58-b27d0e865417, "value"}
+              }
+            }, 
+            value = 0.5
           }
         }
       }
@@ -549,11 +562,6 @@ IN Links:
                           => 'ParameterLinkTarget @03e9bf99-b842-45d0-bc58-d6d7b381a1fb 
                           {
                             target = {"data", -> @03e9bf99-48f7-45d0-bc58-8a50d4039125, "value"}
-                          }, 
-                          => 'ParameterLinkTarget @03e9bf99-0dc8-45d0-bc58-512e97dba911 
-                          {
-                            label = "Energy For Video Speed", 
-                            target = {"data", -> @03e9bf99-ff5c-45d0-bc58-b27d0e865417, "value"}
                           }, 
                           => 'ParameterLinkTarget @03e9bf99-8c09-45d0-bc58-e297f8c3c407 
                           {

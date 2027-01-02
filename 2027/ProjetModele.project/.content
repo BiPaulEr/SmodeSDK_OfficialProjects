@@ -2027,6 +2027,39 @@ Sortie GrandMaFixtureMapper : dans les devices de Smode, son Â« Fixture Config Â
                 }
               }
             }, 
+            => @526f71d1-2cf5-4316-8b34-e010889e58a9 
+            {
+              label = "Track level -> Speed Energy", 
+              source = => 'ParameterLinkSource @d1129b56-e010-43ee-9ee8-e31a8fa3cf5b 
+              {
+                target = {"@space", -> @ba0963a7-55a5-48a5-ae9a-b514e1c7ed15, "trackLevel"}
+              }, 
+              targets = 
+              {
+                => 'ParameterLinkTarget @41c9e16b-8d0d-4c8f-9737-cb166fead5f5 
+                {
+                  label = "-> Speed Energy (Audio)", 
+                  target = {"@space", -> @a8b95b6f-4218-46aa-b322-79bdd52fabbd, "value"}
+                }
+              }
+            }, 
+            => @890d6b7b-6db8-4872-9407-9138543b09e5 
+            {
+              label = "Energy (video) -> Speed Energy (off: instead of Track level)", 
+              activation = "inactive", 
+              source = => 'ParameterLinkSource @70ad3d6f-f8b0-4d7d-8f7d-f76d63a6b8dc 
+              {
+                target = {"@space", -> @6e9d7077-dca1-484f-82f0-1b582c61cbec, "value"}
+              }, 
+              targets = 
+              {
+                => 'ParameterLinkTarget @92378e99-99e7-4430-8a1f-c4f2fd9863c5 
+                {
+                  label = "-> Speed Energy (Audio)", 
+                  target = {"@space", -> @a8b95b6f-4218-46aa-b322-79bdd52fabbd, "value"}
+                }
+              }
+            }, 
             => @21858664-4d49-4fce-b3d8-7fd74ec9521c 
             {
               label = "Speed -> main timeline speed (off, as in Subkultur)", 
@@ -3787,6 +3820,11 @@ Sortie GrandMaFixtureMapper : dans les devices de Smode, son Â« Fixture Config Â
                     {
                       dynamicVariableSignature = {friendlyName = "Audio Bands Bar Phase"}, 
                       value = {"@space", -> @92484194-aef4-459c-bb2b-92c3c87868fa, "barPhase"}
+                    }, 
+                    => 'DynamicVariable(Percentage) @a8b95b6f-4218-46aa-b322-79bdd52fabbd 
+                    {
+                      dynamicVariableSignature = {friendlyName = "Speed Energy"}, 
+                      value = 0.5
                     }
                   }
                 }
