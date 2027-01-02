@@ -184,7 +184,7 @@ Seulement ce qui ne se voit pas dans le code. Règles du dépôt : [C:\ProgramDa
 
 ## 1.5 L'analyse audio
 
-- **Sur le MSI, Smode écoute « System Virtual Line (MSI Sound Tune) ».** Sans musique routée là, l'entrée est silencieuse (environ -96,7 dBFS).
+- **Sur le MSI, Smode écoute « System Virtual Line (MSI Sound Tune) ».** Sans musique routée là, l'entrée est silencieuse (environ -96,7 dBFS). Cette entrée reçoit tout le son que joue le PC. « Microphone (MSI Sound Tune) », lui, entend la pièce : avec lui, un test de musique compare deux sons différents (28 % d'accord entre Smode et le banc le 02/01, contre 94 % une fois l'entrée corrigée).
   - AubioEnergy ignore tout ce qui est sous -50 dB.
   - **aubio annonce quand même un tempo stable vers 121-124 BPM sur du silence.** Un BPM qui bouge ne prouve donc pas que le son arrive.
   - Tout test d'énergie ou d'audio demande de la vraie musique sur cette entrée. Changer le routage est un réglage de la machine : demande avant.
