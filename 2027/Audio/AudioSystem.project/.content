@@ -29,132 +29,223 @@
       {
         => 'DescriptionTool @e1834fbe-e277-4909-b82e-a18b5738ae85 
         {
-          documentation = "Audio system of the model project, ready to import: copy the group Audio into a new project (or import this project). It holds Aubio Analyzer, Aubio Bands, Aubio Color, Report Audio (OSC to OscSoftware), the grandMA OSC senders (/audio/section_change, /audio/energy, /audio/bpm), the layer Audio that references 2027/Audio/AubioReactifSystem.compo, and a 4 points gradient carrying the Aubio Color Modifier. To colour a video: put an Aubio Color Modifier on its layer (Aubio Color empty = the only Aubio Color of the project). Copied from 2027/ProjetModele.project (group Audio) on 2026-12-29 with new ids: keep both in step when one changes."
+          documentation = "Audio system of the model project, ready to import: copy the group Audio into a new project (or import this project). It holds Aubio Analyzer, Aubio Bands, Aubio Color, Aubio Structure, Report Audio and Report Structure (OSC to OscSoftware), the grandMA OSC senders (/audio/*), the link bank AudioLinks (track level to the Ordonnanceur, BPM, video change, source of the speed energy: only one of the two Speed Energy links on at a time), the layer Audio that references 2027/Audio/AubioReactifSystem.compo, and a 4 points gradient carrying the Aubio Color Modifier. To connect in the new project: Speed of the layer Audio to the speed of the main timeline, and the video change, Bar Phase to the orchestrators. To colour a video: put an Aubio Color Modifier on its layer (Aubio Color empty = the only Aubio Color of the project). Generated from 2027/ProjetModele.project (group Audio) on 2027-01-02 with its own ids: to do again when that group changes."
         }
       }, 
       layers = 
       {
-      => 'GroupLayer @743a509c-6932-45d2-ba5e-f46d4a13646f 
+      => 'GroupLayer @28909094-b0e2-5af8-b22d-88bc84c03225 
       {
         label = "Audio", 
         tools = 
         {
-          => 'OscPacketSender @9e652853-719c-46a0-8c79-18109f8144a7 
+          => 'LinkBank @48564619-c25d-543b-90fb-0397249c2ac2 
+          {
+            label = "AudioLinks", 
+            links = 
+            {
+              => @eabd2b23-f03a-56d5-9bac-d9cf8968096a 
+              {
+                label = "Video change of Aubio Structure -> /audio/section_change", 
+                source = => 'ParameterLinkSource @31d02992-4e6d-5b1d-8b70-b3e430cf698a 
+                {
+                  target = {"@space", -> @c68c2688-f7a2-5656-9860-0872cb71ac66, "videoChange"}
+                }, 
+                targets = 
+                {
+                  => 'ParameterLinkTarget @a949cb89-dfd1-5fa4-940c-7bd4a6039847 
+                  {
+                    label = "-> /audio/section_change", 
+                    target = {"@space", -> @902d4aa3-aff6-560e-b194-1ec189ec95d4, "send", "trig"}
+                  }
+                }
+              }, 
+              => @374dd23c-abf0-52cc-8207-9d0b0f51f0bb 
+              {
+                label = "Energy Ordonnanceur -> /audio/energy", 
+                source = => 'ParameterLinkSource @da29c3aa-f880-59c3-8b85-95e389606b52 
+                {
+                  target = {"@space", -> @c68c2688-f7a2-5656-9860-0872cb71ac66, "trackLevel"}
+                }, 
+                targets = 
+                {
+                  => 'ParameterLinkTarget @3566a2b8-e468-5f91-bb8c-09f5f803d787 
+                  {
+                    label = "-> /audio/energy", 
+                    target = {"@space", -> @d4fede54-3328-54e2-afa2-36c203747a38, "realValue"}
+                  }
+                }
+              }, 
+              => @9f07dfb2-430c-509f-966b-61a8b6b9b36b 
+              {
+                label = "BPM -> /audio/bpm", 
+                source = => 'ParameterLinkSource @efce38da-5fca-537c-a11b-a01699804f0b 
+                {
+                  target = {"@space", -> @4b09940d-c7ef-5d4b-9a9b-91662c97278a, "value"}
+                }, 
+                targets = 
+                {
+                  => 'ParameterLinkTarget @76677c72-3b0e-516f-9491-15e658511c0c 
+                  {
+                    label = "-> /audio/bpm", 
+                    target = {"@space", -> @8bfb0ded-3879-5245-99a1-362dfb25db61, "integerValue"}
+                  }
+                }
+              }, 
+              => @f88b1f4a-8c52-502c-87a2-eb999d65a78a 
+              {
+                label = "Track level -> Speed Energy", 
+                source = => 'ParameterLinkSource @e299ea42-6c3c-5f34-8256-32598a2fbaa5 
+                {
+                  target = {"@space", -> @c68c2688-f7a2-5656-9860-0872cb71ac66, "trackLevel"}
+                }, 
+                targets = 
+                {
+                  => 'ParameterLinkTarget @be97ca09-e5f5-5bfb-b04f-ddc3a22aba7d 
+                  {
+                    label = "-> Speed Energy (Audio)", 
+                    target = {"@space", -> @127a9ae9-2b27-5e14-9f02-602bbc3919c9, "value"}
+                  }
+                }
+              }, 
+              => @3d71d152-10c7-5d1e-96b0-b18901808e28 
+              {
+                label = "Energy (video) -> Speed Energy (off: instead of Track level)", 
+                activation = "inactive", 
+                source = => 'ParameterLinkSource @389b5c31-d8a9-5e46-9ecf-961df0a0ea4c 
+                {
+                  target = {"@space", -> @39c9204f-0e57-5152-ae43-418e5cb4a1bb, "value"}
+                }, 
+                targets = 
+                {
+                  => 'ParameterLinkTarget @296102e0-963c-5fac-89fb-5f699ad43aa1 
+                  {
+                    label = "-> Speed Energy (Audio)", 
+                    target = {"@space", -> @127a9ae9-2b27-5e14-9f02-602bbc3919c9, "value"}
+                  }
+                }
+              }
+            }
+          }, 
+          => 'OscPacketSender @902d4aa3-aff6-560e-b194-1ec189ec95d4 
           {
             label = "GrandMaOSCSenderSectioChange", 
-            device = {factory = "Remote Osc Control", deviceName = "OscGrandMa"}, 
+            device = {factory = "Remote Osc Control", deviceName = "OscGrandMaLocal"}, 
             address = "/audio/section_change", 
             type = "oscInteger"
           }, 
-          => 'AubioAnalyzerDevice @cb536761-5711-432b-8fa6-c4dafe78c965 
+          => 'AubioAnalyzerDevice @3b0c2203-f922-5fc4-9f77-8715128c9888 
           {
             label = "Aubio Analyzer", 
             frameSize = 1024, 
             hopSize = 256, 
             numMfccBands = 20
           }, 
-          => 'AubioBands @5193d250-2ca3-4be6-aaf8-03649e5df6c5 
+          => 'AubioBands @1f5300bd-d1fe-5673-b380-54def379295e 
           {
             label = "Aubio Bands", 
-            analyzer = {"@space", -> @cb536761-5711-432b-8fa6-c4dafe78c965}, 
+            analyzer = {"@space", -> @3b0c2203-f922-5fc4-9f77-8715128c9888}, 
             energyMode = 0.591
           }, 
-          => 'AubioColor @fa19bb0a-8830-4ec0-8192-b2ef8deabedc 
+          => 'AubioColor @0b22ac94-cf88-5e5f-9f55-81adcb36b1e7 
           {
             label = "Aubio Color", 
-            analyzer = {"@space", -> @cb536761-5711-432b-8fa6-c4dafe78c965}, 
-            colorAmount = 1., 
-            colorSmoothing = 1., 
-            temperatureRange = 1., 
-            saturationRange = 0.3, 
-            exposureRange = 0.5, 
-            contrastRange = 0.
+            analyzer = {"@space", -> @3b0c2203-f922-5fc4-9f77-8715128c9888}, 
+            contrastRange = 0.01
           }, 
-          => 'AubioStructure @29dd937d-0066-476f-b7d8-f21cdcb6bd65 
+          => 'AubioStructure @c68c2688-f7a2-5656-9860-0872cb71ac66 
           {
             label = "Aubio Structure", 
-            analyzer = {"@space", -> @cb536761-5711-432b-8fa6-c4dafe78c965}
+            analyzer = {"@space", -> @3b0c2203-f922-5fc4-9f77-8715128c9888}, 
+            videoSensitivity = "high", 
+            peakFrom = 0.9, 
+            buildFrom = 0.65, 
+            buildClimb = 1.
           }, 
-          => 'ListObjectStateUi @ae0b1621-32f0-48c3-8250-02cf674c93e4 
+          => 'ListObjectStateUi @932f3a30-16ca-5f08-9d37-365b995f4dbb 
           {
             label = "Report Audio", 
             entries = 
             {
-              => @67b38152-a378-4dce-b4ec-9b5c6f3ece26 
+              => @d52ad0b6-ffd3-5779-9943-65a3e67d3e55 
               {
-                target = {"@space", -> @5193d250-2ca3-4be6-aaf8-03649e5df6c5, "graveEnergy"}, 
+                target = {"@space", -> @1f5300bd-d1fe-5673-b380-54def379295e, "graveEnergy"}, 
                 key = "Grave Energy"
               }, 
-              => @d002e5a3-50cb-427a-ba09-473c4792c7a4 
+              => @e36c6e77-3345-5537-af39-08acb5e82644 
               {
-                target = {"@space", -> @5193d250-2ca3-4be6-aaf8-03649e5df6c5, "gravePresence"}, 
+                target = {"@space", -> @1f5300bd-d1fe-5673-b380-54def379295e, "gravePresence"}, 
                 key = "Grave Presence"
               }, 
-              => @5572c2c4-e0e9-45d2-b415-97f41bb4f765 
+              => @53b669c5-e653-586f-94a4-8372ae715b67 
               {
-                target = {"@space", -> @5193d250-2ca3-4be6-aaf8-03649e5df6c5, "gravePhase"}, 
+                target = {"@space", -> @1f5300bd-d1fe-5673-b380-54def379295e, "gravePhase"}, 
                 key = "Grave Phase"
               }, 
-              => @48472141-25a3-471c-9f42-5b168167440a 
+              => @d205a68d-0c19-5bcc-bede-2a94c8c8d139 
               {
-                target = {"@space", -> @5193d250-2ca3-4be6-aaf8-03649e5df6c5, "mediumEnergy"}, 
+                target = {"@space", -> @1f5300bd-d1fe-5673-b380-54def379295e, "mediumEnergy"}, 
                 key = "Medium Energy"
               }, 
-              => @3b7fcea0-0078-436e-b052-012d9431d2ea 
+              => @e1576ddd-12e7-52d3-9361-ded2fdf8e64b 
               {
-                target = {"@space", -> @5193d250-2ca3-4be6-aaf8-03649e5df6c5, "mediumPresence"}, 
+                target = {"@space", -> @1f5300bd-d1fe-5673-b380-54def379295e, "mediumPresence"}, 
                 key = "Medium Presence"
               }, 
-              => @51b348e3-137b-4154-8e27-ab6619623053 
+              => @56c74669-9c66-57ea-b3c7-3f1c1ff32298 
               {
-                target = {"@space", -> @5193d250-2ca3-4be6-aaf8-03649e5df6c5, "mediumPhase"}, 
+                target = {"@space", -> @1f5300bd-d1fe-5673-b380-54def379295e, "mediumPhase"}, 
                 key = "Medium Phase"
               }, 
-              => @6280f3ae-143e-4b03-a5ec-b58f85ac0969 
+              => @3f8e3921-58e5-5866-bac7-097cd7f20357 
               {
-                target = {"@space", -> @5193d250-2ca3-4be6-aaf8-03649e5df6c5, "aiguEnergy"}, 
+                target = {"@space", -> @1f5300bd-d1fe-5673-b380-54def379295e, "aiguEnergy"}, 
                 key = "Aigu Energy"
               }, 
-              => @be321a44-7867-4610-a38b-da2bb47dda9e 
+              => @f6450951-6b26-5292-872b-e23fa4c3c017 
               {
-                target = {"@space", -> @5193d250-2ca3-4be6-aaf8-03649e5df6c5, "aiguPresence"}, 
+                target = {"@space", -> @1f5300bd-d1fe-5673-b380-54def379295e, "aiguPresence"}, 
                 key = "Aigu Presence"
               }, 
-              => @18c9e6ee-231a-4c6d-ab4c-6b068dcaeb58 
+              => @e3d61cf2-fbab-5fdf-b732-0475d4c63136 
               {
-                target = {"@space", -> @5193d250-2ca3-4be6-aaf8-03649e5df6c5, "aiguPhase"}, 
+                target = {"@space", -> @1f5300bd-d1fe-5673-b380-54def379295e, "aiguPhase"}, 
                 key = "Aigu Phase"
               }, 
-              => @e1fab26b-3e86-4c0d-8a55-908386d7eca6 
+              => @bb2f4c02-bb41-55a2-b26d-eea377c6a7b4 
               {
-                target = {"@space", -> @fa19bb0a-8830-4ec0-8192-b2ef8deabedc, "temperature"}, 
+                target = {"@space", -> @0b22ac94-cf88-5e5f-9f55-81adcb36b1e7, "temperature"}, 
                 key = "Temperature"
               }, 
-              => @78732c67-74c9-4450-90a6-77f33b101103 
+              => @4913c18f-2d0b-5394-adca-4c0ca384fa7d 
               {
-                target = {"@space", -> @fa19bb0a-8830-4ec0-8192-b2ef8deabedc, "key"}, 
+                target = {"@space", -> @0b22ac94-cf88-5e5f-9f55-81adcb36b1e7, "key"}, 
                 key = "Key"
               }, 
-              => @5500b8f8-2831-4ed4-80ac-5e7b08dd249a 
+              => @f0859165-bec1-5a16-a265-90d66e464110 
               {
-                target = {"@space", -> @fa19bb0a-8830-4ec0-8192-b2ef8deabedc, "saturation"}, 
+                target = {"@space", -> @0b22ac94-cf88-5e5f-9f55-81adcb36b1e7, "saturation"}, 
                 key = "Saturation"
               }, 
-              => @72b8ae3e-b51e-4b83-8ed2-445eb03ef2c5 
+              => @abb483ce-689d-5b5e-a3af-861cd625b46f 
               {
-                target = {"@space", -> @fa19bb0a-8830-4ec0-8192-b2ef8deabedc, "exposure"}, 
+                target = {"@space", -> @0b22ac94-cf88-5e5f-9f55-81adcb36b1e7, "exposure"}, 
                 key = "Exposure"
               }, 
-              => @b24ea5ac-4cd8-4d72-8728-d4da5c561dd2 
+              => @521ff979-df55-5e3a-9f55-998f65811b89 
               {
-                target = {"@space", -> @fa19bb0a-8830-4ec0-8192-b2ef8deabedc, "contrast"},
+                target = {"@space", -> @0b22ac94-cf88-5e5f-9f55-81adcb36b1e7, "contrast"}, 
                 key = "Contrast"
-              },
-              => @33ae43b5-cfed-4052-a93f-d1be58631f07 {target = {"@space", -> @5193d250-2ca3-4be6-aaf8-03649e5df6c5, "energyModeName"}, key = "Bands Energy State"}
-            },
+              }, 
+              => @00da7265-7f80-5223-a7bf-9d0bccdfb048 
+              {
+                target = {"@space", -> @1f5300bd-d1fe-5673-b380-54def379295e, "energyModeName"}, 
+                key = "Bands Energy State"
+              }
+            }, 
             autoUpdate = true
           }, 
-          => 'OscPacketSender @7ec8511e-a4f9-4df3-9e86-00eab0ae0772 
+          => 'OscPacketSender @1102007c-edc7-53f0-b2a9-5f6e084ef3a1 
           {
             label = "Report Audio OSC Sender", 
             device = {factory = "Remote Osc Control", deviceName = "Osc sender"}, 
@@ -162,125 +253,23 @@
             type = "oscString", 
             send = {condition = "onChange"}
           }, 
-          => 'LinkBank @86d6fb9a-bf4c-415b-97c6-ff0b338b2e88 
-          {
-            label = "Audio Reports and Colors Links", 
-            links = 
-            {
-              => @eb587c07-1290-4eb0-949d-411ac711e279 
-              {
-                label = "New part -> /audio/section", 
-                source = => 'ParameterLinkSource @474241c3-7684-478a-bfc0-458fe9bb0642 
-                {
-                  target = {"@space", -> @29dd937d-0066-476f-b7d8-f21cdcb6bd65, "newPartKind"}
-                }, 
-                targets = 
-                {
-                  => 'ParameterLinkTarget @0c31bd54-a9fb-465e-bf48-9d5c0aa6a9e4 
-                  {
-                    label = "-> /audio/section", 
-                    target = {"@space", -> @23c0dcb5-20ef-4f3a-b2f8-c582a9695ba1, "integerValue"}
-                  }
-                }
-              }, 
-              => @b3218be6-c19f-49c9-9f06-ef8cd47d21e4 
-              {
-                label = "State -> /audio/state", 
-                source = => 'ParameterLinkSource @6add137c-0db6-467e-9dd9-1ca442dceb79 
-                {
-                  target = {"@space", -> @29dd937d-0066-476f-b7d8-f21cdcb6bd65, "state"}
-                }, 
-                targets = 
-                {
-                  => 'ParameterLinkTarget @8ab8d288-0434-4d5d-8147-20284a7c5146 
-                  {
-                    label = "-> /audio/state", 
-                    target = {"@space", -> @1683a56c-865e-4b4c-8d44-0179319a1414, "integerValue"}
-                  }
-                }
-              }, 
-              => @4b38bee7-073b-4fe0-8385-c70828f2ea8a 
-              {
-                label = "Send state -> /audio/state", 
-                source = => 'ParameterLinkSource @ee71e1d1-077a-41b2-8e08-548a73b1ef23 
-                {
-                  target = {"@space", -> @29dd937d-0066-476f-b7d8-f21cdcb6bd65, "sendState"}
-                }, 
-                targets = 
-                {
-                  => 'ParameterLinkTarget @deed30a1-63c1-450d-ba26-0f486908d5ef 
-                  {
-                    label = "-> /audio/state", 
-                    target = {"@space", -> @1683a56c-865e-4b4c-8d44-0179319a1414, "send", "trig"}
-                  }
-                }
-              }, 
-              => @7e6a3286-ca5d-47e8-ad33-35333ab892b8 
-              {
-                label = "Track energy -> /audio/track_energy", 
-                source = => 'ParameterLinkSource @eee55de4-96c3-494f-bf02-48a35da4b852 
-                {
-                  target = {"@space", -> @29dd937d-0066-476f-b7d8-f21cdcb6bd65, "energy"}
-                }, 
-                targets = 
-                {
-                  => 'ParameterLinkTarget @af9460bb-bdea-4665-8478-d89f93ff71a6 
-                  {
-                    label = "-> /audio/track_energy", 
-                    target = {"@space", -> @462134c8-d08d-4aa4-b48f-eb8daade0252, "realValue"}
-                  }
-                }
-              }, 
-              => @0dc3b845-1c62-4da0-acb5-2d8d12645569 
-              {
-                label = "Report Structure -> /Smode/ReportEnergy", 
-                source = => 'ParameterLinkSource @979caa80-f443-432a-be69-283d770647ea 
-                {
-                  target = {"@space", -> @6bce9757-f791-4fdd-9bcd-4eb9af8f8fcf, "state"}
-                }, 
-                targets = 
-                {
-                  => 'ParameterLinkTarget @402f2eb2-ad8b-4b14-961b-835f6ba292a3 
-                  {
-                    label = "-> /Smode/ReportEnergy", 
-                    target = {"@space", -> @e8ed79a6-95e4-428e-8093-45a9b27cc603, "stringValue"}
-                  }
-                }
-              }, 
-              => @25e02306-13f5-46da-9485-aabf998d7975 
-              {
-                label = "Report Audio -> /Smode/ReportAudio", 
-                source = => 'ParameterLinkSource @707a2d3d-dd16-4fbe-b9d1-5ebe347c21c9 
-                {
-                  target = {"@space", -> @ae0b1621-32f0-48c3-8250-02cf674c93e4, "state"}
-                }, 
-                targets = 
-                {
-                  => 'ParameterLinkTarget @d918f93d-ca28-4623-8f21-28f274cc1ab6 
-                  {
-                    target = {"@space", -> @7ec8511e-a4f9-4df3-9e86-00eab0ae0772, "stringValue"}
-                  }
-                }
-              }
-            }
-          }, 
-          => 'OscPacketSender @c357d185-cf79-454d-b434-e9dc058e3f4b 
+          => 'OscPacketSender @d4fede54-3328-54e2-afa2-36c203747a38 
           {
             label = "GrandMaOSCSenderEnergy", 
-            device = {factory = "Remote Osc Control", deviceName = "OscGrandMa"}, 
+            device = {factory = "Remote Osc Control", deviceName = "OscGrandMaLocal"}, 
             address = "/audio/energy", 
             type = "oscReal", 
             send = {condition = "onChange"}
           }, 
-          => 'OscPacketSender @164af59a-2f38-41ae-b832-34f73193bcc4 
+          => 'OscPacketSender @8bfb0ded-3879-5245-99a1-362dfb25db61 
           {
             label = "GrandMaOSCSenderBPM", 
-            device = {factory = "Remote Osc Control", deviceName = "OscGrandMa"}, 
+            device = {factory = "Remote Osc Control", deviceName = "OscGrandMaLocal"}, 
             address = "/audio/bpm", 
             type = "oscInteger", 
             send = {condition = "onChange"}
           }, 
-          => 'OscPacketSender @23c0dcb5-20ef-4f3a-b2f8-c582a9695ba1 
+          => 'OscPacketSender @9a92184e-286c-5c09-a862-1bcb0634cef4 
           {
             label = "GrandMaOSCSenderSection", 
             device = {factory = "Remote Osc Control", deviceName = "OscGrandMaLocal"}, 
@@ -288,14 +277,14 @@
             type = "oscInteger", 
             send = {condition = "onChange"}
           }, 
-          => 'OscPacketSender @1683a56c-865e-4b4c-8d44-0179319a1414 
+          => 'OscPacketSender @fde4bf32-cc55-5ab9-a92e-c945022a3c78 
           {
             label = "GrandMaOSCSenderState", 
             device = {factory = "Remote Osc Control", deviceName = "OscGrandMaLocal"}, 
             address = "/audio/state", 
             type = "oscInteger"
           }, 
-          => 'OscPacketSender @462134c8-d08d-4aa4-b48f-eb8daade0252 
+          => 'OscPacketSender @78c77062-3814-56d0-b9eb-4015fe054973 
           {
             label = "GrandMaOSCSenderTrackEnergy", 
             device = {factory = "Remote Osc Control", deviceName = "OscGrandMaLocal"}, 
@@ -303,215 +292,326 @@
             type = "oscReal", 
             send = {condition = "onChange"}
           }, 
-          => 'ListObjectStateUi @6bce9757-f791-4fdd-9bcd-4eb9af8f8fcf 
+          => 'ListObjectStateUi @a7db0c2e-725a-51b9-bd06-e6be9778a3cd 
           {
             label = "Report Structure", 
             entries = 
             {
-              => @6fb89cf1-53de-48a9-82ba-7b850bcb96c6 
+              => @d6e85851-87ce-5e76-8031-760ede02b799 
               {
-                target = {"@space", -> @29dd937d-0066-476f-b7d8-f21cdcb6bd65, "stateName"}, 
+                target = {"@space", -> @c68c2688-f7a2-5656-9860-0872cb71ac66, "stateName"}, 
                 key = "Track State"
               }, 
-              => @27ff3b4b-05f3-449d-aa1f-a5275f3281e5 
+              => @b4454b97-21a2-54b6-9fad-ee5bb5c763ad 
               {
-                target = {"@space", -> @29dd937d-0066-476f-b7d8-f21cdcb6bd65, "energy"}, 
+                target = {"@space", -> @c68c2688-f7a2-5656-9860-0872cb71ac66, "energy"}, 
                 key = "Track Energy"
               }, 
-              => @394d070f-f5d5-4eaa-87ee-fb823259cf68 
+              => @61dfddf3-be08-5d78-9cdd-176a236e38bd 
               {
-                target = {"@space", -> @29dd937d-0066-476f-b7d8-f21cdcb6bd65, "newPartCount"}, 
+                target = {"@space", -> @c68c2688-f7a2-5656-9860-0872cb71ac66, "newPartCount"}, 
                 key = "Section Change Count"
               }, 
-              => @116de6de-6bc9-4632-8bd3-2b8a94504efe 
+              => @d759a686-ca76-5bfe-ab96-d866c5a745e2 
               {
-                target = {"@space", -> @29dd937d-0066-476f-b7d8-f21cdcb6bd65, "newPartName"}, 
+                target = {"@space", -> @c68c2688-f7a2-5656-9860-0872cb71ac66, "newPartName"}, 
                 key = "Section Change Kind"
               }, 
-              => @bba41e9f-00cc-47ef-962b-300b9f303d35 
+              => @1fbfaf9e-a1e3-5842-95e9-c81fd4ba5a6d 
               {
-                target = {"@space", -> @29dd937d-0066-476f-b7d8-f21cdcb6bd65, "forceChange"}, 
+                target = {"@space", -> @c68c2688-f7a2-5656-9860-0872cb71ac66, "forceChange"}, 
                 key = "Force Change"
               }, 
-              => @b51d16d1-843c-433d-95af-74ae7f9691d9 
+              => @eabd25db-2c48-5486-8a0f-6464b3e0fdbc 
               {
-                target = {"@space", -> @29dd937d-0066-476f-b7d8-f21cdcb6bd65, "rhythmChange"}, 
+                target = {"@space", -> @c68c2688-f7a2-5656-9860-0872cb71ac66, "rhythmChange"}, 
                 key = "Rhythm Change"
               }, 
-              => @4ef6a201-eddd-4320-9d81-f3ffb67b3ec4 
+              => @7a2f9760-eaca-5e53-920b-46c101a237cb 
               {
-                target = {"@space", -> @29dd937d-0066-476f-b7d8-f21cdcb6bd65, "notesChange"}, 
+                target = {"@space", -> @c68c2688-f7a2-5656-9860-0872cb71ac66, "notesChange"}, 
                 key = "Notes Change"
               }, 
-              => @077a22a6-6e72-4023-ac1d-81f7fd5b89c2 
+              => @5b92d6bb-f152-5c43-8c94-b170ad4ef966 
               {
-                target = {"@space", -> @29dd937d-0066-476f-b7d8-f21cdcb6bd65, "videoChangeCount"}, 
+                target = {"@space", -> @c68c2688-f7a2-5656-9860-0872cb71ac66, "videoChangeCount"}, 
                 key = "Video Change Count"
               }, 
-              => @4d8af524-dedf-4cf0-9967-22795332a424 
+              => @ed999409-77a8-51bd-a5dc-0d4ed937104c 
               {
-                target = {"@space", -> @29dd937d-0066-476f-b7d8-f21cdcb6bd65, "videoChangeReason"}, 
+                target = {"@space", -> @c68c2688-f7a2-5656-9860-0872cb71ac66, "videoChangeReason"}, 
                 key = "Video Change Reason"
               }
             }, 
             autoUpdate = true
           }, 
-          => 'OscPacketSender @e8ed79a6-95e4-428e-8093-45a9b27cc603 
+          => 'OscPacketSender @542ec87d-4877-55c7-aebc-e7812a16a03a 
           {
             label = "Report Structure OSC Sender", 
             device = {factory = "Remote Osc Control", deviceName = "Osc sender"}, 
             address = "/Smode/ReportEnergy", 
             type = "oscString", 
             send = {condition = "onChange"}
+          }, 
+          => 'LinkBank @f320644d-78f9-53c2-850a-bfc885026e77 
+          {
+            label = "Audio Reports and Colors Links", 
+            links = 
+            {
+              => @67ba5bca-53b6-5d9a-9855-13df5c6e95c8 
+              {
+                label = "New part -> /audio/section", 
+                source = => 'ParameterLinkSource @b03f3151-15b1-550f-89b3-de1bc3468c18 
+                {
+                  target = {"@space", -> @c68c2688-f7a2-5656-9860-0872cb71ac66, "newPartKind"}
+                }, 
+                targets = 
+                {
+                  => 'ParameterLinkTarget @cf525c23-13ac-51e2-95fc-36f7dd8ecad7 
+                  {
+                    label = "-> /audio/section", 
+                    target = {"@space", -> @9a92184e-286c-5c09-a862-1bcb0634cef4, "integerValue"}
+                  }
+                }
+              }, 
+              => @09fc7122-bad7-50cb-80dd-1a9acef370ad 
+              {
+                label = "State -> /audio/state", 
+                source = => 'ParameterLinkSource @d63c1a21-a06a-537a-ae6d-74c0e8cfe6e3 
+                {
+                  target = {"@space", -> @c68c2688-f7a2-5656-9860-0872cb71ac66, "state"}
+                }, 
+                targets = 
+                {
+                  => 'ParameterLinkTarget @00e67b3a-75cf-5874-9e93-254801870cd9 
+                  {
+                    label = "-> /audio/state", 
+                    target = {"@space", -> @fde4bf32-cc55-5ab9-a92e-c945022a3c78, "integerValue"}
+                  }
+                }
+              }, 
+              => @91260150-dbf3-5bbc-80fc-ba76246e76f6 
+              {
+                label = "Send state -> /audio/state", 
+                source = => 'ParameterLinkSource @4d0c6a43-4b0d-52b8-b06d-5d275d636e72 
+                {
+                  target = {"@space", -> @c68c2688-f7a2-5656-9860-0872cb71ac66, "sendState"}
+                }, 
+                targets = 
+                {
+                  => 'ParameterLinkTarget @c3f05964-11bc-5410-b261-5a8d42e0a03d 
+                  {
+                    label = "-> /audio/state", 
+                    target = {"@space", -> @fde4bf32-cc55-5ab9-a92e-c945022a3c78, "send", "trig"}
+                  }
+                }
+              }, 
+              => @7808dfd0-6f92-58e8-a172-c8c63c86d857 
+              {
+                label = "Track energy -> /audio/track_energy", 
+                source = => 'ParameterLinkSource @a36ad784-ddc5-5cba-86f4-d138804c333d 
+                {
+                  target = {"@space", -> @c68c2688-f7a2-5656-9860-0872cb71ac66, "energy"}
+                }, 
+                targets = 
+                {
+                  => 'ParameterLinkTarget @526db999-3885-5a40-9d36-c0d4b1062781 
+                  {
+                    label = "-> /audio/track_energy", 
+                    target = {"@space", -> @78c77062-3814-56d0-b9eb-4015fe054973, "realValue"}
+                  }
+                }
+              }, 
+              => @d3eb0710-1db7-51c2-863a-c88cc668d9b2 
+              {
+                label = "Report Structure -> /Smode/ReportEnergy", 
+                source = => 'ParameterLinkSource @8f3224e9-ee22-5972-9558-5aea55bf4566 
+                {
+                  target = {"@space", -> @a7db0c2e-725a-51b9-bd06-e6be9778a3cd, "state"}
+                }, 
+                targets = 
+                {
+                  => 'ParameterLinkTarget @6d70f3a0-5bc8-5c7f-96bb-88a48bdf2b00 
+                  {
+                    label = "-> /Smode/ReportEnergy", 
+                    target = {"@space", -> @542ec87d-4877-55c7-aebc-e7812a16a03a, "stringValue"}
+                  }
+                }
+              }, 
+              => @dfb0786b-1fe6-5b3a-80b7-6dd0354723e9 
+              {
+                label = "Report Audio -> /Smode/ReportAudio", 
+                source = => 'ParameterLinkSource @764fe571-2759-5bdd-bfc0-a855822d13e3 
+                {
+                  target = {"@space", -> @932f3a30-16ca-5f08-9d37-365b995f4dbb, "state"}
+                }, 
+                targets = 
+                {
+                  => 'ParameterLinkTarget @f58e1d6c-c673-5d40-a40b-f6a74bb368e8 
+                  {
+                    target = {"@space", -> @1102007c-edc7-53f0-b2a9-5f6e084ef3a1, "stringValue"}
+                  }
+                }
+              }
+            }
           }
         }, 
-        placement = => 'Parametric2dPlacement @09b4b4bb-f641-4106-985e-567083d12290 
+        placement = => 'Parametric2dPlacement @6eb47ec0-f82e-5fc1-9c54-335dd12c4658 
         {
-          scale = => 'ScaleFactorPlacement2dScale @99cd857c-4c27-4625-9d28-8714be6de9b1 void
+          scale = => 'ScaleFactorPlacement2dScale @a247ed68-6558-538f-9867-664e02ad2770 void
         }, 
         layers = 
         {
-          => 'TextureLayer @d792380d-e29c-40cf-b88a-a65ffda8abe3 
+          => 'TextureLayer @33e1ee0d-4775-5d68-9738-5b1ec9658d78 
           {
             label = "Audio", 
-            generator = => 'ReferenceTextureGenerator @ec58d73b-c8ed-468d-b07a-7d2e4ea7be9d 
+            generator = => 'ReferenceTextureGenerator @83fb885b-9ed1-5957-b565-bfe43df65d14 
             {
-              extractor = => 'Parametric2dPlacement @fb6d0071-42c9-4d10-9313-3408c1f46f8c 
+              extractor = => 'Parametric2dPlacement @ce4273c9-1387-5701-ab74-8b82206d129d 
               {
-                scale = => 'SizePlacement2dScale @722ab056-b2ff-4ff4-8aef-ecca02df2473 {size = {width = 1., height = 1., ratio = 1.}}
+                scale = => 'SizePlacement2dScale @a58a4789-5a37-59a8-a2b1-f2e2f51ef808 {size = {width = 1., height = 1., ratio = 1.}}
               }, 
               referencer = 
               {
                 address = {location = "external", file = {path = "OfficialSmodeBackUpSDK/2027/Audio/AubioReactifSystem.compo"}}, 
                 dynamicVariables = 
                 {
-                  => 'DynamicVariable(Trigger) @ddfd5008-c91c-461d-8011-0a176b6eacea 
+                  => 'DynamicVariable(Trigger) @bcc9169a-73da-5229-8dec-13f48188b6e6 
                   {
                     dynamicVariableSignature = {friendlyName = "RealTimeOfTheMainTimelineTransport->Play"}
                   }, 
-                  => 'DynamicVariable(Trigger) @3d9128d1-4e2e-45de-be22-172323a89432 
+                  => 'DynamicVariable(Trigger) @7e5b5602-bf2d-5f88-a160-0aab1eb31894 
                   {
                     dynamicVariableSignature = {friendlyName = "Bar Phase Transport->Play"}
                   }, 
-                  => 'DynamicVariable(Percentage) @21806bd0-fc4a-4da2-8e0d-7befca049ba8 
+                  => 'DynamicVariable(Percentage) @60053127-278f-50a5-b7ee-a5d42704ddc6 
                   {
                     dynamicVariableSignature = {friendlyName = "VideoSpeedState Current State Index"}, 
-                    value = 1.
+                    value = 0.227
                   }, 
-                  => 'DynamicVariable(Percentage) @db72e0e4-97ee-41bb-9b85-8b359151a11f 
+                  => 'DynamicVariable(Percentage) @d9d47bf4-0bf4-53f9-aac3-32c5980dd4f1 
                   {
                     dynamicVariableSignature = {friendlyName = "BPM State Current State Index"}, 
                     value = 1.
                   }, 
-                  => 'DynamicVariable(Percentage) @f9d47cb3-18f9-4c99-8cba-3bd9e5f50570 
+                  => 'DynamicVariable(Percentage) @39c9204f-0e57-5152-ae43-418e5cb4a1bb 
                   {
                     dynamicVariableSignature = {friendlyName = "Energy"}, 
                     value = 0.270678907633
                   }, 
-                  => 'DynamicVariable(Percentage) @d545c242-a175-44f5-8ea8-140945e83c0d 
+                  => 'DynamicVariable(Percentage) @4cdde2d9-1a85-5a6b-a6ef-b5eb1a3216bb 
                   {
                     dynamicVariableSignature = {friendlyName = "Energy Ordonnanceur"}, 
                     value = 0.68873912096
                   }, 
-                  => 'DynamicVariable(Percentage) @e19fac73-545e-427a-a8e6-b994398dc90f 
+                  => 'DynamicVariable(Percentage) @72cadd56-f0d2-5039-9f54-a1670a01ceb2 
                   {
                     dynamicVariableSignature = {friendlyName = "Energy Ordonnanceur Mode"}, 
-                    value = 0.229
+                    value = 0.003
                   }, 
-                  => 'DynamicVariable(Percentage) @7c89553c-c754-4153-8f5d-82df355f5b44 
+                  => 'DynamicVariable(Percentage) @e90fdb8a-235a-559c-8f3b-6ee0ea4f7783 
                   {
                     dynamicVariableSignature = {friendlyName = "Bar Phase"}, 
                     value = 0.191280905782
                   }, 
-                  => 'DynamicVariable(PositiveReal) @537f97c3-bcad-49d5-a4a1-bcc641fcae9a 
+                  => 'DynamicVariable(PositiveReal) @c70b5ff9-aa69-55cd-b875-25b0e6d2c3f1 
                   {
                     dynamicVariableSignature = {friendlyName = "Speed"}, 
                     value = 0.000000019008
                   }, 
-                  => 'DynamicVariable(Trigger) @f3f9ee74-fd5a-4eb4-aeb7-f00ed22214c8 
+                  => 'DynamicVariable(Trigger) @61a00ccf-ff7f-5536-ab22-b32b35f251cc 
                   {
                     dynamicVariableSignature = {friendlyName = "EnergyChgtDetector"}
                   }, 
-                  => 'DynamicVariable(Real) @00c8dc43-3095-44d3-bc57-9adcb8f72844 
+                  => 'DynamicVariable(Real) @4b09940d-c7ef-5d4b-9a9b-91662c97278a 
                   {
                     dynamicVariableSignature = {friendlyName = "BPM "}, 
                     value = 107.906646728516
                   }, 
-                  => 'DynamicVariable(PositiveReal) @3a4c2101-ab97-4c20-99bd-01809110a124 
+                  => 'DynamicVariable(PositiveReal) @4f2989a8-40b3-53d4-be45-c617cb84bafc 
                   {
                     dynamicVariableSignature = {friendlyName = "Standard Deviation Factor"}, 
                     value = 3.
                   }, 
-                  => 'DynamicVariable(ActivationState) @2baddfb7-28c6-46bf-9c96-43f6a137f87f 
+                  => 'DynamicVariable(ActivationState) @ed30388a-3d06-5a74-8eec-b0b98004d528 
                   {
                     dynamicVariableSignature = {friendlyName = "Actif"}, 
                     value = "active"
                   }, 
-                  => 'DynamicVariable(WeakPointer(AubioAnalyzerDevice)) @0d0bc05c-554e-47af-a448-76c1eac53b6d 
+                  => 'DynamicVariable(WeakPointer(AubioAnalyzerDevice)) @c5878932-c1d6-5bd3-ad68-c2e59637e62c 
                   {
                     dynamicVariableSignature = {friendlyName = "Analyzer"}, 
-                    value = {"@space", -> @cb536761-5711-432b-8fa6-c4dafe78c965}
+                    value = {"@space", -> @3b0c2203-f922-5fc4-9f77-8715128c9888}
                   }, 
-                  => 'DynamicVariable(ObjectWeakPointer) @e9b9f021-bac2-4242-9155-ee7aa38d8709 
+                  => 'DynamicVariable(ObjectWeakPointer) @3fef6ca9-6d1a-5cc9-9981-9ea4806639b1 
                   {
                     dynamicVariableSignature = {friendlyName = "Analyzer BPM"}, 
-                    value = {"@space", -> @cb536761-5711-432b-8fa6-c4dafe78c965, "bpm"}
+                    value = {"@space", -> @3b0c2203-f922-5fc4-9f77-8715128c9888, "bpm"}
                   }, 
-                  => 'DynamicVariable(ObjectWeakPointer) @099ba8ea-1b3b-4de4-9aaf-d67b70ff6861 
+                  => 'DynamicVariable(ObjectWeakPointer) @26d57c9d-2b8a-56dc-8a07-7f007a34dc35 
                   {
                     dynamicVariableSignature = {friendlyName = "Audio Bands Bar Phase"}, 
-                    value = {"@space", -> @5193d250-2ca3-4be6-aaf8-03649e5df6c5, "barPhase"}
+                    value = {"@space", -> @1f5300bd-d1fe-5673-b380-54def379295e, "barPhase"}
+                  }, 
+                  => 'DynamicVariable(Percentage) @127a9ae9-2b27-5e14-9f02-602bbc3919c9 
+                  {
+                    dynamicVariableSignature = {friendlyName = "Speed Energy"}, 
+                    value = 0.5
                   }
                 }
               }
             }, 
-            renderer = => 'SingleTextureRenderer @b0158b54-03a9-41aa-97cc-ac3235d79021 
+            renderer = => 'SingleTextureRenderer @ac76e44a-dd82-51ae-bb3e-c0e12526b607 
             {
-              placement = => 'Parametric2dPlacement @56f08c20-d922-4f38-96cf-cfbf9a9176ec 
+              placement = => 'Parametric2dPlacement @6c4a0204-dde4-56b0-9d0c-92bc1488e8f5 
               {
-                scale = => 'ScaleFactorPlacement2dScale @9807bf73-be93-48f4-a5bb-f439652734e1 void
+                scale = => 'ScaleFactorPlacement2dScale @7e6f6fb6-db59-569b-a9c1-8ccfe36791e1 void
               }, 
               target = {"@space", -> @fb5d96dc-ec84-4ef4-82dd-b04f46fc1805, "rootArea"}
             }
           }, 
-          => 'TextureLayer @e3221af7-67e0-44a1-bd7b-b7e133c33913 
+          => 'TextureLayer @a761a30b-1006-52d3-a6ad-de92b0312715 
           {
-            generator = => 'MultiPointGradientTextureGenerator @d7def0ce-a5f8-45d8-bc1f-db397d46a927 
+            generator = => 'MultiPointGradientTextureGenerator @8a130328-fa1c-54a8-9c3e-ecfdd6562af6 
             {
               preset = {libraryName = "Default", presetName = "4 Points Gradient"}, 
               modifiers = 
               {
-                => 'AubioColorModifier @5d14158d-bac6-4a87-8d01-2935fcd1737b {label = "Aubio Color Modifier", aubioColor = {"@space", -> @fa19bb0a-8830-4ec0-8192-b2ef8deabedc}}
+                => 'AubioColorModifier @d3822e8b-6841-547a-a35c-1d2c0acd918f 
+                {
+                  label = "Aubio Color Modifier", 
+                  aubioColor = {"@space", -> @0b22ac94-cf88-5e5f-9f55-81adcb36b1e7}
+                }
               }, 
               points = 
               {
-                => @67d9e570-69ca-49d8-a838-dd539810a468 
+                => @ef3ebc8a-26c5-5e72-a723-2a1f51e510d4 
                 {
                   position = {x = 0.25, y = 0.25}, 
                   color = {green = 0., blue = 0., saturation = 1.}
                 }, 
-                => @8ab8f0ba-30a0-4d0b-8ab4-c80ea910f4d1 
+                => @405dc80b-6416-50c1-82b2-40ef25790326 
                 {
                   position = {x = 0.25, y = 0.75}, 
                   color = {red = 0., blue = 0., hue = 0.333333343267, saturation = 1.}
                 }, 
-                => @37fa6cb4-a576-451e-8715-5e3250afe4d2 
+                => @1ea9ee01-1776-5b95-b5d6-bcd3ddf69209 
                 {
                   position = {x = 0.75, y = 0.25}, 
                   color = {red = 0., green = 0., hue = 0.666666686535, saturation = 1.}
                 }, 
-                => @d1ac42e6-a7c3-4756-b19f-9ed83d5dac67 
+                => @b788208e-6ab4-5719-b601-60838c054f84 
                 {
                   position = {x = 0.75, y = 0.75}, 
                   color = {red = 0.639216, green = 0., blue = 0.584314, hue = 0.847648262978, saturation = 1., value = 0.639216005802}
                 }
               }
             }, 
-            renderer = => 'SingleTextureRenderer @6dc0ba41-b4d8-4e73-be23-a9c9c43e93e9 
+            renderer = => 'SingleTextureRenderer @a9da0c1b-8d40-5553-b8d7-b037dcf1697b 
             {
-              placement = => 'Parametric2dPlacement @ceaa67e2-3c64-480e-b25f-dc0a777225fb 
+              placement = => 'Parametric2dPlacement @ed55b3b2-0744-5e9e-8bdc-ad1e1a4ee36d 
               {
-                scale = => 'ScaleFactorPlacement2dScale @e1a917ef-06a7-4543-9ff4-020fbe1aa76e void
+                scale = => 'ScaleFactorPlacement2dScale @3aa1fd9c-6ee6-575a-b690-bfca84d2195a void
               }, 
               target = {"@space", -> @fb5d96dc-ec84-4ef4-82dd-b04f46fc1805, "rootArea"}
             }
