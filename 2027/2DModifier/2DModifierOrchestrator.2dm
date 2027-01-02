@@ -48,6 +48,19 @@
                 }, 
                 target = {"data", -> @20cd5126-3e4a-4659-a470-e085dfc12820, "activation"}
               }, 
+              => 'ParameterLinkTarget @3dafb6c7-a305-487e-9a79-9f9bef851b56 
+              {
+                label = "Numero != 99 -> report built", 
+                modifiers = 
+                {
+                  => 'IfNotEqualLinkCondition @7b8dd30c-a915-4ba3-a18e-7f412cafd7e0 
+                  {
+                    value = => 'PositiveInteger @23379f4b-f139-4ffd-a5c5-962bc9a18184 99
+                  }, 
+                  => 'EnableLinkModifier @455154c2-648b-40d9-86ca-d19e3e9018e0 void
+                }, 
+                target = {"data", -> @f0199cf9-8f80-448b-94d9-452b055d15ab, "activation"}
+              }, 
               => 'ParameterLinkTarget @c79b4e50-795f-4a8d-b035-7152683f0a16 
               {
                 label = "Numero = 99 -> OSC report off", 
@@ -60,6 +73,19 @@
                   => 'DisableLinkModifier @e3673527-77fe-44cd-9f68-cb5f54fbfa28 void
                 }, 
                 target = {"data", -> @20cd5126-3e4a-4659-a470-e085dfc12820, "activation"}
+              }, 
+              => 'ParameterLinkTarget @ac2d6b56-1d4a-4417-82d6-dea7b1822598 
+              {
+                label = "Numero = 99 -> report not built", 
+                modifiers = 
+                {
+                  => 'IfEqualLinkCondition @e96d30ae-d74c-4092-8242-b1c97d6a4539 
+                  {
+                    value = => 'PositiveInteger @4efdb520-618c-43ef-873b-67bd1db49a28 99
+                  }, 
+                  => 'DisableLinkModifier @4162df4f-edb6-4ed6-892f-1eef1dbf88af void
+                }, 
+                target = {"data", -> @f0199cf9-8f80-448b-94d9-452b055d15ab, "activation"}
               }
             }, 
             value = 99
@@ -2297,6 +2323,7 @@ Ui RS Report"
               => 'ListObjectStateUi @f0199cf9-8f80-448b-94d9-452b055d15ab 
               {
                 label = "2D Modifier 99", 
+                activation = "inactive", 
                 entries = 
                 {
                   => @995f2ffa-dd96-4adb-959d-99a3da202a72 {target = {"data", -> @e6ab6858-6440-4793-83c1-0c21aa0087d9, "stateParameters"}}, 

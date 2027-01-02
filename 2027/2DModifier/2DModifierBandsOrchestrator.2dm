@@ -44,6 +44,19 @@
                 }, 
                 target = {"@space", -> @34796a2d-733b-4aec-9573-91093740308f, "activation"}
               }, 
+              => 'ParameterLinkTarget @95fbdccb-5e0b-4e53-ad5e-0d9e65eadd6f 
+              {
+                label = "Numero != 99 -> report built", 
+                modifiers = 
+                {
+                  => 'IfNotEqualLinkCondition @5550c624-1eb0-4486-9dc9-882c5f319e79 
+                  {
+                    value = => 'PositiveInteger @b49507c0-6578-450d-b3cb-d0536c7952d0 99
+                  }, 
+                  => 'EnableLinkModifier @f0f54436-ea76-45d8-b63a-6b5081df435e void
+                }, 
+                target = {"@space", -> @e4ada7f2-c2f1-483e-a5da-34a7eddc0d04, "activation"}
+              }, 
               => 'ParameterLinkTarget @e7153327-deda-4fc3-840e-041bc627f646 
               {
                 label = "Numero = 99 -> OSC report off", 
@@ -56,6 +69,19 @@
                   => 'DisableLinkModifier @49f9134b-1206-457f-abaa-b8d5b234c931 void
                 }, 
                 target = {"@space", -> @34796a2d-733b-4aec-9573-91093740308f, "activation"}
+              }, 
+              => 'ParameterLinkTarget @b750ffd0-922c-4a37-b49d-83bc2c3eae7d 
+              {
+                label = "Numero = 99 -> report not built", 
+                modifiers = 
+                {
+                  => 'IfEqualLinkCondition @b65d1e47-e014-4ab3-adc3-a1f833a28bde 
+                  {
+                    value = => 'PositiveInteger @0c81da8b-bbcc-4d44-af19-b463cebb7d39 99
+                  }, 
+                  => 'DisableLinkModifier @f5392043-83d5-4d33-81bc-591f1438314d void
+                }, 
+                target = {"@space", -> @e4ada7f2-c2f1-483e-a5da-34a7eddc0d04, "activation"}
               }
             }, 
             value = 99
@@ -2440,6 +2466,7 @@ Ui RS Report"
               => 'ListObjectStateUi @e4ada7f2-c2f1-483e-a5da-34a7eddc0d04 
               {
                 label = "2D Modifier 99", 
+                activation = "inactive", 
                 entries = 
                 {
                   => @8deb14f1-90e7-466e-a49e-e82f32a132dd 

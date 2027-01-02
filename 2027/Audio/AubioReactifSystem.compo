@@ -268,13 +268,25 @@
               {
                 target = {"data", -> @03e9bf99-9ff0-45d0-bc58-66a770685ab3, "activation"}
               }, 
+              => 'ParameterLinkTarget @56508f7a-03c8-4bf1-8543-9ec68ca053fc 
+              {
+                target = {"data", -> @03e9bf99-c3c0-45d0-bc58-c4fc362aaf01, "activation"}
+              }, 
               => 'ParameterLinkTarget @bc104d52-7d38-4dba-8cb5-0f293f2a2a5d 
               {
                 target = {"data", -> @03e9bf99-63ca-45d0-bc58-d11eb348062e, "activation"}
               }, 
+              => 'ParameterLinkTarget @74d2d92e-b65a-4cda-b09f-41fe215773ab 
+              {
+                target = {"data", -> @03e9bf99-dfdf-45d0-bc58-06d7be3c218d, "activation"}
+              }, 
               => 'ParameterLinkTarget @976e2ce8-b8c1-42b5-a98c-6096f71be9e8 
               {
                 target = {"data", -> @03e9bf99-4e81-45d0-bc58-b6e1ad030608, "activation"}
+              }, 
+              => 'ParameterLinkTarget @95df2f1e-8e0a-45eb-bd10-64516132a088 
+              {
+                target = {"data", -> @03e9bf99-b344-45d0-bc58-1265b3f1fa91, "activation"}
               }, 
               => 'ParameterLinkTarget @463a79ef-25fc-4e58-80fe-1fa2b1c8e278 {target = {"data", -> @7e2fcd9b-0bc9-4f6d-b423-4c791c6a6cc6, "activation"}}
             }, 
@@ -449,6 +461,7 @@ IN Links:
                   => 'ListObjectStateUi @03e9bf99-c3c0-45d0-bc58-c4fc362aaf01 
                   {
                     label = "Report Energy", 
+                    activation = "inactive", 
                     entries = 
                     {
                       => @5711aa47-79bd-4e33-a6f5-1fc456a49d11 
@@ -792,6 +805,7 @@ IN Links:
                   => 'ListObjectStateUi @03e9bf99-dfdf-45d0-bc58-06d7be3c218d 
                   {
                     label = "Report BPM", 
+                    activation = "inactive", 
                     entries = 
                     {
                       => @66fcb84d-215a-44cb-823f-29ef9baa1a21 
@@ -1599,6 +1613,7 @@ IN Links:
                   => 'ListObjectStateUi @03e9bf99-b344-45d0-bc58-1265b3f1fa91 
                   {
                     label = "Report Speed", 
+                    activation = "inactive", 
                     entries = 
                     {
                       => @8e3a929e-0be5-4e81-87bb-c028af3caac7 

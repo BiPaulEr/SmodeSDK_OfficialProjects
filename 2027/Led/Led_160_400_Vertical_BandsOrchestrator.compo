@@ -115,6 +115,19 @@
                 }, 
                 target = {"data", -> @4602f2be-c6e1-4962-996f-ae38e337e7c0, "activation"}
               }, 
+              => 'ParameterLinkTarget @7436bafe-7867-4475-af45-a5451dc0b8ae 
+              {
+                label = "Numero != 99 -> report built", 
+                modifiers = 
+                {
+                  => 'IfNotEqualLinkCondition @2e86d4cb-78d8-4ca9-ad40-ccbc78bc60d8 
+                  {
+                    value = => 'PositiveInteger @402be316-9cac-4d70-a5d8-5cafd503aef0 99
+                  }, 
+                  => 'EnableLinkModifier @9f5446ba-c2b4-4af0-ac1b-7f42af0df495 void
+                }, 
+                target = {"data", -> @471c8b19-783e-45ba-82cb-5f64d7bc5274, "activation"}
+              }, 
               => 'ParameterLinkTarget @3e5e78d3-93f4-418e-8de3-219d5e96e022 
               {
                 label = "Numero = 99 -> OSC report off", 
@@ -127,6 +140,19 @@
                   => 'DisableLinkModifier @4f78b9ac-20c9-41ec-8541-3e1724e1ab70 void
                 }, 
                 target = {"data", -> @4602f2be-c6e1-4962-996f-ae38e337e7c0, "activation"}
+              }, 
+              => 'ParameterLinkTarget @bb5c2512-4e78-4976-855a-c86a29ecdf9e 
+              {
+                label = "Numero = 99 -> report not built", 
+                modifiers = 
+                {
+                  => 'IfEqualLinkCondition @7620a09f-e533-4384-be04-c11048c9fd09 
+                  {
+                    value = => 'PositiveInteger @533d8410-0ec3-49d1-9918-cd6f9b9c3dd0 99
+                  }, 
+                  => 'DisableLinkModifier @2ecf7ab4-394b-4772-a84e-80182f943fec void
+                }, 
+                target = {"data", -> @471c8b19-783e-45ba-82cb-5f64d7bc5274, "activation"}
               }
             }, 
             value = 99
@@ -4155,6 +4181,7 @@ Ui RS Report"
             => 'ListObjectStateUi @471c8b19-783e-45ba-82cb-5f64d7bc5274 
             {
               label = "Led 16x40 99", 
+              activation = "inactive", 
               entries = 
               {
                 => @dbccf8f6-d0db-4d33-ad5e-15d1a7d0f673 {target = {"data", -> @a5d7d1a3-8b6b-487b-abd2-10f2c64476a0, "bankSelected"}}, 

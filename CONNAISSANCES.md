@@ -105,6 +105,7 @@ Détails et preuves : [MainReferenceProject_README.md](MainReferenceProject_READ
   - Elle envoie son OSC, écrit ses erreurs dans le log (le chemin part de la racine de la brique, sans nom de projet) et refait ses calculs : deux analyses audio, deux Human Pose possibles.
   - Elle n'est rendue qu'une fois.
   - D'où la règle : **tout ce qui agit seul est enregistré éteint dans le fichier de la brique** (« Actif » éteint, Numero 99, pointeurs vides, émetteurs éteints), et c'est l'instance qui l'allume.
+  - Depuis le 02/01, les rapports (ListObjectStateUi) des 5 briques sont enregistrés éteints aussi, et s'allument avec leur émetteur OSC. Un rapport ajouté à une brique doit faire pareil. Le plugin les limite à 24 par seconde (le moteur tourne jusqu'à 60). Mesuré sur une copie de ProjetModele, sans musique : de 69 à 9 ms de moteur par seconde.
   - En 2026, Subkultur envoyait des rapports fantômes : un BPM qui alternait Aubio / Manual, 97 % de ReportSpeed venant de la copie maître.
 - **`AubioReactifSystem.compo` a un interrupteur « Actif », éteint dans le fichier.** Un projet qui l'utilise doit l'allumer, sinon son audio reste éteint.
 - **Un Parameter String relié au `label` d'un rapport ne s'applique pas dans la copie maître.** Celui qui part d'un entier passé par ToString s'applique. Écris donc aussi le nom par défaut dans le label lui-même (« 2D Modifier 99 »).
