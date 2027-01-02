@@ -1,4 +1,4 @@
-# Connaissances du système — état au 31/12/2026
+# Connaissances du système — état au 02/01/2027
 
 Ce que le code ne dit pas : les raisons, les pièges, les décisions, et comment tester. Pour toi, et pour qui travaillera sur le système après toi, une personne ou une IA.
 
@@ -193,7 +193,12 @@ Seulement ce qui ne se voit pas dans le code. Règles du dépôt : [C:\ProgramDa
 - **Ne baisse pas le seuil bas (-50 dB) d'AubioEnergy dans la compo.** À -120 dB, l'énergie balaie 0 à 0,99 sur du simple bruit, et l'Ordonnanceur ne verrait plus jamais le silence.
 - **AubioEnergy publie sa valeur dès son activation** (31f78c4). Avant, une énergie enregistrée dans le fichier restait figée, parce qu'un lien ne part que sur un changement.
 - **AubioEnergy est la seule énergie globale.** AubioBands n'en calcule pas.
-  - Ses 5 modes (smooth, uv meter, pulse, ultra pulse, ultra pulse + decrease) reprennent ceux de l'ancien `AudioEnergyExtractor`, convertis en temps pour ne plus dépendre de la cadence.
+  - 5 de ses modes (smooth, uv meter, pulse, ultra pulse, ultra pulse + decrease) reprennent ceux de l'ancien `AudioEnergyExtractor`, convertis en temps pour ne plus dépendre de la cadence. Le 6e est « track ».
+  - **Le mode « track » (02/01) : l'énergie qui prend le temps de savoir au lieu de réagir.** De 0 à 10 % du choix, avant smooth ; les 5 autres modes n'ont pas bougé. C'est le « Track level » : le niveau des 3 dernières secondes, comparé aux passages forts du morceau.
+    - Pour la vidéo (AubioEnergy), c'est le niveau de tout le morceau. Pour les bandes (AubioBands), chaque bande a le sien : grave, medium, aigu.
+    - Mesuré sur 36 morceaux électro annotés. « Le refrain est plus haut que la pause » (50 % = hasard) : 77 % avec track, 48 à 76 % avec les autres modes (76 = smooth). L'énergie bouge 16 fois moins qu'en ultra pulse + decrease. Par bande, contre pulse : grave 58 → 87 %, aigu 61 → 71 %, **medium 47 → 49 %, aucun gain**.
+    - Les coups et la présence des bandes ne changent pas : ils lisent toujours l'énergie rapide.
+    - Le Track level global est calculé une seule fois par analyseur (`SharedTrackLevel`) : AubioEnergy et Aubio Structure lisent le même. Un nouvel outil qui en a besoin le lit aussi, il ne le recalcule pas.
   - Le CC28 du MidiMix choisit le mode (Remap 0..127 → 0..1).
   - Level max est à 0 dB parce que l'ancien -17,5 dB collait l'énergie à 1 sur 83 % du temps des 16 morceaux du banc.
   - La bande de l'énergie de la compo audio est 30-5000 Hz : tu voulais garder l'ancienne bande, et le spectre de l'analyseur commence à 30 Hz.
@@ -211,7 +216,7 @@ Seulement ce qui ne se voit pas dans le code. Règles du dépôt : [C:\ProgramDa
   - **Une entrée beaucoup trop basse (sous -42 dBFS environ) reste en silence.** Le moniteur d'Aubio Structure l'écrit : « the sound is too low to be music » : monte le gain.
   - **Un lien Smode ne part que sur un changement de valeur.** Pour répéter l'état toutes les secondes, « Send state » déclenche l'envoi (`send.trig`) du sender `/audio/state`.
   - Réglé sur 84 vrais morceaux (électro, techno, rock), vérifié sur 46 autres. Point faible : les montées, une sur trois environ est vue.
-  - Dans ProjetModele, la vidéo suit ses changements (31/12) : tu as allumé le lien « Video change of Aubio Structure » d'AudioLinks, et enlevé celui de l'ancien détecteur (EnergyChgtDetector). Ailleurs, n'allume pas les deux à la fois.
+  - Le changement qui compte pour la vidéo est maintenant le sien (force, rythme, notes), plus celui de l'ancien détecteur d'énergie. Dans ProjetModele, la vidéo suit ses changements (31/12) : tu as allumé le lien « Video change of Aubio Structure » d'AudioLinks, et enlevé celui de l'ancien détecteur (EnergyChgtDetector). Ailleurs, n'allume pas les deux à la fois.
 - **Quatre énergies coexistent :** celle des visuels, celle de l'Ordonnanceur (envoyée sur `/audio/energy` : « Energy Ordonnanceur », plus lente, ou « Track level » dans ProjetModele depuis le 31/12), celle d'Aubio Structure (elle suit l'état, envoyée sur `/audio/track_energy`), et celles des 3 bandes. Le fader DIMMER de grandMA doit être plus calme que les visuels.
 - **AubioBands a une horloge commune par analyseur.** Elle tourne sur un second chemin d'analyse, toujours en 2048/512, quels que soient les réglages du device (les projets sont en 1024/256).
   - L'horloge ignore 30 s les erreurs typiques d'aubio (×½, ×2, ×⅔…), suit un vrai changement de tempo après 4 s, et met le temps du côté où la basse est la plus forte.
@@ -320,6 +325,7 @@ Dépôt : `C:\Users\PaulE\Documents\CompanyLTD\OscSoftware`. Il reçoit les rapp
 - **Le format :** OscSoftware attend une **chaîne JSON** et ignore les nombres. L'Ordonnanceur, lui, attend des nombres OSC.
 - **`/Smode/ReportEnergy` arrive en deux rapports** depuis le 31/12 : « Report Energy » (la brique audio) et « Report Structure » (le groupe Audio du projet), avec les clés `Track State`, `Track Energy`, `Section Change Count` et `Section Change Kind` (`confirmed` ou `fast`). La carte Energies les réunit.
 - **Les 3 courbes « Video changes »** (31/12) montrent ce qui change dans la musique : `Force Change`, `Rhythm Change`, `Notes Change`. 1 (la ligne à 100 %) est le seuil d'un changement vidéo. `Video Change Count` compte les changements et `Video Change Reason` dit la cause (`force`, `rhythm`, `notes`, ou `energy` pour un saut d'énergie) : c'est la couleur de l'épingle.
+- **Une énergie en mode « track » a une pastille crème pleine** (02/01), la couleur de la courbe Track, pour la vidéo, l'Ordonnanceur et les 3 bandes. Les autres modes gardent la pastille orange. Le nom du mode arrivait déjà dans les rapports : rien n'a changé dans les messages.
 - **Le gel à l'ouverture d'un projet (corrigé le 31/12).** Smode envoie une vitesse de 1e-16, puis 1. Qt calculait les graduations de la nouvelle échelle avec l'intervalle de l'ancienne : des milliards. Règle : sur un axe à graduations dynamiques, change l'intervalle avant d'agrandir l'échelle (`setYRange`).
 - **Les onglets se créent au premier rapport reçu.** Un rapport avec `Numero == 99` ne crée pas d'onglet. `/Smode/ReportGeneral` porte `Menu`, qui fait passer devant l'onglet de ce Numero. Toute clé inconnue s'affiche toute seule dans la zone spécifique de l'onglet.
 - **Le gel du 29/12 et sa correction.** Smode envoie Report Audio, Energy et Speed à environ 36 Hz chacun, soit environ 110 messages/s en tout. Le ruban de température et la trace de tonalité gardaient un échantillon par message et redessinaient tout à chaque message : la fenêtre gelait au bout d'environ 30 s sur l'onglet Energy. Correctifs :
@@ -525,6 +531,8 @@ La liste complète, avec les gestes, est dans [TestsAFaireALaMain.md](TestsAFair
 - **AudioReactiveStructureTool :** vérifier qu'écrire un Percentage source à chaque image ne relance pas une reconstruction du pont à chaque image.
 - **GrandmaFixtureMapper :** les canaux « fine » 16 bits ne sont plus gérés. Une fixture avec des canaux grossier et fin entrelacés aurait ses canaux G et B mal adressés : vérifier qu'aucune fixture réelle n'a cette disposition.
 - **AubioAnalyzer :** « Onset detected » rate environ un tiers des coups. Pas corrigé.
+- **Force, rythme, notes : trois sorties au lieu d'une, plus tard (ton idée du 02/01).** Aujourd'hui les trois causes déclenchent le même changement vidéo. Chacune pourrait piloter autre chose (par exemple force = effet, rythme = vitesse, notes = couleur). Les valeurs existent déjà, il manque le choix de ce que chacune pilote.
+- **Un bouton pour le mode des bandes :** dans ProjetModele, « Energy mode » d'Aubio Bands n'est relié à aucun bouton MIDI (le CC28 ne règle que l'énergie vidéo).
 - **Aubio Structure sur tes morceaux techno :** annote 5 à 10 morceaux de ta vraie utilisation, et passe-les dans le test de 1.11.
 - **Un petit modèle appris pour choisir l'état, plus tard.** Essai du 31/12, sur 52 morceaux (jamais testé sur un morceau vu à l'apprentissage), note de séparation sur 100 (50 = hasard) :
 
