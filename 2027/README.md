@@ -132,6 +132,7 @@ Les 4 orchestrateurs ont les mêmes réglages : Energy -> CDP / CS / CBT Proba =
                         ├─ "Energy -> 4 orchestrators"
                         ├─ "Bar Phase -> 4 orchestrators"
                         ├─ "Energy Ordonnanceur -> /audio/energy"
+                        ├─ "Track level -> Speed Energy" (allumé), "Energy (video) -> Speed Energy" (éteint) : la source de l'état "Energy -> Speed", un seul allumé à la fois
                         ├─ "BPM -> /audio/bpm"
                         └─ "Speed -> main timeline speed (off, as in Subkultur)"   [éteint]
 
